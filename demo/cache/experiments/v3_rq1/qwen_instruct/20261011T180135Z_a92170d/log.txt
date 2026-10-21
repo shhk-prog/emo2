@@ -1,0 +1,34 @@
+2026-10-12 03:01:41,958 [INFO] Starting V3-RQ1 State Induction (pilot=False, dry_run=False)
+2026-10-12 03:01:42,100 [INFO] V3-RQ1 matched-pair table: n_rows=192 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=192 | split_counts={'clinical': 192}
+2026-10-12 03:01:42,301 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-12 03:01:42,478 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json?%2FQwen%2FQwen2.5-1.5B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%22f81ead14ab072d65a07817f83a3ee0e5a1890d10%22 "HTTP/1.1 200 OK"
+2026-10-12 03:01:42,483 [INFO] Resolved V3-RQ1 layer=14 from relative_depth=0.5 (L=28, family=qwen)
+2026-10-12 03:01:42,488 [INFO] Executing REAL state induction pipeline for Qwen/Qwen2.5-1.5B-Instruct...
+2026-10-12 03:01:42,488 [INFO] Loading tokenizer and model: Qwen/Qwen2.5-1.5B-Instruct (revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306) on cuda:0...
+2026-10-12 03:01:42,666 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-12 03:01:42,842 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-12 03:01:43,184 [INFO] HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]
+Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 1116.28it/s]
+Loading weights:  86%|████████▌ | 291/338 [00:00<00:00, 1488.47it/s]
+Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1463.16it/s]
+2026-10-12 03:01:44,123 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-10-12 03:01:44,127 [INFO] Group split on pair_id (ratio=0.7): 134 pairs train (134 rows), 58 pairs test (58 rows)
+2026-10-12 03:01:44,127 [INFO] Split dataset: 134 train pairs, 58 held-out test pairs
+2026-10-12 03:01:44,127 [INFO] Extracting target layer 14 representations and Reader/Self predictions on train split...
+[W1012 03:02:00.527976284 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6400507904 bytes (free: 3029860352, total: 150111977472).
+2026-10-12 03:03:39,405 [INFO] Using train-set model Reader Predictions (TaskType.READER) as Primary affect direction targets.
+2026-10-12 03:03:39,503 [INFO] Reader-Grounded vs Self-Derived Direction Alignment: cos_V=0.843, cos_A=0.946
+2026-10-12 03:03:39,538 [INFO] Extracting target layer 14 matched-neutral representations on train split...
+2026-10-12 03:03:45,311 [INFO] Computed mu_neu from 134 matched-neutral train samples
+2026-10-12 03:03:45,311 [INFO] Running causal state induction interventions on 58 test samples...
+[W1012 03:18:01.347965316 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 7656701952 bytes (free: 5196677120, total: 150111977472).
+2026-10-12 03:19:40,711 [INFO] Gate Evaluation Completed: DECISION = NO_GO
+2026-10-12 03:19:40,711 [INFO]   Checklist: {'dose_response_v_pass': False, 'dose_response_a_pass': False, 'dose_response_pass': False, 'slope_v_ci_lower': 0.0002661009685669101, 'slope_a_ci_lower': 7.860205260402163e-05, 'specificity_v_pass': False, 'specificity_a_pass': False, 'specificity_pass': False, 'specificity_v_ci_lower': -0.000926190036088762, 'specificity_a_ci_lower': -0.0006430474758078126, 'endogenous_relevance_v_pass': False, 'endogenous_relevance_a_pass': False, 'endogenous_relevance_pass': False, 'endogenous_relevance_v_ci_lower': -0.02371673883891896, 'endogenous_relevance_a_ci_lower': 0.0005452190687345823, 'necessity_v_pass': False, 'necessity_a_pass': False, 'necessity_pass': False, 'necessity_v_ci_lower': -0.02371673883891896, 'necessity_a_ci_lower': 0.0005452190687345823, 'topic_v_pass': True, 'topic_a_pass': True, 'topic_control_pass': True, 'topic_tvd_v_ci_upper': 0.004126880115717302, 'topic_tvd_a_ci_upper': 0.0037181556874932254, 'decision_valence': 'NO_GO', 'decision_arousal': 'NO_GO', 'decision': 'NO_GO'}
+2026-10-12 03:19:40,714 [INFO] [v3:v3_rq1_gate] Sequentially saved result to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/qwen_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_qwen.json (success=True)
+2026-10-12 03:19:40,714 [INFO] Saved RQ1 results to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/qwen_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_results.json and /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/qwen_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_qwen.json
+2026-10-12 03:19:40,715 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/qwen_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:19:40,737 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/qwen_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:19:40,737 [WARNING] >>> GATE STATUS: NO_GO. Production pipeline stops unless --force-after-no-go is set. Only exact GO continues; Valence-only / Arousal-only are not GO.

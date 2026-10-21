@@ -1,0 +1,33 @@
+{
+ "source": "demo_rerun",
+ "experiment": "v1_phase_a",
+ "family": "qwen",
+ "alignment": "base",
+ "model_tag": "qwen_base",
+ "model_id": "Qwen/Qwen2.5-1.5B",
+ "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+ "device": "cuda:0",
+ "limit": null,
+ "run_id": "20261011T180135Z_a92170d",
+ "code_commit": "a92170d",
+ "command": [
+  "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+  "v1/primary/run_phase_a.py",
+  "--model-id",
+  "Qwen/Qwen2.5-1.5B",
+  "--model-prefix",
+  "qwen_base",
+  "--device",
+  "cuda:0",
+  "--model-revision",
+  "8faed761d45a263340a0528343f099c05c9a4323",
+  "--out-dir",
+  "/mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v1_phase_a/qwen_base/20261011T180135Z_a92170d/out"
+ ],
+ "status": "success",
+ "queued_at_utc": "2026-10-11T18:01:35.833796+00:00",
+ "started_at_utc": "2026-10-11T18:33:14.086619+00:00",
+ "returncode": 0,
+ "finished_at_utc": "2026-10-11T19:45:05.571266+00:00",
+ "elapsed_sec": 4311.5
+}

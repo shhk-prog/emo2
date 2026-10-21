@@ -1,0 +1,33 @@
+{
+ "source": "demo_rerun",
+ "experiment": "v3_rq1",
+ "family": "gemma",
+ "alignment": "instruct",
+ "model_tag": "gemma_instruct",
+ "model_id": "google/gemma-3-1b-it",
+ "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+ "device": "cuda:0",
+ "limit": null,
+ "run_id": "20261011T180135Z_a92170d",
+ "code_commit": "a92170d",
+ "command": [
+  "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+  "v3/primary/run_rq1_state_induction.py",
+  "--config",
+  "/mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/v3_experiments.demo.yaml",
+  "--models-config",
+  "configs/models.yaml",
+  "--model-set",
+  "primary_small",
+  "--device",
+  "cuda:0",
+  "--family",
+  "gemma"
+ ],
+ "status": "success",
+ "queued_at_utc": "2026-10-11T18:01:35.782226+00:00",
+ "started_at_utc": "2026-10-11T18:16:43.718448+00:00",
+ "returncode": 0,
+ "finished_at_utc": "2026-10-11T18:33:14.085896+00:00",
+ "elapsed_sec": 990.4
+}

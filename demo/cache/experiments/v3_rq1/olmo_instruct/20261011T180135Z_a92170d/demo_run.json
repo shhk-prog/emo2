@@ -1,0 +1,33 @@
+{
+ "source": "demo_rerun",
+ "experiment": "v3_rq1",
+ "family": "olmo",
+ "alignment": "instruct",
+ "model_tag": "olmo_instruct",
+ "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+ "revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+ "device": "cuda:0",
+ "limit": null,
+ "run_id": "20261011T180135Z_a92170d",
+ "code_commit": "a92170d",
+ "command": [
+  "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+  "v3/primary/run_rq1_state_induction.py",
+  "--config",
+  "/mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/v3_experiments.demo.yaml",
+  "--models-config",
+  "configs/models.yaml",
+  "--model-set",
+  "primary_small",
+  "--device",
+  "cuda:0",
+  "--family",
+  "olmo"
+ ],
+ "status": "success",
+ "queued_at_utc": "2026-10-11T18:01:35.818285+00:00",
+ "started_at_utc": "2026-10-11T18:19:41.792591+00:00",
+ "returncode": 0,
+ "finished_at_utc": "2026-10-11T18:35:35.495141+00:00",
+ "elapsed_sec": 953.7
+}

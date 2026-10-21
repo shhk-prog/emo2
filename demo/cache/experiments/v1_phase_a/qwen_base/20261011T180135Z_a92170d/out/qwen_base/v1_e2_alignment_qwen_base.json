@@ -1,0 +1,409 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v1",
+  "experiment_id": "v1_e2_alignment",
+  "completed_at": "2026-10-11T18:49:07.125873+00:00",
+  "metadata": {
+    "model_id": "Qwen/Qwen2.5-1.5B",
+    "model_prefix": "qwen_base"
+  },
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "model_prefix": "qwen_base",
+  "results": {
+    "alignment": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.060910336653063446,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.058719572705986045,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.09132697235563259,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.040288209717424195,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.07355488899855123,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.010671643338803882,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.08914952385514363,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.023945970697484165,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.08421224674719674,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.020351574110917703,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.04004910165520159,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": -0.024926166427912344,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.08436441884627932,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.02068853643720525,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.08594394821059848,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": -0.0057153134163843156,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.0886827581444577,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.01662602770591648,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.10630467158324608,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": -0.0011491524628943761,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.12189933712634893,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.017179987463162294,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.09173114155062367,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.010296783525371,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.045525104614705714,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.012314834090279003,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.2526435563591073,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.030697229826264882,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.18155676553085398,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.03381628594900066,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.16172738473600357,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.015353791912892656,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.2797847321264719,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.06470947808777539,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.29671006187835003,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.0747382565996283,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.3053514931732254,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.04329893539073615,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.29938523953641305,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.06547292343667088,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.3062058441209724,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.03837791661977319,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.33026900286332816,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.06723027953345362,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.34595003979708705,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.08240245224336684,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.35444608609879324,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.07346721462450956,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.35206248201410695,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.0921131854070717,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.35874859735782805,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.09978719167390449,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.3633707346725078,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.08676890497880752,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Valence_human",
+        "r2_aligned_transfer": 0.3382371329588766,
+        "geometry_pattern": "Operational: Alignable Geometry"
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Arousal_human",
+        "r2_aligned_transfer": 0.09154983637291891,
+        "geometry_pattern": "Operational: Task-Divergent Geometry"
+      }
+    ]
+  }
+}

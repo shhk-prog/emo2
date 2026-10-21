@@ -1,0 +1,33 @@
+2026-10-12 03:19:49,807 [INFO] Starting V3-RQ1 State Induction (pilot=False, dry_run=False)
+2026-10-12 03:19:49,950 [INFO] V3-RQ1 matched-pair table: n_rows=192 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=192 | split_counts={'clinical': 192}
+2026-10-12 03:19:50,200 [INFO] HTTP Request: HEAD https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-10-12 03:19:50,210 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/allenai/OLMo-2-0425-1B-Instruct/48d788eca847d4d7548f375ad03d3c9312f6139e/config.json?%2Fallenai%2FOLMo-2-0425-1B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%228270c25100714b935d5f538f06e90b4dd18418d3%22 "HTTP/1.1 200 OK"
+2026-10-12 03:19:50,253 [INFO] Resolved V3-RQ1 layer=8 from relative_depth=0.5 (L=16, family=olmo)
+2026-10-12 03:19:50,257 [INFO] Executing REAL state induction pipeline for allenai/OLMo-2-0425-1B-Instruct...
+2026-10-12 03:19:50,257 [INFO] Loading tokenizer and model: allenai/OLMo-2-0425-1B-Instruct (revision=48d788eca847d4d7548f375ad03d3c9312f6139e) on cuda:0...
+2026-10-12 03:19:50,434 [INFO] HTTP Request: GET https://huggingface.co/api/models/allenai/OLMo-2-0425-1B-Instruct/tree/48d788eca847d4d7548f375ad03d3c9312f6139e/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-12 03:19:50,616 [INFO] HTTP Request: GET https://huggingface.co/api/models/allenai/OLMo-2-0425-1B-Instruct/tree/48d788eca847d4d7548f375ad03d3c9312f6139e?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-12 03:19:51,068 [INFO] HTTP Request: GET https://huggingface.co/api/models/allenai/OLMo-2-0425-1B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/179 [00:00<?, ?it/s]
+Loading weights:  45%|████▍     | 80/179 [00:00<00:00, 789.34it/s]
+Loading weights:  95%|█████████▍| 170/179 [00:00<00:00, 849.05it/s]
+Loading weights: 100%|██████████| 179/179 [00:00<00:00, 862.46it/s]
+2026-10-12 03:19:52,189 [INFO] HTTP Request: HEAD https://huggingface.co/allenai/OLMo-2-0425-1B-Instruct/resolve/48d788eca847d4d7548f375ad03d3c9312f6139e/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-10-12 03:19:52,192 [INFO] Group split on pair_id (ratio=0.7): 134 pairs train (134 rows), 58 pairs test (58 rows)
+2026-10-12 03:19:52,192 [INFO] Split dataset: 134 train pairs, 58 held-out test pairs
+2026-10-12 03:19:52,192 [INFO] Extracting target layer 8 representations and Reader/Self predictions on train split...
+[W1012 03:20:46.566818204 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 4504682496 bytes (free: 1881079808, total: 150111977472).
+2026-10-12 03:22:00,442 [INFO] Using train-set model Reader Predictions (TaskType.READER) as Primary affect direction targets.
+2026-10-12 03:22:00,486 [INFO] Reader-Grounded vs Self-Derived Direction Alignment: cos_V=0.902, cos_A=0.919
+2026-10-12 03:22:00,555 [INFO] Extracting target layer 8 matched-neutral representations on train split...
+2026-10-12 03:22:04,626 [INFO] Computed mu_neu from 134 matched-neutral train samples
+2026-10-12 03:22:04,626 [INFO] Running causal state induction interventions on 58 test samples...
+2026-10-12 03:35:33,614 [INFO] Gate Evaluation Completed: DECISION = NO_GO
+2026-10-12 03:35:33,618 [INFO]   Checklist: {'dose_response_v_pass': False, 'dose_response_a_pass': False, 'dose_response_pass': False, 'slope_v_ci_lower': 0.00029798067010130896, 'slope_a_ci_lower': -0.00011476652783619743, 'specificity_v_pass': False, 'specificity_a_pass': False, 'specificity_pass': False, 'specificity_v_ci_lower': -0.0018612491742359522, 'specificity_a_ci_lower': -0.00036772121132689636, 'endogenous_relevance_v_pass': False, 'endogenous_relevance_a_pass': False, 'endogenous_relevance_pass': False, 'endogenous_relevance_v_ci_lower': -0.09947910781010098, 'endogenous_relevance_a_ci_lower': -0.01118186986646191, 'necessity_v_pass': False, 'necessity_a_pass': False, 'necessity_pass': False, 'necessity_v_ci_lower': -0.09947910781010098, 'necessity_a_ci_lower': -0.01118186986646191, 'topic_v_pass': True, 'topic_a_pass': True, 'topic_control_pass': True, 'topic_tvd_v_ci_upper': 0.003276820761913689, 'topic_tvd_a_ci_upper': 0.0036584793008561122, 'decision_valence': 'NO_GO', 'decision_arousal': 'NO_GO', 'decision': 'NO_GO'}
+2026-10-12 03:35:33,636 [INFO] [v3:v3_rq1_gate] Sequentially saved result to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_olmo.json (success=True)
+2026-10-12 03:35:33,636 [INFO] Saved RQ1 results to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_results.json and /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_olmo.json
+2026-10-12 03:35:33,653 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:35:33,663 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/olmo_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:35:33,663 [WARNING] >>> GATE STATUS: NO_GO. Production pipeline stops unless --force-after-no-go is set. Only exact GO continues; Valence-only / Arousal-only are not GO.

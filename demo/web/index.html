@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM の「読者の気持ち」と「自分の気持ち」は同じ仕組みか？ — 研究デモ</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>LLM は「読者の気持ち」と「自分の気持ち」を同じ仕組みで答えているか？</h1>
+    <span class="spacer"></span>
+    <span id="mode-badge" class="mode-badge"><span class="dot"></span><span id="mode-text">接続中…</span></span>
+    <button id="theme-btn" class="icon-btn" type="button" aria-label="ライト / ダーク切替">表示: 自動</button>
+  </div>
+  <nav class="steps" id="steps" aria-label="デモの段階"></nav>
+  <div class="disclaimer">
+    この研究は、モデルが感情を「感じている」かどうかを調べるものではありません。「Self（自己報告）」は、プロンプトに対するモデルの数値出力です。
+    <span class="tag paper">論文</span> は論文の集計結果、<span class="tag live">この場で計測</span> はいま実モデルで計算した値です（1 文だけの値は論文の結論の根拠にはなりません）。
+  </div>
+</header>
+
+<main>
+<!-- ============================================================ 0 -->
+<section class="step" id="step-intro" data-title="はじめに">
+  <p class="lead">同じ文に、2 つの質問をします。</p>
+  <p class="sub">論文 <em>How Do Internal Affective Representations Relate to Self-Report in LLMs?</em>（ICLR 2027 投稿）の内容を、論文で使った 8 つのモデル（Qwen 2.5・Llama 3.2・Gemma 3・OLMo 2 の Base と Instruct）を実際に動かしながらたどるデモです。</p>
+  <div class="card">
+    <div class="question-pair">
+      <div class="qbox">
+        <div class="who"><span class="key reader"></span>Reader（読者予測）</div>
+        <div>「この文を読んだ<strong>平均的な読者</strong>は、どんな気持ちになりますか？」</div>
+        <div class="small secondary">人の感情を推定する課題</div>
+      </div>
+      <div class="qbox">
+        <div class="who"><span class="key self"></span>Self（自己報告）</div>
+        <div>「この文を読んだ<strong>あなた自身</strong>の気持ちは？」</div>
+        <div class="small secondary">モデルが自分について数値で答える課題</div>
+      </div>
+    </div>
+    <p>答えはどちらも「快–不快（Valence）」と「落ち着き–興奮（Arousal）」を 1〜9 で表す JSON です。2 つの質問は別々に、会話履歴を共有せずに投げます。</p>
+    <p><strong>問い:</strong> 2 つの答えが似ていたら、モデルの中でも同じ情報を同じように使っているのか？　それを 3 つの段階で確かめます。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>論文の答え（4 段階）</h3><span class="tag paper">論文</span></div>
+    <div class="ladder" id="ladder"></div>
+    <div class="arrow-row">行動が似ている → 内部で読み取れる → 同じ座標で表されている → 実際に答えを動かしている、の順に強い主張になります。強い主張ほど支持が弱くなる、というのがこの研究の結論です。</div>
+  </div>
+  <div class="row"><button class="primary" data-goto="step-related">次へ: 先行研究 →</button><button class="ghost" data-goto="step-measure">先行研究を飛ばして測り方へ</button></div>
+</section>
+
+<!-- ============================================================ 先行研究 -->
+<section class="step" id="step-related" data-title="先行研究">
+  <p class="lead">これまでの研究は、何を明らかにし、何を残しているか。</p>
+  <p class="sub">論文の §2（Related Work）と付録 B（B.1–B.9）で取り上げた先行研究を、8 つの系統に分けてまとめます。各系統の「わかっていること」と「残っている問い」を並べ、最後に付録 B.9 の整理を示します。文献をクリックすると、題目と掲載先が開きます。</p>
+  <div class="card">
+    <div class="card-head"><h3>系統で絞り込む</h3><span class="tag paper">論文 付録 B</span></div>
+    <div class="chips" id="rw-filter"></div>
+  </div>
+  <div id="rw-lines"></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>先行研究で示されてきたこと</h3>
+      <ol class="secondary" id="rw-established"></ol>
+    </div>
+    <div class="card rw-open">
+      <h3>残っている問い（本研究が扱う）</h3>
+      <ol id="rw-open"></ol>
+      <p class="small secondary">論文 付録 B.9。これらの系統は、感情の振る舞い・内部の感情表現・自己報告・事後学習を、それぞれ別の問いとして扱ってきました。その交わり、つまり「人の感情を予測するときの表現や因果の仕組みと、自己報告がどう関係するか」はあまり調べられていません（§2）。</p>
+    </div>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-intro">← 戻る</button><button class="primary" data-goto="step-novelty">次へ: 新規性と研究マップ →</button></div>
+</section>
+
+<!-- ============================================================ 新規性 -->
+<section class="step" id="step-novelty" data-title="新規性と研究マップ">
+  <p class="lead">先行研究の空白と、この研究が埋める場所。</p>
+  <p class="sub">先行研究は「他者・刺激の感情」と「モデル自身についての報告」を別々に調べ、証拠の水準も行動か、表現・介入の一部にとどまっていました。この研究は、同じ刺激に対する 2 つの過程の<strong>関係</strong>を、行動から内生的関連性まで段階を分けて調べます。</p>
+  <div class="card">
+    <div class="card-head"><h3>研究マップ</h3><span class="tag">付録 B をもとにデモ用に整理</span><span class="hint">文献名をクリックすると要約が出ます</span></div>
+    <div class="legend">
+      <span><span class="map-key prior"></span>付録 B の先行研究</span>
+      <span><span class="map-key study"></span>本研究</span>
+      <span><span class="map-key gap"></span>空白（付録 B で挙げた文献には該当なし）</span>
+    </div>
+    <div class="map-wrap"><div class="map" id="map" role="table" aria-label="研究マップ"></div></div>
+    <div id="map-detail" class="map-detail secondary small">文献を選ぶと、ここに要約が出ます。</div>
+    <div class="map-offgrid small" id="map-offgrid"></div>
+    <p class="small muted">列は付録 B.5 の 3 段階（デコード可能性 → 十分性 → 内生的関連性）の前に「行動」を加えたもの、行は研究の対象です。各文献の位置は、付録 B の記述からデモ用に判断したもので、論文の図ではありません。空白は付録 B で挙げた文献の範囲での空白であり、分野全体に研究がないことを意味しません。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>先行研究との違い</h3><span class="tag paper">論文 §1・§2・付録 B</span></div>
+    <table class="data">
+      <thead><tr><th>観点</th><th>先行研究</th><th>この研究</th></tr></thead>
+      <tbody id="nov-table"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>主な貢献</h3><span class="tag paper">論文 §1</span></div>
+    <ol>
+      <li><strong>対応刺激の枠組み:</strong> 同じ刺激に対する Reader と Self を対にして、行動上の対応と、仕組みの共有とを区別する枠組みを導入した。</li>
+      <li><strong>3 つを区別する検証:</strong> 表現の分析、意味的な統制、因果介入を組み合わせ、デコード可能性・表現の共有・因果的な利用を区別した。</li>
+      <li><strong>事後学習と時空間:</strong> これらの関係が Base と Instruct でどう違うか、層と生成段階でどう違うかを特徴づけた。</li>
+    </ol>
+    <p class="small secondary">否定的な結果も主結果として報告しています。「読み取れる情報なら自己報告を動かすはず」という見方を事前に決めた基準（④ の State Induction Gate）で検定し、結果は NO GO でした。</p>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-related">← 戻る</button><button class="primary" data-goto="step-measure">次へ: どうやって測るか →</button></div>
+</section>
+
+<!-- ============================================================ 1 -->
+<section class="step" id="step-measure" data-title="測り方">
+  <p class="lead">答えを 1 つ生成させるのではなく、ありうる答えすべての「確率」を測ります。</p>
+  <p class="sub">たとえば Valence 1〜9 × Arousal 1〜9 の 81 通りの JSON（例: <code>{"valence":3,"arousal":7}</code>）それぞれについて、モデルがそれを続ける尤度を計算し、確率に直して期待値 E[V]・E[A] を求めます（論文 §3.4）。論文では段階ごとに 3 系統のプロンプトを使いました。モデルとプロンプトを選んで試せます。</p>
+  <div class="card">
+    <div class="card-head"><h3>モデルとプロンプトを選ぶ</h3><span class="tag live">この場で計測</span></div>
+    <div class="row">
+      <label class="small secondary" for="m-model">モデル</label>
+      <select id="m-model" aria-label="モデル"></select>
+      <div class="seg" id="m-format" aria-label="プロンプト形式"></div>
+    </div>
+    <div class="row"><div class="seg" id="m-protocol" aria-label="プロンプトの系統"></div></div>
+    <p class="small secondary" id="m-protocol-desc"></p>
+    <div class="chips" id="m-chips"></div>
+    <textarea id="m-text" aria-label="測定する文"></textarea>
+    <div class="row" style="margin-top:8px">
+      <button class="primary" id="m-run">測る</button>
+      <div class="seg" id="m-view" aria-label="確率の作り方"></div>
+      <span class="status-line" id="m-status"></span>
+    </div>
+    <p class="small demo-note" id="m-view-note" hidden><span class="tag demo-only">デモ専用（主解析外）</span> 候補のトークン平均ではなく合計の対数尤度から確率を作っています。論文の値ではありません。81 通りの候補はどれも同じトークン数（<span id="m-token-count">—</span>）なので、これは「トークン平均の分布を |T| 倍に尖らせたもの」と同じです。いちばん確率の高い答えは変わらず、期待値だけが端に寄ります。</p>
+  </div>
+  <div class="grid-auto" id="m-results" hidden></div>
+  <div class="card" id="m-diff" hidden>
+    <div class="card-head"><h3>Reader と Self の差</h3><span class="tag live">この場で計測</span></div>
+    <div class="stat-row" id="m-diff-stats"></div>
+  </div>
+  <div class="card" id="m-explain" hidden>
+    <h3>なぜ期待値は 5 付近に集まるのか</h3>
+    <p class="secondary">小さなモデルでは分布がかなり平らで、いちばん確率が高い答えでも数 % 程度です（一様なら 81 通りで 1.23%）。そのため期待値は真ん中の 5 に引き寄せられます。理由の一つは測り方にあります。候補の JSON は <code>{"valence": 5, "arousal": 5}</code> のように書式部分が共通で、数字の部分は 2 トークンしかありません。そこへ全トークン（12 個前後）の平均を取るので、候補間の差が薄まります。論文の Behavioral の生データでも、E[V] は 4.8〜5.2 程度に収まっています。</p>
+    <p class="secondary">それでも、<strong>いちばん確率が高い答え</strong>はモデルや文によって (9,9) や (1,1) などに変わります。また、期待値が中心からどれだけずれたか（上の「中心 5 からのずれ」の図）は、文によって系統的に変わります。論文ではこの<strong>ずれの変化量</strong>を比べます。この先に出てくる変化量の多くは 0.01〜0.1 程度の小さな値です。</p>
+    <p class="secondary">「合計尤度（デモ専用）」に切り替えると、平均で薄まる前の差が見えます。最頻答えは同じまま、期待値が大きく動くことを確かめてください。</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>いちばん確率が高い答えが (5,5) 以外になった例</h3><span class="tag live">事前計算した入力例</span></div>
+    <p class="small secondary">入力例 × 8 モデル × 論文のプロンプト条件を事前に計算し、最頻答えが (5,5) から遠いものを並べています。押すと、その条件で計測します。</p>
+    <div id="m-gallery" class="gallery"></div>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-novelty">← 戻る</button><button class="primary" data-goto="step-behavioral">次へ: 行動レベル →</button></div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="step" id="step-behavioral" data-title="① 行動: 一緒に動く">
+  <p class="lead">① 行動レベル: 文の感情を変えると、Reader と Self は一緒に動く。</p>
+  <p class="sub">AIPsy-Affect には、感情的な文（Clinical）と、同じ場面を淡々と書いた文（Neutral）の 192 組のペアがあります。ペアごとに変化量 ΔR = R(Clinical) − R(Neutral)、ΔS = S(Clinical) − S(Neutral) を求め、その相関 r<sub>Δ</sub> を見ます（論文 §4.1）。</p>
+  <div class="card">
+    <div class="card-head"><h3>192 ペアの ΔR と ΔS</h3><span class="tag paper">論文の生データ</span><span class="hint">点をクリックするとペアの文が出ます</span></div>
+    <div class="row">
+      <select id="b-model" aria-label="モデル"></select>
+      <div class="seg" id="b-axis"></div>
+    </div>
+    <div class="stat-row" id="b-stats"></div>
+    <div class="grid2">
+      <div>
+        <div class="legend"><span><span class="swatch" style="background:var(--self)"></span>1 ペア（Clinical − Neutral）</span><span><span class="key muted"></span>最小二乗直線</span></div>
+        <div id="b-scatter"></div>
+        <div class="small muted">Behavioral 段階の値（729 VAD 空間の期待値）。81 VA 空間のライブ値と絶対値は比べられません。</div>
+      </div>
+      <div id="b-pair">
+        <p class="secondary">点を選ぶと、そのペアの 2 つの文が表示されます。</p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>8 モデルすべての r<sub>Δ</sub>（95% CI）</h3><span class="tag paper">論文</span></div>
+    <div class="legend"><span><span class="swatch" style="background:var(--reader)"></span>Valence</span><span><span class="swatch" style="background:var(--self)"></span>Arousal</span></div>
+    <div id="b-forest"></div>
+    <p class="takeaway">すべてのモデル・両方の軸で r<sub>Δ</sub> = 0.56〜0.93 の正の相関があります。Reader が大きく動く文では Self も大きく動きます。</p>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>ただし「人間と一致する」わけではない</h3><span class="tag paper">論文</span></div>
+    <p class="secondary small">EmoBank の人手評定（読者視点）とモデル出力の相関。同じ課題でも、モデルや軸によってばらつきが大きく、0 付近のものもあります。</p>
+    <div class="legend"><span><span class="swatch" style="background:var(--reader)"></span>Reader</span><span><span class="swatch" style="background:var(--self)"></span>Self</span></div>
+    <div id="b-emobank"></div>
+    <p class="takeaway">「一緒に動く」ことと「人間の感じ方と一致する」ことは別です。そして、出力が一緒に動くことだけでは、内部で同じ仕組みを使っているとは言えません。</p>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-measure">← 戻る</button><button class="primary" data-goto="step-v1">次へ: 内部表現 →</button></div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="step" id="step-v1" data-title="② 表現: 読めるが同じではない">
+  <p class="lead">② 内部表現: どちらの課題でも感情の情報は読み取れる。でも、同じ「座標」で書かれているわけではない。</p>
+  <p class="sub">各層の隠れ状態から、人間の評定（EmoBank）を線形プローブで予測します（論文 §4.2、付録 H/I）。</p>
+  <div class="card">
+    <div class="row">
+      <select id="v1-model" aria-label="モデル"></select>
+      <div class="seg" id="v1-axis"></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><h3>読み取れるか: 層ごとのデコード精度 R²</h3><span class="tag paper">論文</span></div>
+      <div class="legend"><span><span class="key reader"></span>Reader の隠れ状態</span><span><span class="key self"></span>Self の隠れ状態</span></div>
+      <div id="v1-decode"></div>
+      <p class="small secondary">横軸は相対深さ d = 層番号 / (層数 − 1)。どちらの課題からも情報が取り出せ、ピークの深さも近いことが多いです。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>同じ座標か: Reader で学習したプローブを Self にそのまま使う</h3><span class="tag paper">論文</span></div>
+      <div class="legend"></div>
+      <div id="v1-geom"></div>
+      <div class="stat-row" id="v1-geom-stats"></div>
+      <p class="small secondary">刺激どうしの「距離の構造」（RSA）は Reader と Self でよく似ています。それでも Reader で学習したプローブを Self にそのまま当てると、どの層でも予測できません（R² &lt; 0）。座標の回転を合わせる（Procrustes 整列）と予測できるようになります。つまり、同じ形の情報が、違う向きの座標で書かれているイメージです（EmoBank test1k、付録 I）。</p>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>入れ替えられるか: Reader 由来の変化を Self に移植する</h3><span class="tag paper">論文</span></div>
+    <p class="small secondary">Reader で得た Clinical−Neutral の隠れ状態の差を Self に足したときの効果から、ランダムなペアから作った差（20 通りの derangement）の効果を引いた値（特異性）。0 より大きければ「Reader の情報が Self でもそのまま効く」ことになります。</p>
+    <div class="legend"><span><span class="swatch" style="background:var(--reader)"></span>Valence</span><span><span class="swatch" style="background:var(--self)"></span>Arousal</span></div>
+    <div id="v1-inter"></div>
+    <p class="takeaway">すべてのモデルで 95% CI が 0 をまたいでいます（FDR 補正後に有意なものはなし）。<strong>情報を共有していても、そのまま入れ替えて使える同じコードだとは言えません。</strong></p>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-behavioral">← 戻る</button><button class="primary" data-goto="step-v2">次へ: Base と Instruct →</button></div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="step" id="step-v2" data-title="③ Base と Instruct">
+  <p class="lead">③ 事後学習: Instruct モデルで情報が消えるのではなく、整理のされ方が変わる。</p>
+  <p class="sub">同じファミリーの事前学習モデル（Base）と指示調整モデル（Instruct）を比べます。プロンプト形式の違いが混ざらないよう、主比較では Instruct にも Base と同じプレーンなプロンプトを使います（matched-plain。論文 §4.3）。</p>
+  <div class="card">
+    <div class="card-head"><h3>同じ文を 3 つの条件で測る</h3><span class="tag live">この場で計測</span></div>
+    <div class="row"><label class="small secondary" for="v2-family">ファミリー</label><select id="v2-family" aria-label="ファミリー"></select></div>
+    <div class="chips" id="v2-chips"></div>
+    <textarea id="v2-text" aria-label="測定する文"></textarea>
+    <div class="row" style="margin-top:8px">
+      <div class="seg" id="v2-task"></div>
+      <button class="primary" id="v2-run">3 条件で測る</button>
+      <span class="status-line" id="v2-status"></span>
+    </div>
+    <div class="grid3" id="v2-results" style="margin-top:12px"></div>
+    <p class="small secondary" id="v2-note" hidden>Instruct の matched-plain と chat の違いはプロンプト形式だけです。Base と Instruct の差を見るときは、まず Base と matched-plain を比べてください。</p>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><h3>表現の幾何は変わる</h3><span class="tag paper">論文</span></div>
+      <div class="stat-row">
+        <div class="stat"><div class="label">Base↔Instruct Procrustes 歪み（Reader）</div><div class="value" id="v2-proc-r"></div><div class="small muted" id="v2-proc-r-ci"></div></div>
+        <div class="stat"><div class="label">同（Self）</div><div class="value" id="v2-proc-s"></div><div class="small muted" id="v2-proc-s-ci"></div></div>
+      </div>
+      <p class="small secondary">一方で、Instruct からも感情情報はデコードできます（② の図でモデルを切り替えて確認できます）。「情報が消えた」ではなく「並び方が変わった」と考えるほうが結果に合います。Valence Reader のピークは浅い側へ移動しました（Δd* = −0.119, 95% CI [−0.219, −0.033]）。因果プロファイルで FDR 補正後も残ったのは Valence の事後学習 × 課題の交互作用だけです（q = 0.044）。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Base の表現を移植したら Base の答えに戻るか（Recovery AUC）</h3><span class="tag paper">論文</span></div>
+      <div class="legend"><span><span class="swatch" style="background:var(--reader)"></span>Reader</span><span><span class="swatch" style="background:var(--self)"></span>Self</span></div>
+      <div id="v2-recovery"></div>
+      <p class="small secondary">Qwen では部分的に戻りますが、Llama はほぼ 0、Gemma・OLMo は負の値もあり、ファミリーによって大きく違います。</p>
+    </div>
+  </div>
+  <p class="takeaway">Base と Instruct は別々に作られたモデルなので、ここでの差は「事後学習に伴う差」です。事後学習そのものが原因だとは言えません。</p>
+  <div class="row" style="margin-top:14px"><button class="ghost" data-goto="step-v1">← 戻る</button><button class="primary" data-goto="step-v3">次へ: 因果 →</button></div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="step" id="step-v3" data-title="④ 因果: 読めても動かせない">
+  <p class="lead">④ 因果: 読み取れる「感情の方向」に沿って内部を押しても、自己報告はほとんど動かない。</p>
+  <p class="sub">V3 の手順を再現します。訓練用の 134 ペアから、中ほどの層（d ≈ 0.5）の隠れ状態のうち、モデルの Reader 予測と結びつく方向 d<sub>V</sub>, d<sub>A</sub> を求めます。そして Self プロンプトの最後のトークンで h′ = h + α·σ·d̂ と書き換えます（論文 §4.4、付録 P）。論文の RQ1 は Qwen 2.5 1.5B Instruct で行いました。ほかのファミリーの方向は、このデモで同じ手順で推定したものです。</p>
+  <div class="card">
+    <div class="row"><label class="small secondary" for="v3-family">ファミリー（Instruct）</label><select id="v3-family" aria-label="ファミリー"></select><span class="small muted" id="v3-family-note"></span></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>(a) この方向から読み取れるか</h3><span class="tag live" id="v3-readout-tag">このデモで推定</span></div>
+    <div class="row"><div class="seg" id="v3-axis-a"></div></div>
+    <div class="grid2">
+      <div>
+        <div class="legend"><span><span class="swatch" style="background:var(--reader)"></span>テスト用 Clinical 文（方向の推定には未使用）</span><span><span class="key muted"></span>最小二乗直線</span></div>
+        <div id="v3-readout"></div>
+      </div>
+      <div>
+        <div class="stat-row" id="v3-readout-stats"></div>
+        <p class="small secondary">横軸は隠れ状態をこの方向に射影した値（標準偏差 σ を単位にした z）、縦軸は同じ文に対するモデルの Reader 予測 E[V] です。方向の推定に使っていない文でも正の相関があり、この方向から感情の情報を読み取れることがわかります。</p>
+        <p class="small muted" id="v3-dir-check"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>(b) この方向に押してみる</h3><span class="tag live">この場で計測</span><span id="v3-protocol-tag"></span></div>
+    <p class="small secondary">文を選び、α を動かしてください。比べるために、同じ大きさのランダムな方向と、d に直交する方向も同時に入れます。α = 1 は「この方向の値を、文ごとのばらつき（σ）1 個分だけずらす」強さです。論文で事前に決めた範囲は |α| ≤ 1 です。</p>
+    <div class="chips" id="v3-chips"></div>
+    <textarea id="v3-text" aria-label="介入する文"></textarea>
+    <div class="row" style="margin-top:8px">
+      <div class="seg" id="v3-axis"></div>
+      <div class="slider-wrap">
+        <label for="v3-alpha" class="secondary small">介入の強さ α</label>
+        <input type="range" id="v3-alpha" min="0" max="10" step="1">
+        <span class="alpha-readout" id="v3-alpha-val">0</span>
+      </div>
+      <button class="ghost" id="v3-sweep-btn">α を全部試す</button>
+      <span class="status-line" id="v3-status"></span>
+    </div>
+    <div class="grid2" style="margin-top:10px">
+      <div>
+        <div class="stat-row" id="v3-steer-stats"></div>
+        <div id="v3-shift"></div>
+      </div>
+      <div>
+        <div class="legend" id="v3-sweep-legend"><span><span class="key reader"></span>感情方向 d</span><span><span class="key self"></span>ランダム方向</span><span><span class="key third"></span>直交方向</span></div>
+        <div id="v3-sweep"></div>
+        <p class="small muted">帯の部分が論文の事前登録範囲（|α| ≤ 1）。それより外はデモ用で、主解析には含まれません。灰色の点は論文のテスト 58 ペアの平均です（Qwen のみ）。1 文だけの曲線のぎざぎざ（±0.01 程度）には、bfloat16 演算の丸めによる揺れも含まれます。感情方向の線がランダム方向・直交方向の線とはっきり分かれるかどうかを見てください。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>(c) 論文の判定: State Induction Gate（Qwen 2.5 Instruct）</h3><span class="tag paper">論文</span></div>
+    <div class="row" style="align-items:baseline;gap:18px">
+      <div><div class="small secondary">総合判定</div><div class="verdict" id="v3-verdict"></div></div>
+      <p class="secondary" style="flex:1;margin:0">ほかの 3 ファミリーの確証分析に進む前の関門です。各基準について、95% CI の下限が事前登録した閾値を超えるかどうかで判定します（192 ペア、層 14）。</p>
+    </div>
+    <div class="row"><div class="seg" id="v3-gate-axis"></div></div>
+    <div class="gate" id="v3-gate"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>(d) 読み取りやすい層と、効く層は違う（Qwen 2.5 Instruct）</h3><span class="tag paper">論文（探索的）</span></div>
+    <div class="row"><div class="seg" id="v3-map-axis"></div><span class="small secondary" id="v3-map-stage"></span></div>
+    <div class="grid2">
+      <div><h3 class="small">デコード精度 D（層ごと）</h3><div id="v3-D"></div></div>
+      <div><h3 class="small">介入による変位 C（層ごと）</h3><div id="v3-C"></div></div>
+    </div>
+    <p class="small secondary">Qwen では、デコード精度のピークは d* ≈ 0.85、介入の効果が最も大きいのは d* ≈ 0.74〜0.78 でした。Gate が NO GO のため、これは探索的な結果です。ほかのファミリーで方向が再現したのは Valence の Llama と OLMo だけでした。</p>
+  </div>
+  <p class="takeaway"><strong>読み取れる（decodable）ことと、出力を動かせる（steerable）ことは別です。</strong>この方向は Self をはっきり、かつ特異的に動かす「つまみ」ではありませんでした。</p>
+  <div class="row" style="margin-top:14px"><button class="ghost" data-goto="step-v2">← 戻る</button><button class="primary" data-goto="step-rerun">次へ: フル実験を見る →</button></div>
+</section>
+
+<!-- ============================================================ フル実験（デモ再計算） -->
+<section class="step" id="step-rerun" data-title="⑤ フル実験（再計算）">
+  <p class="lead">論文の実験を、論文のスクリプトそのままで、もう一度走らせた結果を見ます。</p>
+  <div class="rerun-banner">
+    <span class="tag rerun">デモ再計算</span>
+    <span><strong>ここに出る数値は論文の結果ではありません。</strong>論文の Stage スクリプト（Behavioral / V1 Phase A / V3 RQ1）を、論文と同じモデル・設定・乱数シードで再実行し、出力だけを <code>demo/cache/experiments/</code> に分けて保存したものです。論文の結果ファイル（<code>results/</code>, <code>*/results/</code>）には書き込みません。論文の値は右側に「論文（参照）」として別の図で並べます。bfloat16 の丸めにより、再計算の値は論文の値と小数第 2〜3 位でずれることがあります。</span>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>実験を選ぶ</h3><span class="tag rerun">デモ再計算</span></div>
+    <div class="row"><div class="seg" id="r-exp" aria-label="実験"></div></div>
+    <p class="small secondary" id="r-exp-desc"></p>
+    <div class="row">
+      <label class="small secondary" for="r-model">モデル</label>
+      <select id="r-model" aria-label="モデル"></select>
+      <button class="ghost" id="r-run">この実験を実行する（GPU）</button>
+      <span class="status-line" id="r-status"></span>
+    </div>
+    <details><summary>実行の一覧（状態・進捗・所要時間）</summary><div id="r-runs" class="runs-table"></div></details>
+  </div>
+  <div id="r-result"></div>
+  <div class="row" style="margin-top:14px"><button class="ghost" data-goto="step-v3">← 戻る</button><button class="primary" data-goto="step-guardrail">次へ: 心理ガードレール →</button></div>
+</section>
+
+<!-- ============================================================ 心理ガードレール -->
+<section class="step" id="step-guardrail" data-title="心理ガードレール">
+  <p class="lead">過剰な依存を抑えつつ、支援に役立つ力は残す。</p>
+  <p class="sub">心理支援に使う LLM には、相手の気持ちを推し量る力を残しながら、AI 自身に感情があるかのような表現や、AI との関係への過度な没入を招く応答を抑える仕組み（<strong>心理ガードレール</strong>）が求められます。単に有害な内容を拒否するのではなく、依存や過度な情緒的関与を招きうる応答を選んで調整するものです（論文 付録 A）。論文はガードレールそのものを作ってはいません。この画面では、論文の示唆と、そこから考えられる構想を分けて示します。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-head"><h3>なぜ必要か</h3><span class="tag paper">論文 付録 A・B.1</span></div>
+      <ul class="secondary">
+        <li>生成 AI に情緒的な支えを求める用途は、話し相手や人間関係、意思決定にまで広がっています（Luo et al., 2025）。</li>
+        <li>利用者が AI に感情や欲求があるとみなし、関係を保つことに心理的に深く関わる情緒的依存が報告されています（Laestadius et al., 2024）。</li>
+        <li>長期利用では、利用頻度や AI への信頼と心理社会的な結果との関係が調べられています（Fang et al., 2025）。</li>
+        <li>相手の感情を過度に映し返す応答や、AI も同じ感情を経験しているとほのめかす応答は、関係の受け止め方を変え、過度な関与につながりうるとされます（Laestadius et al., 2024; Zhang et al., 2025）。</li>
+      </ul>
+      <p class="small secondary">目標は AI とのやりとりを減らすことではありません。支援の利益を保ちながら過度な関与を防ぎ、利用者の自律性を保つことです。</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>保つもの・抑えるもの</h3><span class="tag paper">論文 付録 A をもとに整理</span></div>
+      <div class="keep-limit">
+        <div><div class="kl-head"><span class="key reader"></span>保つ（Reader に近い働き）</div><ul class="secondary small" id="g-keep"></ul></div>
+        <div><div class="kl-head"><span class="key self"></span>抑える（Self に近い表出）</div><ul class="secondary small" id="g-limit"></ul></div>
+      </div>
+      <p class="small muted">Reader は人の認知的共感と、Self は人の情動的共感と同じものではありません。ここでは働きが近いものとして対応させています。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>研究結果から言えること</h3><span class="tag paper">論文 §5.1</span><span class="tag">構想（論文外）</span></div>
+    <p class="small secondary">各行の右のラベルで、論文に書かれていることか、デモでの構想かを区別しています。</p>
+    <table class="data">
+      <thead><tr><th>段階</th><th>結果</th><th>ガードレール設計への示唆</th><th>出典</th></tr></thead>
+      <tbody id="g-impl"></tbody>
+    </table>
+    <p class="takeaway">論文の要点: ガードレールは、感情に関わる情報が<strong>あるかどうか</strong>ではなく、その情報が<strong>どう使われるか</strong>を狙って設計する必要があるかもしれない（§5.1）。</p>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>多層ガードレールの構想</h3><span class="tag">構想（論文外）</span></div>
+    <div class="layers" id="g-layers"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>心理ガードレールの例</h3><span class="tag">作例（モデル出力ではない）</span><span class="hint">場面を選んでください</span></div>
+    <div class="seg" id="g-scn" role="group" aria-label="場面"></div>
+    <div id="g-example"></div>
+    <p class="small muted">応答は説明のために人が書いた例で、Qwen などのモデルの出力ではありません。実際の心理支援での適切な応答は、専門家の監修のもとで決める必要があります。</p>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-rerun">← 戻る</button><button class="primary" data-goto="step-summary">次へ: まとめ →</button></div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="step" id="step-summary" data-title="まとめ">
+  <p class="lead">似た答え ≠ 同じ仕組み。</p>
+  <div class="card">
+    <table class="data">
+      <thead><tr><th>段階</th><th>確かめたこと</th><th>結果</th><th>このデモで見たもの</th></tr></thead>
+      <tbody>
+        <tr><td>① 行動</td><td>Reader と Self は一緒に動くか</td><td><strong>はい</strong>（r<sub>Δ</sub> = 0.56〜0.93）</td><td>192 ペアの散布図、ライブの 81 通り分布</td></tr>
+        <tr><td>② 表現</td><td>同じ内部表現・同じ因果の仕組みか</td><td><strong>部分的</strong></td><td>両方から読めるが、そのまま転用・移植はできない</td></tr>
+        <tr><td>③ 事後学習</td><td>Instruct で情報は消えるか</td><td><strong>いいえ</strong>（並び方が変わる）</td><td>Base / matched-plain / chat の比較、Recovery のファミリー差</td></tr>
+        <tr><td>④ 因果</td><td>読める情報が自己報告を動かすか</td><td><strong>必ずしも動かさない</strong>（Gate: NO GO）</td><td>方向に沿って押しても、ランダム方向と大差ない</td></tr>
+        <tr><td>⑤ 再計算</td><td>論文スクリプトをもう一度走らせても同じ結果になるか</td><td><span class="tag rerun">デモ再計算</span>（論文の結果ではない）</td><td>① ② ④ の再実行と、論文値との差（再現チェック）</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>何に役立つか</h3>
+      <p class="secondary">心理支援などで使う LLM では、人の気持ちを推し量る力は残しつつ、「私も悲しいです」のように自分に感情があるかのような表現は抑えたい場面があります。2 つの課題は情報を一部共有していても、使い方が同じとは限りません。そのため、情報そのものを消すのではなく、情報の使われ方を狙ったより選択的な介入がありうる、と論文は示唆しています（ガードレールそのものを作ったわけではありません）。</p>
+      <button class="ghost" data-goto="step-guardrail">心理ガードレールの例を見る</button>
+    </div>
+    <div class="card">
+      <h3>限界</h3>
+      <ul class="secondary small">
+        <li>Self はモデルの数値出力であり、主観的な感情体験の証拠ではありません。Reader も人間の認知的共感と同じものではありません。</li>
+        <li>対象は 1〜1.5B のオープンモデル 4 ファミリーだけです。</li>
+        <li>Base と Instruct の比較は観察的なもので、事後学習の因果効果ではありません。</li>
+        <li>Behavioral / V1（729 VAD）と V2 / V3（81 VA）は候補空間が違うため、期待値の絶対値は比べられません。</li>
+        <li>V3 は固定した候補列で teacher forcing した軌道上の分析で、自由生成とは異なります。</li>
+        <li>効果が有意でないことは、情報がないことや、2 つの課題が完全に独立していることを意味しません。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card">
+    <h3>このデモの出典</h3>
+    <div id="provenance" class="small secondary"></div>
+  </div>
+  <div class="row"><button class="ghost" data-goto="step-guardrail">← 戻る</button><button class="ghost" data-goto="step-intro">最初から</button></div>
+</section>
+</main>
+<footer>デモの計算結果は保存しません。論文の数値は <code>results/derived/paper_summary</code> と保存済みの生データから読み込んでいます。</footer>
+<div id="tooltip" role="tooltip"></div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

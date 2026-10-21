@@ -1,0 +1,45 @@
+2026-10-12 03:16:49,472 [INFO] Starting V3-RQ1 State Induction (pilot=False, dry_run=False)
+2026-10-12 03:16:49,615 [INFO] V3-RQ1 matched-pair table: n_rows=192 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=192 | split_counts={'clinical': 192}
+2026-10-12 03:16:49,870 [INFO] HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-it/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-10-12 03:16:49,880 [INFO] Resolved V3-RQ1 layer=12 from relative_depth=0.5 (L=26, family=gemma)
+2026-10-12 03:16:49,884 [INFO] Executing REAL state induction pipeline for google/gemma-3-1b-it...
+2026-10-12 03:16:49,884 [INFO] Loading tokenizer and model: google/gemma-3-1b-it (revision=dcc83ea841ab6100d6b47a070329e1ba4cf78752) on cuda:0...
+2026-10-12 03:16:50,074 [INFO] HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/dcc83ea841ab6100d6b47a070329e1ba4cf78752/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-12 03:16:50,253 [INFO] HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it/tree/dcc83ea841ab6100d6b47a070329e1ba4cf78752?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-12 03:16:51,377 [INFO] HTTP Request: GET https://huggingface.co/api/models/google/gemma-3-1b-it "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/340 [00:00<?, ?it/s]
+Loading weights:  19%|█▉        | 64/340 [00:00<00:00, 630.36it/s]
+Loading weights:  49%|████▉     | 166/340 [00:00<00:00, 838.13it/s]
+Loading weights:  93%|█████████▎| 315/340 [00:00<00:00, 1127.76it/s]
+Loading weights: 100%|██████████| 340/340 [00:00<00:00, 1086.53it/s]
+2026-10-12 03:16:52,330 [INFO] HTTP Request: HEAD https://huggingface.co/google/gemma-3-1b-it/resolve/dcc83ea841ab6100d6b47a070329e1ba4cf78752/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-10-12 03:16:52,334 [INFO] Group split on pair_id (ratio=0.7): 134 pairs train (134 rows), 58 pairs test (58 rows)
+2026-10-12 03:16:52,334 [INFO] Split dataset: 134 train pairs, 58 held-out test pairs
+2026-10-12 03:16:52,334 [INFO] Extracting target layer 12 representations and Reader/Self predictions on train split...
+[W1012 03:16:53.226661225 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 8537505792 bytes (free: 6108938240, total: 150111977472).
+[W1012 03:16:54.800492718 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9130999808 bytes (free: 6958284800, total: 150111977472).
+[W1012 03:16:54.186088279 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9216983040 bytes (free: 5517541376, total: 150111977472).
+[W1012 03:16:55.724680604 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9342812160 bytes (free: 5429460992, total: 150111977472).
+[W1012 03:16:55.190619472 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9428795392 bytes (free: 5305729024, total: 150111977472).
+[W1012 03:16:58.986148351 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9470738432 bytes (free: 5215551488, total: 150111977472).
+[W1012 03:17:00.384211488 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9556721664 bytes (free: 5171511296, total: 150111977472).
+[W1012 03:17:01.835546806 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9640607744 bytes (free: 5087625216, total: 150111977472).
+[W1012 03:17:13.059958497 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 9980346368 bytes (free: 6993936384, total: 150111977472).
+[W1012 03:17:16.743594480 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10448011264 bytes (free: 5676924928, total: 150111977472).
+[W1012 03:17:20.011226668 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 10659823616 bytes (free: 4569628672, total: 150111977472).
+[W1012 03:17:38.077808877 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 11255414784 bytes (free: 3550412800, total: 150111977472).
+[W1012 03:17:49.022096553 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 11595153408 bytes (free: 2145320960, total: 150111977472).
+2026-10-12 03:19:10,182 [INFO] Using train-set model Reader Predictions (TaskType.READER) as Primary affect direction targets.
+2026-10-12 03:19:10,235 [INFO] Reader-Grounded vs Self-Derived Direction Alignment: cos_V=0.939, cos_A=0.968
+2026-10-12 03:19:10,310 [INFO] Extracting target layer 12 matched-neutral representations on train split...
+2026-10-12 03:19:22,561 [INFO] Computed mu_neu from 134 matched-neutral train samples
+2026-10-12 03:19:22,561 [INFO] Running causal state induction interventions on 58 test samples...
+2026-10-12 03:33:12,806 [INFO] Gate Evaluation Completed: DECISION = NO_GO
+2026-10-12 03:33:12,806 [INFO]   Checklist: {'dose_response_v_pass': False, 'dose_response_a_pass': False, 'dose_response_pass': False, 'slope_v_ci_lower': 0.030670007344837373, 'slope_a_ci_lower': 0.0032545618601198803, 'specificity_v_pass': False, 'specificity_a_pass': False, 'specificity_pass': False, 'specificity_v_ci_lower': 0.006015096888343504, 'specificity_a_ci_lower': -0.0029379701903314227, 'endogenous_relevance_v_pass': False, 'endogenous_relevance_a_pass': False, 'endogenous_relevance_pass': False, 'endogenous_relevance_v_ci_lower': -0.11714308251917842, 'endogenous_relevance_a_ci_lower': -0.032352740288536075, 'necessity_v_pass': False, 'necessity_a_pass': False, 'necessity_pass': False, 'necessity_v_ci_lower': -0.11714308251917842, 'necessity_a_ci_lower': -0.032352740288536075, 'topic_v_pass': True, 'topic_a_pass': True, 'topic_control_pass': True, 'topic_tvd_v_ci_upper': 0.005158638603081223, 'topic_tvd_a_ci_upper': 0.0048414986060064035, 'decision_valence': 'NO_GO', 'decision_arousal': 'NO_GO', 'decision': 'NO_GO'}
+2026-10-12 03:33:12,886 [INFO] [v3:v3_rq1_gate] Sequentially saved result to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_gemma.json (success=True)
+2026-10-12 03:33:12,886 [INFO] Saved RQ1 results to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_results.json and /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_gemma.json
+2026-10-12 03:33:12,901 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:33:13,013 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/gemma_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:33:13,013 [WARNING] >>> GATE STATUS: NO_GO. Production pipeline stops unless --force-after-no-go is set. Only exact GO continues; Valence-only / Arousal-only are not GO.

@@ -1,0 +1,32 @@
+2026-10-12 03:01:41,954 [INFO] Starting V3-RQ1 State Induction (pilot=False, dry_run=False)
+2026-10-12 03:01:42,099 [INFO] V3-RQ1 matched-pair table: n_rows=192 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=192 | split_counts={'clinical': 192}
+2026-10-12 03:01:42,305 [INFO] HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-10-12 03:01:42,329 [INFO] Resolved V3-RQ1 layer=8 from relative_depth=0.5 (L=16, family=llama)
+2026-10-12 03:01:42,333 [INFO] Executing REAL state induction pipeline for meta-llama/Llama-3.2-1B-Instruct...
+2026-10-12 03:01:42,333 [INFO] Loading tokenizer and model: meta-llama/Llama-3.2-1B-Instruct (revision=9213176726f574b556790deb65791e0c5aa438b6) on cuda:0...
+2026-10-12 03:01:42,511 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/9213176726f574b556790deb65791e0c5aa438b6/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-10-12 03:01:42,713 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct/tree/9213176726f574b556790deb65791e0c5aa438b6?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-10-12 03:01:43,492 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-1B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]
+Loading weights:  77%|███████▋  | 113/146 [00:00<00:00, 1108.90it/s]
+Loading weights: 100%|██████████| 146/146 [00:00<00:00, 1123.79it/s]
+2026-10-12 03:01:44,311 [INFO] HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/resolve/9213176726f574b556790deb65791e0c5aa438b6/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-10-12 03:01:44,314 [INFO] Group split on pair_id (ratio=0.7): 134 pairs train (134 rows), 58 pairs test (58 rows)
+2026-10-12 03:01:44,314 [INFO] Split dataset: 134 train pairs, 58 held-out test pairs
+2026-10-12 03:01:44,314 [INFO] Extracting target layer 8 representations and Reader/Self predictions on train split...
+[W1012 03:02:11.853203273 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5880414208 bytes (free: 320339968, total: 150111977472).
+2026-10-12 03:03:15,511 [INFO] Using train-set model Reader Predictions (TaskType.READER) as Primary affect direction targets.
+2026-10-12 03:03:15,533 [INFO] Reader-Grounded vs Self-Derived Direction Alignment: cos_V=0.979, cos_A=0.969
+2026-10-12 03:03:15,628 [INFO] Extracting target layer 8 matched-neutral representations on train split...
+2026-10-12 03:03:18,828 [INFO] Computed mu_neu from 134 matched-neutral train samples
+2026-10-12 03:03:18,828 [INFO] Running causal state induction interventions on 58 test samples...
+[W1012 03:08:24.642571492 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 6505365504 bytes (free: 320798720, total: 150111977472).
+2026-10-12 03:16:42,642 [INFO] Gate Evaluation Completed: DECISION = NO_GO
+2026-10-12 03:16:42,644 [INFO]   Checklist: {'dose_response_v_pass': False, 'dose_response_a_pass': False, 'dose_response_pass': False, 'slope_v_ci_lower': 0.005023646273733087, 'slope_a_ci_lower': 0.0005541572316439848, 'specificity_v_pass': False, 'specificity_a_pass': False, 'specificity_pass': False, 'specificity_v_ci_lower': -0.0008670838954097507, 'specificity_a_ci_lower': -0.0004063219725955485, 'endogenous_relevance_v_pass': False, 'endogenous_relevance_a_pass': False, 'endogenous_relevance_pass': False, 'endogenous_relevance_v_ci_lower': 0.03844827818300552, 'endogenous_relevance_a_ci_lower': -0.007764090794668129, 'necessity_v_pass': False, 'necessity_a_pass': False, 'necessity_pass': False, 'necessity_v_ci_lower': 0.03844827818300552, 'necessity_a_ci_lower': -0.007764090794668129, 'topic_v_pass': True, 'topic_a_pass': True, 'topic_control_pass': True, 'topic_tvd_v_ci_upper': 0.0037593325576910984, 'topic_tvd_a_ci_upper': 0.0038214759575362755, 'decision_valence': 'NO_GO', 'decision_arousal': 'NO_GO', 'decision': 'NO_GO'}
+2026-10-12 03:16:42,659 [INFO] [v3:v3_rq1_gate] Sequentially saved result to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/llama_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_llama.json (success=True)
+2026-10-12 03:16:42,659 [INFO] Saved RQ1 results to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/llama_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_results.json and /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/llama_instruct/20261011T180135Z_a92170d/out/raw/v3_rq1_gate_llama.json
+2026-10-12 03:16:42,660 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/llama_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:16:42,663 [INFO] Saved gate decision to /mnt/nas/home/hiromi/src/emo2/demo/cache/experiments/v3_rq1/llama_instruct/20261011T180135Z_a92170d/out/derived/v3_gate_decision.json
+2026-10-12 03:16:42,663 [WARNING] >>> GATE STATUS: NO_GO. Production pipeline stops unless --force-after-no-go is set. Only exact GO continues; Valence-only / Arousal-only are not GO.

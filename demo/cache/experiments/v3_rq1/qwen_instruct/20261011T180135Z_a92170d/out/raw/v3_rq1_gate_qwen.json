@@ -1,0 +1,172 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v3",
+  "experiment_id": "v3_rq1_gate",
+  "completed_at": "2026-10-11T18:19:40.713549+00:00",
+  "metadata": {
+    "family_id": "qwen",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "gate_decision": "NO_GO",
+    "dry_run": false
+  },
+  "family_id": "qwen",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "gate_decision": "NO_GO",
+  "dry_run": false,
+  "results": {
+    "pilot": false,
+    "dry_run": false,
+    "sample_size": 192,
+    "target_layer": 14,
+    "requested_relative_depth": 0.5,
+    "resolved_relative_depth": 0.5185185185185185,
+    "relative_depth": 0.5185185185185185,
+    "results": {
+      "affect_direction_grounding": "reader_prediction",
+      "num_random_controls": 5,
+      "alignment_reader_vs_self_directions": {
+        "valence": 0.8427911557251325,
+        "arousal": 0.9456663585286127
+      },
+      "alpha_grid": [
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0
+      ],
+      "dose_response_v": [
+        -0.00075522119555359,
+        -0.001180651342107863,
+        0.0,
+        0.00018941250876066952,
+        0.0012028390488360594
+      ],
+      "dose_response_a": [
+        -0.00039332804749648117,
+        -0.00019251547201522615,
+        0.0,
+        0.0003858049418295005,
+        5.948109612639336e-05
+      ],
+      "slope_v": 0.0010572368679295664,
+      "slope_a": 0.0002967877402180951,
+      "slope_v_ci": {
+        "point": 0.0010572368679295664,
+        "ci_lower": 0.0002661009685669101,
+        "ci_upper": 0.001887130630998724
+      },
+      "slope_a_ci": {
+        "point": 0.0002967877402180951,
+        "ci_lower": 7.860205260402163e-05,
+        "ci_upper": 0.0004955635432562687
+      },
+      "specificity_v": -1.0811540420649381e-05,
+      "specificity_a": -0.0004066368728002639,
+      "specificity_v_ci": {
+        "point": -1.0811540420649381e-05,
+        "ci_lower": -0.000926190036088762,
+        "ci_upper": 0.0010463347739241033
+      },
+      "specificity_a_ci": {
+        "point": -0.0004066368728002639,
+        "ci_lower": -0.0006430474758078126,
+        "ci_upper": -0.00018946154602428683
+      },
+      "specificity_diff": -1.0811540420649381e-05,
+      "specificity_diff_ci": {
+        "point": -1.0811540420649381e-05,
+        "ci_lower": -0.000926190036088762,
+        "ci_upper": 0.0010463347739241033
+      },
+      "specificity_vs_random_ci": {
+        "point": 0.0007310515329913581,
+        "ci_lower": -0.0002225696948217175,
+        "ci_upper": 0.0017852907188931017
+      },
+      "specificity_vs_orthogonal_ci": {
+        "point": 0.0007565036706053213,
+        "ci_lower": -5.962101204337163e-05,
+        "ci_upper": 0.0017746541853618752
+      },
+      "attenuation_ratio_v": 0.005392086985113679,
+      "attenuation_ratio_a": 0.007008635995403835,
+      "attenuation_ratio_v_ci": {
+        "point": 0.005392086985113679,
+        "ci_lower": -0.02371673883891896,
+        "ci_upper": 0.03582641538883286
+      },
+      "attenuation_ratio_a_ci": {
+        "point": 0.007008635995403835,
+        "ci_lower": 0.0005452190687345823,
+        "ci_upper": 0.014149647773681983
+      },
+      "attenuation_ratio": 0.005392086985113679,
+      "attenuation_ratio_ci": {
+        "point": 0.005392086985113679,
+        "ci_lower": -0.02371673883891896,
+        "ci_upper": 0.03582641538883286
+      },
+      "topic_tvd_v": 0.0035002962400206426,
+      "topic_tvd_a": 0.003078189452196229,
+      "topic_tvd_v_ci": {
+        "point": 0.0035002962400206426,
+        "ci_lower": 0.002918221688496741,
+        "ci_upper": 0.004126880115717302
+      },
+      "topic_tvd_a_ci": {
+        "point": 0.003078189452196229,
+        "ci_lower": 0.0024983316792217478,
+        "ci_upper": 0.0037181556874932254
+      },
+      "task_selectivity": {
+        "effect_self": 0.0013564722327688743,
+        "effect_control": 0.0035002962400206426,
+        "topic_tvd": 0.0035002962400206426,
+        "topic_tvd_ci": {
+          "point": 0.0035002962400206426,
+          "ci_lower": 0.002918221688496741,
+          "ci_upper": 0.004126880115717302
+        },
+        "self_minus_control_ci": {
+          "point": -0.0021438240072517685,
+          "ci_lower": -0.0028116292411036496,
+          "ci_upper": -0.0014712311372877462
+        },
+        "note": "Topic TVD is a non-specific perturbation control, not a same-construct effect size comparable to Self VA shift.",
+        "pattern": "nonspecific_perturbation_small"
+      }
+    },
+    "gate_decision": {
+      "dose_response_v_pass": false,
+      "dose_response_a_pass": false,
+      "dose_response_pass": false,
+      "slope_v_ci_lower": 0.0002661009685669101,
+      "slope_a_ci_lower": 7.860205260402163e-05,
+      "specificity_v_pass": false,
+      "specificity_a_pass": false,
+      "specificity_pass": false,
+      "specificity_v_ci_lower": -0.000926190036088762,
+      "specificity_a_ci_lower": -0.0006430474758078126,
+      "endogenous_relevance_v_pass": false,
+      "endogenous_relevance_a_pass": false,
+      "endogenous_relevance_pass": false,
+      "endogenous_relevance_v_ci_lower": -0.02371673883891896,
+      "endogenous_relevance_a_ci_lower": 0.0005452190687345823,
+      "necessity_v_pass": false,
+      "necessity_a_pass": false,
+      "necessity_pass": false,
+      "necessity_v_ci_lower": -0.02371673883891896,
+      "necessity_a_ci_lower": 0.0005452190687345823,
+      "topic_v_pass": true,
+      "topic_a_pass": true,
+      "topic_control_pass": true,
+      "topic_tvd_v_ci_upper": 0.004126880115717302,
+      "topic_tvd_a_ci_upper": 0.0037181556874932254,
+      "decision_valence": "NO_GO",
+      "decision_arousal": "NO_GO",
+      "decision": "NO_GO"
+    }
+  }
+}

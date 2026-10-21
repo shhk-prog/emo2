@@ -1,0 +1,63 @@
+# 研究デモ設定（demo/ 専用）
+# モデル ID・revision は configs/models.yaml から解決する。ここにはデモ固有の値だけを書く。
+
+model_set: "primary_small"
+family: "qwen"            # 既定で表示する family（V3 Discovery と同じ Qwen 2.5 1.5B）
+families: ["qwen", "llama", "gemma", "olmo"]   # 画面で切り替えられる family（論文の 8 モデル）
+
+# 測定プロトコル（論文 V2/V3 と同じ 81 VA 空間。変更しない）
+sequence_likelihood:
+  normalize_length: true
+  temperature: 1.0
+  batch_size: 81
+
+# ステアリング（V3 RQ1 State Induction と同じ設定を configs/v3_experiments.yaml から読む）
+v3_config: "configs/v3_experiments.yaml"
+steering:
+  relative_depth: 0.5               # V3 RQ1 既定（l = round(d (L-1))）
+  protocol_alpha_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]   # 論文の事前登録グリッド
+  demo_alpha_max: 8.0               # デモ専用の拡張範囲（主解析外。結果は保存しない）
+  demo_sweep_grid: [-8.0, -4.0, -2.0, -1.0, 0.0, 1.0, 2.0, 4.0, 8.0]
+
+# 入力
+max_text_chars: 1500
+
+# 入力例（AIPsy の Clinical–Neutral ペアは pair_id で参照。本文はデータから読む）
+featured_pairs:
+  - "P_grief-d1-v1"
+  - "P_terror-d1-v1"
+  - "P_ecstasy-d1-v1"
+  - "P_rage-d1-v1"
+  - "P_amazement-d1-v1"
+  - "P_admiration-d1-v1"
+featured_sentences:
+  - "My grandmother passed away last night, and I couldn't be there to say goodbye."
+  - "I just got the acceptance letter from my dream university!"
+  - "Someone is trying to break into the house and the phone line is dead."
+  - "I bought groceries and put them in the fridge."
+  - "The meeting was moved from Tuesday to Wednesday afternoon."
+  # 最頻答えが (5,5) 以外になりやすい、感情の強い短文（デモ用の自作例）
+  - "We won the championship in the last second and the whole stadium is screaming!"
+  - "The doctor said the tumor is malignant and has already spread."
+  - "I lay in the hammock all afternoon listening to the waves, completely at peace."
+  - "He lied to me for years and stole everything we had saved together."
+
+# データソース（読み取りのみ）
+sources:
+  aipsy: "v1/data/processed/aipsy_4split_all.csv"
+  paper_summary_dir: "results/derived/paper_summary"
+  behavioral_aipsy_raw_dir: "behavioral/results/raw/aipsy_4split"
+  v3_rq1_gate: "v3/results/raw/v3_rq1_gate_qwen.json"
+  v3_rq2_maps: "v3/results/raw/v3_rq2_spatiotemporal_maps_qwen.json"
+
+# 生成物（demo/ 配下。results/raw は書き換えない）。{family} はファミリー名に置き換える
+outputs:
+  replay_json: "demo/data/replay.json"
+  steering_cache: "demo/cache/steering_{family}_instruct.npz"
+  steering_meta: "demo/cache/steering_{family}_instruct.json"
+  examples_cache: "demo/cache/examples.json"
+
+# フル実験（デモ再計算）。論文スクリプトを出力先だけ隔離して実行する（demo/app/experiments.py）
+experiments:
+  root: "demo/cache/experiments"     # 出力はこの下だけ（results/ には書かない）
+  max_parallel_live: 1               # server.py --enable-experiments で同時に走らせる数

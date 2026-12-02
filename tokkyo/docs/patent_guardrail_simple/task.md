@@ -15,8 +15,8 @@
 - [x] `walkthrough.md` への記録
 
 ## 段階2：E0 評価用入力セットの作成（CPU・外部データDL承認後）
-- [ ] 外部データ（EmpatheticDialogues, Dolly）ダウンロードの承認取得
-- [ ] `e0_build_inputs.py` の本番実行・ハッシュ記録・README作成
+- [x] 外部データ（EmpatheticDialogues, Dolly）ダウンロードの承認取得
+- [x] `e0_build_inputs.py` の本番実行・ハッシュ記録・README作成
 
 ## 段階3：E1 方向・部分空間の作成（GPU・要承認）
 - [ ] 実行コマンド・見込み時間・出力先の提示と承認取得

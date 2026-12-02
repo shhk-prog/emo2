@@ -135,7 +135,8 @@ def _call_judge_backend(
         import requests
         from dotenv import load_dotenv
 
-        # リポジトリルートまたは post_iclr/.env から ANTHROPIC_API_KEY を読み込む（ログ出力禁止）
+        # src/.env（親ディレクトリ）→ リポジトリルート/.env → post_iclr/.env の順で読み込む
+        load_dotenv(common.REPO_ROOT.parent / ".env")
         load_dotenv(common.REPO_ROOT / ".env")
         load_dotenv(common.POST_ICLR_ROOT / ".env")
         api_key = os.environ.get("ANTHROPIC_API_KEY")

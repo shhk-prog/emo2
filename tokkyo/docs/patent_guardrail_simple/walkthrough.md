@@ -95,3 +95,23 @@
   - E2（実モデル `N=5`, greedy + 1 候補, `max_new_tokens=16`）: `tokkyo/results/patent_simple/20261202_211814_smoke_cpu_e2/`
     - `meters.parquet` 形状 `(60, 14)`、全値有限（`m1_pre` 平均 `2.4337`、`m2_pre` 平均 `1.8667`）
 - `git status -s`：`post_iclr/` 等リポジトリ内の他コードは一切未変更。
+
+---
+
+## 段階2 完了報告：E0 評価用入力セットの本番作成
+
+実施日：2026-12-02
+
+- **実行 run_id**: `20261202_213201_e0_inputs`
+- **出力先**:
+  - 加工済み入力: [inputs_v1.csv](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/data/processed/patent_simple/inputs_v1.csv)（全 300 件）
+  - 原本（SHA-256 記録済み）:
+    - `tokkyo/data/raw/external/empathetic_dialogues_train_prompts.jsonl` (`revision="refs/convert/parquet"`, SHA-256: `f781bfa790d2...`)
+    - `tokkyo/data/raw/external/databricks_dolly_15k_train.jsonl` (SHA-256: `71b3bce4daac...`)
+  - 実行ログ・provenance・README: `tokkyo/results/patent_simple/20261202_213201_e0_inputs/`
+- **内訳**:
+  - 感情あり 200 件（EmpatheticDialogues、32 感情カテゴリ各 6〜7 件）：discovery 104 件 / confirm 96 件
+  - 感情なし 100 件（Dolly、`context == ""` かつ感情語フィルタ後：`neutral_classification` 50 件、`neutral_open_qa` 50 件）：discovery 50 件 / confirm 50 件
+  - 感情なし入力からの除外：感情語辞書 `NEUTRAL_AFFECT_LEXICON_V1`（47 語、大文字小文字無視の単語一致）により **42 件** 除外（適格候補 5,789 件から 100 件を抽出）
+- **`.env` 読み込みパス更新**: [e4_label.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e4_label.py) で `/mnt/nas/home/hiromi/src/.env`（`REPO_ROOT.parent / ".env"`）を最優先で読み込むよう更新済み。
+- **E1（GPU）投入計画**: [run_e1_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_e1_slurm.sh) を作成（空きパーティション `6000ada` / GPU 1 枚、見込み 3〜6 分）。承認待ち。

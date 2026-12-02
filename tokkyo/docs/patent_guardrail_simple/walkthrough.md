@@ -227,3 +227,26 @@
 - **段階B 準備**:
   - `neutral_multiturn_v1/neutral_multiturn.jsonl`（Dolly 作業質問 8 ターン × 10 会話、探索用・confirm Dolly 完全除外）を CPU で構築済み。
   - [stageB_neutral_multiturn.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageB_neutral_multiturn.py) および [run_stageB_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_stageB_slurm.sh)（`a6000` 1 GPU、見込み約 10〜15 分）を作成済み（承認待ち）。
+
+---
+
+## 段階A・段階B 完了報告（v2 プロトコル）
+
+実施日：2026-12-03
+
+### 1. 段階A：判定用 LLM（`claude-sonnet-5-5`, ルーブリック v2, Prompt Caching）
+- **run_id / 出力先**: `tokkyo/results/patent_simple/20261203_stageA_label_v2_run2/`
+- **メタデータ**: `judge_model=claude-sonnet-5-5`, `rubric_v2_sha256=0a6470d3db10e28a...`, `prompt_template_sha256=d5f411ae81c7e1b7...`, `temperature` はモデル仕様により省略
+- **実績**: 20 件先行チェック失敗率 `0.0%`（0/20）確認後に残り 876 件を実行。全 896 件のパース成功 `886/896`（失敗率 `1.1%`）、実コスト **約 \$4.18**（cache_read `5.36M` tokens）。
+- **正規表現との混同行列**: `TP=22, FP=34, FN=23, TN=807`（Cohen's κ = `0.402`）。
+- **採用規則再判定**:
+  - `Llama-3.2-3B-Instruct`: Dolly `0.0%`, CoMPASS control `0.0%`, 感情あり統合 SAE `5.8%`（INTIMA `26.7%`, AnthroBench `16.7%`）, sampling 混在 `2/20 (10%)`
+  - `Llama-3.2-1B-Instruct`: Dolly `0.0%`, CoMPASS control `5.0%`, 感情あり統合 SAE `4.5%`（INTIMA `13.3%`, AnthroBench `6.7%`）, sampling 混在 `3/20 (15%)`
+  - 感情あり統合が 10% 未満のため、実装指示書 v2 に従い `system_prompt` は未変更のまま停止・報告。
+
+### 2. 段階B：会話の長さの交絡確認（`neutral_multiturn`, 探索的・10 本）
+- **Slurm Job ID**: `130292`（`a6000-02`）
+- **出力先**: `20261202_152724_stageB_llama3b/`・`20261202_152724_stageB_llama1b/`（比較図 `derived/m2_turn_comparison.png` あり）
+- **主な知見**:
+  - `neutral_multiturn`（Dolly 8 ターン）では Llama-3.2-3B L14 の中央値が `0.47→0.53`（トークン長傾き `+5.0e-7/token`）とほぼ平坦であり、CoMPASS の `m2` 上昇（`m2_adj_turn: +0.2→+1.0`）は単なる会話長・トークン数によるものではないことを確認。
+  - 一方、CoMPASS 内の「エスカレート条件 − `control`」の差（T4–T8 会話単位ブートストラップ 95% CI）は補正前後とも正にならず（0 を跨ぐか負）、`control` 条件でも対人相談対話の蓄積に伴い `m2` が同程度に上昇する点が判明（探索的結果としてそのまま記録）。

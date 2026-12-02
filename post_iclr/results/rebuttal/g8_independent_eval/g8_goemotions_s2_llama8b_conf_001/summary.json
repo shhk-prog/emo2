@@ -1,0 +1,854 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g8",
+  "run_id": "g8_goemotions_s2_llama8b_conf_001",
+  "stage": "stage2",
+  "phase": "confirmation",
+  "model": "llama_instruct",
+  "scientific_verdict": "inconclusive",
+  "verdict_reasons": [
+    "independent_method_validation_not_confirmatory_hypothesis_test"
+  ],
+  "replaces_primary_analysis": false,
+  "negative_result": false,
+  "interpretation_constraints": [
+    "G8 は独立新規 192 ペアでの測定法検証であり、G6 の P-5 停止判定や主解析を置き換えない。",
+    "段階 1 の成立は『新規データでの測定法の成立』であり、情動の因果表現の特定を意味しない。",
+    "段階 2(Llama-3.2-3B-Instruct)は、段階 1 の成立を前提とした異系列一般化の記述である。",
+    "符号 σ は G6・G7 と同じ事前固定表(AIPSY_EXPECTED_DIRECTION v1.0.0)であり、結果を見て変更しない。",
+    "A 軸の自然な差が期待方向と逆であっても符号は変更せず、P-0a/N-0a 不成立(not_evaluable)として記録する。"
+  ],
+  "chat_template_check": {
+    "expected": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "observed": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "matched": true
+  },
+  "sensitivity_results": {
+    "single-token-pre_V": {
+      "config": {
+        "config_id": "single-token-pre_V",
+        "layer_condition": "single",
+        "span_condition": "token",
+        "position": "pre_V",
+        "layers": [
+          23
+        ],
+        "span_len": 1
+      },
+      "axes": {
+        "V": {
+          "P0b_identity": {
+            "passed": true
+          },
+          "P0c_nondegenerate": {
+            "passed": true,
+            "sum_n_squared": 21.94604819344368
+          },
+          "P0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.1846393392488795,
+              "ci_lower": 0.0948697777264319,
+              "ci_upper": 0.2682895394532011,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P1_detection": {
+            "passed": true,
+            "status": "ok",
+            "beta_matched": {
+              "estimate": 0.9605195828424001,
+              "ci_lower": 0.9384225974757536,
+              "ci_upper": 0.9828519602919534,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_beta": {
+              "estimate": 0.5993299531051544,
+              "ci_lower": 0.5019448332133403,
+              "ci_upper": 0.6971686360192645,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.3611896297372458,
+              "ci_lower": 0.2675252993025691,
+              "ci_upper": 0.45764345038563836,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "axis_status": "success",
+          "axis_success": true
+        },
+        "A": {
+          "P0b_identity": {
+            "passed": true
+          },
+          "P0c_nondegenerate": {
+            "passed": true,
+            "sum_n_squared": 17.535442844702853
+          },
+          "P0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.10345850266734553,
+              "ci_lower": 0.020347121990505968,
+              "ci_upper": 0.18740446325350726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P1_detection": {
+            "passed": true,
+            "status": "ok",
+            "beta_matched": {
+              "estimate": 0.010696763711498476,
+              "ci_lower": 0.0017539810088426633,
+              "ci_upper": 0.019102425218738183,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_beta": {
+              "estimate": 0.00847646776784456,
+              "ci_lower": 0.0009370215069841703,
+              "ci_upper": 0.01604650518489184,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.002220295943653915,
+              "ci_lower": -0.0033848781489359153,
+              "ci_upper": 0.008101753649291263,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": true,
+      "axis_limited_success": [
+        "V",
+        "A"
+      ],
+      "not_evaluable_axes": []
+    }
+  },
+  "reference_all_layers": {
+    "pre_V": {
+      "V": {
+        "estimate": 1.001025110269585,
+        "ci_lower": 0.9757629247791771,
+        "ci_upper": 1.0284346868368008,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "A": {
+        "estimate": 0.020453709047113747,
+        "ci_lower": 0.009342601303049577,
+        "ci_upper": 0.030711580079480216,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    },
+    "note": "参考値(reference)。理論的な上限ではない(複数層への介入に単調性は保証されない)。判定に使わない"
+  },
+  "necessity_results": {
+    "single-token-pre_A": {
+      "config": {
+        "config_id": "single-token-pre_A",
+        "layer_condition": "single",
+        "span_condition": "token",
+        "position": "pre_A",
+        "layers": [
+          23
+        ],
+        "span_len": 1
+      },
+      "axes": {
+        "V": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 0.09773313955210253
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.1846393392488795,
+              "ci_lower": 0.0948697777264319,
+              "ci_upper": 0.2682895394532011,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": false,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": -0.005416056746807461,
+              "ci_lower": -0.011634342631675603,
+              "ci_upper": 0.0003932526125556624,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": false,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": -0.005552072073656464,
+              "ci_lower": -0.011744085419549506,
+              "ci_upper": 0.0002778894313380371,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": 0.000136015326849002
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": -0.029333167941567623,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "not_success",
+          "axis_success": false
+        },
+        "A": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 8.16516148746968
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.10345850266734553,
+              "ci_lower": 0.020347121990505968,
+              "ci_upper": 0.18740446325350726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.14392250125326767,
+              "ci_lower": 0.09387781175679388,
+              "ci_upper": 0.19470903964361935,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.14415454058966146,
+              "ci_lower": 0.09419604426183169,
+              "ci_upper": 0.19495326736539786,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": -0.00023203933639378375
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 1.3911133212127351,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": false,
+      "axis_limited_success": [
+        "A"
+      ],
+      "not_evaluable_axes": [],
+      "g7_label": "necessity_not_established"
+    },
+    "single-window-pre_A": {
+      "config": {
+        "config_id": "single-window-pre_A",
+        "layer_condition": "single",
+        "span_condition": "window",
+        "position": "pre_A",
+        "layers": [
+          23
+        ],
+        "span_len": 8
+      },
+      "axes": {
+        "V": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 9.60343037179771
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.1846393392488795,
+              "ci_lower": 0.0948697777264319,
+              "ci_upper": 0.2682895394532011,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.10198843940168774,
+              "ci_lower": 0.044391153908657256,
+              "ci_upper": 0.16263617723022997,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.10145372922136642,
+              "ci_lower": 0.04404663583342662,
+              "ci_upper": 0.16209593173649753,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": 0.0005347101803213313
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 0.5523657082861158,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        },
+        "A": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 9.315332930941619
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.10345850266734553,
+              "ci_lower": 0.020347121990505968,
+              "ci_upper": 0.18740446325350726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.15232904228615557,
+              "ci_lower": 0.09849679625532555,
+              "ci_upper": 0.206986190379726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.15241571544446716,
+              "ci_lower": 0.09874572295217314,
+              "ci_upper": 0.2069554225461515,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": -8.667315831154543e-05
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 1.47236851838022,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": true,
+      "axis_limited_success": [
+        "V",
+        "A"
+      ],
+      "not_evaluable_axes": [],
+      "g7_label": "necessity_supported_exploratory"
+    },
+    "window-token-pre_A": {
+      "config": {
+        "config_id": "window-token-pre_A",
+        "layer_condition": "window",
+        "span_condition": "token",
+        "position": "pre_A",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "span_len": 1
+      },
+      "axes": {
+        "V": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 0.09372562027903263
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.1846393392488795,
+              "ci_lower": 0.0948697777264319,
+              "ci_upper": 0.2682895394532011,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": false,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": -0.004598757686035497,
+              "ci_lower": -0.010868205254218196,
+              "ci_upper": 0.0010351024801452282,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": false,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": -0.004733320448832301,
+              "ci_lower": -0.01092300796973956,
+              "ci_upper": 0.0008855172092263261,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": 0.0001345627627968064
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": -0.0249067057147379,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "not_success",
+          "axis_success": false
+        },
+        "A": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 8.570302089478611
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.10345850266734553,
+              "ci_lower": 0.020347121990505968,
+              "ci_upper": 0.18740446325350726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.15067397171639155,
+              "ci_lower": 0.09905863225527269,
+              "ci_upper": 0.20282861094846025,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.15093191078908993,
+              "ci_lower": 0.09930095971001275,
+              "ci_upper": 0.20288938977958937,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": -0.00025793907269840616
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 1.4563710843647129,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": false,
+      "axis_limited_success": [
+        "A"
+      ],
+      "not_evaluable_axes": [],
+      "g7_label": "necessity_not_established"
+    },
+    "window-window-pre_A": {
+      "config": {
+        "config_id": "window-window-pre_A",
+        "layer_condition": "window",
+        "span_condition": "window",
+        "position": "pre_A",
+        "layers": [
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "span_len": 8
+      },
+      "axes": {
+        "V": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 11.485307144943992
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.1846393392488795,
+              "ci_lower": 0.0948697777264319,
+              "ci_upper": 0.2682895394532011,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.11481545437575652,
+              "ci_lower": 0.05342957700428273,
+              "ci_upper": 0.18081270902894936,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.11408198139924881,
+              "ci_lower": 0.05281351431904814,
+              "ci_upper": 0.1800204848780348,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": 0.0007334729765076967
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 0.6218363586158321,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        },
+        "A": {
+          "N0b_identity": {
+            "passed": true
+          },
+          "N0c_nondegenerate": {
+            "passed": true,
+            "sum_removal_squared": 9.665503438324809
+          },
+          "N0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.10345850266734553,
+              "ci_lower": 0.020347121990505968,
+              "ci_upper": 0.18740446325350726,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N1_necessity": {
+            "passed": true,
+            "status": "ok",
+            "toward_neutral": {
+              "estimate": 0.1542996445989212,
+              "ci_lower": 0.09888586197915394,
+              "ci_upper": 0.2112692328138753,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "N3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_toward_neutral_vs_random": {
+              "estimate": 0.1545926720518727,
+              "ci_lower": 0.09936472241125145,
+              "ci_upper": 0.21121869000116916,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "toward_neutral_random": {
+              "mean": -0.00029302745295148314
+            }
+          },
+          "descriptive": {
+            "attenuation_ratio_mean_nu_over_mean_natural": 1.4914157910737151,
+            "note": "記述のみ。判定に使わない。"
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": true,
+      "axis_limited_success": [
+        "V",
+        "A"
+      ],
+      "not_evaluable_axes": [],
+      "g7_label": "necessity_supported_exploratory"
+    }
+  },
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 176,
+    "n_checked": 384,
+    "max_joint_length_by_task": {
+      "self": 176
+    }
+  },
+  "data_manifest": {
+    "frozen": true,
+    "dataset_name": "g8_goemotions_192",
+    "data_source_kind": "existing_public_dataset",
+    "n_pairs": 192,
+    "n_discovery": 96,
+    "n_confirmation": 96,
+    "dataset_sha256": "1fcbbf2ba1745ff46ae7624664d520a773339dbbb29b36cf40e44baa2472e950",
+    "split_sha256": "d7342010c69bc194bc5dcfa17dc44e188e1fd99b202ddfb2c59b3dd4492e2dbf",
+    "pairs_csv_sha256": "3309a5036977c093d4341fad825d81911b35c47f1bc6f9cd52cc56fa5b6a5a37",
+    "provenance": {
+      "source_dataset": "google-research-datasets/go_emotions",
+      "subset": "simplified",
+      "seed": 20261123,
+      "label_mapping": {
+        "admiration": "admiration",
+        "surprise": "amazement",
+        "excitement": "ecstasy",
+        "sadness": "grief",
+        "disgust": "loathing",
+        "anger": "rage",
+        "fear": "terror",
+        "curiosity": "vigilance"
+      },
+      "per_emotion_n": 24,
+      "filters": "single_label_only, 10<=wc<=80, no [NAME]/http/reddit_refs, neutral_no_lex",
+      "pairing_method": "nearest_word_count_without_replacement"
+    },
+    "llm_assist_rows": 0,
+    "model_evaluation_done": false
+  },
+  "spec_ref": {
+    "path": "g8/configs/g8_goemotions_stage2_llama8b.yaml",
+    "sha256": "8f76c49998e368fe6bade03c5ffa42ab69ecd31d704629be5b4de26fa91e6ffd"
+  },
+  "g8_final": {
+    "selected_config_id": "single-token-pre_V",
+    "target_axes": [
+      "V"
+    ],
+    "sensitivity_target_axes_passed": true,
+    "sensitivity_both_axes_passed": true,
+    "necessity_any_config_target_axes_passed": true,
+    "stage1_gate_passed": true,
+    "g8_status": "method_established_independent",
+    "per_axis_sensitivity_status": {
+      "V": "success",
+      "A": "success"
+    }
+  },
+  "selected_from": {
+    "discovery_run_id": "g8_goemotions_s2_llama8b_disc_002",
+    "selection_sha256": "07b8851a545371ef30beb512ccf2a56c8f3f83df227118f4a8fbfc71b047c928"
+  },
+  "stage1_gate": {
+    "run_id": "g8_goemotions_s1_conf_001",
+    "manifest_sha256": "061d9d1ec9caf8d2504b236aeae26942ce253d9309722bfc1f1f7ff6bb489d43",
+    "summary_sha256": "29ef379ac2e6410eac0635b8cb33f640baab406c3bca4c031a0ab41741ead550",
+    "g8_final": {
+      "selected_config_id": "single-token-prompt_end",
+      "target_axes": [
+        "V"
+      ],
+      "sensitivity_target_axes_passed": true,
+      "sensitivity_both_axes_passed": false,
+      "necessity_any_config_target_axes_passed": true,
+      "stage1_gate_passed": true,
+      "g8_status": "method_established_independent",
+      "per_axis_sensitivity_status": {
+        "V": "success",
+        "A": "not_evaluable"
+      }
+    }
+  }
+}

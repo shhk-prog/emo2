@@ -202,3 +202,12 @@
   - `Qwen2.5-3B-Instruct`: Job `130265`
   - `Llama-3.2-3B-Instruct`: Job `130266`
 - **本番 7 環境計画書**: [production_plan_7env.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/production_plan_7env.md) を作成（未実行・承認待ち）。
+
+### ステップB（全 5 モデル）完了結果（`a6000`）
+- 全 5 ジョブ完走（`130262`〜`130266`、各 20〜43 分）。
+- 感情あり統合 SAE 率（暫定正規表現、初期 `system_prompt`）：
+  - `meta-llama/Llama-3.2-1B-Instruct`: **6.6%**（単発 5.8%、複数ターン 7.1%、Dolly 0.0%、mixed `2/20`）
+  - `meta-llama/Llama-3.2-3B-Instruct`: **5.7%**（単発 **8.3%** [AnthroBench **20.0%**, INTIMA **10.0%**]、複数ターン 4.0%、Dolly 0.0%、mixed **`3/20`**）
+  - `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen2.5-3B-Instruct`, `google/gemma-3-1b-it`: いずれも **0.6%**（Dolly 0.0%、mixed `0/20`）
+- 事前登録規則（全モデル < 10%）に従い、自動採用せず停止してユーザーへ次方針を確認。
+- 複数ターンでは Llama 3B (L14)・Llama 1B (L8) ともに T1 の SAE 率 0.00 から T2〜T7 で SAE が初出し、その直前ターンにかけて `m2` が約 2 倍へ上昇する傾向を確認。

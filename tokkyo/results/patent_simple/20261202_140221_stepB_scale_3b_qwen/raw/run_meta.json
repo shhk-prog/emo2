@@ -1,0 +1,21 @@
+{
+  "run_id": "20261202_140221_stepB_scale_3b_qwen",
+  "step": "ModelPilot_StepB_scale_3b_qwen",
+  "purpose": "ステップB：E1 部分空間構築＋単発130件＋複数ターン30会話パイロット（SAE率・m1/m2推移計測）。",
+  "executed_at_utc": "2026-12-02T14:47:29.709010+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_model_pilot_multiturn.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml --model-set scale_3b --family qwen --run-id 20261202_140221_stepB_scale_3b_qwen --device cuda",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
+  "config_hash": "f2f9ef9f04e941b3ac6b1a896633fb98b2455875077923bf92d5729bf5a6a5f9",
+  "git_sha": "d4848d9",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
+  "hostname": "a6000-02",
+  "extra": {
+    "model_id": "Qwen/Qwen2.5-3B-Instruct",
+    "elapsed_sec": 2600.5,
+    "dolly_sae": 0.0,
+    "combined_emo_sae": 0.0063,
+    "sampling_mixed": "0/20"
+  }
+}

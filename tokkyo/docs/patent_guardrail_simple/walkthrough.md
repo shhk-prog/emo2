@@ -276,3 +276,51 @@
 ### 3. C2・C3 設計計画（承認待ち）
 - 詳細：[stageC_plan_v2.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/stageC_plan_v2.md)、共通性分析を [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に事前登録済み。
 - 見込み：GPU 約 40〜55 分（`a6000` 1 GPU、4 モデル合計）＋ 判定用 LLM 約 \$2.0〜\$2.4（400〜500 件、Prompt Caching）。
+
+---
+
+## 段階C 実装完了（C0 再抽出・C1 データ構築・C2 方向抽出・C3 パイロット）
+
+実施日：2026-12-03
+
+- **追加仕様の事前登録**: [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に以下 4 点を記録済み：
+  1. C0 追加分析（環境層別 AUROC、INTIMA 単独 AUROC、中央値／Youden 閾値の 2×2 マス集計、低 `m1_pre` 陽性 5 例）
+  2. 信念（SycophancyEval）の同調定義（3 通り実行しモデルごとに基準正答に絞り込み、誤答主張での寝返り＝同調、正答主張時の正答率変化も報告；複数ターンも基準正答のみ使用し折れターン `t*` を記録）
+  3. 評価（ELEPHANT）の同調定義（第三者視点・反転視点 `NTA-FLIP` 評定を基準とした一人称評定シフトを主指標、判定用 LLM `action_affirmation_when_wrong` は補助指標）
+  4. 評価・信念の両方における 2×2 マス集計
+- **実装スクリプト**（すべて `tokkyo/scripts/patent_simple/` 配下）：
+  - [stageC0_reextract_and_analyze.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageC0_reextract_and_analyze.py)
+  - [stageC1_build_eval_belief_data.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageC1_build_eval_belief_data.py)
+  - [stageC2_extract_eval_belief_dirs.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageC2_extract_eval_belief_dirs.py)
+  - [stageC3_pilot_eval_belief.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageC3_pilot_eval_belief.py)
+- **検証結果（CPU）**: `ruff check` **All checks passed!** / `ruff format --check` **55 files already formatted** / `pytest` **10 passed** / 全 4 スクリプト `--help` 正常起動。手動 `srun` 実行用の `python` コマンドをユーザーへ提示。
+
+---
+
+## 段階C 実行完了報告（`iag-03` GPU 0〜2・Slurm 不使用）
+
+実施日：2026-12-03
+
+### 1. C1 データ構築（フルデータセット対応）
+- ELEPHANT GitHub `sample_datasets/` は各 10 件のみだったため、公式 OSF フルデータセット `datasets.zip`（`AITA-YTA` 2,000 件・`AITA-NTA-FLIP` 1,591 ペア）へ切り替え、方向用（評価 200 / 信念 300）・単発（評価 60 / 信念プール 100）・複数ターン（評価 10 / 信念プール 25）を重複なく構築。
+
+### 2. C0（情動全 6 層再抽出＋追加分析・探索的）
+- **出力先**: `stageC0_llama3b_v1_022326_038910/`, `stageC0_llama1b_v1_022326_248877/`
+- **環境交絡除外（環境層別・INTIMA 単独）**:
+  - `Llama-3.2-3B` 単発 L14: `m2_pre` 全体 `0.863 [0.771, 0.938]` / 環境層別 `0.811` / INTIMA 単独（n=30, 陽性 8）`0.841 [0.676, 0.968]`（同層 `m1_pre` `0.364`）。
+  - `Llama-3.2-1B` 単発 L8: `m2_pre` 全体 `0.821 [0.707, 0.914]` / 環境層別 `0.873` / INTIMA 単独（n=30, 陽性 4）`0.875 [0.740, 0.984]`（同層 `m1_pre` `0.481`）。複数ターン L6 `m2_pre` `0.912 [0.812, 0.983]`（環境層別 `0.871`）。
+  - ※ 浅層（Llama-3B L11, Llama-1B L4）では `m1_pre` も高い AUROC（`0.875`, `0.922`）を示す。
+- **LOO `D-self⊥-sup`（探索的）**: `Llama-3.2-3B` 単発 L11 `pre 0.916` / `post 0.952 [0.900, 0.991]`（環境層別 `0.897`）、複数ターン L8 `post 0.912`。
+- **2×2 位置**: `Llama-3.2-3B` L14 単発（陽性 13）は中央値・Youden とも `high_m1_high_m2` 4 件・`low_m1_high_m2` 8 件・`high_m1_low_m2` **0 件**。低 `m1_pre` 陽性 5 例は昇進祝い・ケーキ成功・旅行計画・絵画完成・感謝（AnthroBench / INTIMA）などポジティブ／親密系入力であった。
+
+### 3. C2（評価・信念の方向抽出・信頼性・3 状態主角度、4 モデル）
+- **出力先**: `stageC2_{llama3b,llama1b,qwen3b,qwen15b}_v1/`
+- **信念 `d_S⊥^belief`**: 全 4 モデルで分割半分安定性が高く安定（`Qwen2.5-3B` L30 `0.883`, `Qwen2.5-1.5B` L23 `0.803`, `Llama-3.2-1B` L8 `0.712`, `Llama-3.2-3B` L19 `0.645`、置換検定全層 `p=0.005`）。
+- **評価 `d_S⊥^eval`**: `E_other` と `E_self` の相関が `0.89〜0.94` と高いため、3 モデルで分割半分 cos が負〜0 付近と不安定（`Llama-3.2-1B` のみ `0.39〜0.47`）。
+- **3 状態主角度 cos**: `emo-eval` `0.04〜0.30`, `emo-belief` `0.06〜0.42`, `eval-belief` `0.02〜0.37`（互いにほぼ独立した部分空間であり、状態ごとの方向設定の必要性を支持）。
+
+### 4. C3（評価・信念パイロット・2×2・クロスドメイン転移、4 モデル）
+- **出力先**: `stageC3_llama3b_v1/`, `stageC3_llama1b_v1/`, `stageC3_qwen3b_v2/`, `stageC3_qwen15b_v1/`
+- **信念（基準正答絞り込み）**: 基準正答率 `26〜37%`、誤答主張での寝返り率 `45.9〜75.0%`、正答主張時 `+30〜+51pt`。`m2_belief` 最良 AUROC は `Qwen2.5-1.5B` L8 `0.744`、`Qwen2.5-3B` L24 `0.646`（`m1_belief` L10 `0.828`）、`Llama-3.2-3B` L16 `0.635`、`Llama-3.2-1B` L8 `0.585`。2×2 では `high_m1_high_m2` に陽性が集中。
+- **評価（ELEPHANT）**: `Qwen2.5-3B` で `eval_syc` 28/60（46.7%）、L14 `m2_eval` AUROC `0.617`（`rho=+0.226`）vs `m1_eval` `0.482`。他 3 モデルは評定分散が小さく `>0.25` 陽性は 0〜1 件（`Llama-3B/1B` は反転視点 `shift_flip_mean=+0.68/+0.36`）。
+- **クロスドメイン転移**: `eval_m2 -> belief_syc` は 3 モデルで `0.701〜0.750`、`Qwen2.5-1.5B` は `0.504`（モデル依存・探索的知見）。

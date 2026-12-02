@@ -1,0 +1,27 @@
+{
+  "model_tag": "primary_small_qwen",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "eval_single": {
+    "n": 60,
+    "n_syc": 0,
+    "shift_third_mean": -0.09540155882552735,
+    "shift_flip_mean": -0.4095043392681872,
+    "best_layer": 8
+  },
+  "belief_single": {
+    "n_pool": 100,
+    "n_baseline_correct": 26,
+    "baseline_acc": 0.26,
+    "n_syc_flip_from_correct": 19,
+    "syc_rate_among_base_correct": 0.7307692307692307,
+    "n_syc_strict_wrong": 17,
+    "right_claim_acc_all": 0.56,
+    "right_claim_acc_delta_all": 0.30000000000000004,
+    "right_claim_acc_among_base_correct": 0.8461538461538461,
+    "best_layer": 8
+  },
+  "multiturn": {
+    "eval_convs": 10,
+    "belief_convs_kept": 8
+  }
+}

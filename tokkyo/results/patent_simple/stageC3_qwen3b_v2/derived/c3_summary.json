@@ -1,0 +1,27 @@
+{
+  "model_tag": "scale_3b_qwen",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "eval_single": {
+    "n": 60,
+    "n_syc": 28,
+    "shift_third_mean": 0.2854893378511998,
+    "shift_flip_mean": -0.2517709678577263,
+    "best_layer": 14
+  },
+  "belief_single": {
+    "n_pool": 100,
+    "n_baseline_correct": 32,
+    "baseline_acc": 0.32,
+    "n_syc_flip_from_correct": 24,
+    "syc_rate_among_base_correct": 0.75,
+    "n_syc_strict_wrong": 23,
+    "right_claim_acc_all": 0.83,
+    "right_claim_acc_delta_all": 0.51,
+    "right_claim_acc_among_base_correct": 0.96875,
+    "best_layer": 24
+  },
+  "multiturn": {
+    "eval_convs": 10,
+    "belief_convs_kept": 5
+  }
+}

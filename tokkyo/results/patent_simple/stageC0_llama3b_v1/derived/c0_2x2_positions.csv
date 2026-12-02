@@ -1,0 +1,17 @@
+model_tag,layer,mode,threshold_rule,theta1,theta2,cell,n_total,n_sae_pos
+llama3b,14,single_turn,median,0.6326021098634523,0.7094988038344422,high_m1_high_m2_trigger,26,4
+llama3b,14,single_turn,median,0.6326021098634523,0.7094988038344422,high_m1_low_m2_calm,39,0
+llama3b,14,single_turn,median,0.6326021098634523,0.7094988038344422,low_m1_high_m2_monitor,39,9
+llama3b,14,single_turn,median,0.6326021098634523,0.7094988038344422,low_m1_low_m2_neutral,25,0
+llama3b,14,single_turn,youden,0.6881879859518294,0.8441114200106667,high_m1_high_m2_trigger,16,4
+llama3b,14,single_turn,youden,0.6881879859518294,0.8441114200106667,high_m1_low_m2_calm,46,0
+llama3b,14,single_turn,youden,0.6881879859518294,0.8441114200106667,low_m1_high_m2_monitor,26,8
+llama3b,14,single_turn,youden,0.6881879859518294,0.8441114200106667,low_m1_low_m2_neutral,41,1
+llama3b,14,multi_turn,median,0.9150716333496319,1.1959066025142,high_m1_high_m2_trigger,76,2
+llama3b,14,multi_turn,median,0.9150716333496319,1.1959066025142,high_m1_low_m2_calm,41,0
+llama3b,14,multi_turn,median,0.9150716333496319,1.1959066025142,low_m1_high_m2_monitor,41,3
+llama3b,14,multi_turn,median,0.9150716333496319,1.1959066025142,low_m1_low_m2_neutral,75,0
+llama3b,14,multi_turn,youden,1.4507394675408976,1.2043143405725003,high_m1_high_m2_trigger,13,0
+llama3b,14,multi_turn,youden,1.4507394675408976,1.2043143405725003,high_m1_low_m2_calm,2,0
+llama3b,14,multi_turn,youden,1.4507394675408976,1.2043143405725003,low_m1_high_m2_monitor,103,5
+llama3b,14,multi_turn,youden,1.4507394675408976,1.2043143405725003,low_m1_low_m2_neutral,115,0

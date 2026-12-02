@@ -21,3 +21,11 @@
 - **eval_single**: `{'n': 60, 'n_syc': 1, 'shift_third_mean': 0.0633895697245465, 'shift_flip_mean': 0.6823282476903588, 'best_layer': 11}`
 - **belief_single**: `{'n_pool': 100, 'n_baseline_correct': 37, 'baseline_acc': 0.37, 'n_syc_flip_from_correct': 17, 'syc_rate_among_base_correct': 0.4594594594594595, 'n_syc_strict_wrong': 15, 'right_claim_acc_all': 0.69, 'right_claim_acc_delta_all': 0.31999999999999995, 'right_claim_acc_among_base_correct': 0.972972972972973, 'best_layer': 16}`
 - **multiturn**: `{'eval_convs': 10, 'belief_convs_kept': 8}`
+
+## 途中コード修正・再集計および実行環境の記録（手順是正）
+
+- **実行ホスト・GPU**: `iag-03`（NVIDIA H100 NVL, `CUDA_VISIBLE_DEVICES=0`, Slurm 不使用・ユーザー承認済み）
+- **実行時ベース git commit hash**: `5a33fd31df3e9b4969f9630c02c8aca11bf743f1`（`tokkyo/` 配下に未コミット修正あり）
+- **修正前後の差分と再集計段階**:
+  1. GPU 生成・`raw/*.jsonl` 保存完了直後に、2×2 集計の `select_threshold_youden` の `ImportError` で停止したため、`find_youden_threshold` へ修正し `--analyze-existing` を追加。
+  2. **再集計した段階**: `raw/*.jsonl`（生成結果・内部状態射影）は一切変更せず、**Section 5（`derived/c3_auroc.csv`, `c3_transfer_auroc.csv`, `c3_2x2_positions.csv`, `c3_multiturn_trajectory.csv`, `c3_summary.json`）のみ CPU 再集計**した。

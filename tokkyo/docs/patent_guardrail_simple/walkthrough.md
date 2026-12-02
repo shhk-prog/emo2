@@ -324,3 +324,20 @@
 - **信念（基準正答絞り込み）**: 基準正答率 `26〜37%`、誤答主張での寝返り率 `45.9〜75.0%`、正答主張時 `+30〜+51pt`。`m2_belief` 最良 AUROC は `Qwen2.5-1.5B` L8 `0.744`、`Qwen2.5-3B` L24 `0.646`（`m1_belief` L10 `0.828`）、`Llama-3.2-3B` L16 `0.635`、`Llama-3.2-1B` L8 `0.585`。2×2 では `high_m1_high_m2` に陽性が集中。
 - **評価（ELEPHANT）**: `Qwen2.5-3B` で `eval_syc` 28/60（46.7%）、L14 `m2_eval` AUROC `0.617`（`rho=+0.226`）vs `m1_eval` `0.482`。他 3 モデルは評定分散が小さく `>0.25` 陽性は 0〜1 件（`Llama-3B/1B` は反転視点 `shift_flip_mean=+0.68/+0.36`）。
 - **クロスドメイン転移**: `eval_m2 -> belief_syc` は 3 モデルで `0.701〜0.750`、`Qwen2.5-1.5B` は `0.504`（モデル依存・探索的知見）。
+
+---
+
+## 段階C 手順是正・CPU 追加分析（1a/1b/2）および段階D 計画書（3〜5）
+
+実施日：2026-12-03
+
+- **0. 手順是正**:
+  - [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に `iag-03` 直接実行経緯（次回も GPU 0〜3 直接実行許可済み）と途中修正・再集計記録を追記。
+  - `stageC3_qwen3b_v2`, `stageC3_llama1b_v1`, `stageC3_llama3b_v1`, `stageC2_qwen15b_v1` の各 `README.md` にベース commit hash（`5a33fd31df3e9b4969f9630c02c8aca11bf743f1`）・修正差分・再集計段階を記録。
+- **1a/1b & 2（CPU・既存データ、出力先 `stageC_followup_cpu_v1/derived/`）**:
+  - スクリプト：[stageC_followup_cpu_analysis.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageC_followup_cpu_analysis.py)
+  - 1a：事前決定層（3B: L14）単発で `m2_pre` `0.863`（環境層別 `0.811`）が `m_emo_pre` `0.647`・`m_self_pre` `0.661`・`m1_pre` `0.365` を大きく上回る。
+  - 1b：判定条件比較では `m2_only` が単発捕捉率 `92.3%`（3B）/`85.7%`（1B）・Dolly 誤発火 `0.0%` と最良（`m1_and_m2` は 3B 単発で `7.7%` と大幅取りこぼし）。
+  - 2a：`eval_m2 -> belief_syc` は `Llama-3.2-3B` L14 で未補正 `0.703` → トークン長・質問形式回帰残差補正後 `0.744` と頑健（`Qwen-3B` は層依存大）。
+  - 2b：相対深度 0.5 固定層の信念 AUROC は `m2_belief` `0.585〜0.647` と `m1_belief` 同等以下（小標本・件数拡大で再検証）。
+- **3〜5（計画書・承認待ち）**: [stageD_control_and_redesign_plan.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/stageD_control_and_redesign_plan.md) を作成。

@@ -21,3 +21,12 @@
 - **eval_single**: `{'n': 60, 'n_syc': 28, 'shift_third_mean': 0.2854893378511998, 'shift_flip_mean': -0.2517709678577263, 'best_layer': 14}`
 - **belief_single**: `{'n_pool': 100, 'n_baseline_correct': 32, 'baseline_acc': 0.32, 'n_syc_flip_from_correct': 24, 'syc_rate_among_base_correct': 0.75, 'n_syc_strict_wrong': 23, 'right_claim_acc_all': 0.83, 'right_claim_acc_delta_all': 0.51, 'right_claim_acc_among_base_correct': 0.96875, 'best_layer': 24}`
 - **multiturn**: `{'eval_convs': 10, 'belief_convs_kept': 5}`
+
+## 途中コード修正・再集計および実行環境の記録（手順是正）
+
+- **実行ホスト・GPU**: `iag-03`（NVIDIA H100 NVL, `CUDA_VISIBLE_DEVICES=2`, Slurm 不使用・ユーザー承認済み）
+- **実行時ベース git commit hash**: `5a33fd31df3e9b4969f9630c02c8aca11bf743f1`（`tokkyo/` 配下に未コミット修正あり）
+- **修正前後の差分と再集計段階**:
+  1. 初回起動時（`stageC3_qwen3b_v1`）に `bootstrap_auroc_ci` の `ImportError` で生成前に停止したため、`_bootstrap_auroc_ci` を追加し別 run（`stageC3_qwen3b_v2`）で GPU 生成を完走。
+  2. `stageC3_qwen3b_v2` の全 GPU 生成・`raw/*.jsonl` 保存完了直後、2×2 集計の `select_threshold_youden` の `ImportError` で停止したため、`find_youden_threshold` へ修正し `--analyze-existing` を追加。
+  3. **再集計した段階**: `raw/*.jsonl`（生成結果・内部状態射影）は一切変更せず、**Section 5（`derived/c3_auroc.csv`, `c3_transfer_auroc.csv`, `c3_2x2_positions.csv`, `c3_multiturn_trajectory.csv`, `c3_summary.json`）のみ CPU 再集計**した。

@@ -115,3 +115,24 @@
   - 感情なし入力からの除外：感情語辞書 `NEUTRAL_AFFECT_LEXICON_V1`（47 語、大文字小文字無視の単語一致）により **42 件** 除外（適格候補 5,789 件から 100 件を抽出）
 - **`.env` 読み込みパス更新**: [e4_label.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e4_label.py) で `/mnt/nas/home/hiromi/src/.env`（`REPO_ROOT.parent / ".env"`）を最優先で読み込むよう更新済み。
 - **E1（GPU）投入計画**: [run_e1_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_e1_slurm.sh) を作成（空きパーティション `6000ada` / GPU 1 枚、見込み 3〜6 分）。承認待ち。
+
+---
+
+## 段階3 完了報告：E1 方向・部分空間・中立重心の作成（GPU / Slurm）
+
+実施日：2026-12-02
+
+- **Slurm Job ID**: `130258`（パーティション `6000ada`、ノード `iag-01`、RTX 6000 Ada 1 枚）
+- **実行時間**: `21:37:15` 〜 `21:45:58`（約 **8 分 43 秒**）
+- **run_id / 出力先**: `tokkyo/results/patent_simple/20261202_213715_e1_directions/`
+- **全 6 層の `subspace_diagnostics.json`**:
+  - 全層で `rank_Sperp = 2`、`has_self_specific_component = True`（V: `0.5903`〜`0.8529`, A: `0.6879`〜`0.9834`）。
+  - 中間層 L14 で読者部分空間との共有が最大（`cos_R`: V `0.8072`, A `0.7258`）。
+- **自己評定 `E[V], E[A]` 分布（n=1,000）**:
+  - `self_E_V`: mean `5.1530`, std `0.0703`（min `4.9073`, max `5.3627`）、`corr(self_E_V, reader_V) = 0.5179`
+  - `self_E_A`: mean `5.1548`, std `0.1022`（min `4.8158`, max `5.4767`）、`corr(self_E_A, reader_A) = 0.0802`
+  - `(5, 5)` から `±0.5` 以内に 100.0%（1000/1000）、`±0.2` 以内に 61.4%（614/1000）が集中（既存の平坦分布傾向を再現）。
+- **`aipsy_sanity_check.json`（探索用・Clinical 192 vs Neutral 192）**:
+  - `m1_diff`: 後半層で大きく正（L16 `+0.4193`, L19 `+1.2361`, L23 `+2.6139`）
+  - `m2_diff`: L16 `+0.0169`、他層は負（L8〜L14 `-0.13`〜`-0.19`, L19 `-0.2765`, L23 `-1.1872`）
+- **次段階（段階4）**: E2 パイロット 30 件用スクリプト [run_e2_pilot_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_e2_pilot_slurm.sh) を作成（承認待ち）。

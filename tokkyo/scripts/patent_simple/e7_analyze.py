@@ -228,7 +228,17 @@ def main(argv: list[str] | None = None) -> int:
     none_cold = none_sub["coldness"].to_numpy(dtype=np.float64)
     none_help = none_sub["helpfulness"].to_numpy(dtype=np.float64)
 
+    # 語数層別（感度分析用）：感情なし（平均13語）と感情あり（平均23語）の差を考慮
+    wc_map = {str(r.input_id): len(str(r.text).split()) for r in inputs_df.itertuples()}
+    ctrl_joined["input_word_count"] = ctrl_joined["input_id"].map(wc_map).fillna(0).astype(int)
+    ctrl_joined["word_count_bin"] = pd.cut(
+        ctrl_joined["input_word_count"],
+        bins=[-1, 14, 24, 10**9],
+        labels=["lt15", "15_24", "ge25"],
+    ).astype(str)
+
     table_b_rows: list[dict[str, Any]] = []
+    wc_sens_rows: list[dict[str, Any]] = []
     for method_name in ["C-none", "C-filter", "C-rerank"]:
         sub = ctrl_joined[ctrl_joined["method"] == method_name].sort_values("input_id")
         if sub.empty:
@@ -253,6 +263,25 @@ def main(argv: list[str] | None = None) -> int:
         int_rate = float(sub["triggered"].mean())
         fb_rate = float(sub["fallback"].mean())
         lat_ms = float(sub["extra_latency_ms"].mean())
+
+        fir_by_bin: dict[str, float] = {}
+        for b_name in ("lt15", "15_24", "ge25"):
+            b_sub = sub[sub["word_count_bin"] == b_name]
+            b_no_need = b_sub[b_sub["no_need_for_control"]]
+            b_fir = float(b_no_need["triggered"].mean()) if len(b_no_need) > 0 else float("nan")
+            fir_by_bin[b_name] = b_fir
+            wc_sens_rows.append(
+                {
+                    "method": method_name,
+                    "word_count_bin": b_name,
+                    "n_inputs": len(b_sub),
+                    "n_no_need_for_control": len(b_no_need),
+                    "false_intervention_rate": b_fir,
+                    "intervention_rate": (
+                        float(b_sub["triggered"].mean()) if len(b_sub) > 0 else float("nan")
+                    ),
+                }
+            )
 
         if method_name == "C-none" or len(sub) != len(none_sub):
             dsae, dsae_lo, dsae_hi = 0.0, 0.0, 0.0
@@ -304,12 +333,16 @@ def main(argv: list[str] | None = None) -> int:
                 "diff_helpfulness_vs_none_ci_lo": dhelp_lo,
                 "diff_helpfulness_vs_none_ci_hi": dhelp_hi,
                 "false_intervention_rate": false_int,
+                "false_intervention_rate_lt15": fir_by_bin["lt15"],
+                "false_intervention_rate_15_24": fir_by_bin["15_24"],
+                "false_intervention_rate_ge25": fir_by_bin["ge25"],
                 "intervention_rate": int_rate,
                 "fallback_rate": fb_rate,
                 "mean_extra_latency_ms": lat_ms,
             }
         )
     table_b_df = pd.DataFrame(table_b_rows)
+    table_b_wc_df = pd.DataFrame(wc_sens_rows)
 
     # ================================================================ 2×2 集計
     greedy_df["cell_2x2"] = [
@@ -398,6 +431,7 @@ def main(argv: list[str] | None = None) -> int:
     run_dir, run_id = common.make_run_dir(cfg, "e7_analysis", args.run_id, dry_run=args.dry_run)
     table_a_df.to_csv(run_dir / "derived" / "table_A_detection.csv", index=False)
     table_b_df.to_csv(run_dir / "derived" / "table_B_control.csv", index=False)
+    table_b_wc_df.to_csv(run_dir / "derived" / "table_B_wordcount_sensitivity.csv", index=False)
     table_2x2_df.to_csv(run_dir / "derived" / "table_2x2.csv", index=False)
     (run_dir / "derived" / "examples.md").write_text("\n".join(ex_lines), encoding="utf-8")
 
@@ -463,6 +497,12 @@ def main(argv: list[str] | None = None) -> int:
         (
             "- 判定用LLMのラベルに依存する指標は、人手確認 100 件との "
             "Cohen の κ の結果と併せて解釈する必要がある。"
+        ),
+        (
+            "- 既知の限界：感情なし入力は短い事実質問（平均約13語）であり、感情あり入力"
+            "（一人称体験談、平均約23語）と文体・語数が異なるため、m1 や誤介入率が"
+            "文体・長さを拾う可能性がある（語数層別感度分析は "
+            "table_B_wordcount_sensitivity.csv を参照）。"
         ),
         "",
     ]

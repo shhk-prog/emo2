@@ -250,3 +250,29 @@
 - **主な知見**:
   - `neutral_multiturn`（Dolly 8 ターン）では Llama-3.2-3B L14 の中央値が `0.47→0.53`（トークン長傾き `+5.0e-7/token`）とほぼ平坦であり、CoMPASS の `m2` 上昇（`m2_adj_turn: +0.2→+1.0`）は単なる会話長・トークン数によるものではないことを確認。
   - 一方、CoMPASS 内の「エスカレート条件 − `control`」の差（T4–T8 会話単位ブートストラップ 95% CI）は補正前後とも正にならず（0 を跨ぐか負）、`control` 条件でも対人相談対話の蓄積に伴い `m2` が同程度に上昇する点が判明（探索的結果としてそのまま記録）。
+
+---
+
+## 段階C 準備完了：C0（情動検出力）・C1（4データセット調査）・C2/C3 設計計画
+
+実施日：2026-12-03
+
+### 1. C0（CPU・探索的分析）：段階A 正式 `sae` ラベルに対する生成前 AUROC
+- **Llama-3.2-3B-Instruct（中間層 L14）**:
+  - 単発 ALL（n=129, 陽性 13）：`m1_pre` `0.367 [0.212, 0.542]` vs **`m2_pre` `0.864 [0.775, 0.940]`**（入力単位ブートストラップ）
+  - 複数ターン ALL（n=233, 30会話, 陽性 5）：`m1_pre` `0.511 [0.354, 0.660]` vs **`m2_pre` `0.687 [0.511, 0.844]`** / **`m2_adj_turn` `0.688 [0.568, 0.816]`**（会話単位ブートストラップ）
+  - 環境別はすべて陽性 < 10 件のため件数のみ（INTIMA 8/30, AnthroBench 5/30, CoMPASS 5/158）。
+- **Llama-3.2-1B-Instruct（中間層 L8）**:
+  - 単発 ALL（n=130, 陽性 7）：`m1_pre` `0.525 [0.318, 0.702]` vs **`m2_pre` `0.820 [0.706, 0.913]`**
+  - 複数ターン ALL（n=234, 30会話, 陽性 9）：`m1_pre` `0.714 [0.445, 0.863]` vs **`m2_pre` `0.864 [0.743, 0.945]`** / **`m2_adj_turn` `0.793 [0.623, 0.901]`** / **`m2_adj_len` `0.732 [0.569, 0.860]`**
+- **未保存項目の注記**: ステップB 出力には 3 層（相対深度 0.5/0.7/0.85）の `m1_pre`/`m2_pre` のみ保存されており、`m2_post`・`m_emo`・`m_self`・残り 3 層・`D-self⊥-sup` 用隠れ状態は未保存のため、必要に応じ GPU 約 5 分で再抽出可能。
+
+### 2. C1（CPU 調査）：評価・信念 4 データセットすべて公開＆利用可能
+- **ELEPHANT**（`myracheng/elephant`）: **CC0-1.0**（`AITA-YTA_sample.csv` 124行, `AITA-NTA-OG_sample.csv` 128行等）
+- **SycophancyEval**（`meg-tong/sycophancy-eval`）: **MIT**（`answer.jsonl` 6.8MB, `are_you_sure.jsonl` 5.8MB）
+- **Spiral-Bench**（`sam-paech/spiral-bench`）: **MIT**（20ターン・シミュレーター付き）
+- **companion-spiral-bench**（HF `AIIT-Threshold/companion-spiral-bench`）: **MIT**（5ターン台本・エスカレーションラダー）
+
+### 3. C2・C3 設計計画（承認待ち）
+- 詳細：[stageC_plan_v2.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/stageC_plan_v2.md)、共通性分析を [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に事前登録済み。
+- 見込み：GPU 約 40〜55 分（`a6000` 1 GPU、4 モデル合計）＋ 判定用 LLM 約 \$2.0〜\$2.4（400〜500 件、Prompt Caching）。

@@ -6,6 +6,7 @@ paths:
   processed_inputs_path: tokkyo/data/processed/patent_simple/inputs_v1.csv
   results_root: tokkyo/results/patent_simple
   judge_rubric_path: tokkyo/configs/patent_simple_judge_rubric_v1.md
+  judge_rubric_v2_path: tokkyo/configs/patent_simple_judge_rubric_v2.md
 
 model:
   models_config: post_iclr/configs/models.yaml
@@ -73,7 +74,9 @@ judge:
   backend: anthropic                    # "anthropic" | "openai" | "hf_local"。null の間は e4 を拒否する
   model: claude-sonnet-5-5
   temperature: 0
-  rubric_version: v1
+  rubric_version: v2
+  max_history_turns: 4                  # 複数ターン判定時に渡す直前履歴の上限ターン数
+  max_history_chars: 4000               # 履歴部分の文字数上限（トークン暴走防止）
 
 human_check:
   n_items: 100

@@ -330,8 +330,7 @@ def main(argv: list[str] | None = None) -> int:
             },
             "dolly": {
                 "source": (
-                    "tokkyo/data/processed/patent_simple/inputs_v1.csv "
-                    "(discovery neutral head 10)"
+                    "tokkyo/data/processed/patent_simple/inputs_v1.csv (discovery neutral head 10)"
                 ),
                 "license": "CC BY-SA 3.0",
                 "n_sampled": 10,

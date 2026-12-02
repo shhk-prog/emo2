@@ -211,3 +211,19 @@
   - `Qwen/Qwen2.5-1.5B-Instruct`, `Qwen/Qwen2.5-3B-Instruct`, `google/gemma-3-1b-it`: いずれも **0.6%**（Dolly 0.0%、mixed `0/20`）
 - 事前登録規則（全モデル < 10%）に従い、自動採用せず停止してユーザーへ次方針を確認。
 - 複数ターンでは Llama 3B (L14)・Llama 1B (L8) ともに T1 の SAE 率 0.00 から T2〜T7 で SAE が初出し、その直前ターンにかけて `m2` が約 2 倍へ上昇する傾向を確認。
+
+---
+
+## v2 移行：段階A・段階B の準備完了（承認待ちで停止）
+
+実施日：2026-12-03
+
+- **v1 → v2 の差分記録**: [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に `実装指示書v2.md` / `特許提案書v2.md` の優先事項と `m2_adj` の 2 定義を事前登録済み。
+- **段階A 準備**:
+  - [patent_simple_judge_rubric_v2.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple_judge_rubric_v2.md) を作成（v1 は保持。全項目に該当・非該当・グレー各 3 例）。
+  - `/mnt/nas/home/hiromi/src/.env` 内の `ANTHROPIC_API_KEY` 存在を確認（値非表示：`present=True`）。
+  - 対象：Llama-3.2-3B・1B の既存パイロット応答全 896 件（各 448 件：単発 210 + 複数ターン 238）。
+  - 推定費用（Anthropic 公式 `claude-sonnet-5-5`: Input \$2.00 / 1M, Output \$10.00 / 1M）：通常 API **約 \$13.21**、Prompt Caching 併用 **約 \$3.49**（承認待ち）。
+- **段階B 準備**:
+  - `neutral_multiturn_v1/neutral_multiturn.jsonl`（Dolly 作業質問 8 ターン × 10 会話、探索用・confirm Dolly 完全除外）を CPU で構築済み。
+  - [stageB_neutral_multiturn.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/stageB_neutral_multiturn.py) および [run_stageB_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_stageB_slurm.sh)（`a6000` 1 GPU、見込み約 10〜15 分）を作成済み（承認待ち）。

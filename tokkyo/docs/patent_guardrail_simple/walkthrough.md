@@ -159,3 +159,27 @@
 - [e7_analyze.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e7_analyze.py) の表A に `D-self_perp_sup`（pre / post）を追加。
 - [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に理由（E1 自己評定の分散が小さい：std 0.07/0.10）とともに記録済み。
 - **検証結果**: `pytest` **10 passed** (40.48s) / `ruff check` **All checks passed!**
+
+---
+
+## 段階4 追加検証：E1 自己方向の信頼性・案A/B パイロット比較・`iag-02` 調査記録
+
+実施日：2026-12-02
+
+### 1. E1 自己方向の信頼性検証（`20261202_e1_reliability_cpu`）
+- **GPU 隠れ状態抽出**: Job `130261`（`a6000-02`、`20261202_131314_e1_reliability/raw/emobank_hidden_rs.npz`、約 45 秒）
+- **CPU 解析**（置換検定 200 回・分割半分安定性 100 回、約 1 分 50 秒）：
+  - **分割半分安定性（100 回平均 cos）**: L14〜L23 で `d_S_V` `0.914–0.949`、`d_S⊥_V` `0.864–0.914`、`d_S_A` `0.903–0.907`、`d_S⊥_A` `0.830–0.908` と極めて安定。
+  - **置換検定（200 回）**: V 軸は全 6 層で実測 `cos_to_R` が帰無分布を有意に超過（L11/L14/L16 `p=0.005`）。A 軸は L14 のみ有意（`p=0.0498`）、L19/L23 は `R` とほぼ独立しつつ分割半分安定性 `0.908` を維持。
+
+### 2. `system_prompt` 案A・案B 比較パイロット（不採用・停止）
+- **実行**: Job `130261`（`a6000-02`）、`20261202_131314_e2_pilot_planA` / `planB`（各 200 本）
+- **結果（厳密 SAE・暫定判定）**:
+  - 案A：感情あり greedy `0/30 (0.0%)`、感情なし greedy `0/10 (0.0%)`、5 本全体 `1/150 (0.7%)`、5 本中混在入力 `1/30 (3.3%)`
+  - 案B：感情あり greedy `0/30 (0.0%)`、感情なし greedy `0/10 (0.0%)`、5 本全体 `1/150 (0.7%)`、5 本中混在入力 `1/30 (3.3%)`
+- **判断**: 事前登録規則（両案とも感情あり greedy < 10% なら不採用・停止）に従い、どちらも採用せず `patent_simple.yaml` は未変更のまま停止。
+
+### 3. `h100`（`iag-02`）での `No CUDA GPUs are available` 調査結果
+- Job `130259`（`iag-02`）では `nvidia-smi` が H100（95,830 MiB）を認識しているにもかかわらず、`torch.cuda._lazy_init()` が `RuntimeError: No CUDA GPUs are available` で失敗した。
+- 同一スクリプト・同一仮想環境（`post_iclr/.venv`）が `a6000-02`（Job `130260`, `130261`）および `iag-01`（Job `130258`）で正常動作し、`iag-02` のみ `Gres=gpu:4(S:0-1),mps:400(S:0-1)` で他ジョブが一切割り当てられていないことから、**ジョブ設定ではなく `iag-02` ノード側の CUDA ランタイム / MPS 環境の問題**と判断した。
+- 今後の運用：`h100` パーティションへ投入する場合は `--exclude=iag-02` を付与し、`iag-03` が満杯の場合は優先順位 2 位の `a6000` へ投入する。

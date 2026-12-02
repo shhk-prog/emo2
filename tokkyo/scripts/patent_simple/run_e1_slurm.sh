@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=patent_e1_dir
-#SBATCH --partition=h100
+#SBATCH --partition=a6000
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=4
 #SBATCH --mem=32G

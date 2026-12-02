@@ -1,0 +1,19 @@
+{
+  "run_id": "20261202_e1_reliability_cpu",
+  "step": "E1_reliability",
+  "purpose": "EmoBank 1000件の H_R/H_S 保存および自己方向 d_S・d_S⊥ の置換検定（200回）・分割半分安定性（100回）を検証する。",
+  "executed_at_utc": "2026-12-02T13:17:19.541513+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e1_reliability.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml --e1-dir /mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/20261202_213715_e1_directions --hidden-npz /mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/20261202_131314_e1_reliability/raw/emobank_hidden_rs.npz --run-id 20261202_e1_reliability_cpu --analyze-only --n-perm 200 --n-splits 100",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
+  "config_hash": "f2f9ef9f04e941b3ac6b1a896633fb98b2455875077923bf92d5729bf5a6a5f9",
+  "git_sha": "4ef1787",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "e1_dir": "/mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/20261202_213715_e1_directions",
+    "n_perm": 200,
+    "n_splits": 100
+  }
+}

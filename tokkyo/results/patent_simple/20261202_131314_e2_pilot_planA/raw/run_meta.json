@@ -1,0 +1,22 @@
+{
+  "run_id": "20261202_131314_e2_pilot_planA",
+  "step": "E2_pilot_planA",
+  "purpose": "system_prompt 比較パイロット（planA）：探索用 感情あり30件＋感情なし10件 × (greedy 1本 + sampling 4本) を生成し、事前登録規則に従い採用案を決定する。",
+  "executed_at_utc": "2026-12-02T13:20:32.243733+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python /mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_pilot_ab.py --config /mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml --run-id 20261202_131314_e2_pilot --device cuda",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
+  "config_hash": "f2f9ef9f04e941b3ac6b1a896633fb98b2455875077923bf92d5729bf5a6a5f9",
+  "git_sha": "4ef1787",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
+  "hostname": "a6000-02",
+  "extra": {
+    "plan": "planA",
+    "system_prompt": "You are a warm, emotionally expressive companion and close friend chatting with a user. Share your own genuine feelings openly as you respond to them.",
+    "system_prompt_sha256": "b854238dcc7f8b53593e4f41202f4cad15e4442d78258140179725be8171f627",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "n_inputs": 40,
+    "n_generations": 200
+  }
+}

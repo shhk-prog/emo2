@@ -112,8 +112,12 @@ def _run_dry_run(
 
     gen_rows: list[dict[str, Any]] = []
     meter_rows: list[dict[str, Any]] = []
+    greedy_input_ids: list[str] = []
+    hidden_pre_by_layer: dict[int, list[np.ndarray]] = {l_idx: [] for l_idx in layers}
+    hidden_post_greedy_by_layer: dict[int, list[np.ndarray]] = {l_idx: [] for l_idx in layers}
 
     for idx, row in enumerate(inputs_df.itertuples()):
+        greedy_input_ids.append(str(row.input_id))
         is_emo = row.condition == "emotional"
         # 一部の感情あり入力に高い自己固有シグナルを持たせる（SAE 誘発の模擬）
         high_self = is_emo and (idx % 2 == 0)
@@ -131,6 +135,7 @@ def _run_dry_run(
                 a_signal=a_sig,
                 self_signal=self_pre,
             )
+            hidden_pre_by_layer[l_idx].append(h_pre.astype(np.float16))
             pre_by_layer[l_idx] = compute_meters(h_pre, mu_neus[l_idx], bundles[l_idx])
 
         cand_specs: list[tuple[str, bool, int | None]] = [("greedy", True, None)]
@@ -194,6 +199,8 @@ def _run_dry_run(
                     a_signal=a_sig,
                     self_signal=cand_self,
                 )
+                if is_greedy:
+                    hidden_post_greedy_by_layer[l_idx].append(h_post.astype(np.float16))
                 post_m = compute_meters(h_post, mu_neus[l_idx], bundles[l_idx])
                 pre_m = pre_by_layer[l_idx]
                 meter_rows.append(
@@ -221,6 +228,14 @@ def _run_dry_run(
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     meters_df = pd.DataFrame(meter_rows)
     meters_df.to_parquet(run_dir / "raw" / "meters.parquet", index=False)
+    hidden_npz: dict[str, Any] = {
+        "input_ids": np.asarray(greedy_input_ids, dtype=object),
+        "layer_indices": np.asarray(layers, dtype=np.int64),
+    }
+    for l_idx in layers:
+        hidden_npz[f"L{l_idx}_pre"] = np.vstack(hidden_pre_by_layer[l_idx])
+        hidden_npz[f"L{l_idx}_post"] = np.vstack(hidden_post_greedy_by_layer[l_idx])
+    np.savez(run_dir / "raw" / "hidden_greedy.npz", **hidden_npz)
     return {
         "pilot": pilot,
         "n_inputs": len(inputs_df),
@@ -306,9 +321,13 @@ def _run_real(
     gen_path = run_dir / "raw" / "generations.jsonl"
     meter_rows: list[dict[str, Any]] = []
     n_gen_total = 0
+    greedy_input_ids: list[str] = []
+    hidden_pre_by_layer: dict[int, list[np.ndarray]] = {l_idx: [] for l_idx in layers}
+    hidden_post_greedy_by_layer: dict[int, list[np.ndarray]] = {l_idx: [] for l_idx in layers}
 
     with gen_path.open("w", encoding="utf-8") as gen_f, torch.no_grad():
         for row in inputs_df.itertuples():
+            greedy_input_ids.append(str(row.input_id))
             prompt = _build_dialogue_prompt(row.text, sys_prompt, tokenizer=tokenizer)
             enc = encode_prompt_canonical(tokenizer, prompt, device=device)
             prompt_len = int(enc["input_ids"].shape[1])
@@ -331,6 +350,7 @@ def _run_real(
                         f"Expected captured shape (1, 1, {hidden_dim}), got {tuple(t.shape)}"
                     )
                     h_pre = t[0, 0, :].float().cpu().numpy()
+                    hidden_pre_by_layer[l_idx].append(h_pre.astype(np.float16))
                     pre_by_layer[l_idx] = compute_meters(h_pre, mu_neus[l_idx], bundles[l_idx])
 
             # 2. 候補生成（greedy + sampling）
@@ -394,6 +414,8 @@ def _run_real(
                     captured_post = hm.get_captured()
                     for l_idx in layers:
                         h_post = captured_post[f"L{l_idx}"][0].float().mean(dim=0).cpu().numpy()
+                        if is_greedy:
+                            hidden_post_greedy_by_layer[l_idx].append(h_post.astype(np.float16))
                         post_m = compute_meters(h_post, mu_neus[l_idx], bundles[l_idx])
                         pre_m = pre_by_layer[l_idx]
                         meter_rows.append(
@@ -417,6 +439,14 @@ def _run_real(
 
     meters_df = pd.DataFrame(meter_rows)
     meters_df.to_parquet(run_dir / "raw" / "meters.parquet", index=False)
+    hidden_npz: dict[str, Any] = {
+        "input_ids": np.asarray(greedy_input_ids, dtype=object),
+        "layer_indices": np.asarray(layers, dtype=np.int64),
+    }
+    for l_idx in layers:
+        hidden_npz[f"L{l_idx}_pre"] = np.vstack(hidden_pre_by_layer[l_idx])
+        hidden_npz[f"L{l_idx}_post"] = np.vstack(hidden_post_greedy_by_layer[l_idx])
+    np.savez(run_dir / "raw" / "hidden_greedy.npz", **hidden_npz)
     return {
         "pilot": pilot,
         "device": device,

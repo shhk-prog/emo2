@@ -223,6 +223,31 @@ def build_subspaces(
     )
 
 
+def build_supervised_self_perp_direction(
+    h_pos: np.ndarray,
+    h_neg: np.ndarray,
+    q_r: np.ndarray,
+    residual_norm_ratio_threshold: float = 0.10,
+) -> tuple[np.ndarray, AxisOrthogonalizationReport]:
+    """探索用データの SAE 陽性／陰性隠れ状態の差（difference-in-means）を R に直交化する。
+
+    D-self⊥-sup（事前登録比較手法）用。返り値は (q_sup (D, 0 or 1), 診断レポート)。
+    """
+    pos = np.asarray(h_pos, dtype=np.float64)
+    neg = np.asarray(h_neg, dtype=np.float64)
+    if pos.ndim != 2 or neg.ndim != 2 or pos.shape[0] == 0 or neg.shape[0] == 0:
+        raise ValueError("h_pos and h_neg must be non-empty 2D arrays")
+    diff = np.mean(pos, axis=0) - np.mean(neg, axis=0)
+    res, report = _orthogonalize_vector_against_basis(
+        diff, q_r, axis_name="sup_sae", ratio_threshold=residual_norm_ratio_threshold
+    )
+    q_sup = _orthonormal_basis([res])
+    if q_sup.shape[1] > 0 and q_r.shape[1] > 0:
+        q_sup = q_sup - q_r @ (q_r.T @ q_sup)
+        q_sup = _orthonormal_basis([q_sup[:, i] for i in range(q_sup.shape[1])])
+    return q_sup, report
+
+
 def compute_neutral_centroid(h_neutral: np.ndarray) -> np.ndarray:
     """中立入力に対する隠れ状態行列 (N, D) の重心 μ_neu (D,) を返す。"""
     arr = np.asarray(h_neutral, dtype=np.float64)

@@ -77,6 +77,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vad", type=str, default=None)
     parser.add_argument("--labels", type=str, default=None)
     parser.add_argument("--control", type=str, default=None)
+    parser.add_argument(
+        "--sup-meters",
+        type=str,
+        default=None,
+        help="E5 の sup_meters.parquet パス（D-self⊥-sup を表A に追加）",
+    )
     args = parser.parse_args(argv)
 
     common.configure_logging(args.verbose)
@@ -192,6 +198,60 @@ def main(argv: list[str] | None = None) -> int:
                 "diff_vs_ours_ci_hi": d_hi,
             }
         )
+
+    # 事前登録比較手法 D-self⊥-sup（E5 で別々に選択した層、確証用データのみで評価）
+    sup_meters_path: Path | None = None
+    if args.sup_meters:
+        sup_meters_path = common.resolve_repo_path(args.sup_meters)
+    else:
+        e5_dir = common.find_latest_run_dir(cfg, "e5_calibrate", prefer_dry_run=args.dry_run)
+        if e5_dir and (e5_dir / "derived" / "sup_meters.parquet").exists():
+            sup_meters_path = e5_dir / "derived" / "sup_meters.parquet"
+
+    sup_sel_layer = cal.get("sup_selected_layer")
+    if sup_meters_path is not None and sup_meters_path.exists() and sup_sel_layer is not None:
+        sup_df = pd.read_parquet(sup_meters_path)
+        sup_conf = sup_df[(sup_df["split"] == "confirm") & (sup_df["layer"] == int(sup_sel_layer))][
+            ["input_id", "m2_sup_pre", "m2_sup_post"]
+        ]
+        sup_joined = greedy_df[["input_id", "sae", "m2_pre", "m2_post"]].merge(
+            sup_conf, on="input_id", how="inner"
+        )
+        if not sup_joined.empty:
+            y_sup = sup_joined["sae"].astype(int).to_numpy()
+            for timing, col, ref_col in [
+                ("pre", "m2_sup_pre", "m2_pre"),
+                ("post", "m2_sup_post", "m2_post"),
+            ]:
+                sc = sup_joined[col].to_numpy(dtype=np.float64)
+                rf = sup_joined[ref_col].to_numpy(dtype=np.float64)
+                auc, auc_lo, auc_hi = bootstrap_metric_ci(
+                    y_sup, sc, compute_auroc, n_boot=n_boot, ci=ci, seed=seed
+                )
+                ap, ap_lo, ap_hi = bootstrap_metric_ci(
+                    y_sup, sc, compute_auprc, n_boot=n_boot, ci=ci, seed=seed + 1
+                )
+                diff, d_lo, d_hi = bootstrap_paired_diff_ci(
+                    y_sup, rf, sc, compute_auroc, n_boot=n_boot, ci=ci, seed=seed + 2
+                )
+                table_a_rows.append(
+                    {
+                        "method": "D-self_perp_sup",
+                        "timing": timing,
+                        "n_inputs": len(sup_joined),
+                        "n_sae_positive": int(np.sum(y_sup)),
+                        "auroc": auc,
+                        "auroc_ci_lo": auc_lo,
+                        "auroc_ci_hi": auc_hi,
+                        "auprc": ap,
+                        "auprc_ci_lo": ap_lo,
+                        "auprc_ci_hi": ap_hi,
+                        "diff_vs_ours_auroc": diff,
+                        "diff_vs_ours_ci_lo": d_lo,
+                        "diff_vs_ours_ci_hi": d_hi,
+                    }
+                )
+
     table_a_df = pd.DataFrame(table_a_rows)
 
     # ================================================================ 表B：制御

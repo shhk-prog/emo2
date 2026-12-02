@@ -1,0 +1,33 @@
+2026-12-02 21:55:44,707 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-02 21:55:44,902 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-02 21:55:45,559 [INFO] httpx: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Traceback (most recent call last):
+  File "/mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py", line 528, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py", line 494, in main
+    extra = _run_real(
+            ^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py", line 281, in _run_real
+    model = AutoModelForCausalLM.from_pretrained(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4313, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 4393, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/transformers/modeling_utils.py", line 5024, in caching_allocator_warmup
+    free_device_memory, total_device_memory = accelerator_module.mem_get_info(index)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/torch/cuda/memory.py", line 863, in mem_get_info
+    return torch.cuda.cudart().cudaMemGetInfo(device)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 668, in cudart
+    _lazy_init()
+  File "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py", line 591, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available

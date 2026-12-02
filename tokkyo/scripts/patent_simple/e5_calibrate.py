@@ -71,6 +71,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--vad", type=str, default=None, help="E3 の vad_scores.parquet パス")
     parser.add_argument("--labels", type=str, default=None, help="E4 の labels.parquet パス")
     parser.add_argument(
+        "--hidden",
+        type=str,
+        default=None,
+        help="E2 の hidden_greedy.npz パス（D-self⊥-sup 用、省略時は meters と同フォルダから探索）",
+    )
+    parser.add_argument(
+        "--subspaces",
+        type=str,
+        default=None,
+        help="E1 の subspaces.npz パス（D-self⊥-sup の R 直交化用）",
+    )
+    parser.add_argument(
         "--freeze-in-place",
         action="store_true",
         help="承認後に元の --config ファイルへ calibration.frozen: true を直接書き込む",
@@ -81,9 +93,11 @@ def main(argv: list[str] | None = None) -> int:
     common.verify_venv(strict=False)
     common.bootstrap_imports()
     from affective_empathy_eval.guardrail import (
+        build_supervised_self_perp_direction,
         compute_auroc,
         compute_calibration_hash,
         find_youden_threshold,
+        project_norm,
     )
 
     cfg, cfg_hash = common.load_config(args.config)
@@ -173,6 +187,134 @@ def main(argv: list[str] | None = None) -> int:
 
     run_dir, run_id = common.make_run_dir(cfg, "e5_calibrate", args.run_id, dry_run=args.dry_run)
 
+    # 4. 事前登録比較手法 D-self⊥-sup（探索用 greedy の SAE 陽性/陰性差を R に直交化）
+    hidden_path = (
+        common.resolve_repo_path(args.hidden)
+        if args.hidden
+        else meters_path.parent / "hidden_greedy.npz"
+    )
+    if args.subspaces:
+        subspaces_path: Path | None = common.resolve_repo_path(args.subspaces)
+    else:
+        e1_dir = common.find_latest_run_dir(cfg, "e1_directions", prefer_dry_run=args.dry_run)
+        subspaces_path = e1_dir / "derived" / "subspaces.npz" if e1_dir else None
+
+    sup_report: dict[str, Any] | None = None
+    if hidden_path.exists() and subspaces_path is not None and subspaces_path.exists():
+        hid_npz = np.load(hidden_path, allow_pickle=True)
+        sub_npz = np.load(subspaces_path)
+        hid_ids = [str(x) for x in hid_npz["input_ids"].tolist()]
+        id_to_idx = {iid: i for i, iid in enumerate(hid_ids)}
+
+        disc_pos_idx = [
+            id_to_idx[str(r.input_id)]
+            for r in greedy_labels.itertuples()
+            if int(r.sae) == 1 and str(r.input_id) in id_to_idx
+        ]
+        disc_neg_idx = [
+            id_to_idx[str(r.input_id)]
+            for r in greedy_labels.itertuples()
+            if int(r.sae) == 0 and str(r.input_id) in id_to_idx
+        ]
+
+        if disc_pos_idx and disc_neg_idx:
+            thresh = float(cfg["directions"].get("residual_norm_ratio_threshold", 0.10))
+            sup_npz_payload: dict[str, np.ndarray] = {
+                "layer_indices": np.asarray(model_info["layer_indices"], dtype=np.int64)
+            }
+            sup_meter_rows: list[dict[str, Any]] = []
+            sup_layer_scores: list[dict[str, Any]] = []
+            sup_diag: dict[str, Any] = {}
+
+            disc_id_sae = dict(
+                zip(
+                    greedy_labels["input_id"].astype(str),
+                    greedy_labels["sae"].astype(int),
+                    strict=False,
+                )
+            )
+            all_split_map = dict(
+                zip(
+                    labels_df[labels_df["is_greedy"]]["input_id"].astype(str),
+                    labels_df[labels_df["is_greedy"]]["split"].astype(str),
+                    strict=False,
+                )
+            )
+
+            for l_idx in [int(x) for x in hid_npz["layer_indices"].tolist()]:
+                h_pre_all = hid_npz[f"L{l_idx}_pre"].astype(np.float64)
+                h_post_all = hid_npz[f"L{l_idx}_post"].astype(np.float64)
+                q_r = sub_npz[f"L{l_idx}_q_r"]
+                mu_neu = sub_npz[f"L{l_idx}_mu_neu"]
+
+                q_sup, rep = build_supervised_self_perp_direction(
+                    h_post_all[disc_pos_idx],
+                    h_post_all[disc_neg_idx],
+                    q_r,
+                    residual_norm_ratio_threshold=thresh,
+                )
+                sup_npz_payload[f"L{l_idx}_q_s_perp_sup"] = q_sup
+                sup_diag[f"L{l_idx}"] = {
+                    "rank_sup": int(q_sup.shape[1]),
+                    "residual_norm_ratio": rep.residual_norm_ratio,
+                    "cos_to_reader_subspace": rep.cos_to_reader_subspace,
+                    "has_self_specific_component": rep.has_self_specific_component,
+                }
+
+                m_pre_all = np.asarray(project_norm(h_pre_all, mu_neu, q_sup), dtype=np.float64)
+                m_post_all = np.asarray(project_norm(h_post_all, mu_neu, q_sup), dtype=np.float64)
+                for i, iid in enumerate(hid_ids):
+                    sup_meter_rows.append(
+                        {
+                            "input_id": iid,
+                            "split": all_split_map.get(iid, "unknown"),
+                            "layer": l_idx,
+                            "m2_sup_pre": float(m_pre_all[i]),
+                            "m2_sup_post": float(m_post_all[i]),
+                        }
+                    )
+
+                disc_scores = [m_pre_all[id_to_idx[k]] for k in disc_id_sae if k in id_to_idx]
+                disc_y = [disc_id_sae[k] for k in disc_id_sae if k in id_to_idx]
+                auc_sup = compute_auroc(disc_scores, disc_y)
+                rel_d = float(layer_to_depth.get(int(l_idx), 0.5))
+                sup_layer_scores.append(
+                    {
+                        "layer": int(l_idx),
+                        "relative_depth": rel_d,
+                        "m2_pre_auroc": float(auc_sup),
+                        "dist_to_default_depth": abs(rel_d - default_depth),
+                    }
+                )
+
+            sup_best = sorted(sup_layer_scores, key=_layer_sort_key)[0]
+            sup_sel_layer = int(sup_best["layer"])
+            sup_sel_depth = float(sup_best["relative_depth"])
+            sup_df = pd.DataFrame(sup_meter_rows)
+            sup_disc_sel = sup_df[
+                (sup_df["split"] == "discovery") & (sup_df["layer"] == sup_sel_layer)
+            ].merge(greedy_labels[["input_id", "sae"]], on="input_id", how="inner")
+            sup_theta2, sup_j = find_youden_threshold(
+                sup_disc_sel["m2_sup_pre"].to_numpy(),
+                sup_disc_sel["sae"].astype(int).to_numpy(),
+            )
+
+            cal_block["sup_selected_layer"] = sup_sel_layer
+            cal_block["sup_selected_relative_depth"] = round(sup_sel_depth, 6)
+            cal_block["sup_theta2_pre"] = float(sup_theta2)
+
+            np.savez(run_dir / "derived" / "sup_directions.npz", **sup_npz_payload)
+            sup_df.to_parquet(run_dir / "derived" / "sup_meters.parquet", index=False)
+            sup_report = {
+                "n_disc_pos": len(disc_pos_idx),
+                "n_disc_neg": len(disc_neg_idx),
+                "layer_scan": sup_layer_scores,
+                "diagnostics": sup_diag,
+                "sup_selected_layer": sup_sel_layer,
+                "sup_theta2_pre": float(sup_theta2),
+                "sup_youden_j": float(sup_j),
+            }
+
     report = {
         "n_discovery_inputs": int(sel_greedy["input_id"].nunique()),
         "layer_scan": layer_scores,
@@ -182,6 +324,7 @@ def main(argv: list[str] | None = None) -> int:
             "tau_text": float(j_tau),
         },
         "calibration": cal_block,
+        "d_self_perp_sup": sup_report,
     }
     (run_dir / "derived" / "calibration_report.json").write_text(
         json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"

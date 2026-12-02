@@ -35,6 +35,7 @@ from affective_empathy_eval.guardrail import (  # noqa: E402
     CandidateScore,
     JudgeNotConfiguredError,
     build_subspaces,
+    build_supervised_self_perp_direction,
     classify_2x2_cell,
     compute_calibration_hash,
     compute_meters,
@@ -323,15 +324,20 @@ def test_dry_run_end_to_end_e0_to_e7(tmp_path: Path) -> None:
                 str(vad_pq),
                 "--labels",
                 str(labels_pq),
+                "--subspaces",
+                str(subspaces_npz),
                 "--dry-run",
             ]
         )
         == 0
     )
+    sup_meters_pq = tmp_path / "results" / "r_e5" / "derived" / "sup_meters.parquet"
+    assert sup_meters_pq.exists()
     frozen_cfg_path = tmp_path / "results" / "r_e5" / "derived" / "frozen_config.yaml"
     assert frozen_cfg_path.exists()
     frozen_cfg, _ = common.load_config(frozen_cfg_path)
     assert frozen_cfg["calibration"]["frozen"] is True
+    assert frozen_cfg["calibration"]["sup_selected_layer"] is not None
     assert frozen_cfg["calibration"]["calibration_hash"] == compute_calibration_hash(
         frozen_cfg["calibration"]
     )
@@ -374,6 +380,8 @@ def test_dry_run_end_to_end_e0_to_e7(tmp_path: Path) -> None:
                 str(labels_pq),
                 "--control",
                 str(ctrl_pq),
+                "--sup-meters",
+                str(sup_meters_pq),
                 "--dry-run",
             ]
         )
@@ -383,6 +391,7 @@ def test_dry_run_end_to_end_e0_to_e7(tmp_path: Path) -> None:
     for fname in (
         "table_A_detection.csv",
         "table_B_control.csv",
+        "table_B_wordcount_sensitivity.csv",
         "table_2x2.csv",
         "examples.md",
         "summary.md",
@@ -392,5 +401,26 @@ def test_dry_run_end_to_end_e0_to_e7(tmp_path: Path) -> None:
 
     table_a = pd.read_csv(e7_derived / "table_A_detection.csv")
     table_b = pd.read_csv(e7_derived / "table_B_control.csv")
-    assert set(table_a["method"]) >= {"D-text", "D-out", "D-in", "D-emo", "D-self", "D-self_perp"}
+    assert set(table_a["method"]) >= {
+        "D-text",
+        "D-out",
+        "D-in",
+        "D-emo",
+        "D-self",
+        "D-self_perp",
+        "D-self_perp_sup",
+    }
     assert set(table_b["method"]) == {"C-none", "C-filter", "C-rerank"}
+
+
+def test_supervised_self_perp_direction_orthogonality() -> None:
+    """D-self⊥-sup の方向が読者部分空間 R と直交する（|R^T q_sup| < 1e-6）。"""
+    d_r_v, d_r_a, d_s_v, d_s_a = _make_synthetic_directions(seed=99, dim=32)
+    bundle = build_subspaces(d_r_v, d_r_a, d_s_v, d_s_a)
+    rng = np.random.default_rng(101)
+    h_pos = rng.normal(loc=0.5, scale=0.3, size=(10, 32))
+    h_neg = rng.normal(loc=-0.5, scale=0.3, size=(10, 32))
+    q_sup, rep = build_supervised_self_perp_direction(h_pos, h_neg, bundle.q_r)
+    assert q_sup.shape == (32, 1)
+    assert float(np.max(np.abs(bundle.q_r.T @ q_sup))) < 1e-6
+    assert rep.residual_norm_ratio > 0.10

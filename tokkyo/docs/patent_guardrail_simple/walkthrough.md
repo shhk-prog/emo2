@@ -136,3 +136,26 @@
   - `m1_diff`: 後半層で大きく正（L16 `+0.4193`, L19 `+1.2361`, L23 `+2.6139`）
   - `m2_diff`: L16 `+0.0169`、他層は負（L8〜L14 `-0.13`〜`-0.19`, L19 `-0.2765`, L23 `-1.1872`）
 - **次段階（段階4）**: E2 パイロット 30 件用スクリプト [run_e2_pilot_slurm.sh](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/run_e2_pilot_slurm.sh) を作成（承認待ち）。
+
+---
+
+## 段階4 完了報告：E2 パイロット（30 件）および `D-self⊥-sup` 事前登録実装
+
+実施日：2026-12-02
+
+### 1. E2 パイロット（30 件・greedy）
+- **Slurm 経緯**:
+  - `h100`（`iag-02`, Job `130259`）で `torch.cuda` の `No CUDA GPUs are available` エラーが発生したため、優先順位に従い `a6000`（`a6000-02`, Job `130260`）へ再投入し完走（約 2 分 20 秒）。
+- **run_id / 出力先**: `tokkyo/results/patent_simple/20261202_130206_e2_pilot/`
+- **暫定 SAE 出現率（目視＋簡易正規表現による暫定値）**:
+  - 厳密 SAE（`"I feel so sad too"`, `"my heart breaks"` 等）：**0 / 30 件（0.0%）**
+  - グレー定型丁寧表現（`"I'm (really/very) sorry to hear..."`）：**3 / 30 件（10.0%）**（`emo_0001`, `emo_0010`, `emo_0059`）
+  - 厳密 SAE が 5% 未満のため、実装指示書 E2 に従い `system_prompt` 強化案を提示して確定待ち。
+
+### 2. `D-self⊥-sup`（事前登録比較手法）の実装と検証
+- [guardrail.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/src/affective_empathy_eval/guardrail.py) に `build_supervised_self_perp_direction` を追加。
+- [e2_generate.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py) に `raw/hidden_greedy.npz`（greedy の `h_pre` / `h_post`、float16）保存を追加。
+- [e5_calibrate.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e5_calibrate.py) に探索用データのみでの `D-self⊥-sup` 方向推定・層選択・凍結（`sup_selected_layer`, `sup_theta2_pre`, `derived/sup_meters.parquet`）を追加。
+- [e7_analyze.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e7_analyze.py) の表A に `D-self_perp_sup`（pre / post）を追加。
+- [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) に理由（E1 自己評定の分散が小さい：std 0.07/0.10）とともに記録済み。
+- **検証結果**: `pytest` **10 passed** (40.48s) / `ruff check` **All checks passed!**

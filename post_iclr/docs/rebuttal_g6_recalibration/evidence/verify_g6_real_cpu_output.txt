@@ -1,0 +1,20 @@
+pair: P_rage-d1-v1
+n_layers: 28
+(C) validate_numerics: {'capture_mode': 'batch_aligned', 'pad_to': 320, 'max_joint_length': 221, 'n_checked': 2, 'max_joint_length_by_task': {'self': 221}}
+capture 完了 120s
+(A) prompt_end: Neutral の位置 [200, 201, 202, 203, 204, 205, 206, 207] / Clinical の位置 [201, 202, 203, 204, 205, 206, 207, 208] → 長さ 8 = 8
+    Neutral のトークン: ['-', '9', '>}', '<|im_end|>', '\n', '<|im_start|>', 'assistant', '\n']
+    Clinical のトークン: ['-', '9', '>}', '<|im_end|>', '\n', '<|im_start|>', 'assistant', '\n']
+(A) pre_V: Neutral の位置 [208, 209, 210, 211] / Clinical の位置 [209, 210, 211, 212] → 長さ 4 = 4
+    Neutral のトークン: ['{"', 'val', 'ence', '":']
+    Clinical のトークン: ['{"', 'val', 'ence', '":']
+(A) pre_A: Neutral の位置 [210, 211, 212, 213, 214, 215, 216, 217] / Clinical の位置 [211, 212, 213, 214, 215, 216, 217, 218] → 長さ 8 = 8
+    Neutral のトークン: ['ence', '":', '5', ',"', 'ar', 'ous', 'al', '":']
+    Clinical のトークン: ['ence', '":', '5', ',"', 'ar', 'ous', 'al', '":']
+(B) 全 12 構成の恒等差(判定の基準): {'single-token-prompt_end': 0.0, 'single-token-pre_V': 0.0, 'single-token-pre_A': 0.0, 'single-window-prompt_end': 0.0, 'single-window-pre_V': 0.0, 'single-window-pre_A': 0.0, 'window-token-prompt_end': 0.0, 'window-token-pre_V': 0.0, 'window-token-pre_A': 0.0, 'window-window-prompt_end': 0.0, 'window-window-pre_V': 0.0, 'window-window-pre_A': 0.0}
+(B) within_tolerance: True max: 0.0
+(B) 全候補での恒等性: {'single-token-prompt_end': True, 'single-token-pre_V': True, 'single-token-pre_A': False, 'single-window-prompt_end': True, 'single-window-pre_V': True, 'single-window-pre_A': False, 'window-token-prompt_end': True, 'window-token-pre_V': True, 'window-token-pre_A': False, 'window-window-prompt_end': True, 'window-window-pre_V': True, 'window-window-pre_A': False}
+    capture の行間の差: {'max_capture_row_spread': 0.0, 'n_batch_captures': 6, 'pre_A_row_spread': 76.5}
+(D) 単一トークン: 既存の経路との log-lik 最大差: 0.0
+(E) window-window prompt_end の matched 変位 (ΔV, ΔA): 0.006972678061850424 0.0022463556238436766
+総時間 511s

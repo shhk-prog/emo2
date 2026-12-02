@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 独立ファミリー再現性マトリックス：探索段階（Qwen）で得られた知見の独立3ファミリー（Llama 3.2, Gemma 3, OLMo 2）における検証結果総括。各仮説はValenceおよびArousalの双方が基準を満たした場合のみ支持（$\checkmark$）とされる。}
+\label{tab:v3_confirmatory_matrix}
+\begin{tabular}{l cccc c}
+\toprule
+\textbf{Family} & \textbf{H1 (Dissociation)} & \textbf{H2 (Sufficiency)} & \textbf{H3 (Mediation)} & \textbf{H4 (Temporal Contrast)} & \textbf{All H1--H4 Criteria?} \\
+\midrule
+Llama 3.2      & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+Gemma 3        & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+OLMo 2         & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} 全4仮説の判定マトリックス。各セルは該当仮説についてValenceおよびArousalの双方が基準を満たした場合に$\checkmark$ とする。H1ではQwen Discovery終了後、replication-family outcomesを評価する前にfreezeしたdirectional criterionを使用する。H2--H4ではprespecified threshold / CI criterionを使用する。H1のfamily-level criterionはValence / Arousal双方のaxis-level criterionを要求するため、いずれのfamilyでも成立しなかった。ただしValenceのdirectional criterionはLlama 3.2およびOLMo 2で満たされた。H2およびH3は、いずれのfamilyでもfamily-level criterionを満たさなかった。H4のtemporal contrastは3 familyすべてでValence / Arousal双方がaxis-level criterionを満たした。ただし、事前のState Induction GateがNO\_GOであったため、V3全体としてfamily-general causal mechanismが確立されたとは解釈しない（All Criteria = NO）。
+\end{minipage}
+\end{table}

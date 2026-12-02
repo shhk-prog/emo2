@@ -1,0 +1,176 @@
+{
+  "kind": "r2b_wordcount_control",
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "status": "事後的な感度分析（主解析を置き換えない）。調整後も正の相関が残ることは語数交絡の排除を意味しない",
+  "delta_r_mark": "Δr ≥ 0.05 は記述的な目安（同等性・交絡の不存在の基準ではない）",
+  "fdr": "条件 C0〜C4 ごとに 1 族（8 モデル × V/A の 16 検定、BH-FDR）。D・探索的分析・記述統計・Δr は族に入れない",
+  "by_condition_VA": {
+    "C0": {
+      "n_tests": 16,
+      "estimate_min": 0.5592606909316156,
+      "estimate_max": 0.9313556120077181,
+      "estimate_median": 0.7956534557944632,
+      "n_ci_low_gt_0": 16,
+      "n_q_lt_0_05": 16
+    },
+    "C1": {
+      "n_tests": 16,
+      "estimate_min": 0.5496699235431062,
+      "estimate_max": 0.93428396427468,
+      "estimate_median": 0.8067025832765373,
+      "n_ci_low_gt_0": 16,
+      "n_q_lt_0_05": 16,
+      "delta_r_min": -0.036447395849073194,
+      "delta_r_max": 0.01928495221075799,
+      "n_delta_r_ge_0p05": 0,
+      "delta_r_ge_0p05_model_axis": [],
+      "n_delta_r_ci_excludes_0": 3
+    },
+    "C2": {
+      "n_tests": 16,
+      "estimate_min": 0.5480144014210341,
+      "estimate_max": 0.9311976667526486,
+      "estimate_median": 0.7928784365927218,
+      "n_ci_low_gt_0": 16,
+      "n_q_lt_0_05": 16,
+      "delta_r_min": -0.041495902736883195,
+      "delta_r_max": 0.05237429694049289,
+      "n_delta_r_ge_0p05": 1,
+      "delta_r_ge_0p05_model_axis": [
+        "olmo_base/A"
+      ],
+      "n_delta_r_ci_excludes_0": 3
+    },
+    "C3": {
+      "n_tests": 16,
+      "estimate_min": -0.11834575813094574,
+      "estimate_max": 0.43631095948012916,
+      "estimate_median": 0.3019886033546952,
+      "n_ci_low_gt_0": 14,
+      "n_q_lt_0_05": 14,
+      "delta_r_min": 0.2280666795769502,
+      "delta_r_max": 0.8727706358186377,
+      "n_delta_r_ge_0p05": 16,
+      "delta_r_ge_0p05_model_axis": [
+        "qwen_base/V",
+        "qwen_base/A",
+        "qwen_instruct/V",
+        "qwen_instruct/A",
+        "llama_base/V",
+        "llama_base/A",
+        "llama_instruct/V",
+        "llama_instruct/A",
+        "gemma_base/V",
+        "gemma_base/A",
+        "gemma_instruct/V",
+        "gemma_instruct/A",
+        "olmo_base/V",
+        "olmo_base/A",
+        "olmo_instruct/V",
+        "olmo_instruct/A"
+      ],
+      "n_delta_r_ci_excludes_0": 16
+    },
+    "C4": {
+      "n_tests": 16,
+      "estimate_min": -0.13099847551019203,
+      "estimate_max": 0.4603664110427013,
+      "estimate_median": 0.3071848489959417,
+      "n_ci_low_gt_0": 14,
+      "n_q_lt_0_05": 14,
+      "delta_r_min": 0.20115614791567188,
+      "delta_r_max": 0.885423353197884,
+      "n_delta_r_ge_0p05": 16,
+      "delta_r_ge_0p05_model_axis": [
+        "qwen_base/V",
+        "qwen_base/A",
+        "qwen_instruct/V",
+        "qwen_instruct/A",
+        "llama_base/V",
+        "llama_base/A",
+        "llama_instruct/V",
+        "llama_instruct/A",
+        "gemma_base/V",
+        "gemma_base/A",
+        "gemma_instruct/V",
+        "gemma_instruct/A",
+        "olmo_base/V",
+        "olmo_base/A",
+        "olmo_instruct/V",
+        "olmo_instruct/A"
+      ],
+      "n_delta_r_ci_excludes_0": 16
+    }
+  },
+  "descriptive_corr_with_dWC": {
+    "dR": {
+      "min": -0.44388398182124755,
+      "max": 0.31668419102300505
+    },
+    "dS": {
+      "min": -0.2084215512184413,
+      "max": 0.24145852699921058
+    },
+    "dW": {
+      "min": -0.482057478617073,
+      "max": 0.1814442836922328
+    }
+  },
+  "dWC_distribution_ranges": {
+    "dWC_mean": [
+      5.213541666666667,
+      5.213541666666667
+    ],
+    "dWC_sd": [
+      10.904210434138369,
+      10.904210434138369
+    ],
+    "dWC_frac_positive": [
+      0.6770833333333334,
+      0.6770833333333334
+    ]
+  },
+  "method": {
+    "pairs": "pair_clinical_neutral（R2 と同じ関数、192 組）",
+    "bootstrap": {
+      "seed": 42,
+      "n": 1000,
+      "ci_level": 0.95,
+      "scheme": "ペア再標本（層別なし）。添字は全条件で共有。再標本ごとに調整を再推定。R2 の感情統制 CI は感情層別なので、R2 の値とは CI の取り方が異なる"
+    },
+    "partial_p": "両側 t 検定、df = n − 2 − 共変量数",
+    "conditions": {
+      "C0": [],
+      "C1": [
+        "wc"
+      ],
+      "C2": [
+        "wc",
+        "emo"
+      ],
+      "C3": [
+        "wc",
+        "w"
+      ],
+      "C4": [
+        "wc",
+        "emo",
+        "w"
+      ]
+    },
+    "exploratory": {
+      "E1_quadratic_wc": [
+        "wc",
+        "wc2",
+        "emo",
+        "w"
+      ],
+      "E2_log_ratio_wc": [
+        "lr",
+        "emo",
+        "w"
+      ]
+    }
+  }
+}

@@ -1,0 +1,359 @@
+% ================================================================
+% V2 Stage: Post-training Reorganization Complete Summary Tables
+% ================================================================
+
+
+% ================================================================
+% V2 H1--H2
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 H1--H2 (Geometric Reorganization and Changes in Representational Sharing): Post-training-associated representational geometric distortion (Procrustes Distortion), shifts in peak decoding depth $\Delta d^*$, and changes in cross-task representational sharing $\Delta\text{Sharing}$. We report 95\% bootstrap confidence intervals aggregated across the four model families.}
+\label{tab:v2_h1_h2_reorganization}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll ccc}
+\toprule
+\textbf{Hypothesis} & \textbf{Metric} & \textbf{Estimate} & \textbf{95\% CI} & \textbf{Condition} \\
+\midrule
+\multirow{2}{*}{H1a: Geometric Distortion} & Reader Procrustes Distortion         & 1.455    & [0.639, 2.813]     & Matched-Plain \\
+                                 & Self Procrustes Distortion           & 2.872    & [0.660, 6.995]     & Matched-Plain \\
+\midrule
+\multirow{4}{*}{H1b: Decodability Peak Shift} & Valence Reader $\Delta d^*$          & $-$0.119 & [$-$0.219, $-$0.033] & Matched-Plain \\
+                                 & Valence Self $\Delta d^*$            & 0.007    & [$-$0.053, 0.100]  & Matched-Plain \\
+                                 & Arousal Reader $\Delta d^*$          & 0.200    & [$-$0.027, 0.426]  & Matched-Plain \\
+                                 & Arousal Self $\Delta d^*$            & 0.017    & [$-$0.200, 0.250]  & Matched-Plain \\
+\midrule
+\multirow{2}{*}{H2: Sharing Reorganization} & $\Delta\text{Sharing}$ (Valence)     & $-$0.553 & [$-$1.324, 0.076]  & Matched-Plain \\
+                                 & $\Delta\text{Sharing}$ (Arousal)     & $-$0.278 & [$-$0.615, 0.049]  & Matched-Plain \\
+% \multirow{2}{*}{H1a: Geometric Distortion} & Reader Procrustes Distortion         & 1.455    & [0.639, 2.813]     & Matched-Plain \\
+%                                  & Self Procrustes Distortion           & 2.872    & [0.660, 6.995]     & Matched-Plain \\
+% \midrule
+% \multirow{4}{*}{H1b: Decodability Peak Shift} & Valence Reader $\Delta d^*$          & $-$0.119 & [$-$0.219, $-$0.033] & Matched-Plain \\
+%                                  & Valence Self $\Delta d^*$            & 0.007    & [$-$0.053, 0.100]  & Matched-Plain \\
+%                                  & Arousal Reader $\Delta d^*$          & 0.200    & [$-$0.027, 0.426]  & Matched-Plain \\
+%                                  & Arousal Self $\Delta d^*$            & 0.017    & [$-$0.200, 0.250]  & Matched-Plain \\
+% \midrule
+% \multirow{2}{*}{H2: Sharing Reorganization} & $\Delta\text{Sharing}$ (Valence)     & $-$0.553 & [$-$1.324, 0.076]  & Matched-Plain \\
+%                                  & $\Delta\text{Sharing}$ (Arousal)     & $-$0.278 & [$-$0.615, 0.049]  & Matched-Plain \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} $\Delta d^* = d^*_{\text{instruct}} - d^*_{\text{base}} > 0$ indicates a post-training-associated shift of the representational decodability peak toward later (deeper) layers. Likewise, $\Delta\text{Sharing} < 0$ indicates a post-training-associated decrease in Reader--Self representational sharing, consistent with reorganization toward greater task separation. These Base--Instruct differences are observational and should not be interpreted as causal effects of post-training itself.
+\end{minipage}
+\end{table}
+
+
+% ================================================================
+% V2 H3a
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 H3a (Relocation of Causal Leverage): Post-training-associated shifts in the relative depth of peak causal leverage $d_C^*$ and the causal center-of-mass depth $d_{\text{center}}$, quantified as $\Delta d_C^*$ and $\Delta d_{\text{center}}$.}
+\label{tab:v2_causal_relocation}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll cccc}
+\toprule
+\textbf{Family} & \textbf{Task} & \textbf{Axis} & \textbf{Base Peak ($d^*$)} & \textbf{Instruct Peak ($d^*$)} & $\Delta d_C^*$ & $\Delta d_{\text{center}}$ \\
+\midrule
+GEMMA      & Reader   & Arousal  & 0.760          & 0.560            & $-$0.200   & $-$0.106   \\
+GEMMA      & Reader   & Valence  & 0.520          & 0.080            & $-$0.440   & 0.098      \\
+GEMMA      & Self     & Arousal  & 0.560          & 0.240            & $-$0.320   & 0.010      \\
+GEMMA      & Self     & Valence  & 0.000          & 0.520            & 0.520      & 0.044      \\
+LLAMA      & Reader   & Arousal  & 0.467          & 0.467            & 0.000      & 0.013      \\
+LLAMA      & Reader   & Valence  & 0.533          & 0.000            & $-$0.533   & $-$0.089   \\
+LLAMA      & Self     & Arousal  & 0.067          & 0.800            & 0.733      & 0.254      \\
+LLAMA      & Self     & Valence  & 0.467          & 0.933            & 0.467      & 0.341      \\
+OLMO       & Reader   & Arousal  & 0.200          & 0.600            & 0.400      & 0.043      \\
+OLMO       & Reader   & Valence  & 0.600          & 0.267            & $-$0.333   & $-$0.170   \\
+OLMO       & Self     & Arousal  & 0.067          & 0.333            & 0.267      & $-$0.087   \\
+OLMO       & Self     & Valence  & 0.600          & 0.133            & $-$0.467   & $-$0.296   \\
+QWEN       & Reader   & Arousal  & 0.037          & 0.000            & $-$0.037   & $-$0.144   \\
+QWEN       & Reader   & Valence  & 0.778          & 0.111            & $-$0.667   & $-$0.042   \\
+QWEN       & Self     & Arousal  & 0.296          & 0.852            & 0.556      & 0.027      \\
+QWEN       & Self     & Valence  & 0.593          & 0.259            & $-$0.333   & $-$0.178   \\
+% GEMMA      & Reader   & Arousal  & ---            & ---              & ---        & ---        \\
+% GEMMA      & Reader   & Valence  & ---            & ---              & ---        & ---        \\
+% GEMMA      & Self     & Arousal  & ---            & ---              & ---        & ---        \\
+% GEMMA      & Self     & Valence  & ---            & ---              & ---        & ---        \\
+% LLAMA      & Reader   & Arousal  & ---            & ---              & ---        & ---        \\
+% LLAMA      & Reader   & Valence  & ---            & ---              & ---        & ---        \\
+% LLAMA      & Self     & Arousal  & ---            & ---              & ---        & ---        \\
+% LLAMA      & Self     & Valence  & ---            & ---              & ---        & ---        \\
+% OLMO       & Reader   & Arousal  & ---            & ---              & ---        & ---        \\
+% OLMO       & Reader   & Valence  & ---            & ---              & ---        & ---        \\
+% OLMO       & Self     & Arousal  & ---            & ---              & ---        & ---        \\
+% OLMO       & Self     & Valence  & ---            & ---              & ---        & ---        \\
+% QWEN       & Reader   & Arousal  & ---            & ---              & ---        & ---        \\
+% QWEN       & Reader   & Valence  & ---            & ---              & ---        & ---        \\
+% QWEN       & Self     & Arousal  & ---            & ---              & ---        & ---        \\
+% QWEN       & Self     & Valence  & ---            & ---              & ---        & ---        \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} The shifts in causal peak and center-of-mass depth, $\Delta d_C^* = d_{C,\text{Instruct}}^* - d_{C,\text{Base}}^*$ and $\Delta d_{\text{center}}$, quantify post-training-associated changes in the localization of causal leverage toward later layers. This aggregate table is currently unevaluated (---) and is therefore not used as evidence for causal relocation or related conclusions. Statistical inference for H3 instead relies on the sample-level LMM reported in Table~\ref{tab:v2_h3_causal_lmm}. Because the Base--Instruct comparison is not a randomized intervention on post-training, these differences are interpreted as post-training-associated reorganization rather than as causal effects of post-training itself.
+\end{minipage}
+\end{table}
+
+
+% ================================================================
+% V2 H3b
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 H3b (Causal Specificity Controls): Raw causal effect $C_{\text{raw}}$, random-direction control $C_{\text{rand}}$, orthogonal-direction control $C_{\text{perp}}$, net causal effect $C_{\text{net,rand}} = C_{\text{raw}} - C_{\text{rand}}$, and zero-ablation effect.}
+\label{tab:v2_causal_controls}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llll ccccc}
+\toprule
+\textbf{Family} & \textbf{Task} & \textbf{Condition} & \textbf{Axis} & $C_{\text{raw}}$ & $C_{\text{rand}}$ & $C_{\text{perp}}$ & $C_{\text{net,rand}}$ (\textbf{Primary}) & Zero-Ablation \\
+\midrule
+OLMO       & Reader   & Base-Plain       & Valence  & 0.002      & 0.002      & 0.002      & $-$0.000           & 0.016        \\
+OLMO       & Reader   & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.019        \\
+OLMO       & Self     & Base-Plain       & Valence  & 0.002      & 0.002      & 0.002      & $-$0.000           & 0.016        \\
+OLMO       & Self     & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.020        \\
+OLMO       & Reader   & Matched-Plain    & Valence  & 0.004      & 0.004      & 0.004      & $-$0.000           & 0.053        \\
+OLMO       & Reader   & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.016        \\
+OLMO       & Self     & Matched-Plain    & Valence  & 0.004      & 0.004      & 0.004      & $-$0.000           & 0.075        \\
+OLMO       & Self     & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.037        \\
+LLAMA      & Reader   & Base-Plain       & Valence  & 0.003      & 0.003      & 0.003      & 0.000              & 0.033        \\
+LLAMA      & Reader   & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.015        \\
+LLAMA      & Self     & Base-Plain       & Valence  & 0.003      & 0.003      & 0.003      & 0.000              & 0.032        \\
+LLAMA      & Self     & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.014        \\
+LLAMA      & Reader   & Matched-Plain    & Valence  & 0.003      & 0.003      & 0.003      & $-$0.000           & 0.020        \\
+LLAMA      & Reader   & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.011        \\
+LLAMA      & Self     & Matched-Plain    & Valence  & 0.003      & 0.003      & 0.003      & $-$0.000           & 0.020        \\
+LLAMA      & Self     & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.012        \\
+GEMMA      & Reader   & Base-Plain       & Valence  & 0.005      & 0.005      & 0.005      & 0.000              & 0.031        \\
+GEMMA      & Reader   & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.051        \\
+GEMMA      & Self     & Base-Plain       & Valence  & 0.005      & 0.005      & 0.005      & $-$0.000           & 0.036        \\
+GEMMA      & Self     & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.054        \\
+GEMMA      & Reader   & Matched-Plain    & Valence  & 0.006      & 0.006      & 0.006      & $-$0.000           & 0.054        \\
+GEMMA      & Reader   & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.036        \\
+GEMMA      & Self     & Matched-Plain    & Valence  & 0.006      & 0.006      & 0.006      & 0.000              & 0.059        \\
+GEMMA      & Self     & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.030        \\
+QWEN       & Reader   & Base-Plain       & Valence  & 0.004      & 0.004      & 0.004      & 0.000              & 0.029        \\
+QWEN       & Reader   & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.008        \\
+QWEN       & Self     & Base-Plain       & Valence  & 0.004      & 0.004      & 0.004      & $-$0.000           & 0.022        \\
+QWEN       & Self     & Base-Plain       & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.007        \\
+QWEN       & Reader   & Matched-Plain    & Valence  & 0.007      & 0.007      & 0.007      & $-$0.000           & 0.122        \\
+QWEN       & Reader   & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & 0.000              & 0.028        \\
+QWEN       & Self     & Matched-Plain    & Valence  & 0.007      & 0.007      & 0.007      & 0.000              & 0.121        \\
+QWEN       & Self     & Matched-Plain    & Arousal  & 0.001      & 0.001      & 0.001      & $-$0.000           & 0.027        \\
+% OLMO       & Reader   & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Reader   & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Self     & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Self     & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Reader   & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Reader   & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Self     & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% OLMO       & Self     & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Reader   & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Reader   & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Self     & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Self     & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Reader   & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Reader   & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Self     & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% LLAMA      & Self     & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Reader   & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Reader   & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Self     & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Self     & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Reader   & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Reader   & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Self     & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% GEMMA      & Self     & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Reader   & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Reader   & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Self     & Base-Plain       & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Self     & Base-Plain       & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Reader   & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Reader   & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Self     & Matched-Plain    & Valence  & ---        & ---        & ---        & ---                & ---          \\
+% QWEN       & Self     & Matched-Plain    & Arousal  & ---        & ---        & ---        & ---                & ---          \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} $C_{\mathrm{net,rand}}>0$ indicates that the mean intervention effect along the affect-related direction exceeds that of the random-direction control. This aggregate table is currently unevaluated (---) and is therefore not used as the basis for statistical conclusions regarding H3; inference instead relies on the sample-level LMM reported in Table~\ref{tab:v2_h3_causal_lmm}. Because the Base--Instruct comparison is not a randomized intervention on post-training, these differences are interpreted as post-training-associated reorganization rather than as causal effects of post-training itself.
+\end{minipage}
+\end{table}
+
+
+% ================================================================
+% V2 H3c
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 H3c (Linear Mixed-Effects Model of Causal Reorganization): Sample-level regression / mixed-effects analysis of control-adjusted causal leverage $C_{\mathrm{net,rand}}$ as a function of family, alignment, task, relative depth, and their interactions. We report the prespecified Primary interaction terms and the Secondary post-training main effect for both Valence and Arousal.}
+\label{tab:v2_h3_causal_lmm}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll cccc}
+\toprule
+\textbf{Axis} & \textbf{Predictor / Parameter} & \textbf{Estimate ($\beta$)} & \textbf{95\% CI} & $p$-value & \textbf{FDR $q$} \\
+\midrule
+\multirow{4}{*}{\textbf{Valence}} & $\text{Post-training} \times \text{Depth}$ (\textbf{Primary}) & 0.000090       & [$-$0.000054, 0.000234]    & 0.223      & 0.304      \\
+                                 & $\text{Post-training} \times \text{Task}$ (\textbf{Primary}) & 0.000163       & [0.000044, 0.000282]       & 0.007      & 0.044      \\
+                                 & $\text{Post-training} \times \text{Task} \times \text{Depth}$ (\textbf{Primary}) & $-$0.000192    & [$-$0.000396, 0.000012]    & 0.065      & 0.196      \\
+                                 & Post-training ($\text{Instruct} = 1$) (\textbf{Secondary})   & $-$0.000095    & [$-$0.000179, $-$0.000011] & 0.027      & ---        \\
+\midrule
+\multirow{4}{*}{\textbf{Arousal}} & $\text{Post-training} \times \text{Depth}$ (\textbf{Primary}) & $-$0.000019    & [$-$0.000055, 0.000017]    & 0.304      & 0.304      \\
+                                 & $\text{Post-training} \times \text{Task}$ (\textbf{Primary}) & $-$0.000017    & [$-$0.000047, 0.000013]    & 0.277      & 0.304      \\
+                                 & $\text{Post-training} \times \text{Task} \times \text{Depth}$ (\textbf{Primary}) & 0.000034       & [$-$0.000017, 0.000085]    & 0.196      & 0.304      \\
+                                 & Post-training ($\text{Instruct} = 1$) (\textbf{Secondary})   & 0.000006       & [$-$0.000015, 0.000028]    & 0.549      & ---        \\
+% \multirow{4}{*}{\textbf{Valence}} & $\text{Post-training} \times \text{Depth}$ (\textbf{Primary}) & 0.000090       & [$-$0.000054, 0.000234]    & 0.223      & 0.304      \\
+%                                  & $\text{Post-training} \times \text{Task}$ (\textbf{Primary}) & 0.000163       & [0.000044, 0.000282]       & 0.007      & 0.044      \\
+%                                  & $\text{Post-training} \times \text{Task} \times \text{Depth}$ (\textbf{Primary}) & $-$0.000192    & [$-$0.000396, 0.000012]    & 0.065      & 0.196      \\
+%                                  & Post-training ($\text{Instruct} = 1$) (\textbf{Secondary})   & $-$0.000095    & [$-$0.000179, $-$0.000011] & 0.027      & ---        \\
+% \midrule
+% \multirow{4}{*}{\textbf{Arousal}} & $\text{Post-training} \times \text{Depth}$ (\textbf{Primary}) & $-$0.000019    & [$-$0.000055, 0.000017]    & 0.304      & 0.304      \\
+%                                  & $\text{Post-training} \times \text{Task}$ (\textbf{Primary}) & $-$0.000017    & [$-$0.000047, 0.000013]    & 0.277      & 0.304      \\
+%                                  & $\text{Post-training} \times \text{Task} \times \text{Depth}$ (\textbf{Primary}) & 0.000034       & [$-$0.000017, 0.000085]    & 0.196      & 0.304      \\
+%                                  & Post-training ($\text{Instruct} = 1$) (\textbf{Secondary})   & 0.000006       & [$-$0.000015, 0.000028]    & 0.549      & ---        \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} Primary confirmatory inference is based on the prespecified Alignment $\times$ Depth, Alignment $\times$ Task, and Alignment $\times$ Task $\times$ Depth interaction terms. For Valence, the $\text{Post-training} \times \text{Task}$ interaction remained significant after FDR correction ($q = 0.044$), providing partial support for task-dependent post-training-associated reorganization of causal leverage. In contrast, interactions involving depth, including $\text{Post-training} \times \text{Depth}$, did not meet the FDR-corrected significance criterion, nor did any of the Primary interactions for Arousal. Because the Base--Instruct comparison is not a randomized intervention on post-training, these differences are interpreted as post-training-associated reorganization rather than as causal effects of post-training itself.
+\end{minipage}
+\end{table}
+
+
+% ================================================================
+% V2 H4
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 H4 (Output-Distribution Recovery via Intervention): Recovery of the Instruct model's output distribution through interventions using representations from the corresponding Base model. We report Matched-Plain AUC, recovery in distributional distance ($\Delta\text{EMD AUC}$), maximum recovery (Max Recovery), optimal recovery depth (Best Depth), and recovery under the Native and Aligned conditions.}
+\label{tab:v2_distribution_recovery}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll cccc cc}
+\toprule
+\textbf{Family} & \textbf{Task} & \textbf{Matched AUC} & $\Delta\text{EMD AUC}$ & \textbf{Max Recovery} & \textbf{Best Depth ($d^*$)} & \textbf{Native AUC} & \textbf{Aligned AUC} \\
+\midrule
+QWEN       & Reader   & 0.189        & 0.056          & 0.439        & 0.370            & 0.007      & $-$0.001   \\
+QWEN       & Self     & 0.181        & 0.062          & 0.417        & 0.407            & 0.052      & $-$0.000   \\
+LLAMA      & Reader   & 0.005        & 0.001          & 0.113        & 0.400            & 0.158      & 0.001      \\
+LLAMA      & Self     & $-$0.006     & $-$0.000       & 0.078        & 0.400            & 0.125      & $-$0.000   \\
+GEMMA      & Reader   & $-$0.052     & $-$0.012       & 0.142        & 0.040            & $-$0.072   & $-$0.011   \\
+GEMMA      & Self     & 0.001        & 0.005          & 0.326        & 0.000            & $-$0.025   & $-$0.009   \\
+OLMO       & Reader   & $-$0.170     & $-$0.037       & 0.006        & 0.800            & 0.044      & 0.001      \\
+OLMO       & Self     & $-$0.160     & $-$0.045       & 0.000        & 1.000            & 0.070      & $-$0.001   \\
+% QWEN       & Reader   & 0.189        & 0.056          & 0.439        & 0.370            & 0.007      & $-$0.001   \\
+% QWEN       & Self     & 0.181        & 0.062          & 0.417        & 0.407            & 0.052      & $-$0.000   \\
+% LLAMA      & Reader   & 0.005        & 0.001          & 0.113        & 0.400            & 0.158      & 0.001      \\
+% LLAMA      & Self     & $-$0.006     & $-$0.000       & 0.078        & 0.400            & 0.125      & $-$0.000   \\
+% GEMMA      & Reader   & $-$0.052     & $-$0.012       & 0.142        & 0.040            & $-$0.072   & $-$0.011   \\
+% GEMMA      & Self     & 0.001        & 0.005          & 0.326        & 0.000            & $-$0.025   & $-$0.009   \\
+% OLMO       & Reader   & $-$0.170     & $-$0.037       & 0.006        & 0.800            & 0.044      & 0.001      \\
+% OLMO       & Self     & $-$0.160     & $-$0.045       & 0.000        & 1.000            & 0.070      & $-$0.001   \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} We evaluate the extent to which replacing or aligning an Instruct model's internal representations with representations derived from the corresponding Base model moves the Instruct VA output distribution toward the Base distribution, as quantified by Matched AUC, $\Delta\text{EMD AUC}$, and Max Recovery. Under the prespecified four-family design (Qwen, Llama, Gemma, and OLMo), Matched-Plain recovery was empirically evaluated for all models. Recovery was strongly family-dependent, with positive recovery for Qwen, near-zero recovery for Llama, and little or negative recovery for Gemma and OLMo in several conditions. Because the Base--Instruct comparison is not a randomized intervention on post-training, these differences are interpreted as post-training-associated reorganization rather than as causal effects of post-training itself.
+\end{minipage}
+\end{table}
+
+
+% ================================================================
+% V2 Cross-Family Hypothesis Summary
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V2 Cross-Family Hypothesis Summary (H1--H4): Summary of results for the prespecified V2 hypotheses, including estimates for the key analysis metrics, cross-family bootstrap 95\% confidence intervals, and the corresponding criterion / interpretation.}
+\label{tab:v2_confirmatory_summary}
+
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll ccc c}
+\toprule
+\textbf{Hypothesis} & \textbf{Key Analysis Metric} & \textbf{Estimate} & \textbf{95\% CI} & $p$ / FDR $q$ & \textbf{Criterion / Interpretation} \\
+\midrule
+H1a: Geometry Reorganization   & Reader Procrustes Distortion               & 1.455    & [0.639, 2.813]         & ---          & Descriptive            \\
+H1a: Geometry Reorganization   & Self Procrustes Distortion                 & 2.872    & [0.660, 6.995]         & ---          & Descriptive            \\
+\midrule
+H1b: Decodability Peak Shift   & Valence Reader Peak Shift Delta d*         & $-$0.119 & [$-$0.219, $-$0.033]   & ---          & Not Supported          \\
+H1b: Decodability Peak Shift   & Valence Self Peak Shift Delta d*           & 0.007    & [$-$0.053, 0.100]      & ---          & Not Supported          \\
+H1b: Decodability Peak Shift   & Arousal Reader Peak Shift Delta d*         & 0.200    & [$-$0.027, 0.426]      & ---          & Not Supported          \\
+H1b: Decodability Peak Shift   & Arousal Self Peak Shift Delta d*           & 0.017    & [$-$0.200, 0.250]      & ---          & Not Supported          \\
+\midrule
+H2: Sharing Reorganization     & Valence Delta Sharing                      & $-$0.553 & [$-$1.324, 0.076]      & ---          & Not Supported          \\
+H2: Sharing Reorganization     & Arousal Delta Sharing                      & $-$0.278 & [$-$0.615, 0.049]      & ---          & Not Supported          \\
+\midrule
+H3: Causal Reorganization      & Valence Alignment x Depth (Primary)        & 0.000    & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+H3: Causal Reorganization      & Valence Alignment x Task (Primary)         & 0.000    & [0.000, 0.000]         & 0.044        & \checkmark Supported   \\
+H3: Causal Reorganization      & Valence Alignment x Task x Depth (Primary) & $-$0.000 & [$-$0.000, 0.000]      & 0.196        & Not Supported          \\
+H3: Alignment Main Effect      & Valence Alignment main effect (Secondary)  & $-$0.000 & [$-$0.000, $-$0.000]   & 0.027        & \checkmark Supported   \\
+H3: Causal Reorganization      & Arousal Alignment x Depth (Primary)        & $-$0.000 & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+H3: Causal Reorganization      & Arousal Alignment x Task (Primary)         & $-$0.000 & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+H3: Causal Reorganization      & Arousal Alignment x Task x Depth (Primary) & 0.000    & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+H3: Alignment Main Effect      & Arousal Alignment main effect (Secondary)  & 0.000    & [$-$0.000, 0.000]      & 0.549        & Not Supported          \\
+\midrule
+H4: Recovery Asymmetry         & Self--Reader AUC diff (Primary)            & 0.011    & [$-$0.010, 0.038]      & ---          & Not Supported          \\
+H4: Recovery Asymmetry         & Matched-Plain AUC (Descriptive)            & $-$0.001 & ---                    & ---          & ---                    \\
+% H1a: Geometry Reorganization   & Reader Procrustes Distortion               & 1.455    & [0.639, 2.813]         & ---          & Descriptive            \\
+% H1a: Geometry Reorganization   & Self Procrustes Distortion                 & 2.872    & [0.660, 6.995]         & ---          & Descriptive            \\
+% \midrule
+% H1b: Decodability Peak Shift   & Valence Reader Peak Shift $\Delta d^*$     & $-$0.119 & [$-$0.219, $-$0.033]   & ---          & Not Supported          \\
+% H1b: Decodability Peak Shift   & Valence Self Peak Shift $\Delta d^*$       & 0.007    & [$-$0.053, 0.100]      & ---          & Not Supported          \\
+% H1b: Decodability Peak Shift   & Arousal Reader Peak Shift $\Delta d^*$     & 0.200    & [$-$0.027, 0.426]      & ---          & Not Supported          \\
+% H1b: Decodability Peak Shift   & Arousal Self Peak Shift $\Delta d^*$       & 0.017    & [$-$0.200, 0.250]      & ---          & Not Supported          \\
+% \midrule
+% H2: Sharing Reorganization     & Valence $\Delta\text{Sharing}$             & $-$0.553 & [$-$1.324, 0.076]      & ---          & Not Supported          \\
+% H2: Sharing Reorganization     & Arousal $\Delta\text{Sharing}$             & $-$0.278 & [$-$0.615, 0.049]      & ---          & Not Supported          \\
+% \midrule
+% H3: Causal Reorganization      & Valence Alignment $\times$ Depth (Primary)        & 0.000    & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+% H3: Causal Reorganization      & Valence Alignment $\times$ Task (Primary)         & 0.000    & [0.000, 0.000]         & 0.044        & \checkmark Supported   \\
+% H3: Causal Reorganization      & Valence Alignment $\times$ Task $\times$ Depth (Primary) & $-$0.000 & [$-$0.000, 0.000] & 0.196 & Not Supported \\
+% H3: Alignment Main Effect      & Valence Alignment Main Effect (Secondary)  & $-$0.000 & [$-$0.000, $-$0.000]   & 0.027        & \checkmark Supported   \\
+% H3: Causal Reorganization      & Arousal Alignment $\times$ Depth (Primary)        & $-$0.000 & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+% H3: Causal Reorganization      & Arousal Alignment $\times$ Task (Primary)         & $-$0.000 & [$-$0.000, 0.000]      & 0.304        & Not Supported          \\
+% H3: Causal Reorganization      & Arousal Alignment $\times$ Task $\times$ Depth (Primary) & 0.000 & [$-$0.000, 0.000] & 0.304 & Not Supported \\
+% H3: Alignment Main Effect      & Arousal Alignment Main Effect (Secondary)  & 0.000    & [$-$0.000, 0.000]      & 0.549        & Not Supported          \\
+% \midrule
+% H4: Recovery Asymmetry         & Self--Reader AUC Difference (Primary)      & 0.011    & [$-$0.010, 0.038]      & ---          & Not Supported          \\
+% H4: Recovery Asymmetry         & Matched-Plain AUC (Descriptive)            & $-$0.001 & ---                    & ---          & ---                    \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} H1a is treated as a cross-family descriptive summary. Representation-geometric disparity was observed between Base and Instruct models for both Reader and Self, but exclusion of zero by the Procrustes Distortion confidence intervals is not interpreted as a null-hypothesis significance test. In contrast, the prespecified positive peak-shift criterion for H1b and the criterion for Reader--Self sharing reorganization in H2 were not satisfied based on the four-family bootstrap confidence intervals. H3 (Causal Reorganization) was not uniformly unsupported: the sample-level LMM provided partial support for a task-dependent Valence difference (Alignment $\times$ Task, FDR $q = 0.044$), whereas depth relocation, including the Alignment $\times$ Depth interaction, was not supported. Because the Base--Instruct comparison is not a randomized intervention on post-training, these differences are interpreted as post-training-associated reorganization rather than as causal effects of post-training itself. H4 Recovery Asymmetry, quantified by the Self--Reader AUC difference, was also not supported because its 95\% confidence interval included zero.
+\end{minipage}
+\end{table}

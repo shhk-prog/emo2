@@ -1,0 +1,179 @@
+--- docs/jp_paper_revision/baseline_20261114/backup/summarize_v3_causal_utilization.py	2026-09-25 15:39:16.899679233 +0900
++++ scripts/summarize_v3_causal_utilization.py	2026-11-14 21:48:42.163453203 +0900
+@@ -15,6 +15,7 @@
+ """
+ 
+ import os
++import re
+ import argparse
+ import pandas as pd
+ import numpy as np
+@@ -35,6 +36,33 @@
+ 
+     return df_gate, df_spatio, df_atten, df_conf, df_conf_matrix
+ 
++# 修正前の文言（2026-11-14 21 JST の修正で置き換えた文）。出力 .tex にコメントとして残す。
++_OLD_CAPTION_TAIL = (
++    "H1のdirectionはQwen Discovery終了後、"
++    "replication-family outcomesを評価する前にfreezeした。"
++)
++_OLD_NOTE_H1 = (
++    "H1では、Qwen Discoveryで観測されたspatial dissociationのdirectionを、"
++    "Llama、Gemma、OLMoのoutcomeを評価する前にfreezeし、"
++    "同方向のeffectについてfamily-specific bootstrap CIが0を除外するかを評価した。"
++    "H1のdirectional dissociationはValenceにおいてLlama 3.2およびOLMo 2で再現された（PASS）が、"
++    "Arousalでは再現されず、3 families全体での一貫した解離は支持されなかった。"
++)
++
++
++def _tex_comment(label, text, width=60):
++    """長い文言を句読点で LaTeX コメント行に分割する。
++    続きの行は '%   ' で始まり、連結すると元の文言に戻る。"""
++    chunks, cur = [], ""
++    for tok in re.split(r"(?<=[。、])", text):
++        if cur and len(cur) + len(tok) > width:
++            chunks.append(cur)
++            cur = ""
++        cur += tok
++    chunks.append(cur)
++    return [f"% {label}: {chunks[0]}"] + [f"%   {c}" for c in chunks[1:]]
++
++
+ def format_num(val, decimals=4):
+     if pd.isna(val):
+         return "---"
+@@ -49,7 +77,19 @@
+ # 1. Gate Table
+ # =========================================================================
+ def generate_gate_table(df_gate):
++    # ---- 修正履歴（赤字修正ルール。再生成後も保持されるよう生成処理に埋め込む）----
++    # 修正日時: 2026-11-14 22 JST
++    # 対応: F-3（γ・S・β₁の照合。Reviewer Vt8r W1・Q2 に隣接する記号の訂正）。
++    # 数値・判定結果は変更しない。
++    # 修正前の見出し: Sufficiency ($\beta_1$) / Specificity ($\beta_1$)
++    # 修正前の Note: （記号の対応の記述なし）
++    # 詳細: docs/jp_paper_revision/table_revision_log.md
+     tex_lines = [
++        r"% [REVISION 2026-11-14 22 JST / F-3]",
++        r"% 赤字は Sufficiency・Specificity の列見出しの記号と Note 末尾の1文。数値・判定は不変",
++        r"% 修正前の見出し: Sufficiency ($\beta_1$) / Specificity ($\beta_1$)",
++        r"% 修正前の Note: 記号の対応の記述なし",
++        r"% 詳細: docs/jp_paper_revision/table_revision_log.md",
+         r"\begin{table}[htbp]",
+         r"\centering",
+         r"\small",
+@@ -57,7 +97,7 @@
+         r"\label{tab:v3_gate_decision}",
+         r"\begin{tabular}{l cccc cccc c}",
+         r"\toprule",
+-        r"\textbf{Axis} & \multicolumn{2}{c}{\textbf{Sufficiency ($\beta_1$)}} & \multicolumn{2}{c}{\textbf{Specificity ($\beta_1$)}} & \multicolumn{2}{c}{\textbf{Endogenous ($M$)}} & \multicolumn{2}{c}{\textbf{Topic Control (TVD)}} & \textbf{Gate Decision} \\",
++        r"\textbf{Axis} & \multicolumn{2}{c}{\textbf{Sufficiency ({\color{red}$\gamma$})}} & \multicolumn{2}{c}{\textbf{Specificity ({\color{red}$S$})}} & \multicolumn{2}{c}{\textbf{Endogenous ($M$)}} & \multicolumn{2}{c}{\textbf{Topic Control (TVD)}} & \textbf{Gate Decision} \\",
+         r"\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}",
+         r" & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI High} & \textbf{Pass?} & \\",
+         r"\midrule",
+@@ -85,7 +125,7 @@
+         r"\vspace{1ex}",
+         r"\begin{minipage}{\linewidth}",
+         r"\footnotesize",
+-        r"\textbf{Note:} State-Induction Gate 判定基準（Sufficiency: $\text{CI}_{\text{low}} > 0.10$, Specificity: $\text{CI}_{\text{low}} > 0.05$, Endogenous Relevance: $\text{CI}_{\text{low}} > 0.05$, Topic TVD: $\text{CI}_{\text{high}} < 0.15$）。全軸でSufficiency / Specificity / Endogenousの事前定義thresholdを満たさなかったため、パイプライン判定は \textbf{NO\_GO}（\texttt{pipeline\_continues = False}）となり、以降の分析は探索的・定性的分析として位置づけられる。",
++        r"\textbf{Note:} State-Induction Gate 判定基準（Sufficiency: $\text{CI}_{\text{low}} > 0.10$, Specificity: $\text{CI}_{\text{low}} > 0.05$, Endogenous Relevance: $\text{CI}_{\text{low}} > 0.05$, Topic TVD: $\text{CI}_{\text{high}} < 0.15$）。全軸でSufficiency / Specificity / Endogenousの事前定義thresholdを満たさなかったため、パイプライン判定は \textbf{NO\_GO}（\texttt{pipeline\_continues = False}）となり、以降の分析は探索的・定性的分析として位置づけられる。{\color{red}Sufficiency列の$\gamma$は本文Criterion 1の介入傾き、Specificity列の$S$は本文Criterion 2の特異性スコアであり、いずれも列の値は信頼区間の下限である。}",
+         r"\end{minipage}",
+         r"\end{table}",
+     ])
+@@ -191,11 +231,24 @@
+ # 4. Confirmatory Details Table
+ # =========================================================================
+ def generate_confirmatory_details_table(df_conf, repo_root="."):
++    # ---- 修正履歴（赤字修正ルール。再生成後も保持されるよう生成処理に埋め込む）----
++    # 修正日時: 2026-11-14 21 JST
++    # 対応Reviewer: Vt8r Q4（review.md 修正17・修正18）。
++    # 詳細: docs/jp_paper_revision/table_revision_log.md
++    # 数値・判定結果は変更しない。変更は caption・Note・H2 行ラベルの文言のみ。
++    # 修正前の文言は _OLD_CAPTION_TAIL・_OLD_NOTE_H1 に保存し、出力にもコメントで残す。
++    # キャプションの赤字は目次・図表一覧に入らないよう、\caption の短い題（[...]）を分ける。
+     tex_lines = [
++        r"% [REVISION 2026-11-14 21 JST / Reviewer Vt8r Q4 / 修正17・修正18]",
++        r"% 赤字は caption 末尾, Note の H1 記述, H2 行ラベル。数値・判定は不変",
++        *_tex_comment("修正前 caption 末尾", _OLD_CAPTION_TAIL),
++        *_tex_comment("修正前 Note の H1 記述", _OLD_NOTE_H1),
++        r"% 修正前 H2 行ラベル: H2: Sufficiency ($\beta_1$)",
++        r"% 詳細: docs/jp_paper_revision/table_revision_log.md",
+         r"\begin{table}[htbp]",
+         r"\centering",
+         r"\small",
+-        r"\caption{V3 cross-family replication details。Llama 3.2、Gemma 3、OLMo 2におけるH1--H4のValence / Arousal別推定値、family-specific 95\% confidence interval、replication criterion、およびPass / Failを示す。H1のdirectionはQwen Discovery終了後、replication-family outcomesを評価する前にfreezeした。}",
++        r"\caption[V3 cross-family replication details]{V3 cross-family replication details。Llama 3.2、Gemma 3、OLMo 2におけるH1--H4のValence / Arousal別推定値、family-specific 95\% confidence interval、replication criterion、およびPass / Failを示す。{\color{red}H1の符号付き方向基準は、Qwen Discoveryで観測された方向に合わせて、他のファミリーの再現結果を算出した後に導入した事後的な基準であり、事前に固定したものではない。}}",
+         r"\label{tab:v3_confirmatory_details}",
+         r"\begin{tabular}{ll cccc c}",
+         r"\toprule",
+@@ -212,7 +265,7 @@
+         METRIC_ORDER = [
+             ("H1_dissociation", "peak_dissociation", r"H1 Peak Dissoc. ($\Delta d^*$)", 2, None),
+             ("H1_dissociation", "center_dissociation", r"H1 Center Dissoc. ($\Delta\bar{d}$)", 2, None),
+-            ("H2_sufficiency", "sufficiency_slope", r"H2: Sufficiency ($\beta_1$)", 4, r"$\text{CI}_{\text{low}} > 0.10$"),
++            ("H2_sufficiency", "sufficiency_slope", r"H2: Sufficiency ({\color{red}$\gamma$})", 4, r"$\text{CI}_{\text{low}} > 0.10$"),
+             ("H3_mediation", "mediated_M", r"H3: Mediation ($M$)", 4, r"$\text{CI}_{\text{low}}(M) > 0$"),
+             ("H3_mediation", "net_vs_random", r"H3: Net vs. Random ($M_{\text{net}}$)", 4, r"$\text{CI}_{\text{low}}(M_{\text{net}}) > 0$"),
+             ("H4_temporal_contrast", "temporal_contrast", r"H4: Contrast ($\Delta C$)", 4, r"$\text{CI}_{\text{low}} > 0$"),
+@@ -272,7 +325,7 @@
+         r"\vspace{1ex}",
+         r"\begin{minipage}{\linewidth}",
+         r"\footnotesize",
+-        r"\textbf{Note:} 各ファミリー固有の95\%ブートストラップ信頼区間および判定基準（H1: Qwen Discoveryと同方向の空間的解離 $\text{CI}_{\text{high}} < 0$ または $\text{CI}_{\text{low}} > 0$; H2: $\text{CI}_{\text{low}} > 0.10$; H3: $\text{CI}_{\text{low}}(M) > 0$ かつ $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$; H4: $\text{CI}_{\text{low}} > 0$）に基づく評価。H1では、Qwen Discoveryで観測されたspatial dissociationのdirectionを、Llama、Gemma、OLMoのoutcomeを評価する前にfreezeし、同方向のeffectについてfamily-specific bootstrap CIが0を除外するかを評価した。H1のdirectional dissociationはValenceにおいてLlama 3.2およびOLMo 2で再現された（PASS）が、Arousalでは再現されず、3 families全体での一貫した解離は支持されなかった。H3の支持には内因性変位減衰量 $M$ の信頼区間下限が正であること（$\text{CI}_{\text{low}}(M) > 0$）に加え、ランダム部分空間統制を差し引いた正味減衰量 $M_{\text{net}}$ の信頼区間下限も正であること（$\text{CI}_{\text{low}}(M_{\text{net}}) > 0$）が要求される。H2およびH3はいずれのモデル・軸でもreplication基準を満たさなかった（FAIL）。H4では各モデルで軸レベルの正の効果量（$\text{CI}_{\text{low}} > 0$）が観測されたが、Gate判定がNO\_GOであるためパイプライン全体のConfirmationは不成立となり、探索的証拠として位置づけられる。",
++        r"\textbf{Note:} 各ファミリー固有の95\%ブートストラップ信頼区間および判定基準（H1: Qwen Discoveryと同方向の空間的解離 $\text{CI}_{\text{high}} < 0$ または $\text{CI}_{\text{low}} > 0$; H2: $\text{CI}_{\text{low}} > 0.10$; H3: $\text{CI}_{\text{low}}(M) > 0$ かつ $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$; H4: $\text{CI}_{\text{low}} > 0$）に基づく評価。{\color{red}H1では、Qwen Discoveryで観測された方向に合わせた符号付き基準を用い、同方向のeffectについてfamily-specific bootstrap CIが0を除外するかを評価した。この符号付き基準は、他のファミリーの結果を算出した後に導入したものであり、事前に固定された基準ではない。したがって、H1の結果は確認的証拠ではなく、探索的な観察として扱う。この基準ではValenceでLlama 3.2およびOLMo 2が基準を満たした（PASS）が、Arousalでは満たさず、Gemma 3はValence・Arousalとも満たさなかった。元の符号なし基準では、3系列のいずれも基準を満たさなかった。以上より、Qwenで観察された空間的解離が他のファミリーで再現されたとは言えない。}H2の記号$\gamma$は、本文Criterion 1の介入傾き（doseに対するSelf-Report shiftの線形回帰の傾き）である。H3の支持には内因性変位減衰量 $M$ の信頼区間下限が正であること（$\text{CI}_{\text{low}}(M) > 0$）に加え、ランダム部分空間統制を差し引いた正味減衰量 $M_{\text{net}}$ の信頼区間下限も正であること（$\text{CI}_{\text{low}}(M_{\text{net}}) > 0$）が要求される。H2およびH3はいずれのモデル・軸でもreplication基準を満たさなかった（FAIL）。H4では各モデルで軸レベルの正の効果量（$\text{CI}_{\text{low}} > 0$）が観測されたが、Gate判定がNO\_GOであるためパイプライン全体のConfirmationは不成立となり、探索的証拠として位置づけられる。",
+         r"\end{minipage}",
+         r"\end{table}",
+     ])
+@@ -358,7 +411,9 @@
+         "",
+         "## 3. Confirmatory Replication Matrix across Independent Families",
+         "",
+-        "| Family | H1 (Directional Dissoc.) | H2 (Sufficiency $\\beta_1 > 0.10$) | H3 (Mediation $M > 0$) | H4 (Temporal Contrast $\\Delta C > 0$) | All Confirmed? |",
++        # 修正日時 2026-11-14 22 JST（F-3、案B）: 見出しの記号を β₁ から γ に訂正。数値・判定は不変。
++        "<!-- 修正前の見出し: H2 (Sufficiency $\\beta_1 > 0.10$)。γ は本文 Criterion 1 の介入傾き -->",
++        "| Family | H1 (Directional Dissoc.) | H2 (Sufficiency $\\gamma > 0.10$) | H3 (Mediation $M > 0$) | H4 (Temporal Contrast $\\Delta C > 0$) | All Confirmed? |",
+         "| :--- | :---: | :---: | :---: | :---: | :---: |",
+     ])
+     for _, row in df_conf_matrix.iterrows():
+@@ -373,6 +428,12 @@
+     parser = argparse.ArgumentParser(description="Generate V3 Causal Tables for Paper")
+     parser.add_argument("--repo-root", default=".", help="Root directory of the repo")
+     parser.add_argument("--out-dir", default="iclr2027/tables", help="Directory to save LaTeX and Markdown tables")
++    parser.add_argument(
++        "--only",
++        choices=["confirmatory_details", "gate_decision", "summary_md"],
++        default=None,
++        help="指定した表だけを再生成する（他の表・サマリは書き換えない）",
++    )
+     args = parser.parse_args()
+ 
+     os.makedirs(args.out_dir, exist_ok=True)
+@@ -382,6 +443,28 @@
+         print("Warning: V3 data files not found.")
+         return
+ 
++    # 修正日時 2026-11-14 21 JST（修正17・18, Vt8r Q4）: v3_confirmatory_details.tex だけを再生成する経路
++    if args.only == "summary_md":
++        md_summary = generate_markdown_summary(df_gate, df_spatio, df_atten, df_conf, df_conf_matrix)
++        with open(os.path.join(args.out_dir, "v3_causal_utilization_summary.md"), "w", encoding="utf-8") as f:
++            f.write(md_summary)
++        print(f"[+] Regenerated only v3_causal_utilization_summary.md in {args.out_dir}")
++        return
++
++    if args.only == "gate_decision":
++        gate_tex = generate_gate_table(df_gate)
++        with open(os.path.join(args.out_dir, "v3_gate_decision.tex"), "w", encoding="utf-8") as f:
++            f.write(gate_tex)
++        print(f"[+] Regenerated only v3_gate_decision.tex in {args.out_dir}")
++        return
++
++    if args.only == "confirmatory_details":
++        conf_det_tex = generate_confirmatory_details_table(df_conf, repo_root=args.repo_root)
++        with open(os.path.join(args.out_dir, "v3_confirmatory_details.tex"), "w", encoding="utf-8") as f:
++            f.write(conf_det_tex)
++        print(f"[+] Regenerated only v3_confirmatory_details.tex in {args.out_dir}")
++        return
++
+     # 1. Gate Table
+     gate_tex = generate_gate_table(df_gate)
+     with open(os.path.join(args.out_dir, "v3_gate_decision.tex"), "w", encoding="utf-8") as f:

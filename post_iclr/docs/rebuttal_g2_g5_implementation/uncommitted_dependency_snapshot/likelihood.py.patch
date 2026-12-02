@@ -1,0 +1,76 @@
+diff --git a/src/affective_empathy_eval/likelihood.py b/src/affective_empathy_eval/likelihood.py
+index 4704496..b66d398 100644
+--- a/src/affective_empathy_eval/likelihood.py
++++ b/src/affective_empathy_eval/likelihood.py
+@@ -3,6 +3,7 @@
+ """
+ 
+ import json
++from collections.abc import Callable
+ from typing import Any
+ 
+ import numpy as np
+@@ -449,6 +450,7 @@ def compute_sequence_likelihoods_for_candidates(
+     temperature: float = 1.0,
+     delimiter: str = "",
+     generation_patch: dict[str, Any] | None = None,
++    raw_recorder: Callable[[dict[str, np.ndarray]], None] | None = None,
+ ) -> tuple[np.ndarray, np.ndarray]:
+     """
+     プロンプトに続く各候補文字列（81通りのVA JSON、729通りのVAD JSON等）について、
+@@ -460,6 +462,16 @@ def compute_sequence_likelihoods_for_candidates(
+     戻り値:
+         log_likelihoods: (num_candidates,) - 各候補の対数尤度配列（token mean または raw sum）
+         probs: (num_candidates,) - Softmax(log_likelihoods / temperature) により正規化された確率分布
++
++    raw_recorder（任意・既定 None）:
++        渡した場合だけ、戻り値を計算し終えた後に 1 回だけ次の dict を引数に呼ぶ
++        （rebuttal G1 用の記録）。
++        戻り値・測定プロトコルは変えない。
++          - "sum_log_likelihood": (num_candidates,) float64。候補トークンの対数確率の和
++            （長さ正規化前の値。採点トークンが無い場合は既存実装どおり -100.0）
++          - "n_candidate_tokens": (num_candidates,) int64。候補トークン数 c_len（正規化の分母）
++          - "n_scored_tokens": (num_candidates,) int64。実際に対数確率を加算したトークン数
++          - "mean_log_likelihood": (num_candidates,) float64。戻り値 log_likelihoods の複製
+     """
+     validate_sequence_likelihood_protocol(normalize_length=normalize_length, temperature=temperature)
+ 
+@@ -494,6 +506,10 @@ def compute_sequence_likelihoods_for_candidates(
+         cand_start_indices.append(c_start)
+ 
+     log_likelihoods = np.zeros(num_cands, dtype=np.float64)
++    if raw_recorder is not None:
++        raw_sum_ll = np.zeros(num_cands, dtype=np.float64)
++        raw_n_tokens = np.zeros(num_cands, dtype=np.int64)
++        raw_n_scored = np.zeros(num_cands, dtype=np.int64)
+     pad_token_id = tokenizer.pad_token_id if tokenizer.pad_token_id is not None else (tokenizer.eos_token_id or 0)
+ 
+     model_device = next(model.parameters()).device if hasattr(model, "parameters") else device
+@@ -591,6 +607,10 @@ def compute_sequence_likelihoods_for_candidates(
+                     eval_log_probs.append(log_probs_slice[i, rel_idx, token_id].item())
+ 
+             seq_ll = sum(eval_log_probs) if len(eval_log_probs) > 0 else -100.0
++            if raw_recorder is not None:
++                raw_sum_ll[b_start + i] = seq_ll
++                raw_n_tokens[b_start + i] = c_len
++                raw_n_scored[b_start + i] = len(eval_log_probs)
+             if normalize_length and c_len > 0:
+                 seq_ll /= c_len
+             log_likelihoods[b_start + i] = seq_ll
+@@ -605,6 +625,16 @@ def compute_sequence_likelihoods_for_candidates(
+     exp_ll = np.exp((log_likelihoods - l_max) / max(float(temperature), 1e-6))
+     probs = exp_ll / np.sum(exp_ll)
+ 
++    if raw_recorder is not None:
++        raw_recorder(
++            {
++                "sum_log_likelihood": raw_sum_ll,
++                "n_candidate_tokens": raw_n_tokens,
++                "n_scored_tokens": raw_n_scored,
++                "mean_log_likelihood": log_likelihoods.copy(),
++            }
++        )
++
+     return log_likelihoods, probs
+ 
+ 

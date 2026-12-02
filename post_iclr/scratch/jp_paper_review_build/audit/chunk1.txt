@@ -1,0 +1,500 @@
+1	\documentclass{article}
+2	\usepackage{iclr2027_conference,times}
+5	\input{math_commands.tex}
+7	\usepackage{hyperref}
+9	\hypersetup{hidelinks}
+10	\usepackage{url}
+11	\usepackage{tabularx}
+12	\usepackage{array}
+13	\usepackage{booktabs}
+14	\usepackage{multirow}
+15	\usepackage{graphicx}
+16	\usepackage{tikz}
+17	\usepackage{xcolor}
+18	\usetikzlibrary{arrows.meta,calc}
+20	\usepackage[utf8]{inputenc}
+21	\usepackage{CJKutf8}
+25	\title{大規模言語モデルにおける内部情動表現は自己報告とどのように関係するのか}
+30	\author{
+31	Saki Hiromi \\
+32	NTT \\
+33	Tokyo, Japan \\
+34	\texttt{saki.hiromi@ntt.com}
+35	\And
+36	Hiroki Kinoshita \\
+37	NTT \\
+38	Tokyo, Japan \\
+39	\texttt{hiroki.kinoshita@ntt.com}
+40	\And
+41	Akira Morikawa \\
+42	NTT \\
+43	Tokyo, Japan \\
+44	\texttt{a.morikawa@ntt.com}
+45	}
+74	\newcommand{\fix}{\marginpar{FIX}}
+75	\newcommand{\new}{\marginpar{NEW}}
+78	\begin{document}
+79	\begin{CJK*}{UTF8}{min}
+84	\maketitle
+86	\begin{abstract}
+87	大規模言語モデル（LLM）は心理的支援などの情動に関わる場面でますます利用されており、そこでは人間の情動に対する感受性を維持しつつ、誤解を招き得る自己言及的な情動表現を選択的に制御することが求められる。本研究では、あるテキストが人間の読者に喚起しそうな情動反応を予測する能力（Reader Prediction）と、同一テキストに対して自身の情動的自己報告を生成する能力（Self-Report）という二つの能力が、共通の内部表現および因果的機構に依存しているかを検証する。4つのモデルファミリーにわたる刺激対照設計（matched-stimulus design）を用い、行動的対応（behavioral correspondence）、表現（representation）、および因果的利用（causal utilization）の各レベルで両タスクを比較するとともに、BaseモデルとInstructモデルの間、および生成段階（generation stages）にわたる差異を検討した。
+88	{\color{red}
+93	Reader PredictionとSelf-Reportは、課題非特異的な成分を含む記述的な行動的共変動（behavioral covariation）を示し、双方のタスクから情動関連情報をデコード可能であった。
+94	}
+95	しかし、共有された表現やタスク間の因果的利用に関する証拠は限定的であり、行動的対応やデコード可能性が共通の機構を意味しないことが示された。さらにBase--Instruct間の比較では、表現構造および因果的利用における差異が明らかになり、層および生成段階にわたる解析では、デコード可能な情動関連情報がSelf-Reportに対して頑健な内因的制御（endogenous control）を及ぼすという証拠は限定的であった。{\color{red}
+99	総じて本研究の結果は、これらの証拠レベルを独立して区別すべきであり、情動関連タスクが構造化された情報を共有していても、それを同じ方法で利用しているとは限らないことを示唆する。}{\color{red}
+103	この区別は、人間の情動予測能力を維持しつつ自己言及的な情動表現を制御する選択的介入の将来の検討を動機づける。本研究は、そのような介入やその機構的基盤を確立したものではない。
+104	}
+105	\end{abstract}
+107	\section{はじめに}
+108	\label{sec:introduction}
+110	大規模言語モデル（LLM）は、心理的支援や対人関係の助言をはじめとする、情動に関わる文脈でますます利用されている~\citep{li2023systematic,luo2025seeking}。こうした場面では、モデルは状況やテキストが人間の読者に喚起するであろう情動反応を予測する一方で、自身の見かけ上の情動反応に関する自己言及的な記述も生成し得る。このような表現は、とりわけモデル自身が感情を持っている証拠として解釈された場合、利用者がAIシステムをどのように認識し相互作用するかに影響を与え得る~\citep{weidinger2022taxonomy,laestadius2024too,fang2025ai}。
+112	{\color{red}
+116	ここから一つの機構的な問いが生じる。LLMは同一の刺激に対して、人間の読者の情動反応を予測するときと自身の反応を報告するときとで、どの程度同じ内部表現に依存しているのか。類似した出力は同一の機構を意味せず、二つのタスクは情動関連表現を共有しつつ、その利用方法が異なる可能性がある。心理的支援のような応用では、人間の情動への感受性を保ちつつ誤解を招き得る自己言及的な情動表現を制限する必要がある。二つの能力が部分的にしか共有されていないならば、より選択的な介入が可能かもしれない。
+117	}
+119	{\color{red}
+124	先行研究（共感的応答の生成、情動関連の隠れ表現、Self-Reportと内部情報の関係）は付録の関連研究に記載する。行動的な類似性は共有された内部表現を意味せず、デコード可能性は因果的利用を意味しない~\citep{hewitt2019designing}。明示的なSelf-Reportも、生成に関与する内部表現を忠実に反映しているとは限らない~\citep{burns2022discovering,turpin2023language}。そこで本研究では、行動的対応、表現の共有、および因果的利用を明確に区別する。
+125	}
+127	本研究では、刺激対照設計（matched-stimulus design）を用いてこの関係を検討する。\textbf{Reader Prediction}では、テキストが平均的な人間の読者に喚起しそうな情動反応をモデルが推定する。\textbf{Self-Report}では、同一のテキストに対する自身の反応を情動次元に沿って数値的に特徴づけるようモデルに求める。本研究では\textit{Self-Report}を、主観的な感情、意識、あるいは感覚（sentience）を仮定することなく、誘発されたモデル出力を指す操作的な用語として用いる。同一の刺激に対して二つのタスクを独立に適用することで、行動的対応が表現の共有や因果的利用にまで及ぶかを検証することができる。
+129	{\color{red}
+134	本研究の動機は、一部のInstructモデルでSelf-Report評定が完全な中立値（5, 5, 5）に集中したという観察にある。EmoBankでは、Qwen Instructで41.4\%、OLMo Instructで76.9\%の出力が（5, 5, 5）であったのに対し、Baseモデルでは約0〜1.5\%であった。LlamaおよびGemmaのInstructでは0\%であった。この現象はInstructモデル全般に共通するものではない。こうした出力上の変化は、感情関連情報が失われたことによるのか、情報は残っているものの、その表現、読み出し、あるいは利用の仕方が変わったことによるのかを区別できない。そこで本研究では、これら競合する説明を、表現水準および因果介入水準の解析によって検討する。
+135	}
+137	本研究の中心的なリサーチクエスチョンは以下の通りである。
+139	\textbf{Reader PredictionとSelf-Reportはどの程度共通の情動関連表現に依存しており、それらの表現は二つのタスク間でどのように因果的に利用され、またこれらの関係は事後学習（post-training）および計算段階を通じてどのように変化するのか？}
+141	本研究ではこの問いを、段階的により機構的になる以下の4つの問いとして操作化する。
+143	\begin{enumerate}
+144	    \item \textbf{Reader PredictionとSelf-Reportは行動的に共変するか？}
+146	    \item \textbf{二つのタスクは情動関連表現および因果的機構を共有するか？}
+148	    \item \textbf{この関係はBaseモデルとInstructモデルの間でどのように異なるか？}
+150	    \item \textbf{Self-Reportにおいて情動関連情報はいつ・どこで因果的に利用されるか？}
+151	    層（layers）および生成段階（generation stages）にわたって因果効果を追跡し、デコード可能性と内因的な因果的関連性（endogenous causal relevance）を区別する。
+152	\end{enumerate}
+154	本研究の主な貢献は以下の通りである。
+155	\begin{enumerate}
+156	    \item {\color{red}
+161	同一の刺激に対し、指示された視点のみが異なる二つの情動評定課題を用いて、行動的対応、表現、因果的利用を区別して評価する刺激対照フレームワークを導入する。
+162	}
+164	    \item 表現解析、意味的統制（semantic controls）、および因果介入を組み合わせ、デコード可能性、表現の共有、および因果的利用を区別する。
+166	    \item これらの関係がBaseモデルとInstructモデルの間、ならびに層および生成段階にわたってどのように異なるかを特徴づける。
+167	\end{enumerate}
+173	{\color{red}
+174	既存研究は、共感的応答の行動評価、情動関連の隠れ表現の解読、内部情報と自己報告の関係をそれぞれ検討してきた。本研究は、他者の情動の予測と自己報告の対応、および課題間の因果的交換可能性を、同一刺激に対して指示の視点のみが異なる二課題で直接扱う点で異なる。本研究の貢献は、行動的対応、表現、因果的利用が互いに同一視できない別個の証拠であることを示す点にあり、両課題が同一の情動的機構を共有することを示すものではない。
+175	}
+182	\section{実験設定}
+183	\label{sec:main-methods}
+189	本実験では、同一のテキストに対してReader PredictionとSelf-Reportを独立に誘発する刺激対照設計（matched-stimulus design）を用いる。以下ではまず共通のタスク、データセット、モデル、および出力測定手順を述べ、次に4つの実験段階を{\color{red}本節末尾の段落と付録の図~\ref{fig:overall_framework_main}}で要約する。完全な実験仕様、プロンプト、統制条件、統計手順、およびモデルファミリー固有の詳細は対応するAppendixに記載する。
+191	\subsection{タスクと刺激対照設計}
+193	同一のテキスト刺激に対して二つのタスクを適用する。Reader Predictionでは、モデルはテキストが平均的な人間の読者に喚起しそうな情動反応を推定する。Self-Reportでは、同一のテキストに対する自身の反応を情動次元に沿って数値的に特徴づけるようモデルに促す。本研究では、主観的な情動体験を仮定することなく、この誘発された出力に対する操作的ラベルとしてSelf-Reportを用いる。
+194	{\color{red}
+199	Self-Reportは、同一の刺激に対してモデル自身の情動状態を評定させる操作的な課題であり、主観的経験や特権的な内省的アクセスを仮定しない。Reader、Self、Writerは同一の刺激と回答形式を用い、指示文の視点のみを変えている（指示文は付録\ref{app:prompt_design}）。Selfの指示は特定のペルソナを明示的に与えるものではないが、指示文による条件付けを通常の予測やロールプレイから区別する検証は行っておらず、ロールプレイを指示する独立した対照条件も実施していない。
+200	}
+202	重要な点として、二つのタスクは独立に誘発される。すなわち、別個のプロンプトと別個の順伝播（forward passes）を用い、一方のタスクが他方の出力を受け取ることはない。この設計により、タスク間の直接的な情報伝達を排除した上でReader PredictionとSelf-Reportを比較することができる。
+204	\subsection{データセット}
+206	相補的な二つのデータセット、EmoBankとAIPsy-Affectを使用する。
+208	\textbf{EmoBank}~\citep{buechel2017emobank}は、Reader（読者）およびWriter（書き手）の視点からの連続的な人間Valence--Arousal--Dominance（VAD）アノテーションを提供する。本研究ではこれらのアノテーションを、モデル出力および情動関連隠れ表現を評価するための外部の人間参照基準（human reference）として用いる。
+210	{\color{red}
+214	\textbf{AIPsy-Affect}~\citep{keeman2026aipsy,keido_labs_2026}は、情動内容を統制するために設計された刺激（Clinical、Neutral、Moderate、Complex Neutral）を提供し、192組のClinical--Neutral対照ペア（matched pairs）と48組の対照トリプレット（matched triplets）を含む。刺激レベルの人間Valence/Arousalアノテーションは存在しないため、これらの刺激を人間のV/A正解ラベル（ground truth）を持つものとして扱わない。}
+216	\subsection{モデル}
+218	4つのモデルファミリー、すなわちQwen 2.5~\citep{qwen2025qwen25technicalreport}、Llama 3.2~\citep{grattafiori2024llama}、Gemma 3~\citep{team2025gemma}、およびOLMo 2~\citep{olmo20242,olmo20242olmo2furious}を対象とする。Behavioral、V1、およびV2の各段階ではBaseとInstructの双方を含む計8モデルを使用し、V3では4つのInstructモデルを使用する。完全なモデル仕様はAppendix~\ref{app:overall_methods}に示す。
+220	\subsection{出力測定}
+223	両タスクとも、単一の貪欲生成（greedy generation）ではなく、有限なJSON候補空間（candidate space）上の{\color{red}、下記の採点方式に基づく候補分布}を測定する。各候補について、候補トークン数で平均した条件付き対数尤度（token-mean conditional log-likelihood。候補トークンの対数確率の合計を、採点対象の候補トークン数で割った値）を計算し、長さ正規化（\texttt{normalize\_length: true}）を有効にした上で、温度1.0（\texttt{temperature: 1.0}）のSoftmaxで候補分布を求める。得られた分布から、Valence、Arousalなどの期待値（$E[V]$、$E[A]$）を算出する。候補空間の構成、トークン境界の扱い、および候補列の詳細は付録\ref{app:candidate_spaces}、\ref{app:tokenization_boundary}、\ref{app:sequence_likelihood}に示す。
+224	{\color{red}
+229	この正規化は候補分布を大きく平坦化するため、本研究の期待値は平坦化の影響を受けた測定値として解釈する必要がある。候補長の同一性は、Behavioral・V2・V3では記録上の確認にとどまり（一次データからの再検証は未実施）、V1では未了である（付録\ref{app:sequence_likelihood}）。
+230	}
+232	Behavioral段階およびV1では729状態のVAD候補空間を、V2およびV3では81状態のVA候補空間を使用する。両者は異なる確率空間を定義するため、絶対的な期待スコアを段階間で直接比較することはできない。段階をまたぐ解釈では、各段階内のコントラストと、期待スコアの直接比較を必要としない表現的・因果的指標に焦点を当てる。
+234	{\color{red}
+241	\textcolor{red}{実験は、Behavioral（出力レベルの連動）、V1（内部表現と因果構造）、V2（事後学習に関連する再編成）、V3（因果的利用とGo/No-Goゲート）の4段階で、この順に行動的連動から内部表現、事後学習に伴う再編成、因果的利用へと証拠を進める。各段階の問いと段階間の移行を示す全体図は付録の図\ref{fig:overall_framework_main}に示す。}
+246	}
+248	\subsection{4段階の実験フレームワーク}
+250	4つの実験段階の問い、データ、比較軸の一覧は付録の表~\ref{tab:four_stage_overview}に示す。
+251	\textcolor{red}{以下の段落が本文での概要であり、全体図は付録の図~\ref{fig:overall_framework_main}に示す。}
+253	{\color{red}
+259	本研究では、Base--Instruct間の差異を説明する四つの競合仮説（Erasure、Uniform Relocation、Reader--Self Separation、Recoverable Bottleneck）を、表現的または介入的な測定によって個別に評価する。各仮説の操作的定義は付録\ref{app:v2-methods}、Causally Interchangeable Codeの定義は付録\ref{app:v1-e4}に記載する。
+260	}
+263	{\color{red}Behavioral段階では人間アノテーションとの対応と刺激間の共変動を、V1では情動関連情報のデコード可能性、表現幾何、およびタスク間の因果転移を評価する（各段階の詳細は付録\ref{app:overall_methods}）。}
+280	\paragraph{V2：事後学習に関連する差異（Post-Training-Associated Differences）.}
+281	{\color{red}
+286	V2では、同一モデルファミリー内のBaseとInstructを比較し、表現、Reader--Self間の共有、因果的利用、出力の読み出し（readout）の差異を検討する。主比較（Primary comparison）にはプロンプト形式の差異を最小化するMatched-Plain条件を用いる。
+287	}得られるコントラストは、事後学習そのものの因果効果としてではなく、\textit{事後学習に関連する差異（post-training-associated differences）}として解釈する。
+289	\paragraph{V3：時空間的な因果局在化.}
+290	V3ではInstructモデルに焦点を当て、生成過程のいつ・どこで情動関連情報が因果的に利用されるかを問う。Qwenを発見的解析（discovery analyses）に用い、Llama、Gemma、およびOLMoを事前規定された再現解析（prespecified replication analyses）に用いて、層および生成段階にわたる因果効果を検討する。
+292	{\color{red}
+296	V3では、確証的（confirmatory）な因果マッピングに先立ち、事前規定されたゲートを設ける。候補となる介入が\textit{十分性（Sufficiency）}、\textit{特異性（Specificity）}、および\textit{内因的関連性（Endogenous Relevance）}の基準を満たすかを評価し、これらを総称して\textbf{State Induction Gate}と呼ぶ。満たされない場合、後続の因果マッピングは探索的（exploratory）または記述的（descriptive）として解釈する。完全な定義、介入手順、判定基準は付録\ref{app:v3-methods}に記載する。
+297	}
+300	\section{結果}
+301	\label{sec:main-results}
+304	\textcolor{red}{表~\ref{tab:main-key-results}に、4つの段階の中心的な機構的結論を要約する。モデル別の完全な結果と統制解析は付録（Appendix~\ref{sec:behavioral-results}、~\ref{sec:v1-results}、~\ref{sec:v2-results}、~\ref{sec:v3-results}）に示す。}
+306	\begin{table}[t]
+307	\centering
+308	\small
+309	\setlength{\tabcolsep}{3.5pt}
+310	\renewcommand{\arraystretch}{1.10}
+311	\caption{4つの実験段階にわたる主要な知見の要約。}
+312	\label{tab:main-key-results}
+315	\begin{tabularx}{\linewidth}{
+316	@{}
+317	>{\raggedright\arraybackslash}p{3.6cm}
+319	>{\raggedright\arraybackslash}p{2.3cm}
+320	>{\raggedright\arraybackslash}X
+321	@{}
+322	}
+323	\toprule
+324	\textbf{問い} &
+325	\textbf{知見} &
+326	\textbf{主要な証拠} \\
+327	\midrule
+329	ReaderとSelfの出力は共変するか？ &
+330	Yes &
+335	\textcolor{red}{Clinical--Neutral対照の変化連動は全Primary条件で正（$r_{\Delta}=0.56$--$0.93$）。} \\
+340	\textcolor{red}{タスク間の因果的交換可能性は確立されたか？} &
+344	\textcolor{red}{判定不能} &
+351	\textcolor{red}{双方のタスクからデコード可能だが、タスク間の転移は安定せず、陽性対照効果（事後）が弱いため機構的解釈は制限される。} \\
+353	Instructモデルで情動関連情報は失われるか？ &
+360	\textcolor{red}{\footnotesize 概ねNo（Qwen Valenceを除く）} &
+367	\textcolor{red}{多くのInstructでも情動関連情報はデコード可能（Qwen Valenceで低下）。表現幾何と因果プロファイルはBaseと異なる。} \\
+369	デコード可能な情報はSelf-Reportを因果的に制御するか？ &
+370	必ずしもそうではない &
+372	\textcolor{red}{State-Induction GateはV/A双方で\texttt{NO\_GO}。後続解析は生成段階に依存した因果感受性について探索的な証拠のみを与えた。} \\
+373	\bottomrule
+374	\end{tabularx}
+375	\end{table}
+377	{\color{red}
+382	\subsection{Behavioral：ReaderとSelfの変化は、課題非特異的な成分を含む記述的な共変動を示す}
+383	}
+385	まず、統制された刺激操作のもとでReader PredictionとSelf-Reportが行動レベルで共変するかを検証した。AIPsy-Affectの192組のClinical--Neutral対照ペアについて、
+386	{\color{red}
+390	$\Delta R_i=R(x_i^C)-R(x_i^N)$、$\Delta S_i=S(x_i^C)-S(x_i^N)$を計算した。ValenceおよびArousalの全Primaryモデル条件にわたり、Pearson相関係数は正であり、その範囲は$r_{\Delta}=0.56$--$0.93$であった。
+391	}
+393	すなわち、Reader Predictionにより大きな変化を誘発した刺激はSelf-Reportにもより大きな変化を誘発する傾向があるというReader--Selfの行動的連動{\color{red}
+401	が、主要なモデル条件において観測された。しかし、事後解析として行った統制は、その解釈を大きく限定した。
+404	Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した{\color{red}（刺激ペアのbootstrap 95\%信頼区間は、統制前の変化量の相関では16条件すべてで下限が0.44以上であり、Writer統制後の偏相関では16条件中2条件で0を含んだ）}。Clinical--Neutralの対応関係を入れ替えた後の相関が対応ありより低くなったのは16条件のうち4条件にとどまり、相関は一様には消失しなかった。したがって観測された結合は課題非特異的な応答成分を大きく含み、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである（感情カテゴリーとドメインの統制を含む統制の詳細は付録\ref{sec:behavioral-results}）。
+408	}
+410	{\color{red}
+420	Qwen BaseのReader--Self変化量相関は、代替の採点方式でも正であったが大きさは採点方式に依存した（Valence／Arousal：主解析0.809／0.866、系列対数尤度の総和0.880／0.911、最頻値0.441／0.442）。{\color{red}代替採点の再解析は、検証を終えた8モデル中4モデルについてのみ報告するため、全モデルでの頑健性は確立されていない}（詳細は付録\ref{sec:behavioral-results}）。
+421	}
+423	しかし、この連動は人間様の情動対応（human-like affective correspondence）を意味しなかった。EmoBankにおける人間VAD評価との対応、Clinical--Neutral感受性（Sensitivity）、厳格なNeutral--Moderate--Clinicalの用量反応（Dose--Response）、およびClinical対Complex Neutralの特異性（Specificity）は、モデル、タスク、および情動軸によって大きく異なり、厳格なDose--Response基準を満たしたのは一部の条件にとどまった。
+425	{\color{red}
+427	したがって、Behavioral段階が最も頑健に支持する結論は、$\text{Controlled Stimulus Change}\rightarrow\text{Coupled Reader--Self Change}$である一方、$\text{Reader--Self Coupling}\neq\text{Human-Affect Correspondence}$ということである。}{\color{red}
+431	出力レベルの共変だけでは、}共有された内部機構を確立するには不十分である。完全な結果はAppendix~\ref{sec:behavioral-results}に示す。
+434	{\color{red}
+441	図~\ref{fig:reader_self_scatter}に、モデル別のReader--Self変化量の散布図を示す。
+442	\begin{figure}[t]
+443	\centering
+447	\includegraphics[width=0.98\linewidth]{figures/r10_fig2_reader_self_valence_v2.pdf}
+450	\caption{\textcolor{red}{モデル別のReader--Self変化量の散布図（Valence）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R$、縦軸はSelfの変化量$\Delta S$（1--9尺度、729候補空間の期待値）。$r$はPearson相関で、Valenceでは$0.56$--$0.89$、Arousalを含む全モデル・両軸では$0.56$--$0.93$（Arousalの散布図は付録の図\ref{fig:reader_self_scatter_arousal}）。軸は各パネルで独立。課題非特異的な成分を大きく含む（Writerの変化量の統制で大きく低下する）記述的な共変動である。}}
+451	\label{fig:reader_self_scatter}
+452	\end{figure}
+453	}
+455	\subsection{V1：共有される情報は共有される因果コードを意味しない}
+456	V1では、ReaderとSelfの間の行動的連動が同一の内部表現または因果的機構によって支えられているかを検証した。EmoBankの人間Reader Valence/Arousalを外部ターゲットとして層ごとのプロービング（layer-wise probing）を行った結果、
+457	\textcolor{red}{全4モデルファミリーのBaseおよびInstructの双方において、ReaderとSelfの両方の隠れ状態からホールドアウトデータ上で情動関連情報について正の$R^2$が得られた（強い予測性能や因果的利用を意味しない）。}多くの条件において、ReaderとSelfのピーク深度（peak depths）も近接していた。
+461	\textcolor{red}{V1の層別最大$R^2$は、ArousalではReaderが$0.043$--$0.130$、Selfが$0.044$--$0.123$であり、Valenceの$0.215$--$0.458$より小さい。したがって、デコード性能は対象軸によって異なる。全モデルの層別結果は付録の図\ref{fig:v1_layer_profiles_full}、\ref{fig:v1_layer_profiles_full_b}に、ピークの値は付録の表\ref{tab:v1_peak_decodability}に示す。}
+463	しかし、同じ情報をデコードできることは、座標系（coordinate system）が共有されていることを意味しない。表現類似度解析（Representational Similarity Analysis; RSA）ではReaderとSelfの幾何構造の間に正の対応が示された一方、直接的な交差デコード（direct cross-decoding）は多くの条件で限定的であり、Procrustes整列（Procrustes alignment）後に改善した。{\color{red}
+469	直接的な交差デコードは大きな負の性能を示したが、事後解析（post hoc）の正規化解析により、その低下の一部はタスク依存のオフセットおよびスケールに起因することが示された。Qwen BaseのValenceでは、ReaderからSelfへの直接的な決定係数R²は、タスクごとの標準化後に約−52.9から約−4.7へ改善した。したがって、負の直接転移性能を、情動の基盤となる機構の相違の証拠とみなすことには慎重であるべきである。ただし、この比較で用いた層は、整列の改善量に基づいて事後に選ばれたものである（付録の直接交差デコードの節で扱う）。
+470	}
+472	さらにAIPsy-Affectにおける意味的統制（semantic controls）では、語順シャッフル（Word Shuffle）のもとでデコード性能が一貫して低下し、V1のデコード可能性を単純なbag-of-wordsの語彙的ショートカットで説明する解釈は妥当性が低いことが示された。ただし、言い換え（Paraphrase）および結末反転（Outcome Reversal）の統制で利用可能な非フォールバック（nonfallback）標本数は小さかったため、これらの解析は補助的証拠として扱う。
+474	{\color{red}
+483	\textcolor{red}{図~\ref{fig:v1_layer_profiles}の上段に、Valence の層別のデコード可能性プロファイルを、下段に E3 の層別の因果シフトを示す。}
+484	\begin{figure}[t]
+485	\centering
+489	\includegraphics[width=\textwidth]{figures/r10_fig3_v1_body_v2.pdf}
+495	\caption{\textcolor{red}{V1の層別プロファイル。上段：Valenceのheld-outデコード可能性（$R^2$）。下段：E3の層別介入によるVA出力のシフト（$\times10^{-3}$、付録の表と同じ量）。各列は1モデル族。青：Reader、橙：Self。実線：Base、破線：Instruct。横軸は相対深度。行ごとに縦軸を共通にする。Arousalのデコード可能性と8モデルの全パネルは付録の図~\ref{fig:v1_layer_profiles_full}、\ref{fig:v1_layer_profiles_full_b}に示す。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}
+496	\label{fig:v1_layer_profiles}
+497	\end{figure}
+498	}
+502	次に、隠れ状態への介入（hidden-state interventions）を用いて因果的関係を評価した。ReaderとSelfは正に相関する層ごとの因果プロファイルを示し、多くのモデルで因果ピークは同一または近傍の層に生じた。しかし、介入方向間のコサイン類似度はモデル依存であった。さらに重要な点として、Reader由来のClinical--Neutral隠れ状態差分をSelfへ転移するタスク間介入（cross-task interventions）は、FDR補正後においてランダム転移統制（random-transfer control）に対する頑健な特異性を示さなかった。
+504	{\color{red}
+518	試験したReader→Self差分ベクトル介入は、ランダム転移統制に対して頑健な特異性を示さなかった。同一タスク内のSelf→Self陽性対照（事後解析）の効果も小さく、絶対値の中央値は$5.4\times10^{-4}$、16条件（8モデル×Valence・Arousal）の範囲は$6\times10^{-5}$〜$2.7\times10^{-3}$であり、モデル間で異なった（Qwen Baseでは$10^{-4}$以下）。介入と測定の感度が限られるため、因果的交換可能性は判定不能である。タスク間の特異性が得られなかったことは、共有された因果機構が存在しないことの証拠ではない。
+519	}
+521	{\color{red}
+525	一部のモデルではTask \(\times\) SiteTypeの交互作用も観測されたが、全モデルファミリーには一般化しなかった。したがって、ReaderとSelfが二つの完全に独立した回路で実装されているとは結論しない。
+526	}{\color{red}
+530	V1は、情動関連情報のデコード可能性、表現幾何における記述的な類似性、および層ごとの因果感受性を示した。しかし、タスク間の介入は十分に強い同一タスク内の陽性対照（事後解析）を欠いていたため、現在の証拠は、ReaderとSelfが部分的に共有された、完全に共有された、あるいは別個の因果的実装のいずれに依拠しているかを決定しない。
+531	}完全な方法論的詳細および結果はAppendix~\ref{app:v1-methods}およびAppendix~\ref{sec:v1-results}に示す。
+534	{\color{red}
+539	\subsection{V2：事後学習に関連する差異は一様な情報消失を支持しないが、その機構は確定していない}
+540	}
+542	{\color{red}
+546	V2では、主たる比較軸をBase--Instructへ移した。BaseとInstructは通常異なるプロンプト形式で評価されるため、主比較には両者に同一のプレーンテキスト形式を与えるMatched-Plain条件を用いた（付録\ref{app:v2-prompt-control}）。
+547	}
+549	{\color{red}
+553	まず表現幾何（representational geometry）を比較した。Base--Instruct間の平均Procrustes歪み（Procrustes distortion）は、Readerで$1.455$（95\%CI $[0.639,2.813]$）、Selfで$2.872$（95\%CI $[0.660,6.995]$）であり、両タスクで表現幾何上の隔たりが示された。これらはファミリー間の記述的要約であり、信頼区間が0を除外することを帰無仮説検定とは解釈しない。
+555	重要な点として、V1ではInstructモデルからも情動関連情報が引き続きデコード可能であることが示されていた。{\color{red}
+565	検討したInstructモデルでは、情動関連情報は引き続きデコード可能であったが、そのデコード可能性の程度はモデルと軸によって異なり、Qwen Valenceでは低下が見られた。したがって、結果は、情動関連情報がモデル系列全体で一様に失われたという解釈（Erasure）を支持しない。ただし、観察されたBase--Instruct間の差異の機構を十分に特徴づけているわけではない。
+566	}
+568	しかし、この差異は単純な「より深い層への再配置（deeper relocation）」には対応しなかった。Valence Readerでは、デコード可能性のピークはむしろより浅い層へ移動し（$\Delta d_D^*=-0.119$、95\%CI $[-0.219,-0.033]$）、他のタスク／軸の組み合わせでは一貫したシフトは観測されなかった。Reader--Self間の共有度の変化も、両軸でファミリー間信頼区間が0を含み、一様なタスク分離は支持されなかった。
+570	因果プロファイルでは、ValenceにおけるPost-training \(\times\) Taskの交互作用のみがPrimary FDR補正後も支持された（$\beta=1.63\times10^{-4}$、$q=0.044$）。Post-training \(\times\) Depthおよび三者交互作用は支持されなかった。したがって、因果的再編成の証拠は、深度方向にわたるファミリー共通の再配置ではなく、Valenceのタスク依存的な成分に限定された。
+572	{\color{red}
+576	最後に、Base由来の表現をInstructへパッチした回復（Recovery AUC）は、Qwenのみで正の値（Reader $0.189$、Self $0.181$）を示し、他のファミリーではほぼ0または負であった。回復可能性は強くファミリー依存であり、Self--Reader間の回復非対称性は支持されなかった（$\Delta\mathrm{AUC}=0.011$、95\%CI $[-0.010,0.038]$）。計算と補助結果は付録\ref{app:v2-rq4}に示す。
+577	}
+579	総じてV2は、Base--Instruct間の差異を、情報消去（Erasure）、一様な再配置（Uniform Relocation）、一様なReader--Self分離、単一の回復可能なボトルネック（Single Recoverable Bottleneck）のいずれか一つへ還元することを支持しない。結果は、表現幾何、タスク依存的な因果感受性、モデル固有の回復可能性にまたがる分散的な事後学習関連の再編成（distributed post-training-associated reorganization）と整合する。BaseモデルとInstructモデルは無作為化された介入の産物ではなく個別の成果物（artifacts）であるため、これらを事後学習そのものの因果効果とは解釈しない。完全な方法論的詳細および結果はAppendix~\ref{app:v2-methods}およびAppendix~\ref{sec:v2-results}に示す。
+582	}
+585	\subsection{V3：デコード可能性は頑健な因果制御を保証しない}
+587	V3では解析対象をInstructモデルに限定し、情動関連情報がSelf-Report生成に対して測定可能な因果的影響力（causal leverage）を持つかを検証した。Qwen 2.5 InstructをDiscoveryモデルとして用い、まずReaderに根拠づけられた情動方向（Reader-grounded affect directions）に対してState Induction Gateを適用した。このGateは、十分性（Sufficiency）、特異性（Specificity）、内因的関連性（Endogenous Relevance）、およびTopic Controlの各基準から構成される。
+590	主要な結果は、ValenceとArousalの双方において全体のGateが
+591	\texttt{NO\_GO}
+592	となったことである。Topic Controlは通過したものの、Sufficiency、Specificity、およびEndogenous Relevanceは事前規定された基準を満たさなかった。{\color{red}
+604	したがって、GateのNO\_GOは、指定した部位（L14、相対深度0.519、\texttt{prompt\_end}）において、RQ1の符号化方向を用いた介入手順および判定基準に限定される。RQ2の復号方向を用いた後続解析は、これとは別の探索的解析である。この下では、Reader-groundedな情動方向をSelf-Reportに対する頑健かつ特異的な因果コントローラとして示されなかった。これは、情動関連情報が他の部位や他の介入手順の下で頑健な因果的影響力を持たないことを意味しない。
+606	}
+608	{\color{red}
+614	主解析（L14、相対深度0.519、\texttt{prompt\_end}、テスト刺激58件）では、Valenceの充足性の推定値は$0.00129$（95\%CI $[0.00043, 0.00212]$）、特異性は$-0.00147$（95\%CI $[-0.00248, -0.00044]$）であり、事前の基準（充足性のCI下限$>0.1$、特異性のCI下限$>0.05$）をいずれも満たさなかった（全表は付録\ref{app:v3-rq1}）。事後の感度分析として、充足性・媒介減衰の閾値を変えた96件の判定（2回の実行、両軸）と、採点方式12通りの評価は、いずれもNO\_GOであった（方向は主解析のものに固定）。一方、元の充足性閾値$0.1$は、対象モデルの自然なClinical--Neutral変位（Valence 0.072、Arousal 0.085）より大きく、測定尺度に対して較正されていなかった。したがって、このNO\_GOは指定条件における判定基準の不成立を示すものであり、一般的な因果制御の不可能性を示すものではない。
+615	}
+617	{\color{red}
+624	Gateの介入位置（L14、相対深度0.519、\texttt{prompt\_end}）は、探索的な層マップに先立ってコード上の既定値として固定されたものであり、外部で事前登録されたものではない。RQ1の符号化方向とRQ2の復号方向が一致することは確認していない。事後の探索的解析（post hoc）として、Discoveryの96ペアで推定した方向を層化抽出した16件に全層で注入したところ（方向推定と評価は独立ではない）、\texttt{prompt\_end}の最大効果は0.0055（L3）であった。\texttt{pre\_V}および\texttt{pre\_A}では相対深度約0.74--0.78付近でより大きな効果が見られたが、これは探索データ上の結果（n=15、ランダム対照なし）である。
+625	}
+627	{\color{red}
+644	事後解析として、{\color{red}元の実験と同一のコミット・revision・乱数シード・入力データを固定して（実行環境の同一性は主張しない）、}NVIDIA H100 NVL（正式な追加検証）とNVIDIA H100（先行の1回）を追加実施した。28層すべての層別の因果効果を調べた。\texttt{prompt\_end}の最大効果は、元の実験、H100 NVL、H100でそれぞれ$0.0055$（L3）、$0.0053$（L3）、$0.0055$（L6）であり、大きさは近いが最大層は一致しなかった。代表としてH100 NVLの結果を用いた判断は、2回の結果を見た後の事後的なものである。層の局在化は再現しなかったため、層別の結果は探索的な記述として扱う。
+647	\textcolor{red}{Bでは最大層がAのL3からL6へ移り、層の局在化について重要な再現性上の不一致と評価した。一方、最大効果はいずれも約$0.0055$であり、この不一致は効果量の増大を示さない。}\textcolor{red}{AとBの同一層における効果の差の最大（絶対差）は$0.001513$（層19）であり、上の最大効果の比較とは別の量である。}同一条件の詳細、28層の比較、実行環境の記述は付録\ref{app:v3-rq3}に示す。
+648	}
+650	Gate不成立の後に実施された解析は、探索的および記述的な証拠として解釈する。後続解析では、Qwenにおけるteacher-forcedの層 $\times$ 生成段階マップにおいて、デコード可能性のピークは相対深度 $d_D^* \simeq 0.85$ に生じた一方、因果変位（causal-displacement）のピークはより前段の $d_C^* \simeq 0.74$--$0.78$ に生じた。{\color{red}
+654	}
+656	さらに、固定された介入位置におけるSufficiencyも、情動関連部分空間の除去（affect-related subspace removal）による媒介減衰（mediated attenuation）も、3つの再現ファミリーにわたるファミリー間基準を満たさなかった。したがって、ファミリー共通のSufficiencyや、同定された部分空間が自然なSelf-Report変位の主要な内因的媒介因子（endogenous mediator）として機能するという強い主張は支持されなかった。
+658	{\color{red}
+663	Qwen Discoveryの後に固定した空間的乖離の方向に対し、他系列の再現結果を見た後で導入した符号付き方向性基準（sign-adjusted directional criterion）は事前に固定された基準ではない。この基準の下ではValenceについてLlama 3.2とOLMo 2が基準を満たしたが、元の符号なし基準ではいずれも満たさず、両モデルの因果ピークは第0層に位置していた（Qwenの相対深度約0.74--0.78とは質的に異なる）。Gemma 3およびArousalではパターンは一貫しなかった。したがって、Qwenの空間的乖離の再現とは主張せず、探索的な知見として扱う。
+664	}
+667	対照的に、Qwen Discoveryから固定されたターゲット生成段階と候補開始位置（candidate start）を比較する時間的コントラスト（temporal contrast）は、Llama、Gemma、およびOLMoの3つの再現ファミリーすべてにおいてValenceとArousalの双方で基準を満たした。これは、局所的な介入感受性（local interventional sensitivity）が生成系列全体にわたって一様であるとは限らず、生成段階に応じて変化し得ることを示す探索的な再現シグナルを与える。
+669	{\color{red}
+693	\textcolor{red}{生成段階と層の関係（Qwen 2.5 Instruct、Gate不合格後の探索的解析、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）では、各層の全生成段階にわたる因果変位の最大値は、ValenceがL20（$0.741$、pre\_V）、ArousalがL21（$0.778$、pre\_A）でピークとなり、いずれもGateの層（L14、相対深度$0.519$）より深い層に位置する。Gateはprompt endで評価しており、このマップには含まれない。要約図と全層・全段階の値は付録の図\ref{fig:v3_spatiotemporal_map}、\ref{fig:v3_spatiotemporal_map_full}に示す。これは自然生成での因果構造を示すものではない。}
+694	}
+696	ただし、この時間的結果はファミリー共通の単一の因果的機構を確立するものではない。第一に、State Induction Gateは\texttt{NO\_GO}であった。第二に、H1--H3の再現基準は一貫して満たされなかった。{\color{red}
+701	第三に、生成段階解析は自由生成の軌跡ではなく、固定された標準候補（canonical candidate）に沿うteacher-forced軌跡で実施された。\texttt{pre\_V}までは全候補で接頭辞が共通だが、\texttt{pre\_A}以降の表現は固定された先行トークンに依存する。\textit{stage-position invariance}の検証はトークン位置の一致を示すにすぎない。したがって、観察された段階依存の影響は検討した軌跡に固有であり、自由生成への一般化は未検証である。
+702	}
+704	したがってV3は、デコード可能性、外部介入に対する局所的感受性、および自然な計算過程における内因的関連性を区別しなければならないという、より限定的な結論を支持する。完全な方法論的詳細および結果はAppendix~\ref{app:v3-methods}およびAppendix~\ref{sec:v3-results}に示す。
+707	\section{考察}
+708	\label{sec:main-discussion}
+756	\textcolor{red}{本研究の結果は、行動的対応、表現の共有、および因果的利用の間の段階的な乖離（progressive dissociation）を示す。Reader PredictionとSelf-Reportの変化は正に共変し、情動関連情報は双方のタスクから正の$R^2$でデコードできた（Arousalでは小さい）。ただし、この共変動は課題非特異的な成分を大きく含み、共有された情動特異的処理の直接的な証拠ではない。表現上の共通性は部分的で、タスク間の因果的交換可能性は頑健には確立されなかった。Base--Instruct間および生成段階にわたる解析も、情報の存在と、その編成・利用との区別を強化する。Self-Report生成中に情動関連情報はデコード可能であったが、本研究の介入は、安定的かつ特異的な内因的因果制御の頑健な証拠を与えず、探索的解析は介入感受性が層や生成段階で変化し得ることを示唆するにとどまった。}
+758	\textcolor{red}{総じて、行動的な共変動、デコード可能性、因果的利用は異なる証拠であり、相互に同一視できない。両タスクが共有型、独立型、中間型のいずれの機構を持つかは確立されておらず、機構的主張を行動的対応やデコード可能性のみから推論すべきではない。心理的支援などの場面では、人間の情動反応の予測能力を保ちつつ自己言及的な情動表現を制限する必要があるかもしれない。しかし、本研究の結果は一律の抑制を支持せず、選択的な介入では\textbf{情動関連情報が存在するか}ではなく\textbf{その情報がどのように利用されるか}を標的にする必要がある。ただし、本研究はそのような制御を実証しておらず、心理的ガードレールを確立していない。}
+760	\section{限界}
+761	\label{sec:limitations}
+763	{\color{red}
+767	本研究には、知見の適用範囲および解釈に関して複数の限界がある。Self-Reportは誘発された数値的なモデル出力として操作化されており、主観的な情動体験の証拠として解釈されるべきではない。Reader Predictionも人間の認知的共感と同一視されるべきではない。本実験は1--1.5Bパラメータ規模の4つの公開重み（open-weight）モデルファミリーに限定され、大規模モデルや非公開重み（closed-weight）モデルへの一般化は保証されない。Base--Instruct比較は無作為化された介入ではなく観察的な比較であり、事後学習そのものの因果効果ではなく、事後学習に関連する差異（post-training-associated differences）を同定するものとして解釈すべきである。
+768	}
+771	\textcolor{red}{いくつかの方法論的限界も証拠の範囲を制約する。V3は自由生成ではなく固定された標準応答（canonical response）上のteacher-forced軌跡の解析であり、自然な生成過程で同じ時空間的パターンが生じるかは今後の課題である。}
+772	{\color{red}
+779	本研究の評価は、EmoBankとAIPsy-Affectの2つのデータセット、数値評定課題、1--1.5Bパラメータのモデルに限定され、自然対話、他の情動的状況、代替的な課題形式は検証されていない。Valenceの\texttt{pre\_V}までの接頭辞は全候補で共通だが、Arousalおよび後続の段階は固定された先行トークンに依存する。採点手続き（平均対数尤度に基づくSoftmax）と限定的な介入の検出力も、機構的解釈を制約する。同一タスク内の陽性対照（Self→Self）の効果量は小さく（中央値 $5.4\times10^{-4}$、範囲 $6\times10^{-5}$〜$2.7\times10^{-3}$）、Gate の充足閾値 $0.1$ の較正も未解決である。これらへの対応（陽性対照の効果量の再推定、閾値の再設定）は新たな解析と実験を要し、本研究の主解析では実施していない。{\color{red}追加の陽性対照（G2）、独立ゲート評価（G3）、自由生成評価（G4）も決定的な結果を与えず（付録\ref{sec:v3-extra-runs}）、因果的利用に関する結論は引き続き限定的である。}
+780	}最後に、一部の解析は限られた標本数と大きなファミリー間不均一性（cross-family heterogeneity）を伴う。{\color{red}
+784	したがって、失敗した介入や統計的に頑健でない効果は、情動関連情報の不在や、共有された機構の不在の証拠として解釈すべきではない。
+785	}
+787	{\color{red}
+800	\textcolor{red}{V3 RQ3の層別結果の再現性には限界がある。追加の2回の実行（NVIDIA H100 NVL、H100）では最大効果は元の実験と近かった（0.0055、0.0053、0.0055）が、最大層（L3、L3、L6）と28層のプロファイルは一致しなかった。各実行は1回のみで、実行間のばらつきと環境差は分離できず、差の原因は特定できていない。元の実験の実行GPUも個別には確認できていない。層別の結果は探索的な記述として扱う（付録\ref{app:v3-rq3}）。}
+801	}
+804	\section{結論}
+805	\label{sec:conclusion}
+819	\textcolor{red}{Reader PredictionとSelf-Reportは、課題非特異的な成分を大きく含む記述的な行動的共変動を示し、情動関連情報は双方のタスクからデコードできたが、共有された表現およびタスク間の因果的利用に関する証拠は限定的であった。デコード可能性は不変の表現編成や頑健な内因的因果制御を意味せず、試みた介入はタスク間の因果的交換可能性を判定するには不十分であった。したがって本研究は、確定的な因果的構造や実証された選択的介入を特定するものではなく、これら異なる種類の証拠を別個に評価するための枠組みを提供するものである。}
+821	\subsection*{Reproducibility Statement}
+822	Appendixに、データセット、モデルリビジョン、プロンプト、候補空間、Sequence-Likelihood測定、隠れ状態の測定位置、乱数シード、統計手順、およびPrimary/Secondary解析の定義を記載する。Matched-Plain条件をBase--Instruct比較のPrimary条件とし、V3ではDiscoveryとファミリー間再現（cross-family replication）を分離するとともに、State Induction Gateが\texttt{NO\_GO}となった後の解析を探索的／記述的（exploratory/descriptive）として扱う。
+825	\subsection*{AI Use Statement}
+827	{\color{red}
+833	生成AIを、原稿の構成・表現の検討と、査読への応答の検討に利用した。AIの利用範囲の全体は未確定であり、確定した内容は改めて記載する。AIが提案した内容のうち、原資料や実験記録との照合が済んでいない事項は、検証済みとして扱わない。研究上の判断と最終的な記述の責任は著者が負う。
+834	}
+836	\bibliography{iclr2027_conference}
+837	\bibliographystyle{iclr2027_conference}
+840	\appendix
+842	\textbf{Appendix}
+844	\section{背景}
+846	大規模言語モデルを基盤とする対話型AIは、文章生成、情報検索、要約、質問応答といった作業支援にとどまらず、悩み相談、自己理解、孤独感の軽減、意思決定の支援など、人の心理状態や対人関係に関わる用途へ利用範囲を広げている。AI-based conversational agentsはmental healthやwell-beingを支援する手段として広く検討されており\citep{li2023systematic}、生成AIへ感情的・心理的支援を求める利用者が、心理教育や治療関連の相談だけでなく、companionship、対人関係、well-being、意思決定など幅広い目的でLLMを利用していることも報告されている\citep{luo2025seeking}。
+848	このような利用は新しい価値を提供する一方で、Human--AI Interactionに固有のリスクも生じさせる。Language modelのリスクは、誤情報や差別的出力のようなcontent-levelの問題だけでなく、人間とAIの継続的な相互作用によって生じる問題にも及ぶ\citep{weidinger2022taxonomy}。
+849	とりわけ、利用者がAIを感情や欲求を持つ社会的存在として捉え、AIとの関係維持へ心理的に巻き込まれるemotional dependenceが報告されている\citep{laestadius2024too}。
+850	また、chatbotの長期利用についても、利用頻度やAIへのtrustなどとpsychosocial outcomeやproblematic useとの関連が検討されている\citep{fang2025ai}。
+852	したがって、心を支えるAIに求められる安全性は、単にAIとの接触そのものを減らすことではない。心理的支援の利点を維持しながら、利用者がAIとの関係に過度に巻き込まれることを防ぎ、人間側の自律性を保持できるようにする必要がある。
+854	本研究では、このような目的のためにAIの応答を調整する仕組みを\textbf{心理的ガードレール}と捉える。ここでいう心理的ガードレールは、有害な内容を単純に拒否する仕組みだけを指すものではない。心理的支援として有用な機能を維持しながら、過度な依存や感情的巻き込みを促し得る応答を選択的に制御することを目標とする。
+856	こうしたガードレールを考える上で、特に重要な要素の一つが\textbf{共感応答}である。
+858	心理学では、共感は単一の能力ではなく、複数のcomponentから構成される多次元的概念として扱われてきた\citep{davis1983measuring,decety2004functional,himichi2017development}。
+859	代表的には、他者の立場、意図、感情、心理状態を理解・推定する\textbf{認知的共感（cognitive empathy）}と、他者の情動状態に応じて情動的反応が生じる\textbf{情動的共感（affective empathy）}とを区別することができる\citep{singer2009social,shamay2011neural}。
+861	この区別は、心理的支援を行うAIを考える上でも重要である。相手の感情や状況を適切に理解し、その理解を応答へ反映する能力は、心理的支援に有用であり得る。一方で、利用者の感情へ過度に同調しているかのような応答や、AI自身にも同様の感情が生じているかのような応答は、利用者がAIとの関係をどのように捉えるかに影響し、過度な感情的巻き込みへ寄与する可能性がある\citep{laestadius2024too,zhang2025approach}。
+862	したがって心理的ガードレールを設計するためには、他者の感情を理解・推定する処理と、同じ刺激に対してモデル自身についてaffective responseを報告する処理が、LLM内部でどの程度同じinformation、representation、およびcausal pathwayを利用しているのかを理解する必要がある。
+864	もし両者が異なる内部機構によって実現されているのであれば、他者理解に必要な能力を維持しながら、
+865	過度なself-directed affective responseに関係する計算だけを選択的に制御できる可能性がある。
+866	逆に、両者が強く共有されたrepresentationやcausal pathwayに依存する場合には、一方への介入が他方の心理的支援能力まで損なう可能性がある。
+868	この問題は、最終的な生成文だけを観察しても解決できない。LLMが共感的に見える文章を生成できること自体は、既に多くのbehavioral evaluationによって示されている\citep{ayers2023comparing,elyoseph2023chatgpt,huang2023emotionally,yu2025can}。
+869	しかし、外面的に共感的な応答が生成されたことから、その応答を生じさせた内部計算が他者状態の推定によるものなのか、モデル自身について生成されるaffective responseとどのように結びついているのかを判断することはできない。
+871	さらに、LLM内部に情報が存在することと、その情報が最終出力へ実際に利用されることも区別する必要がある。
+873	あるhidden stateからValenceやArousalを高精度にdecodeできたとしても、
+874	\[
+875	\text{Information is decodable}
+876	\not\Rightarrow
+877	\text{Information is causally used}
+878	\]
+879	である。
+881	同様に、モデルが自身についてaffective stateを報告したとしても、そのreportが内部representationを直接かつ忠実に読み出したものとは限らない。LLMでは、内部に存在する情報と表層的なreportが一致しない可能性が示されている\citep{burns2022discovering,turpin2023language}。
+882	またpost-trainingによって、既存のrepresentationが保持されたまま、その情報とoutput policyとの対応関係が変化する可能性もある\citep{sharma2024towards,ferrando2025know}。
+884	そこで本研究では、同一の外部情動刺激に対する二つの計算を操作的に分離する。
+886	第一に、文章を読んだ人間がどのように感じるかをモデルに推定させる\textbf{Reader Prediction}である。
+887	\[
+888	x
+889	\rightarrow
+890	\text{prediction of a human reader's affect}.
+891	\]
+892	第二に、同じ文章を提示した後に、モデル自身についてaffective stateを数値的に報告させる\textbf{Self-Report}である。
+893	\[
+894	x
+895	\rightarrow
+896	\text{model-generated affective report about itself}.
+897	\]
+898	Reader Predictionは、他者の情動状態を推定する処理を操作的に捉える。Self-Reportは、同じ刺激に対してモデル自身について生成されるaffective responseを操作的に捉える。
+900	このReader--Selfの区別は、認知的共感と情動的共感の心理学的区別から着想を得ている。しかし、
+901	\[
+902	\text{Reader Prediction}
+903	\neq
+904	\text{human cognitive empathy}
+905	\]
+906	かつ、
+907	\[
+908	\text{Self-Report}
+909	\neq
+910	\text{human affective empathy}
+911	\]
+912	である。
+914	本研究では、Reader PredictionとSelf-Reportを人間の共感過程そのものとは同一視せず、LLMにおける計算的な操作変数として扱う。
+916	特にSelf-Reportは、モデルに人間と同様の感情経験、主観的状態、意識、sentienceが存在することを仮定しない。
+917	したがって本研究が扱うのは、AIが感情を「持つか」という存在論的問題ではなく、情動関連情報がLLM内部でどのように表現され、Reader PredictionとSelf-Reportへどのように利用され、その関係がpost-trainingおよびgeneration processを通じてどのように変化するのかという計算機構上の問題である。
+919	この問いを明らかにする目的は、AIに主観的感情が存在するかを判定することではない。将来的に、他者の感情を理解して心理的支援を行う能力を維持しながら、過度な感情的同調や依存を促し得る応答をより選択的に制御する心理的ガードレールを設計するための
+920	{\color{red}
+925	評価の枠組みを検討することにある。本研究は、そのようなガードレールの有効性や、その機構的基盤を実証するものではない。
+926	}
+928	本研究ではこの問題を、
+929	{\color{red}
+933	\[
+934	\begin{gathered}
+935	\text{Stimulus}
+936	\rightarrow
+937	\text{Affect-relevant Representation}
+938	\rightarrow
+939	\text{Task-dependent Computation}\\
+940	\rightarrow
+941	\text{Causal Utilization}
+942	\rightarrow
+943	\text{Report}
+944	\end{gathered}
+945	\]
+946	}
+947	という計算系列として捉え、Behavioral、V1、V2、V3の4 Stageによって検証する。
+954	\section{関連研究}
+958	{\color{red}
+961	本研究の貢献の詳細は以下の通りである。第一に、Reader PredictionとSelf-Reportの間の行動的対応を機構的な共有から区別するための刺激対照フレームワークを導入する。同一の刺激に対して、指示された視点のみが異なる二つの感情評定課題を独立に誘発し、その関係を行動的対応、情動関連情報の表現、および因果的利用の三つの水準で区別して評価する。本研究は、行動的対応やデコード可能性が共有機構を示すに足るかを、そう仮定せずに検討する。第二に、表現解析、意味的統制、および因果介入を組み合わせ、デコード可能性、表現の共有、因果的利用を区別する。第三に、これらの関係がBaseモデルとInstructモデルの間、ならびに層および生成段階にわたってどのように異なるかを特徴づける。
+962	}
+966	{\color{red}
+970	既存研究は情動関連の内部表現と情動的な出力の関係を検討してきた。本研究は、同一の刺激に対して指示された視点のみが異なる二つの課題（Reader PredictionとSelf-Report）を独立に適用し、行動的対応、情動関連情報の表現、因果的利用を三つの水準で比較する。行動上の共変動、デコード可能性、因果的利用は異なる証拠であり、相互に同一視できないことを統制された比較で示した。主要な行動的連動には課題非特異的な変動が大きく含まれることも示された。
+971	}
+973	{\color{red}
+977	本研究は、LLMの共感的・情動的行動の評価、情動関連の内部表現と因果介入、内部情報と自己報告の関係、および事後学習による表現の再編成に関する研究と関係する。本研究の位置づけは、行動的対応、表現の情報、因果的利用を、同一刺激に対する指示の視点だけが異なる二つの課題で区別して評価する点にある。
+978	}
+980	{\color{red}
+985	先行研究では、LLMが共感的と受け止められる応答を生成できること~\citep{ayers2023comparing,elyoseph2023chatgpt,huang2023emotionally,yu2025can}、およびその隠れ表現（hidden representations）から感情極性（sentiment）や情動（emotion）に関連する情報をデコードできることが示されている~\citep{di2025llamas,tak2025mechanistic,wu2026decoding}。しかし、これらの知見は情動予測と情動的Self-Reportの間の機構的関係を確立するものではない。行動的な類似性は共有された内部表現を意味せず、デコード可能性（decodability）は因果的利用（causal utilization）を意味せず~\citep{hewitt2019designing}、明示的なSelf-Reportは生成に関与する内部表現を忠実に反映しているとは限らない~\citep{burns2022discovering,turpin2023language}。
+986	}
+988	\subsection{心を支える対話型AIとHuman--AI依存}
+990	対話型AIは、mental healthやwell-beingを支援する技術として継続的に研究されている。AI-based conversational agentsを対象としたsystematic reviewおよびmeta-analysisでは、心理的健康やwell-beingへの応用可能性と限界が整理されている\citep{li2023systematic}。
+991	また生成AIの普及後には、利用者がChatGPT等へemotional and mental-health supportを求める実態も報告されており、その用途は心理教育や治療関連相談だけでなく、companionship、対人関係、well-being、意思決定等へ及ぶ\citep{luo2025seeking}。
+993	一方、AIとの継続的な関係形成にはリスクが存在する。\citet{laestadius2024too}はReplika利用者を対象として、利用者がAIへ感情や欲求を帰属し、AIとの関係維持へ心理的に巻き込まれるemotional dependenceを報告している\citep{laestadius2024too}。また\citet{fang2025ai}.は、extended chatbot useを対象としたlongitudinal studyにおいて、利用行動やAIへのtrust等とpsychosocial outcomesとの関係を検討している\citep{fang2025ai}。
+995	これらの問題は、LLMの社会的risk taxonomyにおいても、単なる誤情報生成等のcontent harmだけではなく、Human--AI Interactionに由来するriskとして位置づけられている\citep{weidinger2022taxonomy}。
+997	これらの研究は、心理的支援能力を単純に除去するのではなく、支援機能を維持しながら過剰な依存や感情的巻き込みを抑えるAI側の制御が必要であることを示唆する。一方、そのような制御を内部計算のどこへ適用すべきかについては、十分なmechanistic understandingが得られていない。
+1002	\subsection{心理学における認知的共感と情動的共感}
+1004	心理学では、共感は単一の能力ではなく、複数のcomponentから構成されるmultidimensional constructとして扱われてきた。
+1006	\citet{davis1983measuring}はInterpersonal Reactivity Index（IRI）を通じて、perspective taking、empathic concern、personal distress等を含む多次元的な共感モデルを提示した\citep{davis1983measuring}。\citet{decety2004functional}も、human empathyをaffective sharing、self--other distinction、perspective taking等の相互作用する複数のprocessとして整理している\citep{decety2004functional}。
+1008	神経認知研究では、他者の情動状態に対するaffective responseと、他者の心理状態や視点を理解するcognitive processが部分的に異なるsystemとして議論されている\citep{singer2009social,shamay2011neural}。
+1009	また日本語圏においても、IRIの日本語版を通じて、共感を認知的側面と情動的側面を含む多次元的な構成概念として測定する枠組みが整備されている\citep{himichi2017development}。
+1011	本研究におけるReader PredictionとSelf-Reportの区別は、この認知的・情動的側面の区別から着想を得ている。ただし、Readerを人間の認知的共感、Self-Reportを人間の情動的共感そのものと同一視するものではない。
+1016	\subsection{Empathic AIとLLMにおける共感の行動評価}
+1018	AIが人間の共感と同等の状態を持ち得るかについては、行動評価とは別に概念的・哲学的な議論が存在する。
+1020	\citet{haladjian2016artificial}は、人工システムにおけるattention、consciousness、emotionの関係を論じ、AIによるemotionやempathyのsimulationと人間のphenomenal experienceを区別すべきであるという立場を提示している\citep{haladjian2016artificial}。
+1022	\citet{montemayor2022principle}も、医療におけるempathic AIについて、患者の状態を推定し適切な応答を生成する能力と、人間によるexperienced empathyを同一視することには原理的な問題があると論じている。
+1024	これらはAIに主観的感情が存在しないことを実験的に確定する研究ではなく、empathy概念の適用範囲に関する理論的議論である。本研究はこの存在論的論争を解決することを目的とせず、観測可能なrepresentationとcausal computationへ分析対象を限定する。
+1026	一方、LLMがcognitive / affective empathyに相当するbehaviorを示すかについては実証研究も進んでいる。\citet{yu2025can}は、Interpersonal Reactivity IndexおよびBasic Empathy Scaleを用いて、GPT-4およびLlama-3のcognitive / affective empathyに相当するbehavioral structureを評価した\citep{yu2025can}。
+1027	\citet{zhang2025approach}は、AI agentが示すcognitive empathyとaffective empathyが、利用者のapproach--avoidance responseへ異なる影響を及ぼし得ることを報告している\citep{zhang2025approach}。
+1029	さらに\citet{ayers2023comparing}は、患者質問に対するChatGPTと医師の回答を比較し、ChatGPTの回答がqualityおよびempathyの観点で高く評価されることを報告した\citep{ayers2023comparing}。
+1030	\citet{elyoseph2023chatgpt}は、Levels of Emotional Awareness Scaleを用いてChatGPTを評価し、高いemotional-awareness performanceを報告している\citep{elyoseph2023chatgpt}。
+1031	EmotionBenchは、多数のemotion-eliciting situationsを用いてLLMのstimulus-induced affective responseを評価し、human responsesとの一致と不一致の双方を分析している\citep{huang2023emotionally}。
+1033	これらは、LLMが共感的・情動的に見える高度なbehaviorを生成できることを示している。
+1034	しかし、
+1035	\[
+1036	\text{Behavioral similarity}
+1037	\neq
+1038	\text{Mechanistic identity}
+1039	\]
+1040	であり、最終生成文だけから内部representationやcausal mechanismを特定することはできない。
+1045	\subsection{LLM内部の情動関連表現}
+1047	hidden-state probing研究では、sentimentやemotionに関連する情報がLLM内部からlinearにdecode可能であることが示されている。
+1049	\citet{di2025llamas}は、LLaMA系列のhidden statesを解析し、sentimentおよびemotion informationのdecodabilityがlayerによって変化することを示した\citep{di2025llamas}。
+1051	\citet{tak2025mechanistic}は、emotion inferenceに関係する内部representationを解析し、内部conceptへのcausal interventionによってemotion-related outputを変化させられることを示した\citep{tak2025mechanistic}。
+1053	\citet{zhang2025decoding}は、emotion informationがlayer方向だけでなく、token sequence上にも構造を持つことを報告している\citep{zhang2025decoding}。
+1055	さらに、emotion-related representationが低次元のlatent structureを形成し得ることや、Valence--Arousalに対応するgeometryを持つ可能性も報告されている。\citet{reichman2026emotions}はLLM内部のemotional latent spaceを解析し\citep{reichman2026emotions}、
+1056	\citet{wu2026decoding}はhuman-alignedなemotion representation geometryを抽出し、その方向を用いたemotion controlを検討している\citep{wu2026decoding}。
+1058	\citet{banayeeanzade2026psychological}は、emotionおよびpersonalityについて、prompting、fine-tuning、representation engineeringによるpsychological steeringを比較し、activation-space interventionによる制御性と他のmodel behaviorへの副作用を評価している\citep{banayeeanzade2026psychological}。
+1060	したがって、
+1061	\[
+1062	\text{emotion-related information}
+1063	\rightarrow
+1064	\text{decodable and structured internal representation}
+1065	\]
+1066	という関係には、複数の研究による実証的支持が存在する。
+1071	\subsection{デコード可能性・因果介入・内因的関連性}
+1073	ある情報がhidden stateからdecode可能であることは、その情報がその位置から下流outputへ実際に利用されていることを意味しない\citep{hewitt2019designing}。
+1075	また、representation directionを注入してoutputを変化させられることはSufficiencyの証拠となり得る\citep{li2023inference,tak2025mechanistic,banayeeanzade2026psychological}が、そのrepresentationが自然なstimulus processingにおいて実際に利用されるというEndogenous Relevanceとは別の問題である。
+1077	本研究では、
+1078	\[
+1079	\text{Decodability}
+1080	\rightarrow
+1081	\text{Sufficiency}
+1082	\rightarrow
+1083	\text{Endogenous Relevance}
+1084	\]
+1085	を区別する。
+1090	\subsection{内部情報と表層出力の解離}
+1092	emotion domain以外でも、LLM内部に存在する情報と、最終的に生成されるreportが一致しない可能性が示されている。
+1094	\citet{burns2022discovering}は、モデルの明示的回答とは独立してinternal activationからlatent knowledgeを抽出できる可能性を示し、``what the model knows''と``what the model says''を区別する必要性を示した\citep{burns2022discovering}。
+1096	\citet{turpin2023language}は、Chain-of-Thought explanationが実際にpredictionを生じさせた内部要因を必ずしも忠実に反映しないことを示した\citep{turpin2023language}。
+1098	また、truthfulness-related internal representationへ直接介入することで最終outputを変化させる研究も存在する。Inference-Time Interventionはtruth-related activation directionへの介入を用いてmodel outputを変化させ\citep{li2023inference}、
+1099	TruthXはtruthful representation spaceを利用したactivation editingを検討している\citep{zhang2024truthx}。
+1100	これらはemotion-specificな研究ではないが、
+1101	\[
+1102	\text{Internal Information}
+1103	\neq
+1104	\text{Surface Report}
+1105	\]
+1106	という区別と、representationの存在だけではなくcausal interventionを調べる必要性を支持する。
+1111	\subsection{Self-ReportとLLM introspection}
+1113	モデル自身について生成されるreportとinternal stateとの関係は、近年のLLM introspection研究でも直接検討され始めている。
+1115	\citet{binder2025looking}は、モデル自身のfuture behaviorを予測する課題を通じて、self-specific informationへのprivileged accessの可能性を検討した\citep{binder2025looking}。
+1117	\citet{lindsey2026emergent}は、既知conceptに対応するrepresentationをactivationへ直接注入し、モデルがその内部操作についてreportできるかを検討した\citep{lindsey2026emergent}。
+1119	\citet{martorell2026quantitative}は、probe-defined internal statesとnumeric Self-Reportとの関係を解析し、greedy-decoded reportが少数の値へcollapseする場合でも、distributionalまたはlogit-based measurementではinternal statesとの対応が得られる可能性を検討している\citep{martorell2026quantitative}。
+1121	一方、\citet{singh2026can}は、こうした現象をgenuine introspectionと解釈するには、surface informationだけでは説明できないprivileged accessと、internal representationについてのsecond-order computationをより厳密に区別する必要があると論じている\citep{singh2026can}。
+1123	本研究はこの論争に対して、LLMがgenuine introspectionを行っているあるいは、LLMが主観的感情を経験していると結論することを目的としない。
+1125	Self-Reportは、\textit{model-generated affective report about itself}という操作的変数として扱う。
+1130	\subsection{Post-trainingによるrepresentation--report関係の再編}
+1132	post-trainingによるbehavioral changeは、内部情報そのものの獲得・消失だけではなく、既存representationの利用方法やoutput policyの変更によっても生じ得る。
+1134	\citet{sharma2024towards}は、human-feedback-based trainingを受けたassistantにおけるsycophancyを分析し、model behaviorがhuman preferenceに合わせて変化し得ることを示している\citep{sharma2024towards}。
+1136	\citet{ferrando2025know}は、base model上で同定されたentity-recognition-related representation directionsがchat modelのrefusal behaviorにも因果的影響を持つことを示し、chat fine-tuningによってpre-existing mechanismが別のoutput policyへrepurposeされる可能性を報告している\citep{ferrando2025know}。
+1138	したがってBase--Instruct差を、
+1139	\[
+1140	\text{representation exists}
+1141	\quad\text{vs.}\quad
+1142	\text{representation disappears}
+1143	\]
+1144	という単純な二択だけで扱うことは適切ではない。
+1145	post-training後にもaffect-relevant informationが保持されながら、
+1146	\begin{itemize}
+1147	    \item representation geometryが変化する、
+1148	    \item ReaderとSelfの共有度が変化する、
+1149	    \item causal leverageを持つlayerが変化する、
+1150	    \item representationからreportへのmappingが再編される
+1151	\end{itemize}
+1152	可能性がある。
+1157	\subsection{既存研究から残る未解決問題}
+1159	以上の先行研究から、
+1160	\begin{enumerate}
+1161	    \item LLMは共感的・情動的に見えるbehaviorを生成できる、
+1162	    \item emotion-related informationはhidden stateからdecode可能である、
+1163	    \item affective representationには構造化されたgeometryが存在し得る、
+1164	    \item activation interventionによってemotion-related outputを変化させられる、
+1165	    \item internal representationとsurface reportは一致するとは限らない、
+1166	    \item internal statesとSelf-Reportの対応が観測される場合がある
+1167	\end{enumerate}
+1168	ことが示されている。
+1170	しかし、心理的ガードレールの設計という観点から重要な、他者の感情を理解・推定する処理と、同じ刺激に対してモデル自身についてaffective responseを報告する処理が、どの程度同じ内部information、representation geometry、およびcausal pathwayを利用しているかは十分に明らかになっていない。
+1171	また、両者の関係がBaseからInstructへのpost-training-associated changeによって
+1172	どのように再編されるか、さらにgeneration processのどのlayer・stageでSelf-Reportへのcausal leverageが現れるかも十分に解明されていない。
+1174	本研究はこのギャップに対して、4 Stageの分析を行う。
+1175	{\color{red}
+1180	本研究の主な貢献は、同一の刺激に対して、指示された視点だけが異なる二つの情動評定課題を独立に引き出し、その関係を、行動的共変動、情動関連の表現情報、およびタスク間の因果的利用という三つの水準で比較した点にある。この設計は、行動的対応やデコード可能性が共有された情動機構の十分な証拠となるかを、そうであると仮定せずに検討するものである。
+1181	}
+1183	その目的は、AIに主観的感情が存在するかを判定することではなく、将来的に、他者の感情を理解して心理的支援を行う能力を維持しながら、過度な感情的同調や依存を促進し得る応答をより選択的に制御するために、Reader PredictionとSelf-Reportを結ぶ内部mechanismを明らかにすることにある。

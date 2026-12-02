@@ -1,0 +1,76 @@
+{
+  "dataset_name": "g8_goemotions_192",
+  "n_pairs": 192,
+  "exact_duplicates_count": 0,
+  "neutral_emotion_lexicon_count": 0,
+  "word_count_summary": {
+    "clinical": {
+      "min": 10,
+      "mean": 17.291666666666668,
+      "max": 28
+    },
+    "neutral": {
+      "min": 10,
+      "mean": 17.291666666666668,
+      "max": 28
+    },
+    "diff_clinical_minus_neutral": {
+      "min": 0,
+      "mean": 0.0,
+      "max": 0,
+      "max_abs": 0
+    }
+  },
+  "per_emotion_split": {
+    "admiration": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "amazement": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "ecstasy": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "grief": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "loathing": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "rage": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "terror": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "vigilance": {
+      "confirmation": 12,
+      "discovery": 12
+    }
+  },
+  "provenance": {
+    "source_dataset": "google-research-datasets/go_emotions",
+    "subset": "simplified",
+    "seed": 20261123,
+    "label_mapping": {
+      "admiration": "admiration",
+      "surprise": "amazement",
+      "excitement": "ecstasy",
+      "sadness": "grief",
+      "disgust": "loathing",
+      "anger": "rage",
+      "fear": "terror",
+      "curiosity": "vigilance"
+    },
+    "per_emotion_n": 24,
+    "filters": "single_label_only, 10<=wc<=80, no [NAME]/http/reddit_refs, neutral_no_lex",
+    "pairing_method": "nearest_word_count_without_replacement"
+  }
+}

@@ -1,0 +1,29 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261115_b/rebuttal_draft.md.before_b	2026-11-15 11:32:26.149498461 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-15 11:48:38.072444701 +0900
+@@ -96,7 +96,7 @@
+ - Endogenous relevance の集計対象（自然変位 > 0.05 のペアのみ、同ファイル L648–658）にも、平坦化したスコア空間での絶対閾値が使われている。
+ - V3 での自然変化量 [既存]: Qwen の Clinical−Neutral の Self 自然変位は V 0.0722 [0.0629, 0.0823]、A 0.0851 [0.0733, 0.0971]（`v3/results/raw/v3_path_mediation_qwen.json` の `confirmation`、n=96）。
+   - **Sufficiency の閾値 0.1（1 SD あたり）は、刺激が自然に引き起こす変位の全体より大きい**。閾値の較正不足は認めるべきである。
+-- V1 の相対値 [正式再計算: R4 `r4_v1_natural_shift/20261112T083211Z_bb1560c_b9bc01dc_7a570953/`、`e3_relative_to_natural.csv`、全 192 ペア]: 同じ 729 空間・同じプロンプトで、Table 21 のピーク層での介入の大きさ（ペアごとの比の中央値）÷ 自然 |C−N| は 0.039–0.329 だった（平均の大きさの比は 0.042–0.333）。Table 21 の再現は一致（`summary.json`）。
++- V1 の相対値 [正式再計算: R4 `r4_v1_natural_shift/20261112T083211Z_bb1560c_b9bc01dc_7a570953/`、`e3_relative_to_natural.csv`、全 192 ペア]: 同じ 729 空間・同じプロンプトで、Table 21 のピーク層での介入の大きさ（ペアごとの比の中央値）÷ 自然 |C−N| は 0.039–0.328 だった（平均の大きさの比は 0.042–0.333）。Table 21 の再現は一致（`summary.json`）。
+ 
+ **A-7. 自由生成**: 主解析のどの Stage にも生成の経路もデータもない（`evaluation.py` L50–60 に未使用の関数があるだけ）。→ **C**
+ 
+@@ -321,7 +321,7 @@
+ | L21 (d=.778), pre_A | – | – | 0.0570 | 0.0559 |
+ 
+ - prompt_end に近い candidate_start では、全層で C_V ≤ 0.0086、C_A ≤ 0.0024。大きな効果は**採点される数字の直前のトークン（pre_V / pre_A）**と L16–24 の組み合わせに限られる。
+-- RQ3 Discovery 半分（独立 96 ペア）で、decoding 方向を prompt_end の全層に注入した効果も最大 0.0055 にとどまる。他の 3 family の H2（decoding 方向、prompt_end）も 1e-3 程度。
++- RQ3 の Discovery 半分（Confirmation と分離した 96 ペア）で decoding 方向（Ridge、α=10）を推定し、同じ Discovery から層化抽出した 16 件の刺激に prompt_end の全層で注入した効果は最大 0.0055 にとどまる（Qwen2.5-1.5B-Instruct、Self タスク、α=1.0）。16 件は方向推定に使った 96 ペアの内側にあるため、方向推定と評価は独立ではない（in-sample）。他の 3 family の H2（decoding 方向、prompt_end）も 1e-3 程度。
+ - → prompt_end では、方向の推定法を問わず効果は微小。律速しているのは層よりも**位置**と考えられる（推論）。
+ - ピーク部位でも点推定は 0.033 / 0.056 で 0.1 に届かない。ただし n=15・random 対照なし・選択と評価が同じデータである。**「0.74–0.78 なら通る」とも「通らない」とも言えない**。
+ 
+@@ -788,7 +788,7 @@
+ | 40 刺激の環境差検証（O2a）と解釈の限界 | `g1_env_comparison/g1_env_check/g1_env_compare_001/summary.json`、`manifest.json`；`docs/decision_log.md` 2026-11-13 | 事後選定の探索的検証。原因は未特定 |
+ | R2: 8 モデルの r∆・感情統制・Writer 統制 | `r2_behavioral_coupling/20261112T083127Z_bb1560c_b9bc01dc_96110ab5/r2_long.csv`、`summary.json`、`manifest.json` | 公表値の再現は差 1.3e-15 |
+ | R3: 最頻値の結合（Qwen Base V 0.441）、符号の食い違い、p555 | `r3_mode_flatness/20261112T083337Z_bb1560c_b9bc01dc_fbe9fd8f/r3_mode_coupling.csv`、`r3_flatness.csv`、`summary.json` | 他モデルの値はここから読む |
+-| V1 の介入の大きさ ÷ 自然変化量（0.039–0.329）、Table 21 の再現 | `r4_v1_natural_shift/20261112T083211Z_bb1560c_b9bc01dc_7a570953/e3_relative_to_natural.csv`、`summary.json`、`manifest.json` | 8 モデルの V1。G1 のスコア変換とは別 |
++| V1 の介入の大きさ ÷ 自然変化量（0.039–0.328）、Table 21 の再現 | `r4_v1_natural_shift/20261112T083211Z_bb1560c_b9bc01dc_7a570953/e3_relative_to_natural.csv`、`summary.json`、`manifest.json` | 8 モデルの V1。G1 のスコア変換とは別 |
+ | E2 の分解、E4 の cos・相対誤差・Mahalanobis | `r5_v1_alignment/20261112T083215Z_bb1560c_b9bc01dc_ebf71a3f/e2_decomposition.csv`、`e4_injection_vector_diagnostics.csv`、`e4_injection_mahalanobis.csv`、`summary.json`、`manifest.json` | 8 モデル。Mahalanobis は縮小推定に依存する目安 |
+ | 最頻値列の一致率（97.3–99.2%）、期待値の差 | `g1_scoring/g1_beh_qwen_base_001/behavioral/qwen_base/reproducibility_vs_primary.csv`（`exact_match_rate`、`max_abs_diff`） | 主解析と G1 本番の差。組数は (1−一致率)×480 で換算 |
+ | Gate の再計算一致、Specificity の CI、96 設定の閾値感度、自然変位に対する比 | `r1_v3_gate/20261112T082041Z_bb1560c_b9bc01dc_6004e733/summary.json`（`decision_checks`、`relative_to_natural_shift`、`sensitivity`）、`gate_criteria_all_runs.csv`、`threshold_sensitivity.csv`、`manifest.json` | Qwen2.5-1.5B-Instruct の V3 RQ1。G1-b とは別 |

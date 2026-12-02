@@ -1,0 +1,39 @@
+{
+  "execution_status": "in_progress",
+  "execution_success": false,
+  "stage": "v1",
+  "experiment_id": "v1_e3_causal_map",
+  "completed_at": "2026-11-29T13:32:23.064513+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "model_prefix": "llama_instruct",
+    "completed_layers": [
+      0
+    ]
+  },
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "model_prefix": "llama_instruct",
+  "completed_layers": [
+    0
+  ],
+  "results": {
+    "causal_map": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "magnitude_self": 0.00022911394988969574,
+        "magnitude_reader": 0.00017248575918923033,
+        "shift_V_self": -0.00020166212096183836,
+        "shift_A_self": 0.00010874553325645557,
+        "shift_V_reader": 0.00013493592875002403,
+        "shift_A_reader": 0.00010744129678784409,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": -0.047412011613015455,
+        "discovery_mag_self": 0.003035773834750641,
+        "discovery_mag_reader": 0.0031971871310760816,
+        "confirmation_mag_self": 0.0033676327959731487,
+        "confirmation_mag_reader": 0.0030757367423314094
+      }
+    ]
+  }
+}

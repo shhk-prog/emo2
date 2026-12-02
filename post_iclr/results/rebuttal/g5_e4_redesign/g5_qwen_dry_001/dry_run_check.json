@@ -1,0 +1,21 @@
+{
+  "n_pairs": 4,
+  "identity_and_recompute_max_abs_diff": 0.0,
+  "identity_max_abs_diff_by_task": {
+    "self": 0.0,
+    "reader": 0.0
+  },
+  "identity_tolerance": 0.0,
+  "production_blocked_by_identity_check": false,
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 257,
+    "n_checked": 16,
+    "max_joint_length_by_task": {
+      "self": 255,
+      "reader": 257
+    }
+  },
+  "note": "dry_run: 恒等置換と clean の再計算の差(self・reader)。許容誤差を超えれば production に進まない。学習の診断は transforms.json。置換の評価は行わない"
+}

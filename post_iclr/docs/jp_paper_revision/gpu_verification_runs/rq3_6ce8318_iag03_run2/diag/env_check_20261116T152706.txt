@@ -1,0 +1,48 @@
+=== 2026-11-16T15:27:06+09:00 host=iag-03 ===
+--- SLURM の環境変数
+CUDA_VISIBLE_DEVICES=0
+GPU_DEVICE_ORDINAL=0
+SLURM_CPUS_PER_TASK=1
+SLURM_GPUS_ON_NODE=1
+SLURM_JOB_ID=125992
+SLURM_JOB_NAME=emos2-experiment
+SLURM_JOB_NODELIST=iag-03
+SLURM_JOB_PARTITION=h100
+SLURM_STEP_GPUS=1
+--- scontrol show job
+JobId=125992 JobName=emos2-experiment
+   RunTime=00:12:19 TimeLimit=UNLIMITED TimeMin=N/A
+   Partition=h100 AllocNode:Sid=iag-02:231370
+   ReqNodeList=iag-03 ExcNodeList=(null)
+   NodeList=iag-03
+   AllocTRES=cpu=1,node=1,billing=31,gres/gpu=1
+   TresPerNode=gres/gpu:1
+--- パーティション
+PartitionName=h100
+   AllocNodes=ALL Default=YES QoS=N/A
+   MaxNodes=UNLIMITED MaxTime=UNLIMITED MinNodes=0 LLN=NO MaxCPUsPerNode=UNLIMITED MaxCPUsPerSocket=UNLIMITED
+   Nodes=iag-[02-03]
+   State=UP TotalCPUs=192 TotalNodes=2 SelectTypeParameters=NONE
+--- ノード
+NodeName=iag-03 Arch=x86_64 CoresPerSocket=32 
+   Gres=gpu:3(S:0-2)
+   OS=Linux 6.11.0-1025-oem #25-Ubuntu SMP PREEMPT_DYNAMIC Thu Jun 26 07:31:18 UTC 2025 
+   State=MIXED ThreadsPerCore=2 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+--- GPU（表示のみ）
+GPU 0: NVIDIA H100 NVL (UUID: GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7)
+name, driver_version, compute_cap, memory.total [MiB], pci.bus_id, uuid
+NVIDIA H100 NVL, 580.159.04, 9.0, 95830 MiB, 00000000:3C:00.0, GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7
+--- CPU / OS
+CPU(s):                               128
+Model name:                           INTEL(R) XEON(R) GOLD 6530
+CPU(s) scaling MHz:                   23%
+6.11.0-1025-oem
+--- この節点から見えるパスとキャッシュ
+あり: /mnt/nas/home/hiromi/src/emo2
+あり: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python
+あり: /mnt/nas/home/hiromi/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+あり: /mnt/nas/home/hiromi/src/emo2/v1/data/processed/aipsy_4split_all.csv
+--- git commit 6ce8318 が参照できるか
+commit
+--- Python / torch のバージョン（CUDA は初期化しない）
+3.12.3 torch 2.14.0+cu130 cuda_build 13.0

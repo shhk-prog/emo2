@@ -1,0 +1,12 @@
+{
+  "stage": "functional-design",
+  "unit": "u3-g4-free-generation",
+  "upstream_ids": ["FR3.1", "FR3.2", "FR3.3", "FR5.6", "FR5.8"],
+  "coverage": [
+    { "id": "FR3.1", "status": "OK", "target": "BR4.1" },
+    { "id": "FR3.2", "status": "OK", "target": "BR4.2, BR4.3, BR4.4, BR4.5, BR5.2, BR7.2" },
+    { "id": "FR3.3", "status": "OK", "target": "BR1.1, BR1.2, BR2.1, BR3.1, BR3.2, BR6.1" },
+    { "id": "FR5.6", "status": "OK", "target": "BR2.2, BR5.1, BR5.3, BR5.4, BR8.1, BR8.2" },
+    { "id": "FR5.8", "status": "OK", "target": "BR7.1" }
+  ]
+}

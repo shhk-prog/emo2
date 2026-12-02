@@ -1,0 +1,41 @@
+{
+  "n_discovery": 96,
+  "n_confirmation": 96,
+  "sources": {
+    "rq1": {
+      "train": {
+        "n": 134,
+        "overlap_with_new_discovery": 69,
+        "overlap_with_new_confirmation": 65
+      },
+      "test": {
+        "n": 58,
+        "overlap_with_new_discovery": 27,
+        "overlap_with_new_confirmation": 31
+      }
+    },
+    "rq3": {
+      "discovery": {
+        "n": 96,
+        "overlap_with_new_discovery": 46,
+        "overlap_with_new_confirmation": 50
+      },
+      "confirmation": {
+        "n": 96,
+        "overlap_with_new_discovery": 50,
+        "overlap_with_new_confirmation": 46
+      }
+    }
+  },
+  "n_pairs_used_in_any_reconstructed_prior_split": 192,
+  "not_reconstructed": [
+    {
+      "source": "v1_discovery_confirmation",
+      "reason": "V1 の分割は保存結果から再構成していない(必要なら別途確認する)"
+    },
+    {
+      "source": "rq2_spatiotemporal_map",
+      "reason": "RQ2 の位置選択は全 192 ペアを使った(独立性の限界として記録する)"
+    }
+  ]
+}

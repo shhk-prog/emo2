@@ -1,0 +1,93 @@
+{
+  "execution_status": "in_progress",
+  "execution_success": false,
+  "stage": "v1",
+  "experiment_id": "v1_e3_causal_map",
+  "completed_at": "2026-11-29T20:36:33.309354+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "model_prefix": "llama_instruct",
+    "completed_layers": [
+      0,
+      2,
+      4,
+      6
+    ]
+  },
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "model_prefix": "llama_instruct",
+  "completed_layers": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "results": {
+    "causal_map": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "magnitude_self": 0.0001312640102614,
+        "magnitude_reader": 5.434581631088219e-05,
+        "shift_V_self": 7.689436056256456e-05,
+        "shift_A_self": 0.0001063837285658,
+        "shift_V_reader": -5.434561264208715e-05,
+        "shift_A_reader": 1.48785255874954e-07,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": 0.0804545511763236,
+        "discovery_mag_self": 0.0033487120117478,
+        "discovery_mag_reader": 0.0031145421594513,
+        "confirmation_mag_self": 0.0029447237064764,
+        "confirmation_mag_reader": 0.0033279981830444
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "magnitude_self": 0.00031408082743885246,
+        "magnitude_reader": 0.00015695750755013034,
+        "shift_V_self": -0.0003099105807651964,
+        "shift_A_self": -5.101174467172139e-05,
+        "shift_V_reader": 0.00014100877873652237,
+        "shift_A_reader": -6.893608268232025e-05,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": 0.10197654355023655,
+        "discovery_mag_self": 0.003223591218896178,
+        "discovery_mag_reader": 0.0032100448369910667,
+        "confirmation_mag_self": 0.0034375176442950246,
+        "confirmation_mag_reader": 0.0032151049008614526
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "magnitude_self": 0.00013977700918629888,
+        "magnitude_reader": 0.0006467376583905074,
+        "shift_V_self": -0.00013030386411242803,
+        "shift_A_self": 5.0581768399657334e-05,
+        "shift_V_reader": 0.0006300993812222941,
+        "shift_A_reader": 0.00014575448042416597,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": 0.01829653340256203,
+        "discovery_mag_self": 0.0033431432697171907,
+        "discovery_mag_reader": 0.003417189295636239,
+        "confirmation_mag_self": 0.0032600102223457653,
+        "confirmation_mag_reader": 0.0031755897483748403
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "magnitude_self": 0.0007780946132339809,
+        "magnitude_reader": 7.99124051160796e-05,
+        "shift_V_self": -0.0006855960748761251,
+        "shift_A_self": -0.00036795278128883463,
+        "shift_V_reader": 5.800211523207995e-05,
+        "shift_A_reader": 5.4970420409898115e-05,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": 0.07673354749191344,
+        "discovery_mag_self": 0.0034788649823854234,
+        "discovery_mag_reader": 0.0031126633969914483,
+        "confirmation_mag_self": 0.0034172143300395612,
+        "confirmation_mag_reader": 0.0036031503805437647
+      }
+    ]
+  }
+}

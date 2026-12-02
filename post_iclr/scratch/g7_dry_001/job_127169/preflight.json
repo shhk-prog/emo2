@@ -1,0 +1,54 @@
+{
+  "run_kind": "dry_run",
+  "split": {
+    "discovery": 96,
+    "fit": 51,
+    "eval": 45,
+    "confirmation_used": false
+  },
+  "ready": true,
+  "problems": [],
+  "table": [
+    {
+      "run_kind": "dry_run",
+      "key": "runtime.device",
+      "status": "set",
+      "value": "cuda:0"
+    },
+    {
+      "run_kind": "dry_run",
+      "key": "runtime.batch_size",
+      "status": "set",
+      "value": 81
+    },
+    {
+      "run_kind": "dry_run",
+      "key": "upstream.identity_tolerance",
+      "status": "set",
+      "value": 0.0
+    },
+    {
+      "run_kind": "production",
+      "key": "runtime.device",
+      "status": "set",
+      "value": "cuda:0"
+    },
+    {
+      "run_kind": "production",
+      "key": "runtime.batch_size",
+      "status": "set",
+      "value": 81
+    },
+    {
+      "run_kind": "production",
+      "key": "upstream.identity_tolerance",
+      "status": "set",
+      "value": 0.0
+    }
+  ],
+  "pending": [],
+  "registry": {
+    "n_configs": 4,
+    "registry_sha256": "c495d3fb11b8a8dd22662282f501b7a24eedf62e0f0dc0f7d397be3d8ac0a4ed"
+  }
+}

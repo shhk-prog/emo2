@@ -1,0 +1,85 @@
+{
+  "n_pairs": 4,
+  "evaluation_seconds_total": 128.59470579773188,
+  "seconds_per_pair_all_configs": 32.14867644943297,
+  "per_config": {
+    "single-token-prompt_end": {
+      "seconds_per_pair": 2.307777984533459,
+      "seconds_per_call": 0.3296825692190656,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "single-token-pre_V": {
+      "seconds_per_pair": 2.560205710120499,
+      "seconds_per_call": 0.365743672874357,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "single-token-pre_A": {
+      "seconds_per_pair": 2.5613937159068882,
+      "seconds_per_call": 0.3659133879866983,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "single-window-prompt_end": {
+      "seconds_per_pair": 2.3100941930897534,
+      "seconds_per_call": 0.33001345615567906,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "single-window-pre_V": {
+      "seconds_per_pair": 2.5606505945324898,
+      "seconds_per_call": 0.3658072277903557,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "single-window-pre_A": {
+      "seconds_per_pair": 2.5617294437251985,
+      "seconds_per_call": 0.3659613491035998,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-token-prompt_end": {
+      "seconds_per_pair": 2.317969372496009,
+      "seconds_per_call": 0.3311384817851441,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-token-pre_V": {
+      "seconds_per_pair": 2.567393443081528,
+      "seconds_per_call": 0.3667704918687897,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-token-pre_A": {
+      "seconds_per_pair": 2.567069999873638,
+      "seconds_per_call": 0.366724285696234,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-window-prompt_end": {
+      "seconds_per_pair": 2.31706746481359,
+      "seconds_per_call": 0.33100963783051285,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-window-pre_V": {
+      "seconds_per_pair": 2.568504854105413,
+      "seconds_per_call": 0.36692926487220184,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    },
+    "window-window-pre_A": {
+      "seconds_per_pair": 2.567303908523172,
+      "seconds_per_call": 0.36675770121759604,
+      "calls_per_pair": 7,
+      "peak_gpu_gb": 23.852173312
+    }
+  },
+  "max_peak_gpu_gb": 23.852173312,
+  "projection_seconds": {
+    "discovery_96_pairs_12_configs": 3086.272939145565,
+    "confirmation_96_pairs_1_config": 238.1372854784131
+  },
+  "note": "計測のためだけに評価と同じ計算を実行。結果(効果)は保存せず、統計・構成の選択に使わない。見込みは、dry-run の 4 ペアの平均からの外挿"
+}

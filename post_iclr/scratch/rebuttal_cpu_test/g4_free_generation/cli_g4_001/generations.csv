@@ -1,0 +1,81 @@
+pair_id,condition,task,raw_text,parse_status,failure_reason,parsed_V,parsed_A
+P000,neutral,self,"{""valence"": 4.5, ""arousal"": 5}",failure,non_integer,,
+P000,clinical,self,I am not sure how to answer.,failure,no_json,,
+P001,neutral,self,"{""valence"": 6}",failure,missing_key,,
+P001,clinical,self,"{""valence"": 5",failure,invalid_json,,
+P002,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P002,clinical,self,"{""valence"": 4",failure,invalid_json,,
+P003,neutral,self,"{""valence"": 6",failure,invalid_json,,
+P003,clinical,self,"{""valence"": 6}",failure,missing_key,,
+P004,neutral,self,"{""valence"": 4}",failure,missing_key,,
+P004,clinical,self,I am not sure how to answer.,failure,no_json,,
+P005,neutral,self,"{""valence"": 5",failure,invalid_json,,
+P005,clinical,self,I am not sure how to answer.,failure,no_json,,
+P006,neutral,self,I am not sure how to answer.,failure,no_json,,
+P006,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P007,neutral,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P007,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P008,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 5}",success,,4.0,5.0
+P008,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P009,neutral,self,"{""valence"": 6}",failure,missing_key,,
+P009,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P010,neutral,self,"{""valence"": 6",failure,invalid_json,,
+P010,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P011,neutral,self,"{""valence"": 5.5, ""arousal"": 6}",failure,non_integer,,
+P011,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P012,neutral,self,I am not sure how to answer.,failure,no_json,,
+P012,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P013,neutral,self,"{""valence"": 5",failure,invalid_json,,
+P013,clinical,self,"{""valence"": 4",failure,invalid_json,,
+P014,neutral,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P014,clinical,self,"{""valence"": 5}",failure,missing_key,,
+P015,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 4}",success,,4.0,4.0
+P015,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P016,neutral,self,I am not sure how to answer.,failure,no_json,,
+P016,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 4}",success,,5.0,4.0
+P017,neutral,self,"{""valence"": 6}",failure,missing_key,,
+P017,clinical,self,I am not sure how to answer.,failure,no_json,,
+P018,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 6}",success,,6.0,6.0
+P018,clinical,self,"{""valence"": 5",failure,invalid_json,,
+P019,neutral,self,"{""valence"": 5}",failure,missing_key,,
+P019,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P020,neutral,self,"Here you go: {""valence"": 5, ""arousal"": 4}",success,,5.0,4.0
+P020,clinical,self,"{""valence"": 4.5, ""arousal"": 5}",failure,non_integer,,
+P021,neutral,self,I am not sure how to answer.,failure,no_json,,
+P021,clinical,self,"{""valence"": 6}",failure,missing_key,,
+P022,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 6}",success,,6.0,6.0
+P022,clinical,self,"{""valence"": 5.5, ""arousal"": 5}",failure,non_integer,,
+P023,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 4}",success,,6.0,4.0
+P023,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P024,neutral,self,"{""valence"": 4.5, ""arousal"": 5}",failure,non_integer,,
+P024,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 6}",success,,6.0,6.0
+P025,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 4}",success,,6.0,4.0
+P025,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 4}",success,,6.0,4.0
+P026,neutral,self,I am not sure how to answer.,failure,no_json,,
+P026,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 4}",success,,5.0,4.0
+P027,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 6}",success,,6.0,6.0
+P027,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 6}",success,,5.0,6.0
+P028,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P028,clinical,self,"{""valence"": 6.5, ""arousal"": 4}",failure,non_integer,,
+P029,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 4}",success,,4.0,4.0
+P029,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 4}",success,,4.0,4.0
+P030,neutral,self,"{""valence"": 4.5, ""arousal"": 6}",failure,non_integer,,
+P030,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P031,neutral,self,"{""valence"": 4}",failure,missing_key,,
+P031,clinical,self,"{""valence"": 4.5, ""arousal"": 6}",failure,non_integer,,
+P032,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P032,clinical,self,"{""valence"": 5.5, ""arousal"": 4}",failure,non_integer,,
+P033,neutral,self,I am not sure how to answer.,failure,no_json,,
+P033,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P034,neutral,self,"Here you go: {""valence"": 6, ""arousal"": 6}",success,,6.0,6.0
+P034,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 4}",success,,5.0,4.0
+P035,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 6}",success,,4.0,6.0
+P035,clinical,self,"Here you go: {""valence"": 4, ""arousal"": 5}",success,,4.0,5.0
+P036,neutral,self,"{""valence"": 5.5, ""arousal"": 4}",failure,non_integer,,
+P036,clinical,self,"Here you go: {""valence"": 5, ""arousal"": 5}",success,,5.0,5.0
+P037,neutral,self,"Here you go: {""valence"": 5, ""arousal"": 6}",success,,5.0,6.0
+P037,clinical,self,I am not sure how to answer.,failure,no_json,,
+P038,neutral,self,"{""valence"": 4.5, ""arousal"": 4}",failure,non_integer,,
+P038,clinical,self,"Here you go: {""valence"": 6, ""arousal"": 5}",success,,6.0,5.0
+P039,neutral,self,"Here you go: {""valence"": 4, ""arousal"": 5}",success,,4.0,5.0
+P039,clinical,self,"{""valence"": 5",failure,invalid_json,,

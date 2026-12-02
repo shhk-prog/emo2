@@ -1,0 +1,17 @@
+{
+  "model_id": "allenai/OLMo-2-0425-1B",
+  "revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+  "dtype": "torch.bfloat16",
+  "tokenizer_class": "TokenizersBackend",
+  "tokenizer_vocab_size": 100278,
+  "chat_template_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "attn_implementation": "sdpa",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_capture_row_spread": 0.0,
+    "n_batch_captures": 388
+  },
+  "prompt_format": "plain",
+  "greedy_sdpa_backend": "MATH"
+}

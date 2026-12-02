@@ -1,0 +1,12 @@
+変更ハンク 116
+(1) 赤字・コメント・[LAYOUT-FIX] の外にある新しいテキスト: 1
+   現在 15 \usepackage{xcolor}
+    うち V3 新設小節の内側: 4
+   現在 9962 \subsection[State Induction Gateの定量結果]{}
+   現在 9963 \label{sec:v3-gate-quantitative}
+   現在 9971 \input{tables/v3_gate_decision.tex}
+   現在 10013 \input{tables/v3_confirmatory_details.tex}
+(2) 修正前コメントに保存されていない、初稿の削除・変更部分: 3
+   初稿 421 。ReaderPredictionとSelf-Reportは行動的に強く連動し、情動関連情報は双方のタスクからデコード可能であった
+   初稿 423 。表現編成や因果的利用の側面に差異があるにもかかわらず、Instructモデルにおいても情動関連情報はデコード可能であり続け、Base--Instruct間の差異が情動関連情報の消
+   初稿 9380 Behavioraloutputだけを見るとReaderとSelfは非常に強くcoupleしているにもかかわらず、内部mechanismへ進むにつれて両taskは完全に同一ではない

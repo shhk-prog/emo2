@@ -1,0 +1,61 @@
+{
+  "analysis": "g1_scoring",
+  "run_id": "20261112T131538Z_bb1560c_f2f58f2c_838eba5a",
+  "status": "completed",
+  "error": null,
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-12T13:15:38.406865+00:00",
+  "finished_at": "2026-11-12T13:15:38.734166+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/g1_rescore_v3_gate.py",
+    "--dry-run"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    " M behavioral/primary/run_behavioral_aipsy.py",
+    " M docs/decision_log.md",
+    " M src/affective_empathy_eval/__pycache__/likelihood.cpython-312.pyc",
+    " M src/affective_empathy_eval/likelihood.py",
+    " M v3/primary/run_rq1_state_induction.py",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_g1_scoring.yaml",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? \"iclr2027/ICLR 2027_JP/\"",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py",
+    "?? src/affective_empathy_eval/scoring_variants.py",
+    "?? tests/test_reanalysis.py",
+    "?? tests/test_rebuttal_r2_r3.py",
+    "?? tests/test_rebuttal_r4_r5.py"
+  ],
+  "config_path": "configs/rebuttal_g1_scoring.yaml",
+  "config_sha256": "f2f58f2c83cc33666d0b21f8921314d9622536f2f53cd839595784a1e4badb5d",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "configs/v3_experiments.yaml": "7facd22a50d5d5203b90e576b9a892a5a0caeae6b843de8b6fdf2c9790e5786a",
+    "configs/models.yaml": "603ba6cd2cc93059a7091cf445ddd06fd33184bb21dc8a58bbe0e74b68bff0f6",
+    "v1/data/processed/aipsy_4split_all.csv": "192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce"
+  },
+  "outputs_sha256": {
+    "v3_gate/qwen/records.csv": "f7afddaf637cfc62e5dbce0fecedf9d0db3f2789afc1d3cddeb975df9237fc06",
+    "v3_gate/qwen/raw_va.npz": "ef51dc5682a187fb6d138c0c8868060d7179b786d01e6d17effb53f03000195a",
+    "v3_gate/qwen/raw_topic.npz": "46358953c5d431158446267ad77c844fa8edc30c8352e04c7a9cd22e44f750ca",
+    "v3_gate/qwen/model_info.json": "c4cb5961260d6a65c5e233b5cb89bc615c3d0bf9f9d2484038e2640f97bafed8",
+    "run_info.json": "de51831527f80ae052e528cd9a0217c7ae4a00594718c10d26f06cbd587bb610"
+  },
+  "notes": [
+    "dry_run=true",
+    "dry_run: モデル重みを読まない合成記録。数値は解釈しない。",
+    "kind=g1b_v3_gate_rescore（主解析を置き換えない感度分析用の記録）",
+    "方向 d_V, d_A・h_std・mu_neu は主解析（mean-softmax の Reader 予測）で推定したものを固定し、後処理では結果側の採点だけを変える"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "phase": "discovery",
+  "run_id": "g6_olmo_instruct_disc_001",
+  "registry_sha256": "54906dda1716c10e9838387a6d9ebddbd17b421daef3b447d7d3ea6243d9ae38",
+  "selected": null,
+  "reason": "no_config_satisfies_both_axes(P-5)",
+  "priority_order": [
+    "single-token-prompt_end",
+    "single-token-pre_V",
+    "single-token-pre_A",
+    "single-window-prompt_end",
+    "single-window-pre_V",
+    "single-window-pre_A",
+    "window-token-prompt_end",
+    "window-token-pre_V",
+    "window-token-pre_A",
+    "window-window-prompt_end",
+    "window-window-pre_V",
+    "window-window-pre_A"
+  ],
+  "per_config": {
+    "single-token-prompt_end": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "single-token-pre_V": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "single-token-pre_A": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "single-window-prompt_end": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "single-window-pre_V": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "single-window-pre_A": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-token-prompt_end": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-token-pre_V": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-token-pre_A": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-window-prompt_end": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-window-pre_V": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    },
+    "window-window-pre_A": {
+      "all_axes_success": false,
+      "axis_status": {
+        "V": "not_evaluable",
+        "A": "not_evaluable"
+      }
+    }
+  },
+  "note": "Discovery のスクリーニング(補正なし)。Confirmation はこの 1 構成だけを評価する。選び直さない"
+}

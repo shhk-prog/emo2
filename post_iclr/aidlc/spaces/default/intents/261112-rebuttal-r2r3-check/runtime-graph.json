@@ -1,0 +1,175 @@
+{
+  "workflow_id": "2026-11-12T12:51:25Z",
+  "scope": "poc",
+  "started_at": "2026-11-12T12:51:25Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-11-12T12:51:25Z",
+      "completed_at": "2026-11-12T12:51:25Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261112-rebuttal-r2r3-check/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-11-12T12:51:25Z",
+      "completed_at": "2026-11-12T12:51:25Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261112-rebuttal-r2r3-check/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-11-12T12:51:25Z",
+      "completed_at": "2026-11-12T12:51:25Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261112-rebuttal-r2r3-check/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "intent-capture",
+      "started_at": "2026-11-12T12:51:25Z",
+      "completed_at": "2026-11-13T05:17:20Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261112-rebuttal-r2r3-check/ideation/intent-capture/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "claim-sources",
+          "fire_id": "c9c9eb5f",
+          "result": "passed",
+          "ts": "2026-11-13T05:14:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "43616a8c",
+          "result": "passed",
+          "ts": "2026-11-13T05:14:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "539e2a99",
+          "result": "passed",
+          "ts": "2026-11-13T05:14:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "028cfee3",
+          "result": "passed",
+          "ts": "2026-11-13T05:14:38Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1def7895",
+          "result": "passed",
+          "ts": "2026-11-13T05:14:38Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "7c87a535",
+          "result": "passed",
+          "ts": "2026-11-13T05:16:52Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9fa47604",
+          "result": "passed",
+          "ts": "2026-11-13T05:16:52Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "db3e448e",
+          "result": "passed",
+          "ts": "2026-11-13T05:16:53Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9cb7e167",
+          "result": "passed",
+          "ts": "2026-11-13T05:16:53Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "4fbe093e",
+          "result": "passed",
+          "ts": "2026-11-13T05:16:53Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "reverse-engineering",
+      "started_at": "2026-11-13T05:17:20Z",
+      "completed_at": null,
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261112-rebuttal-r2r3-check/inception/reverse-engineering/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "aa8c62a3",
+          "result": "passed",
+          "ts": "2026-11-13T06:45:58Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "fd57ae07",
+          "result": "passed",
+          "ts": "2026-11-13T06:45:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8aade0f5",
+          "result": "passed",
+          "ts": "2026-11-13T06:45:59Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "26b282a0",
+          "result": "passed",
+          "ts": "2026-11-13T06:45:59Z"
+        }
+      ],
+      "outcome": "pending",
+      "learnings_captured": null
+    }
+  ]
+}

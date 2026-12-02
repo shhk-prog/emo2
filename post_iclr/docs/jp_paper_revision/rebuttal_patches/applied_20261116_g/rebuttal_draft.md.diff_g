@@ -1,0 +1,11 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261116_g/rebuttal_draft.md.before_g	2026-11-16 16:19:09.870546870 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-16 16:48:18.362450156 +0900
+@@ -922,7 +922,7 @@
+ [General Response 2/2]
+ All new analyses are post-hoc sensitivity analyses computed from stored outputs or from re-scoring runs. None is pre-registered and none replaces a primary analysis. The scoring re-analysis of the behavioral task is formal for 4 of the 8 models; the other four are not complete.
+ 
+-Planned revisions: (i) report alternative scores (summed log-likelihood, temperature sweep, mode) next to the primary score and rewrite Appendix C.8.1, whose explanation was inaccurate; (ii) restore all V3 gate estimates and CIs in Appendix Q; (iii) weaken the interpretation of the behavioral coupling, which contains a large task-non-specific component (56jh-W3), and of the E4 null, which is indeterminate because its own within-task positive control is only about 1e-3; (iv) add data figures and define terms in Methods; (v) weaken "provides a mechanistic basis for selective interventions".
++Planned revisions: (i) report alternative scores (summed log-likelihood, temperature sweep, mode) next to the primary score and rewrite Appendix C.8.1, whose explanation was inaccurate; (ii) restore all V3 gate estimates and CIs in Appendix Q; (iii) weaken the interpretation of the behavioral coupling, which contains a large task-non-specific component (56jh-W3), and of the E4 null, which is indeterminate because its own within-task positive control (Self→Self injection) is small: the median absolute effect over the 16 model-by-axis conditions (8 models × Valence/Arousal) is 5.4e-4 (range 6e-5 to 2.7e-3; at most 1e-4 for Qwen Base); (iv) add data figures and define terms in Methods; (v) weaken "provides a mechanistic basis for selective interventions".
+ 
+ The revised PDF is not yet prepared. Where we say that something will go into the main text, it will go there or into the appendix depending on space under the page limit for revisions; corrections of claims (Appendix C.8.1, Appendix P.49, the "intermediate mechanism" statement, Table 22) do not depend on space.
+ 

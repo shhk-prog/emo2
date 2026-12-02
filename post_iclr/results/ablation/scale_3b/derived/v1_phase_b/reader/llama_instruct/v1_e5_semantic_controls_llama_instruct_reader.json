@@ -1,0 +1,41 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v1",
+  "experiment_id": "v1_e5_semantic_controls",
+  "completed_at": "2026-11-29T12:11:46.168982+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "model_prefix": "llama_instruct",
+    "task_type": "reader",
+    "target_layer": 14,
+    "relative_depth": 0.5,
+    "num_pairs": 192,
+    "dry_run": false
+  },
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "model_prefix": "llama_instruct",
+  "task_type": "reader",
+  "target_layer": 14,
+  "relative_depth": 0.5,
+  "num_pairs": 192,
+  "dry_run": false,
+  "results": {
+    "acc_original_minimal_pair": 0.921875,
+    "acc_pair_aware_held_out_paraphrase": 1.0,
+    "pair_aware_held_out_reversal_drop": 0.030695319175720215,
+    "n_train_pairs": 134,
+    "n_test_pairs": 58,
+    "n_nonfallback_paraphrase_pairs": 8,
+    "n_nonfallback_reversal_pairs": 18,
+    "n_primary_test_paraphrase_pairs": 2,
+    "n_primary_test_reversal_pairs": 7,
+    "sensitivity_held_out_paraphrase": 0.9482758620689655,
+    "sensitivity_held_out_reversal_drop": 0.006445944309234619,
+    "acc_paraphrase_invariance_all": 0.9973958333333333,
+    "acc_word_shuffle": 0.8359375,
+    "mean_affective_prob_original": 0.9979190826416016,
+    "mean_affective_prob_outcome_reversed": 0.9896054863929749,
+    "outcome_reversal_prob_drop": 0.008313596248626709
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "representative_stimulus_id": "B-rage-d1-v1",
+  "token_length": {
+    "all_candidates_equal_length_by_model": {
+      "gemma_base": true,
+      "gemma_instruct": true,
+      "llama_base": true,
+      "llama_instruct": true,
+      "olmo_base": true,
+      "olmo_instruct": true,
+      "qwen_base": true,
+      "qwen_instruct": true
+    },
+    "lengths": {
+      "qwen_base/writer/VAD_729": [
+        17
+      ],
+      "qwen_base/writer/VA_81": [
+        12
+      ],
+      "qwen_base/reader/VAD_729": [
+        17
+      ],
+      "qwen_base/reader/VA_81": [
+        12
+      ],
+      "qwen_base/self/VAD_729": [
+        17
+      ],
+      "qwen_base/self/VA_81": [
+        12
+      ],
+      "qwen_instruct/writer/VAD_729": [
+        17
+      ],
+      "qwen_instruct/writer/VA_81": [
+        12
+      ],
+      "qwen_instruct/reader/VAD_729": [
+        17
+      ],
+      "qwen_instruct/reader/VA_81": [
+        12
+      ],
+      "qwen_instruct/self/VAD_729": [
+        17
+      ],
+      "qwen_instruct/self/VA_81": [
+        12
+      ],
+      "llama_base/writer/VAD_729": [
+        17
+      ],
+      "llama_base/writer/VA_81": [
+        12
+      ],
+      "llama_base/reader/VAD_729": [
+        17
+      ],
+      "llama_base/reader/VA_81": [
+        12
+      ],
+      "llama_base/self/VAD_729": [
+        17
+      ],
+      "llama_base/self/VA_81": [
+        12
+      ],
+      "llama_instruct/writer/VAD_729": [
+        17
+      ],
+      "llama_instruct/writer/VA_81": [
+        12
+      ],
+      "llama_instruct/reader/VAD_729": [
+        17
+      ],
+      "llama_instruct/reader/VA_81": [
+        12
+      ],
+      "llama_instruct/self/VAD_729": [
+        17
+      ],
+      "llama_instruct/self/VA_81": [
+        12
+      ],
+      "gemma_base/writer/VAD_729": [
+        15
+      ],
+      "gemma_base/writer/VA_81": [
+        10
+      ],
+      "gemma_base/reader/VAD_729": [
+        15
+      ],
+      "gemma_base/reader/VA_81": [
+        10
+      ],
+      "gemma_base/self/VAD_729": [
+        15
+      ],
+      "gemma_base/self/VA_81": [
+        10
+      ],
+      "gemma_instruct/writer/VAD_729": [
+        15
+      ],
+      "gemma_instruct/writer/VA_81": [
+        10
+      ],
+      "gemma_instruct/reader/VAD_729": [
+        15
+      ],
+      "gemma_instruct/reader/VA_81": [
+        10
+      ],
+      "gemma_instruct/self/VAD_729": [
+        15
+      ],
+      "gemma_instruct/self/VA_81": [
+        10
+      ],
+      "olmo_base/writer/VAD_729": [
+        17
+      ],
+      "olmo_base/writer/VA_81": [
+        12
+      ],
+      "olmo_base/reader/VAD_729": [
+        17
+      ],
+      "olmo_base/reader/VA_81": [
+        12
+      ],
+      "olmo_base/self/VAD_729": [
+        17
+      ],
+      "olmo_base/self/VA_81": [
+        12
+      ],
+      "olmo_instruct/writer/VAD_729": [
+        17
+      ],
+      "olmo_instruct/writer/VA_81": [
+        12
+      ],
+      "olmo_instruct/reader/VAD_729": [
+        17
+      ],
+      "olmo_instruct/reader/VA_81": [
+        12
+      ],
+      "olmo_instruct/self/VAD_729": [
+        17
+      ],
+      "olmo_instruct/self/VA_81": [
+        12
+      ]
+    },
+    "skipped_models": [],
+    "note": "VA_81 候補も behavioral の VAD プロンプトで数えた（境界はプロンプト末尾で決まり、V2/V3 のプロンプト本文の違いは候補側のトークン化に影響しないことを前提とする）。"
+  },
+  "flatness": {
+    "mean_p555_over_uniform_range": [
+      0.9375097440776943,
+      1.4858542853428014
+    ],
+    "max_sd_EV": 0.145152989741697,
+    "max_sd_EA": 0.16687539129871648,
+    "max_range_EV": 0.939368490452833,
+    "max_range_EA": 1.1571700355383845
+  },
+  "mode_sensitivity_reader_self": {
+    "n_tests": 32,
+    "n_mode_sign_test_q_lt_0_05": 9,
+    "n_ev_p_fdr_lt_0_05": 19,
+    "n_mode_mean_sign_agrees_with_ev": 20,
+    "n_mode_zero_shift": 6,
+    "n_sign_disagree_nonzero": 6,
+    "frac_pairs_mode_changed_range": [
+      0.0,
+      0.6458333333333334
+    ]
+  },
+  "mode_coupling_delta": {
+    "qwen_base/V": {
+      "pearson": 0.44116834197776544,
+      "spearman": 0.44256228253674595,
+      "undefined_reason": ""
+    },
+    "qwen_base/A": {
+      "pearson": 0.44055657833079215,
+      "spearman": 0.4402860861393474,
+      "undefined_reason": ""
+    },
+    "qwen_instruct/V": {
+      "pearson": 0.5786643833504347,
+      "spearman": 0.5756794570377631,
+      "undefined_reason": ""
+    },
+    "qwen_instruct/A": {
+      "pearson": 0.5119535519476175,
+      "spearman": 0.5434822218374173,
+      "undefined_reason": ""
+    },
+    "llama_base/V": {
+      "pearson": null,
+      "spearman": null,
+      "undefined_reason": "x or y is constant"
+    },
+    "llama_base/A": {
+      "pearson": null,
+      "spearman": null,
+      "undefined_reason": "x or y is constant"
+    },
+    "llama_instruct/V": {
+      "pearson": 0.21566564922203416,
+      "spearman": 0.1494618503370981,
+      "undefined_reason": ""
+    },
+    "llama_instruct/A": {
+      "pearson": 0.3749735817183247,
+      "spearman": 0.3211983594707167,
+      "undefined_reason": ""
+    },
+    "gemma_base/V": {
+      "pearson": 0.1366416935388528,
+      "spearman": 0.20687129758167838,
+      "undefined_reason": ""
+    },
+    "gemma_base/A": {
+      "pearson": 0.1192900473139031,
+      "spearman": 0.25590805650492493,
+      "undefined_reason": ""
+    },
+    "gemma_instruct/V": {
+      "pearson": -0.0680650930606578,
+      "spearman": -0.07834715242020548,
+      "undefined_reason": ""
+    },
+    "gemma_instruct/A": {
+      "pearson": 0.3359615644086435,
+      "spearman": 0.3362666466612268,
+      "undefined_reason": ""
+    },
+    "olmo_base/V": {
+      "pearson": 0.11124080536079285,
+      "spearman": 0.11498112464840836,
+      "undefined_reason": ""
+    },
+    "olmo_base/A": {
+      "pearson": 0.11124080536079285,
+      "spearman": 0.11498112464840836,
+      "undefined_reason": ""
+    },
+    "olmo_instruct/V": {
+      "pearson": null,
+      "spearman": null,
+      "undefined_reason": "x or y is constant"
+    },
+    "olmo_instruct/A": {
+      "pearson": 0.5427996896573994,
+      "spearman": 0.5040283915365142,
+      "undefined_reason": ""
+    }
+  },
+  "constant_mode": [
+    "llama_base/writer/V=1",
+    "llama_base/writer/A=1",
+    "llama_base/writer/D=1",
+    "llama_base/writer/VAD_joint=111",
+    "llama_base/reader/V=1",
+    "llama_base/reader/A=1",
+    "llama_base/reader/D=1",
+    "llama_base/reader/VAD_joint=111",
+    "llama_base/self/V=1",
+    "llama_base/self/A=1",
+    "llama_base/self/D=1",
+    "llama_base/self/VAD_joint=111"
+  ],
+  "methods": {
+    "direction_alignment": "affect_directions.AIPSY_EXPECTED_DIRECTION を clinical 行の emotion に適用（summarize_behavioral_aipsy.py と同一）",
+    "primary_test": "符号検定（差 0 を除外、両側二項検定）。最頻値は 1..9 の離散値で差 0 の同順位が多いため、対称性を仮定せず同順位の扱いが明確な検定を主とした。",
+    "secondary_test": "Wilcoxon 符号順位検定（zero_method='pratt'、正規近似）",
+    "ci": "整列差の平均のペアブートストラップ percentile CI（B=bootstrap_n）",
+    "coupling": "Δmode の Pearson と Spearman（平均順位）。一方が定数なら未定義（NaN）",
+    "fdr": "符号検定の q は reader/self × V/A の 32 検定を 1 族として BH",
+    "mode_equals_full_json_mode_condition": "全候補が同じトークン長のとき、mean-LL の argmax は sum-LL（完全 JSON の確率）の argmax と一致する。同長でないモデルでは g 列は報告スコア分布の最頻値であって、完全 JSON 確率の最頻値とは限らない。"
+  }
+}

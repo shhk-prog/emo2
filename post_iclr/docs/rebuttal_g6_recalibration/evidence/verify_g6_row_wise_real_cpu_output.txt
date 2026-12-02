@@ -1,0 +1,14 @@
+spec_sha256: 5ef95958c0e24c640c4c9b4e0ae9a80ea342dddb24402d1eda7094eaeb2c01b2 pre_A_state: row_wise
+(1) pre_A の 4 構成の恒等差(全候補): {'single-token-pre_A': 0.0, 'single-window-pre_A': 0.0, 'window-token-pre_A': 0.0, 'window-window-pre_A': 0.0}
+(1) 全候補の恒等性: {'single-token-pre_A': True, 'single-window-pre_A': True, 'window-token-pre_A': True, 'window-window-pre_A': True} basis: {'all_candidates'}
+    経過 206s
+(2) prompt_end single-token: テンプレート行の置換との log-lik 最大差 0.000e+00
+(2) prompt_end window-window: テンプレート行の置換との log-lik 最大差 0.000e+00
+    経過 435s
+(2) pre_V single-token: テンプレート行の置換との log-lik 最大差 0.000e+00
+(2) pre_V window-window: テンプレート行の置換との log-lik 最大差 0.000e+00
+    経過 655s
+(3) pre_A single-token matched 変位(ΔV, ΔA): 旧(テンプレート複製) (0.04231539886617597, -0.16904250915079633)  新(row-wise) (0.022596713022537962, -0.1566411522021749)
+    旧と新の log-lik 最大差: 0.3392178217422952
+    capture の行間の差: {'max_capture_row_spread': 0.0, 'n_batch_captures': 12, 'pre_A_row_spread': 76.5}
+総時間 790s

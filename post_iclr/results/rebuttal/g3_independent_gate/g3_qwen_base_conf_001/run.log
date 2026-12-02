@@ -1,0 +1,7 @@
+2026-11-20T08:41:08Z	allocate	run_id=g3_qwen_base_conf_001 run_kind=production experiment_id=g3
+2026-11-20T08:41:18Z	begin	manifest.start.json を作成
+2026-11-20T08:41:18Z	config	phase=confirmation run_kind=production spec_sha256=fc65a93b29a1180c466de9ff6c11ee71b6d9a72dd8129aaa6d5c2860c3c0b2aa
+2026-11-20T08:42:11Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 285, "n_checked": 288, "max_joint_length_by_task": {"self": 285, "topic": 240}}
+2026-11-20T08:42:26Z	identity_check	passed=True n_checks=12 max_abs_diff={'V': 0.0, 'A': 0.0}
+2026-11-20T10:29:33Z	evaluate	n_pairs=96 cells=4 calls=17952
+2026-11-20T10:29:37Z	finish	status=completed error=None

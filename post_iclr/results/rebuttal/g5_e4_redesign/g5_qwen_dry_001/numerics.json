@@ -1,0 +1,26 @@
+{
+  "evaluation": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 257,
+    "n_checked": 16,
+    "max_joint_length_by_task": {
+      "self": 255,
+      "reader": 257
+    }
+  },
+  "transform_fit_data": {
+    "source": "V1 cache(読み取り専用)",
+    "capture": "legacy_single(従来の規約。単独の前向き計算の隠れ状態)",
+    "environment_recorded_in_cache_meta": {
+      "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "dtype": "torch.bfloat16",
+      "torch_version": "2.14.0+cu130",
+      "transformers_version": "5.17.0"
+    },
+    "npz_sha256": "28d1b07eff06484299ebd360b2fcf19db04df7c441d6858d64638f5012b6a369"
+  },
+  "mixed_numerics": true,
+  "spec_sha256": "b8f966b2e6a0a235f70ad7fd864f491cf447ae372a07b409e5239b249ca7e8b3",
+  "note": "変換は、従来の規約のキャッシュから推定し、評価の donor 状態は batch_aligned で取り直す。両者の差は cache_vs_fresh_donor_state_max_abs_diff に記録する。"
+}

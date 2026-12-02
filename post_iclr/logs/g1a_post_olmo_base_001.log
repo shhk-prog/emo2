@@ -1,0 +1,32 @@
+[G1 post] 出力: /mnt/nas/home/hiromi/src/emo2/results/rebuttal/g1_scoring/g1a_post_olmo_base_001
+[G1 post] manifest: /mnt/nas/home/hiromi/src/emo2/results/rebuttal/g1_scoring/g1a_post_olmo_base_001/manifest.json
+                                             check        value    tolerance  passed                                                                                  note  informational
+                        all_candidates_same_length 0.000000e+00 0.000000e+00    True                                                                              m=17..17          False
+                n_scored_equals_n_candidate_tokens 0.000000e+00 0.000000e+00    True                                                                                                False
+            mean_softmax_T1_equals_sum_softmax_T_m 1.084202e-18 1.000000e-12    True                                                   max abs diff of probabilities, m=17          False
+  sum_softmax_T17_equals_mean_softmax_expectations 3.552714e-15 1.000000e-12    True                                                                                 格子にある          False
+                     argmax_mean_equals_argmax_sum 0.000000e+00 0.000000e+00    True                                                  number of differing (stimulus, task)          False
+         mean_softmax_expectations_equal_g1_stored 1.403004e-08 1.000000e-06    True                                          G1 保存 CSV の E 列との最大差（summed LL は float32 保存）          False
+                 mean_softmax_p555_equal_g1_stored 1.653536e-10 1.000000e-06    True                                                                                                False
+                mean_softmax_modes_equal_g1_stored 0.000000e+00 0.000000e+00    True            元の不一致 0 件（float32 同点で説明可能 0 / 説明不能 0）。同点は丸めによる説明と整合的という分類で、保存前の真の順位の証明ではない          False
+                 delta_coupling_r_equals_g1_stored 1.730389e-08 1.000000e-06    True                                                                                                False
+                delta_coupling_ci_equals_g1_stored 6.555973e-08 1.000000e-05    True                                                                                                False
+                   writer_control_equals_g1_stored 5.346474e-08 1.000000e-06    True                                                                                                False
+ primary_raw_csv_delta_coupling_equals_published_r 4.440892e-16 1.000000e-06    True                                                                                                False
+primary_raw_csv_delta_coupling_equals_published_ci 5.551115e-17 1.000000e-05    True                                                                                                False
+                         mode_mismatch_unexplained 0.000000e+00 0.000000e+00    True                                       G1 保存 mode と再構成 mode の不一致のうち float32 同点で説明できない数          False
+            mode_mismatch_explained_by_float32_tie 0.000000e+00          NaN    True 丸めによる説明と整合的な同点セル数（保存前の真の順位の証明ではない。元の不一致数は mean_softmax_modes_equal_g1_stored の value）           True
+                 primary_manifest_model_id_matches 0.000000e+00 0.000000e+00    True                                                                                                False
+           primary_manifest_model_revision_matches 0.000000e+00 0.000000e+00    True                                                                                                False
+           primary_manifest_candidate_hash_matches 0.000000e+00 0.000000e+00    True                                                                                                False
+             primary_manifest_dataset_hash_matches 0.000000e+00 0.000000e+00    True                                                                                                False
+              primary_manifest_is_instruct_matches 0.000000e+00 0.000000e+00    True                                                                                                False
+                       actual_dtype_equals_primary 0.000000e+00 0.000000e+00    True                                                          G1=bfloat16 primary=bfloat16          False
+          candidate_tokens_measured_during_scoring 0.000000e+00 0.000000e+00    True                                                               measured_during_scoring          False
+              stored_mean_softmax_reconstruction_E 1.403004e-08 1.000000e-06    True                                                     G1 本番が保存値から mean-softmax を組み直した誤差          False
+                      runtime_environment_recorded 0.000000e+00 0.000000e+00    True                                                       ホスト・GPU・torch 等（環境差を切り分けるための記録）          False
+                         vs_primary_max_abs_diff_E 1.417167e-02          NaN    True                                              主解析 raw CSV との期待値の最大差（実行環境の違いを含む。合否にしない）           True
+                 vs_primary_mode_entries_differing 6.000000e+00          NaN    True                                                 最頻値の (刺激,課題,軸) のうち主解析と異なる数（全 4320 件中）           True
+[G1 post] score_sensitivity: 符号の逆転 2 件 / 有意性の消失 7 件 / 有意性の出現 0 件 / 評価不能（NA）0 件（評価可能 81/81）
+[G1 post] primary_reproducibility: 符号の逆転 0 件 / 有意性の消失 0 件 / 有意性の出現 0 件 / 評価不能（NA）0 件（評価可能 27/27）
+[G1 post] 全検証: 合格

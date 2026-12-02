@@ -1,0 +1,20 @@
+{
+  "n_pairs": 58,
+  "s2_max_abs_diff": {
+    "V": 0.0,
+    "A": 0.0
+  },
+  "recompute_max_abs_diff": {
+    "V": 0.0,
+    "A": 0.0
+  },
+  "tau_measured": 0.0,
+  "rule": "τ = 全ペア・全軸での max(|E[S2]−E[clean_neu]|, |E[clean_neu の再計算]−E[clean_neu]|)。安全係数は掛けない。τ は数値的再現性・恒等置換の検証にのみ使い、同等性の余白に流用しない。",
+  "spec_sha256": "bb80daebb3cb610ae19145f7ae0546c6d31f92516f0fec999a86f244b9e3cee9",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 311,
+    "n_checked": 518
+  }
+}

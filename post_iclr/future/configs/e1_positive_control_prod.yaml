@@ -1,0 +1,98 @@
+# E1 本番実行用設定（GoEmotions-192 独立刺激版。既存テンプレート configs/future_e1_positive_control.yaml は不変）
+# 位置づけ（U12・U9）: 探索的な較正。得られた閾値を既存の Gate に直接適用しない。
+# 既存テスト群が参照する configs/future_e1_positive_control.yaml とは独立した本番用設定であり、
+# 並列 GPU 実行（G8 / E2 / E3）との保護衝突を避けるため protect_roots は不変ルートに限定している。
+experiment_id: e1
+
+spec:
+  status: exploratory_calibration
+  allow_confirmatory_labels: false
+  gate_scope: min_sufficiency_slope
+  gate_claim: none
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variants: [base, instruct]
+    task: self
+  space: va81
+  upstream_api:
+    files:
+      scripts/rebuttal/u0_model.py:
+        sha256: 9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e
+        symbols:
+          load_pinned_model: [model_id, device, models_config]
+          HFEngine.__init__: [self, bundle, layer, space, batch_size, recorder, numerics]
+          HFEngine.prepare: [self, text, task, stage]
+          HFEngine.expected_site: [self, prep, layers, positions, patch, tag]
+          HFEngine.capture_site: [self, prep, layers, positions]
+          HFEngine.n_layers: [self]
+          Numerics.from_spec: [cls, spec]
+      scripts/rebuttal/u0_synthetic.py:
+        sha256: 34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8
+  site:
+    layer: 14
+    position: prompt_end
+    hook_point: POST_MLP_RESID
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  slope_spec:
+    alpha_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]
+    alpha_grid_source: configs/v3_experiments.yaml
+    per_pair_slope: interventions.estimate_interventional_slope
+    shift: expected_after_injection_minus_clean_neutral
+    direction: pair_natural_difference
+    sigma: std_of_calibration_projection
+    sign: aligned_by_fixed_sign_table
+    aggregate: mean_of_per_pair_slopes
+    unit: pair_id
+    axes: [V, A]
+    bootstrap: {n_boot: 1000, seed: 42, level: 0.95}
+    identity_alpha0_abs_diff: 0.0
+  threshold:
+    primary_rule: B
+    B_factor: 0.5
+    estimator: bootstrap_median
+    report_point_estimate: true
+    rule_C_c: 0.5
+    sign_table: affective_empathy_eval.affect_directions.AIPSY_EXPECTED_DIRECTION
+    undefined_policy: not_evaluable
+    comparison: strict_greater
+  power:
+    target: 0.80
+    z_alpha: 1.959964
+    z_power: 0.841621
+  strong_control:
+    kind: all_layer_donor_replacement
+    statistic: beta_matched
+  stimuli:
+    source_csv: future/data/e1_goemotions_192.csv
+    provenance_json: future/data/e1_goemotions_192_provenance.json
+    calibration_ids: results/future/e1_stimulus_split/e1_split_001/ids.csv#calibration
+    evaluation_ids: results/future/e1_stimulus_split/e1_split_001/ids.csv#evaluation
+    existing_pairs_path: v1/data/processed/aipsy_4split_all.csv
+    near_duplicate: {shingle_n: 5, jaccard_ge: 0.5}
+    provenance_required: [creator, created_on, method, derived_from_existing, text_sha256]
+  labels:
+    met: sufficiency_slope_met
+    not_met: sufficiency_slope_not_met
+    not_evaluable: not_evaluable
+    exploratory_prefix: exploratory_
+
+experiment:
+  analysis: e1_positive_control
+  output_root: results/future
+  cpu_test_output_root: scratch/future_cpu_test
+  dry_run_output_root: scratch/future_dry_run
+  decision_log: docs/decision_log.md
+  protect_roots: [results/derived, data/raw, v1/data/processed]
+  dry_run_n_pairs: 4
+
+upstream:
+  v3_config: configs/v3_experiments.yaml
+
+runtime:
+  gpu_run_kinds: [dry_run, production]
+  approval_required: true
+  slurm_job_id_required: true

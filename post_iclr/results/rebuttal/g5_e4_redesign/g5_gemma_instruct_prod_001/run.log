@@ -1,0 +1,6 @@
+2026-11-20T00:04:54Z	allocate	run_id=g5_gemma_instruct_prod_001 run_kind=production experiment_id=g5
+2026-11-20T00:05:02Z	begin	manifest.start.json を作成
+2026-11-20T00:05:02Z	fit	transform_sha256=8c15c322354b0324e50d0ae4b121d37c15ee7a282dea882aeff5c5d5ba86324f
+2026-11-20T00:07:14Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 295, "n_checked": 384, "max_joint_length_by_task": {"self": 293, "reader": 295}}
+2026-11-20T00:07:48Z	identity_check	within_tolerance=True max_abs_diff=0.0
+2026-11-20T03:03:47Z	finish	status=completed error=None

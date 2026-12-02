@@ -1,0 +1,16 @@
+numerics: Numerics(capture_mode='batch_aligned', pad_to=320) attn: sdpa
+validate_numerics: {'capture_mode': 'batch_aligned', 'pad_to': 320, 'max_joint_length': 274, 'n_checked': 8}
+P_rage-d3-v1: S2-clean legacy=(+1.047e-02,+2.065e-03) aligned=(+0.000e+00,+0.000e+00) [loglik max|diff| legacy=3.059e-02 aligned=0.000e+00]
+   P1 shift(EV,EA) legacy=(+0.0247,+0.0098) aligned=(+0.0237,+0.0055) | 差=(-9.88e-04,-4.32e-03)
+   clean E[V],E[A] legacy=(5.25931,5.25431) aligned=(5.27990,5.25790) 差=(+2.06e-02,+3.59e-03)
+P_admiration-d4-v1: S2-clean legacy=(+7.623e-03,+2.227e-03) aligned=(+0.000e+00,+0.000e+00) [loglik max|diff| legacy=2.779e-02 aligned=0.000e+00]
+   P1 shift(EV,EA) legacy=(+0.0030,+0.0012) aligned=(+0.0109,+0.0033) | 差=(+7.96e-03,+2.05e-03)
+   clean E[V],E[A] legacy=(5.29455,5.18806) aligned=(5.30088,5.18363) 差=(+6.32e-03,-4.43e-03)
+P_rage-d1-v2: S2-clean legacy=(+3.032e-03,-1.148e-03) aligned=(+0.000e+00,+0.000e+00) [loglik max|diff| legacy=5.309e-02 aligned=0.000e+00]
+   P1 shift(EV,EA) legacy=(+0.0021,-0.0026) aligned=(-0.0094,-0.0040) | 差=(-1.15e-02,-1.36e-03)
+   clean E[V],E[A] legacy=(5.33197,5.35398) aligned=(5.33724,5.36128) 差=(+5.26e-03,+7.30e-03)
+P_terror-d6-v4: S2-clean legacy=(-3.872e-03,-2.279e-03) aligned=(+0.000e+00,+0.000e+00) [loglik max|diff| legacy=2.837e-02 aligned=0.000e+00]
+   P1 shift(EV,EA) legacy=(-0.0032,+0.0003) aligned=(+0.0249,+0.0006) | 差=(+2.81e-02,+3.27e-04)
+   clean E[V],E[A] legacy=(5.17932,5.14244) aligned=(5.16214,5.14351) 差=(-1.72e-02,+1.07e-03)
+(1) pad_to=None の尤度計算の likelihood.py との最大差(log-lik): 0.0
+(3) row spread: {'max_capture_row_spread': 0.0, 'n_batch_captures': 8}

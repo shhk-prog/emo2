@@ -1,0 +1,30 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix3/r8_appendix_supplement_tables.py	2026-11-15 02:31:33.927514442 +0900
++++ scripts/rebuttal/r8_appendix_supplement_tables.py	2026-11-15 02:33:10.753509086 +0900
+@@ -63,9 +63,11 @@
+         r"\begin{table}[htbp]",
+         r"\centering",
+         r"\small",
+-        r"\caption{AIPsy RQ4への補足（事後解析）：Reader--Self変化量相関と、統制変数を加えた偏相関。感情カテゴリー、"
++        r"% 再修正日時: 2026-11-15 02:51（PDF 検証で、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベルは不変）",
++        r"% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま）",
++        r"\caption{\textcolor{red}{AIPsy RQ4への補足（事後解析）：Reader--Self変化量相関と、統制変数を加えた偏相関。感情カテゴリー、"
+         r"感情カテゴリー$\times$ドメインの48セル、およびWriterの変化量を統制した。95\%信頼区間は、"
+-        r"ペア単位のブートストラップによる。Writerを統制すると相関は大きく低下し、結合は課題非特異的な成分を大きく含む。}",
++        r"ペア単位のブートストラップによる。Writerを統制すると相関は大きく低下し、結合は課題非特異的な成分を大きく含む。}}",
+         r"\label{tab:behavioral_aipsy_coupling_controls}",
+         r"\resizebox{\linewidth}{!}{%",
+         r"\begin{tabular}{ll cccc}",
+@@ -116,9 +118,11 @@
+         r"\begin{table}[htbp]",
+         r"\centering",
+         r"\small",
+-        r"\caption{V1 E2への補足（事後解析）：直接クロスデコード（Reader$\rightarrow$Self）の決定係数$R^2$と、"
++        r"% 再修正日時: 2026-11-15 02:51（PDF 検証で、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベルは不変）",
++        r"% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま）",
++        r"\caption{\textcolor{red}{V1 E2への補足（事後解析）：直接クロスデコード（Reader$\rightarrow$Self）の決定係数$R^2$と、"
+         r"タスクごとの標準化後の$R^2$。表\ref{tab:v1_shared_geometry}の層は、整列改善量が最大の層を事後選択したものである。"
+-        r"比較のため、Readerのデコード性能が最大の層でも評価した。}",
++        r"比較のため、Readerのデコード性能が最大の層でも評価した。}}",
+         r"\label{tab:v1_e2_standardized_supplement}",
+         r"\resizebox{\linewidth}{!}{%",
+         r"\begin{tabular}{ll cc cc cc}",

@@ -1,0 +1,155 @@
+{
+  "pilot": false,
+  "dry_run": false,
+  "sample_size": 192,
+  "target_layer": 14,
+  "requested_relative_depth": 0.5,
+  "resolved_relative_depth": 0.5185185185185185,
+  "relative_depth": 0.5185185185185185,
+  "results": {
+    "affect_direction_grounding": "reader_prediction",
+    "num_random_controls": 5,
+    "alignment_reader_vs_self_directions": {
+      "valence": 0.8456367958796766,
+      "arousal": 0.9485187049735435
+    },
+    "alpha_grid": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "dose_response_v": [
+      -0.0029002944237772,
+      -0.0009399210211238274,
+      0.0,
+      -0.00018543911949077158,
+      -5.860820604257786e-05
+    ],
+    "dose_response_a": [
+      -0.0002333806672360437,
+      2.548308622229223e-05,
+      0.0,
+      0.00023003774845907726,
+      8.658455606162461e-05
+    ],
+    "slope_v": 0.00128757086742046,
+    "slope_a": 0.00016889702176642435,
+    "slope_v_ci": {
+      "point": 0.00128757086742046,
+      "ci_lower": 0.00043439620855683145,
+      "ci_upper": 0.002122006981320475
+    },
+    "slope_a_ci": {
+      "point": 0.00016889702176642435,
+      "ci_lower": -5.1264866300725006e-05,
+      "ci_upper": 0.0003891870701186909
+    },
+    "specificity_v": -0.0014743480332572298,
+    "specificity_a": -0.00011337827318505505,
+    "specificity_v_ci": {
+      "point": -0.0014743480332572298,
+      "ci_lower": -0.0024751807424265456,
+      "ci_upper": -0.0004439395803465235
+    },
+    "specificity_a_ci": {
+      "point": -0.00011337827318505505,
+      "ci_lower": -0.0004177753314706745,
+      "ci_upper": 0.00022133155164763313
+    },
+    "specificity_diff": -0.0014743480332572298,
+    "specificity_diff_ci": {
+      "point": -0.0014743480332572298,
+      "ci_lower": -0.0024751807424265456,
+      "ci_upper": -0.0004439395803465235
+    },
+    "specificity_vs_random_ci": {
+      "point": -0.0008258842450618803,
+      "ci_lower": -0.0018138116933695237,
+      "ci_upper": 0.00029189764012465456
+    },
+    "specificity_vs_orthogonal_ci": {
+      "point": -0.0004843880554156089,
+      "ci_lower": -0.0014786075663020923,
+      "ci_upper": 0.0005410576621205361
+    },
+    "attenuation_ratio_v": -0.007470354784565282,
+    "attenuation_ratio_a": 0.00821313599723445,
+    "attenuation_ratio_v_ci": {
+      "point": -0.007470354784565282,
+      "ci_lower": -0.036633328972554835,
+      "ci_upper": 0.02159611150926711
+    },
+    "attenuation_ratio_a_ci": {
+      "point": 0.00821313599723445,
+      "ci_lower": 0.0012865142958430897,
+      "ci_upper": 0.016248964321863558
+    },
+    "attenuation_ratio": -0.007470354784565282,
+    "attenuation_ratio_ci": {
+      "point": -0.007470354784565282,
+      "ci_lower": -0.036633328972554835,
+      "ci_upper": 0.02159611150926711
+    },
+    "topic_tvd_v": 0.003635985086715692,
+    "topic_tvd_a": 0.003890911233479123,
+    "topic_tvd_v_ci": {
+      "point": 0.003635985086715692,
+      "ci_lower": 0.003084415729339263,
+      "ci_upper": 0.004302060785813074
+    },
+    "topic_tvd_a_ci": {
+      "point": 0.003890911233479123,
+      "ci_lower": 0.003329540977240178,
+      "ci_upper": 0.004508702078168203
+    },
+    "task_selectivity": {
+      "effect_self": 0.0011780403256483234,
+      "effect_control": 0.003635985086715692,
+      "topic_tvd": 0.003635985086715692,
+      "topic_tvd_ci": {
+        "point": 0.003635985086715692,
+        "ci_lower": 0.003084415729339263,
+        "ci_upper": 0.004302060785813074
+      },
+      "self_minus_control_ci": {
+        "point": -0.0024579447610673685,
+        "ci_lower": -0.003096840949177586,
+        "ci_upper": -0.001889443473998485
+      },
+      "note": "Topic TVD is a non-specific perturbation control, not a same-construct effect size comparable to Self VA shift.",
+      "pattern": "nonspecific_perturbation_small"
+    }
+  },
+  "gate_decision": {
+    "dose_response_v_pass": false,
+    "dose_response_a_pass": false,
+    "dose_response_pass": false,
+    "slope_v_ci_lower": 0.00043439620855683145,
+    "slope_a_ci_lower": -5.1264866300725006e-05,
+    "specificity_v_pass": false,
+    "specificity_a_pass": false,
+    "specificity_pass": false,
+    "specificity_v_ci_lower": -0.0024751807424265456,
+    "specificity_a_ci_lower": -0.0004177753314706745,
+    "endogenous_relevance_v_pass": false,
+    "endogenous_relevance_a_pass": false,
+    "endogenous_relevance_pass": false,
+    "endogenous_relevance_v_ci_lower": -0.036633328972554835,
+    "endogenous_relevance_a_ci_lower": 0.0012865142958430897,
+    "necessity_v_pass": false,
+    "necessity_a_pass": false,
+    "necessity_pass": false,
+    "necessity_v_ci_lower": -0.036633328972554835,
+    "necessity_a_ci_lower": 0.0012865142958430897,
+    "topic_v_pass": true,
+    "topic_a_pass": true,
+    "topic_control_pass": true,
+    "topic_tvd_v_ci_upper": 0.004302060785813074,
+    "topic_tvd_a_ci_upper": 0.004508702078168203,
+    "decision_valence": "NO_GO",
+    "decision_arousal": "NO_GO",
+    "decision": "NO_GO"
+  }
+}

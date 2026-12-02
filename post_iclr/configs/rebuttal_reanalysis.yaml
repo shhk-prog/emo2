@@ -1,0 +1,98 @@
+# ICLR 2027 Rebuttal 用の再解析設定（R1–R7）
+#
+# - 主解析は置き換えない。いずれも既存の保存結果を読むだけの感度分析・追加解析である。
+# - 出力は output_root/<analysis>/<run_id>/ に新規作成し、既存ファイルは上書きしない。
+# - 実験仕様の扱いは docs/decision_log.md（2026-11-12 の行）を参照。
+experiment_name: "rebuttal_reanalysis_iclr2027"
+seed: 42
+bootstrap_n: 1000
+ci_level: 0.95
+output_root: "results/rebuttal"
+
+# 8 モデルの短縮名（configs/models.yaml の family と alignment に対応）
+models:
+  - qwen_base
+  - qwen_instruct
+  - llama_base
+  - llama_instruct
+  - gemma_base
+  - gemma_instruct
+  - olmo_base
+  - olmo_instruct
+
+# ---------------------------------------------------------------------------
+# R1: V3 State Induction Gate の結果表（Appendix Q 復元）と閾値感度
+# ---------------------------------------------------------------------------
+r1_v3_gate:
+  primary_run: "v3/results/raw/v3_rq1_results.json"
+  # 同じ SHA・seed で 12 分前に走った本番 run（--force で置き換えられた旧版）
+  replicate_runs:
+    - "v3/results/archive/20260921T035455Z_v3_rq1_gate_qwen.json"
+  mediation_run: "v3/results/raw/v3_path_mediation_qwen.json"
+  # 事前指定の閾値。値は configs/v3_experiments.yaml の gate_criteria の写しで、
+  # 実行時に一致を検査する
+  v3_config: "configs/v3_experiments.yaml"
+  # 感度分析: 自然な Clinical-Neutral の Self 変位（mediation_run の
+  # confirmation.<axis>.total_affective_shift.mean）に対する割合
+  natural_shift_fractions: [0.0, 0.05, 0.10, 0.25, 0.50, 1.0]
+  # Attenuation ratio は無次元なので、絶対値の格子で感度を見る
+  attenuation_thresholds: [0.0, 0.01, 0.025, 0.05]
+
+# ---------------------------------------------------------------------------
+# R2: 行動的 Reader-Self 結合の再解析
+# ---------------------------------------------------------------------------
+r2_behavioral_coupling:
+  raw_glob: "behavioral/results/raw/aipsy_4split/behavioral_aipsy_{model}_4split.csv"
+  published_summary: "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv"
+  n_shuffle: 2000
+  n_within_category_permutation: 2000
+
+# ---------------------------------------------------------------------------
+# R3: 最頻値（argmax）による再解析と平坦化の診断
+# ---------------------------------------------------------------------------
+r3_mode_flatness:
+  raw_glob: "behavioral/results/raw/aipsy_4split/behavioral_aipsy_{model}_4split.csv"
+  sensitivity_summary: "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_sensitivity_rq1.csv"
+  # 候補トークン長はローカルの tokenizer だけで測る（モデル重みは読まない）
+  models_config: "configs/models.yaml"
+  model_set: "primary_small"
+
+# ---------------------------------------------------------------------------
+# R4: V1 介入効果を自然な Clinical-Neutral 差に対する相対値で表す
+# ---------------------------------------------------------------------------
+r4_v1_natural_shift:
+  baselines_glob: "v1/results/cache/{model}/baselines_n192.npz"
+  e3_pair_level_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e3_causal_map_pair_level.csv"
+  e3_summary_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e3_causal_map.csv"
+  e4_results_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e4_interchangeability_results.csv"
+  stimuli: "v1/data/processed/aipsy_4split_all.csv"
+
+# ---------------------------------------------------------------------------
+# R5: V1 E2 の分解と E4 注入ベクトルの診断
+# ---------------------------------------------------------------------------
+r5_v1_alignment:
+  e1_glob: "v1/results/derived/v1_phase_a/{model}/e1_emobank_decodability.csv"
+  e2_glob: "v1/results/derived/v1_phase_a/{model}/e2_emobank_geometry.csv"
+  hidden_states_glob: "v1/results/cache/{model}/hidden_states_n192.npz"
+  e3_pair_level_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e3_causal_map_pair_level.csv"
+  e4_results_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e4_interchangeability_results.csv"
+  stimuli: "v1/data/processed/aipsy_4split_all.csv"
+  procrustes_pca_dim: 64
+  mahalanobis_quantile: 0.95
+
+# ---------------------------------------------------------------------------
+# R6: V1 Table 22（E4）の Primary 行での再作成と、V3 H1 の 2 基準での集計
+# ---------------------------------------------------------------------------
+r6_corrections:
+  e4_results_glob: "v1/results/derived/v1_phase_c_prompt_end/{model}/e4_interchangeability_results.csv"
+  h1_replication_summary: "v3/results/derived/v3_cross_model_replication_summary.json"
+  h1_frozen_direction: "v3/results/derived/frozen_h1_replication_direction.json"
+
+# ---------------------------------------------------------------------------
+# R7: 本文用の図
+# ---------------------------------------------------------------------------
+r7_figures:
+  coupling_raw_glob: "behavioral/results/raw/aipsy_4split/behavioral_aipsy_{model}_4split.csv"
+  v1_decodability: "results/derived/paper_summary/figure_data/figure_v1_1_decodability.csv"
+  v1_causal_map: "results/derived/paper_summary/figure_data/figure_v1_3_causal_map.csv"
+  v3_maps: "v3/results/raw/v3_discovery_spatiotemporal_maps_qwen.json"

@@ -1,0 +1,259 @@
+{
+  "n_checks": 16,
+  "n_pairs": 2,
+  "positions": [
+    "pre_A",
+    "pre_V",
+    "prompt_end"
+  ],
+  "by_position": {
+    "prompt_end": {
+      "n": 8,
+      "basis": "all_candidates",
+      "max_gated_abs_diff": 0.0,
+      "max_info_all_candidates": 0.0,
+      "all_candidates_identity_passed": true
+    },
+    "pre_V": {
+      "n": 4,
+      "basis": "all_candidates",
+      "max_gated_abs_diff": 0.0,
+      "max_info_all_candidates": 0.0,
+      "all_candidates_identity_passed": true
+    },
+    "pre_A": {
+      "n": 4,
+      "basis": "template_row",
+      "max_gated_abs_diff": 0.0,
+      "max_info_all_candidates": 0.047109390846525656,
+      "all_candidates_identity_passed": false
+    }
+  },
+  "max_abs_diff": {
+    "V": 0.0,
+    "A": 0.0
+  },
+  "max_abs_loglik_diff": 0.0,
+  "passed": true,
+  "passed_scope": {
+    "prompt_end": "all_candidates",
+    "pre_V": "all_candidates",
+    "pre_A": "template_row_only"
+  },
+  "all_candidates_identity_passed": {
+    "prompt_end": true,
+    "pre_V": true,
+    "pre_A": false
+  },
+  "checks": [
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "prompt_end",
+      "layer": 2,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "prompt_end",
+      "layer": 2,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "prompt_end",
+      "layer": 8,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "prompt_end",
+      "layer": 8,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "pre_V",
+      "layer": 15,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "pre_V",
+      "layer": 15,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "pre_A",
+      "layer": 14,
+      "text": "aff",
+      "basis": "template_row",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.047109390846525656,
+      "info_all_candidates_abs_diff_A": 0.026600015559050227,
+      "info_all_candidates_max_abs_loglik_diff": 0.2072139764398646
+    },
+    {
+      "pair_id": "P_admiration-d1-v3",
+      "position": "pre_A",
+      "layer": 14,
+      "text": "neu",
+      "basis": "template_row",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.04382238810755723,
+      "info_all_candidates_abs_diff_A": 0.010740499129934022,
+      "info_all_candidates_max_abs_loglik_diff": 0.18673543934710335
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "prompt_end",
+      "layer": 2,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "prompt_end",
+      "layer": 2,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "prompt_end",
+      "layer": 8,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "prompt_end",
+      "layer": 8,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "pre_V",
+      "layer": 15,
+      "text": "aff",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "pre_V",
+      "layer": 15,
+      "text": "neu",
+      "basis": "all_candidates",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.0,
+      "info_all_candidates_abs_diff_A": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "pre_A",
+      "layer": 14,
+      "text": "aff",
+      "basis": "template_row",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.03886399477949798,
+      "info_all_candidates_abs_diff_A": 0.01366661794291435,
+      "info_all_candidates_max_abs_loglik_diff": 0.1704632921027951
+    },
+    {
+      "pair_id": "P_admiration-d2-v3",
+      "position": "pre_A",
+      "layer": 14,
+      "text": "neu",
+      "basis": "template_row",
+      "gated_abs_diff_V": 0.0,
+      "gated_abs_diff_A": 0.0,
+      "gated_max_abs_loglik_diff": 0.0,
+      "info_all_candidates_abs_diff_V": 0.024569006609484134,
+      "info_all_candidates_abs_diff_A": 0.008649272057805746,
+      "info_all_candidates_max_abs_loglik_diff": 0.1616054079398358
+    }
+  ],
+  "note": "自分の活性による置換 = clean(ビット一致)。prompt_end・pre_V は全候補、pre_A はテンプレートの候補の行で判定する。**pre_A の合格は、テンプレート行だけの恒等性であり、全候補での恒等性ではない**(pre_A の全候補の差は設計による構造的な差で、記録のみ)。判定の範囲は passed_scope、全候補の結果は all_candidates_identity_passed を参照。0 でなければ production に進まない。"
+}

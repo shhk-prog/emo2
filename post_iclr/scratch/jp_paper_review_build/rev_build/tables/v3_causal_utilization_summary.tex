@@ -1,0 +1,144 @@
+% ================================================================
+% V3 Stage: Causal Utilization and Spatiotemporal Dynamics Complete Summary Tables
+% ================================================================
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 State-Induction Gate Results: Prespecified decision criteria for determining whether to proceed with the causal-intervention pipeline. For each axis, we evaluate whether the lower or upper confidence-interval bound satisfies the thresholds on the 1--9 raw scale (Sufficiency: 0.10, Specificity: 0.05, Endogenous Relevance: 0.05) and the upper-bound threshold for TVD (0.15).}
+\label{tab:v3_gate_decision}
+\begin{tabular}{l cccc cccc c}
+\toprule
+\textbf{Axis} & \multicolumn{2}{c}{\textbf{Sufficiency ($\beta_1$)}} & \multicolumn{2}{c}{\textbf{Specificity ($\beta_1$)}} & \multicolumn{2}{c}{\textbf{Endogenous ($M$)}} & \multicolumn{2}{c}{\textbf{Topic Control (TVD)}} & \textbf{Gate Decision} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI High} & \textbf{Pass?} & \\
+\midrule
+Valence    & 4.34e-04   & $\times$ & $-$0.0025  & $\times$ & $-$0.0366  & $\times$ & 0.0043     & \checkmark & \textbf{NO\_GO} \\
+Arousal    & $-$5.13e-05  & $\times$ & $-$4.18e-04  & $\times$ & 0.0013     & $\times$ & 0.0045     & \checkmark & \textbf{NO\_GO} \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} The prespecified State-Induction Gate criteria are Sufficiency: $\text{CI}_{\text{low}} > 0.10$, Specificity: $\text{CI}_{\text{low}} > 0.05$, Endogenous Relevance: $\text{CI}_{\text{low}} > 0.05$, and Topic TVD: $\text{CI}_{\text{high}} < 0.15$. Neither axis satisfied the prespecified thresholds for Sufficiency, Specificity, or Endogenous Relevance, although both passed the Topic Control criterion. The resulting pipeline decision was therefore \textbf{NO\_GO} (\texttt{pipeline\_continues = False}). Accordingly, all subsequent V3 analyses are treated as exploratory and descriptive rather than confirmatory.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 Exploratory Spatiotemporal Dynamics (Qwen 2.5 1.5B Discovery): Spatial dissociation between the peak depth of direct decodability $d_D$ and the peak depth of causal intervention effects $d_C$, together with downstream mediated attenuation.}
+\label{tab:v3_spatiotemporal_dynamics}
+\begin{tabular}{l ccccc ccc}
+\toprule
+ & \multicolumn{5}{c}{\textbf{Peak \& Center-of-Mass Depth}} & \multicolumn{3}{c}{\textbf{Mediated Attenuation}} \\
+\cmidrule(lr){2-6} \cmidrule(lr){7-9}
+\textbf{Axis} & $d_D^{\text{peak}}$ & $d_C^{\text{peak}}$ & $\Delta d^{\text{peak}}$ & $d_D^{\text{center}}$ & $d_C^{\text{center}}$ & Layer ($d$) & Atten. Ratio & 95\% CI \\
+\midrule
+Valence    & 0.852    & 0.741    & $-$0.111 & 0.737    & 0.609    & L3 (0.11)    & 0.87\%       & [$-$1.77, 3.42]\% \\
+Arousal    & 0.852    & 0.778    & $-$0.074 & 0.717    & 0.756    & L3 (0.11)    & 0.58\%       & [0.01, 1.13]\% \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} Both axes exhibited $\Delta d^{\text{peak}} < 0$, indicating an exploratory spatiotemporal dissociation in which causal intervention effects peaked at earlier layers than direct decodability. However, mediated attenuation was very small for both axes ($< 1.0\%$), providing little evidence that the observed causal sensitivity is substantially mediated through the tested downstream subspace. Because the State-Induction Gate yielded \textbf{NO\_GO}, these results are interpreted as exploratory and descriptive rather than confirmatory evidence.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 Exploratory Mediated Attenuation Analysis: Total displacement $T$, residual displacement $R$, absolute mediated attenuation $M = T - R$, random-subspace control $M_{\text{rand}}$, net mediated attenuation $M_{\text{net}} = M - M_{\text{rand}}$, Attenuation Ratio, and bootstrap 95\% confidence intervals under intervention at the mediator layer.}
+\label{tab:v3_mediated_attenuation}
+\begin{tabular}{ll cccccc cc}
+\toprule
+\textbf{Axis} & \textbf{Mediator ($d$)} & $T$ & $R$ & $M$ & $M_{\text{rand}}$ & $M_{\text{net}}$ & \textbf{Atten. Ratio} & \textbf{95\% CI ($M$)} & \textbf{95\% CI ($M_{\text{net}}$)} \\
+\midrule
+Valence    & L3 (0.11)        & ---      & ---      & 9.01e-04   & ---        & ---        & 0.87\%         & [$-$0.0011, 0.0029]    & --- \\
+Arousal    & L3 (0.11)        & ---      & ---      & 2.71e-04   & ---        & ---        & 0.58\%         & [$-$1.53e-04, 6.57e-04]  & --- \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} $M = T - R$ quantifies the attenuation in output displacement after removing the mediator-layer latent subspace, while $M_{\text{net}} = M - M_{\text{rand}}$ denotes net mediated attenuation after adjusting for the random-subspace control. The estimated attenuation was very small for both Valence and Arousal, and the 95\% confidence intervals for $M$ included zero, providing no robust evidence for mediated attenuation through the tested subspace. Because the State-Induction Gate yielded \textbf{NO\_GO}, this analysis is treated as exploratory rather than confirmatory.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 Cross-Family Replication Details: Valence- and Arousal-specific estimates, family-specific 95\% confidence intervals, replication criteria, and Pass / Fail outcomes for H1--H4 in Llama 3.2, Gemma 3, and OLMo 2. The direction of H1 was frozen after Qwen Discovery and before evaluating outcomes in the replication families.}
+\label{tab:v3_confirmatory_details}
+\begin{tabular}{ll cccc c}
+\toprule
+\textbf{Family} & \textbf{Hypothesis} & \textbf{Axis} & \textbf{Estimate} & \textbf{Family 95\% CI} & \textbf{Threshold} & \textbf{Pass/Fail} \\
+\midrule
+\multirow{12}{*}{\textbf{Llama 3.2}} & H1 Peak Dissoc. ($\Delta d^*$)         & Valence  & $-$0.87    & [$-$1.00, $-$0.27] & $\text{CI}_{\text{high}} < 0$ & \checkmark \textbf{PASS} \\
+                             & H1 Peak Dissoc. ($\Delta d^*$)         & Arousal  & 0.07       & [$-$0.47, 0.40]    & $\text{CI}_{\text{high}} < 0$ & $\times$ FAIL \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Valence  & $-$0.32    & [$-$0.52, $-$0.11] & $\text{CI}_{\text{high}} < 0$ & \checkmark \textbf{PASS} \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Arousal  & $-$0.12    & [$-$0.53, $-$0.09] & $\text{CI}_{\text{low}} > 0$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Valence  & 0.0032     & [0.0022, 0.0042]   & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Arousal  & 0.0018     & [0.0015, 0.0022]   & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Valence  & 6.87e-05   & [$-$0.0028, 0.0027] & $\text{CI}_{\text{low}}(M) > 0$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Arousal  & 0.0013     & [2.25e-04, 0.0025] & $\text{CI}_{\text{low}}(M) > 0$ & \checkmark \textbf{PASS} \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Valence  & 3.15e-04   & [$-$0.0019, 0.0024] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Arousal  & 9.63e-04   & [$-$1.85e-04, 0.0022] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H4: Contrast ($\Delta C$)              & Valence  & 0.0445     & [0.0415, 0.0473]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+                             & H4: Contrast ($\Delta C$)              & Arousal  & 0.0656     & [0.0627, 0.0684]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+\midrule
+\multirow{12}{*}{\textbf{Gemma 3}} & H1 Peak Dissoc. ($\Delta d^*$)         & Valence  & 0.00       & [$-$0.64, 0.36]    & $\text{CI}_{\text{high}} < 0$ & $\times$ FAIL \\
+                             & H1 Peak Dissoc. ($\Delta d^*$)         & Arousal  & $-$0.28    & [$-$1.00, 0.00]    & $\text{CI}_{\text{high}} < 0$ & $\times$ FAIL \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Valence  & $-$0.13    & [$-$0.23, 0.38]    & $\text{CI}_{\text{high}} < 0$ & $\times$ FAIL \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Arousal  & $-$0.08    & [$-$0.34, 0.21]    & $\text{CI}_{\text{low}} > 0$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Valence  & $-$0.0011  & [$-$0.0036, 0.0020] & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Arousal  & $-$9.01e-04  & [$-$0.0020, 6.86e-05] & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Valence  & 0.0031     & [$-$0.0088, 0.0141] & $\text{CI}_{\text{low}}(M) > 0$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Arousal  & $-$2.29e-05  & [$-$0.0041, 0.0042] & $\text{CI}_{\text{low}}(M) > 0$ & $\times$ FAIL \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Valence  & 0.0086     & [$-$7.03e-04, 0.0179] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Arousal  & 2.64e-04   & [$-$0.0033, 0.0036] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H4: Contrast ($\Delta C$)              & Valence  & 0.0059     & [0.0020, 0.0095]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+                             & H4: Contrast ($\Delta C$)              & Arousal  & 0.0082     & [0.0064, 0.0098]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+\midrule
+\multirow{12}{*}{\textbf{OLMo 2}} & H1 Peak Dissoc. ($\Delta d^*$)         & Valence  & $-$0.67    & [$-$1.00, $-$0.07] & $\text{CI}_{\text{high}} < 0$ & \checkmark \textbf{PASS} \\
+                             & H1 Peak Dissoc. ($\Delta d^*$)         & Arousal  & $-$0.93    & [$-$0.93, 0.27]    & $\text{CI}_{\text{high}} < 0$ & $\times$ FAIL \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Valence  & $-$0.24    & [$-$0.44, $-$0.04] & $\text{CI}_{\text{high}} < 0$ & \checkmark \textbf{PASS} \\
+                             & H1 Center Dissoc. ($\Delta\bar{d}$)    & Arousal  & $-$0.62    & [$-$0.63, $-$0.10] & $\text{CI}_{\text{low}} > 0$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Valence  & 4.27e-05   & [$-$8.42e-04, 9.50e-04] & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H2: Sufficiency ($\beta_1$)            & Arousal  & $-$1.43e-04  & [$-$3.28e-04, 6.10e-05] & $\text{CI}_{\text{low}} > 0.10$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Valence  & 1.28e-04   & [$-$0.0024, 0.0028] & $\text{CI}_{\text{low}}(M) > 0$ & $\times$ FAIL \\
+                             & H3: Mediation ($M$)                    & Arousal  & $-$1.37e-05  & [$-$7.29e-04, 6.06e-04] & $\text{CI}_{\text{low}}(M) > 0$ & $\times$ FAIL \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Valence  & $-$2.66e-04  & [$-$0.0021, 0.0015] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H3: Net vs. Random ($M_{\text{net}}$)  & Arousal  & $-$1.86e-05  & [$-$4.88e-04, 4.11e-04] & $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$ & $\times$ FAIL \\
+                             & H4: Contrast ($\Delta C$)              & Valence  & 0.0179     & [0.0161, 0.0199]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+                             & H4: Contrast ($\Delta C$)              & Arousal  & 0.0678     & [0.0654, 0.0704]   & $\text{CI}_{\text{low}} > 0$ & \checkmark \textbf{PASS} \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} Evaluation is based on family-specific 95\% bootstrap confidence intervals and the prespecified replication criteria: H1, a spatial dissociation in the direction observed in Qwen Discovery ($\text{CI}_{\text{high}} < 0$ or $\text{CI}_{\text{low}} > 0$, depending on the frozen directional hypothesis); H2, $\text{CI}_{\text{low}} > 0.10$; H3, both $\text{CI}_{\text{low}}(M) > 0$ and $\text{CI}_{\text{low}}(M_{\text{net}}) > 0$; and H4, $\text{CI}_{\text{low}} > 0$. For H1, the direction of the spatial dissociation observed in Qwen Discovery was frozen before evaluating outcomes for Llama, Gemma, and OLMo, and replication was assessed by whether the family-specific bootstrap confidence interval excluded zero in the same direction. The directional Valence dissociation replicated in Llama 3.2 and OLMo 2 (PASS), but the corresponding Arousal dissociation did not replicate, providing no evidence for a consistent dissociation across all three replication families. H3 requires both a positive lower confidence bound for the endogenous attenuation $M$ and a positive lower confidence bound for the net attenuation $M_{\text{net}}$ after adjustment for the random-subspace control. Neither H2 nor H3 satisfied the replication criterion for any model--axis combination. For H4, positive axis-level effects with $\text{CI}_{\text{low}} > 0$ were observed in all three replication families. However, because the State-Induction Gate yielded \textbf{NO\_GO}, the V3 pipeline does not support confirmatory claims, and these results are therefore interpreted as exploratory evidence.
+\end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 Independent Cross-Family Replication Matrix: Summary of replication results for findings from the Qwen Discovery stage across three independent model families (Llama 3.2, Gemma 3, and OLMo 2). A hypothesis is marked as supported ($\checkmark$) only when its prespecified criteria are satisfied for both Valence and Arousal.}
+\label{tab:v3_confirmatory_matrix}
+\begin{tabular}{l cccc c}
+\toprule
+\textbf{Family} & \textbf{H1 (Dissociation)} & \textbf{H2 (Sufficiency)} & \textbf{H3 (Mediation)} & \textbf{H4 (Temporal Contrast)} & \textbf{All H1--H4 Criteria?} \\
+\midrule
+Llama 3.2      & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+Gemma 3        & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+OLMo 2         & $\times$     & $\times$     & $\times$     & \checkmark   & \textbf{NO} \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} This matrix summarizes the criteria for all four hypotheses. A cell is marked with $\checkmark$ only when the corresponding hypothesis satisfies its criteria for both Valence and Arousal. For H1, we use the directional criterion frozen after Qwen Discovery and before evaluating outcomes in the replication families. H2--H4 use the prespecified threshold / confidence-interval criteria. Because the family-level criterion for H1 requires the axis-level criterion to be satisfied for both Valence and Arousal, H1 was not supported in any replication family, although the directional Valence criterion was satisfied in Llama 3.2 and OLMo 2. Neither H2 nor H3 satisfied the family-level criterion in any replication family. For H4, the temporal contrast satisfied the axis-level criteria for both Valence and Arousal in all three families. However, because the preceding State-Induction Gate yielded \textbf{NO\_GO}, these findings do not establish a family-general causal mechanism for Self-Report in V3 (All Criteria = NO) and are interpreted as exploratory evidence.
+\end{minipage}
+\end{table}

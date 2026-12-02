@@ -1,0 +1,14 @@
+check,value,tolerance,passed,note
+all_candidates_same_length,0.0,0.0,True,m=17..17
+n_scored_equals_n_candidate_tokens,0.0,0.0,True,
+mean_softmax_T1_equals_sum_softmax_T_m,8.673617379884035e-19,1e-12,True,"max abs diff of probabilities, m=17"
+sum_T17_equals_mean_softmax_expectations,3.552713678800501e-15,1e-12,True,
+argmax_mean_equals_argmax_sum,0.0,0.0,True,"number of differing (stimulus, task)"
+mean_softmax_expectations_equal_g1_stored,1.1693889412356384e-08,1e-06,True,G1 保存 CSV の E 列との最大差（summed LL は float32 保存）
+mean_softmax_p555_equal_g1_stored,9.344532222663182e-11,1e-06,True,
+mean_softmax_modes_equal_g1_stored,0.0,0.0,True,number of differing mode entries
+delta_coupling_r_equals_g1_stored,1.0670789252209545e-08,1e-06,True,
+delta_coupling_ci_equals_g1_stored,2.0253329346964222e-08,1e-05,True,
+writer_control_equals_g1_stored,2.63096356617476e-07,1e-06,True,
+primary_raw_csv_delta_coupling_equals_published_r,5.551115123125783e-16,1e-06,True,
+primary_raw_csv_delta_coupling_equals_published_ci,1.1102230246251565e-16,1e-05,True,

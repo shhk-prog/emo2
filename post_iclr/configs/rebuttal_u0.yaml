@@ -1,0 +1,74 @@
+# Rebuttal G2〜G5 共通基盤(U0)の設定。コードにハードコードしない値をここに置く。
+# 根拠のない数値閾値は書かない。実験ごとの値は configs/rebuttal_g{2,3,4,5}.yaml にある。
+analysis_family: rebuttal_u0
+output_root: results/rebuttal
+
+run_id:
+  # 手動指定の run_id のパターン(契約 C1、BR1.3)
+  pattern: "^[a-z0-9][a-z0-9_-]{2,63}$"
+  # 自動生成の形式: <UTC 日時>_<Git 短縮 SHA>_<設定ハッシュ先頭 8 桁>_<乱数 8 桁>
+  auto_format: "{utc}_{git_sha}_{config_hash}_{rand}"
+
+manifest:
+  schema_version: 2
+  start_file: manifest.start.json
+  final_file: manifest.json
+  log_file: run.log
+  # run が自分で書いてはならないファイル名(manifest 系とログは U0 だけが書く)
+  reserved_files: [manifest.start.json, manifest.json, run.log]
+
+run_kinds: [dry_run, production, cpu_test]
+experiment_ids: [g2, g3, g4, g5, g6, g7, g8, u0_check]
+
+protection:
+  # 実行の前後で変わってはならない範囲(U0 の Q1)
+  roots:
+    - v1/results
+    - v2/results
+    - v3/results
+    - behavioral/results
+    - results/derived
+    - results/ablation
+    - results/rebuttal
+    - demo/cache
+    - v1/data/processed
+    - configs
+    - aidlc/spaces/default/intents/261112-codebase-analysis
+    - aidlc/spaces/default/intents/261112-rebuttal-r2r3-check
+  # 並列実行時に他 run の新規・進行中ディレクトリ(<root>/<analysis>/<run_id>/)の追記を許容するルート。
+  # 開始時点で manifest.json が既に存在する完了済み run や、他ルートの変更・削除は引き続き厳格に拒否する。
+  append_only_roots:
+    - results/rebuttal
+  # 実行ごとに除外するもの(この run の出力先は実行時に追加する)
+  excluded:
+    - aidlc/spaces/default/intents/261113-rebuttal-g2-g5
+  # 内容の SHA-256 を取る小ファイルの拡張子(U0 の Q2)
+  small_file_suffixes: [.json, .csv, .yaml, .yml, .md, .txt]
+
+stats:
+  bootstrap:
+    unit: pair_id
+    n_boot: 1000
+    seed: 42
+    level: 0.95
+  permutation:
+    # 探索的 p 値の並べ替え回数の下限(計算精度の設定であり、検定の妥当性を保証しない)
+    min_b_perm: 100000
+
+verdict:
+  # 科学的判定として許す値(NFR2.7)。確認的な成立を表す値は出力しない。
+  allowed: [inconclusive, not_applicable]
+  reserved: [established, not_established, GO, NO_GO]
+
+determinism:
+  # 記録だけを行い、設定は変更しない(P-2)
+  record_items:
+    - torch.are_deterministic_algorithms_enabled
+    - torch.backends.cudnn.deterministic
+    - torch.backends.cudnn.benchmark
+    - CUBLAS_WORKSPACE_CONFIG
+    - PYTHONHASHSEED
+
+environment:
+  library_versions: [torch, transformers, numpy, scipy, pandas]
+  slurm_env_keys: [SLURM_JOB_ID, SLURM_JOB_PARTITION, SLURM_JOB_NODELIST]

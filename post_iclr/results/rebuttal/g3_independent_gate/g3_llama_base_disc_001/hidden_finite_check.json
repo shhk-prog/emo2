@@ -1,0 +1,83 @@
+{
+  "ok": true,
+  "n_values": 18874560,
+  "n_nan": 0,
+  "n_inf": 0,
+  "cells": {
+    "prompt_end:aff": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "prompt_end:neu": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "pre_V:aff": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "pre_V:neu": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "pre_A:aff": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "pre_A:neu": {
+      "shape": [
+        96,
+        16,
+        2048
+      ],
+      "n_values": 3145728,
+      "n_nan": 0,
+      "n_inf": 0
+    }
+  },
+  "reader_targets": {
+    "reader_v": {
+      "n_values": 96,
+      "n_nan": 0,
+      "n_inf": 0
+    },
+    "reader_a": {
+      "n_values": 96,
+      "n_nan": 0,
+      "n_inf": 0
+    }
+  },
+  "locations": [],
+  "locations_truncated": false,
+  "note": "値は変更していない。補完・除外はしない。非有限値が 1 つでもあれば層選択に進まない"
+}

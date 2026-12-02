@@ -1,0 +1,6 @@
+2026-11-19T12:31:07Z	allocate	run_id=g2_llama_instruct_dry_001 run_kind=dry_run experiment_id=g2
+2026-11-19T12:31:29Z	begin	manifest.start.json を作成
+2026-11-19T12:31:29Z	config	run_kind=dry_run spec_sha256=7d4ded9edbd907b2f4efe394654008b073ff51ba2f6f9ef2cea1d1e9371334e2
+2026-11-19T12:32:46Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 313, "n_checked": 518, "max_joint_length_by_task": {"self": 313, "reader": 304}}
+2026-11-19T12:32:46Z	dry_run	S2 と clean の再計算のみ(P1、P2、S1、S3 は計算しない)
+2026-11-19T12:33:51Z	finish	status=completed error=None

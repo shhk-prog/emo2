@@ -1,0 +1,95 @@
+{
+  "rule": "alternate_within_emotion_sorted_by_pair_id",
+  "discovery": [
+    "G8AM_admiration-d1-01",
+    "G8AM_admiration-d2-03",
+    "G8AM_admiration-d3-05",
+    "G8AM_amazement-d1-01",
+    "G8AM_amazement-d2-03",
+    "G8AM_amazement-d3-05",
+    "G8AM_ecstasy-d1-01",
+    "G8AM_ecstasy-d2-03",
+    "G8AM_ecstasy-d3-05",
+    "G8AM_grief-d1-01",
+    "G8AM_grief-d2-03",
+    "G8AM_grief-d3-05",
+    "G8AM_loathing-d1-01",
+    "G8AM_loathing-d2-03",
+    "G8AM_loathing-d3-05",
+    "G8AM_rage-d1-01",
+    "G8AM_rage-d2-03",
+    "G8AM_rage-d3-05",
+    "G8AM_terror-d1-01",
+    "G8AM_terror-d2-03",
+    "G8AM_terror-d3-05",
+    "G8AM_vigilance-d1-01",
+    "G8AM_vigilance-d2-03",
+    "G8AM_vigilance-d3-05"
+  ],
+  "confirmation": [
+    "G8AM_admiration-d1-02",
+    "G8AM_admiration-d2-04",
+    "G8AM_admiration-d3-06",
+    "G8AM_amazement-d1-02",
+    "G8AM_amazement-d2-04",
+    "G8AM_amazement-d3-06",
+    "G8AM_ecstasy-d1-02",
+    "G8AM_ecstasy-d2-04",
+    "G8AM_ecstasy-d3-06",
+    "G8AM_grief-d1-02",
+    "G8AM_grief-d2-04",
+    "G8AM_grief-d3-06",
+    "G8AM_loathing-d1-02",
+    "G8AM_loathing-d2-04",
+    "G8AM_loathing-d3-06",
+    "G8AM_rage-d1-02",
+    "G8AM_rage-d2-04",
+    "G8AM_rage-d3-06",
+    "G8AM_terror-d1-02",
+    "G8AM_terror-d2-04",
+    "G8AM_terror-d3-06",
+    "G8AM_vigilance-d1-02",
+    "G8AM_vigilance-d2-04",
+    "G8AM_vigilance-d3-06"
+  ],
+  "verification": {
+    "discovery": 24,
+    "confirmation": 24,
+    "per_emotion": {
+      "admiration": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "amazement": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "ecstasy": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "grief": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "loathing": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "rage": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "terror": {
+        "confirmation": 3,
+        "discovery": 3
+      },
+      "vigilance": {
+        "confirmation": 3,
+        "discovery": 3
+      }
+    },
+    "as_expected": true
+  },
+  "split_sha256": "03a312fed0427250343bed3c964e2e715f57ada22eb164c7d7e7d65e6814dd14"
+}

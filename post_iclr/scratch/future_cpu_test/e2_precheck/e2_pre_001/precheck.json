@@ -1,0 +1,132 @@
+{
+  "delta_basis": {
+    "position": {
+      "delta": 0.1,
+      "stricter_than_primary_uncertainty": false,
+      "vs_median_halfwidth": 0.03713128823295653,
+      "vs_min_halfwidth": 0.0792814572642496
+    },
+    "published_delta_coupling_ci_halfwidth": {
+      "max": 0.11973705443786933,
+      "median": 0.06286871176704348,
+      "min": 0.02071854273575041,
+      "n": 16
+    }
+  },
+  "equivalence_detectability": [
+    {
+      "assumed_noise_sd": 0.1,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.01879690989560169,
+      "halfwidth_p90": 0.02094421422754949,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 1.0,
+      "r_ref": 0.3,
+      "trials": 100
+    },
+    {
+      "assumed_noise_sd": 0.3,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.05426453756086989,
+      "halfwidth_p90": 0.059974535205713914,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 0.79,
+      "r_ref": 0.3,
+      "trials": 100
+    },
+    {
+      "assumed_noise_sd": 0.1,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.015892729473008335,
+      "halfwidth_p90": 0.018146644671481724,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 1.0,
+      "r_ref": 0.6,
+      "trials": 100
+    },
+    {
+      "assumed_noise_sd": 0.3,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.04623914345657186,
+      "halfwidth_p90": 0.05161605207938558,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 0.65,
+      "r_ref": 0.6,
+      "trials": 100
+    },
+    {
+      "assumed_noise_sd": 0.1,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.010521475848278481,
+      "halfwidth_p90": 0.012343874267296318,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 1.0,
+      "r_ref": 0.85,
+      "trials": 100
+    },
+    {
+      "assumed_noise_sd": 0.3,
+      "basis": "simulation (assumption, not data)",
+      "halfwidth_median": 0.03358455901106088,
+      "halfwidth_p90": 0.03912764747583073,
+      "n": 192,
+      "p_inside_delta_when_true_diff_zero": 0.52,
+      "r_ref": 0.85,
+      "trials": 100
+    }
+  ],
+  "multiplicity": {
+    "correction": "none（識別性は必要条件の確認。(モデル×空間×課題) のすべてで満たすことを要求する）",
+    "n_model_space_task_cells": 16
+  },
+  "note": "固定の判断は著者。結果と採用値の根拠を決定ログに登録してから、評価データを見る",
+  "one_sided_percentile": 95,
+  "provisional_values": {
+    "delta": 0.1,
+    "m": 200,
+    "null_percentile": 95
+  },
+  "reads_evaluation_scores": false,
+  "tau_precision_by_m": {
+    "100": {
+      "basis": "simulation",
+      "ci95": [
+        0.007392807165515877,
+        0.008708484011906143
+      ],
+      "m": 100,
+      "se": 0.0003931449101224657,
+      "tau_d": 0.007928679491630924
+    },
+    "200": {
+      "basis": "simulation",
+      "ci95": [
+        0.008400952235055641,
+        0.010170997162349892
+      ],
+      "m": 200,
+      "se": 0.0004074246890490223,
+      "tau_d": 0.009490946135817425
+    },
+    "400": {
+      "basis": "simulation",
+      "ci95": [
+        0.009389908673658687,
+        0.01030378974073965
+      ],
+      "m": 400,
+      "se": 0.0002720947527966782,
+      "tau_d": 0.009814556382571532
+    },
+    "50": {
+      "basis": "simulation",
+      "ci95": [
+        0.00761428633384457,
+        0.010184149348646193
+      ],
+      "m": 50,
+      "se": 0.0006976709069015356,
+      "tau_d": 0.008384579912396316
+    }
+  }
+}

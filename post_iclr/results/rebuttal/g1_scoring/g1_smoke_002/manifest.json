@@ -1,0 +1,61 @@
+{
+  "analysis": "g1_scoring",
+  "run_id": "g1_smoke_002",
+  "status": "failed",
+  "error": "RuntimeError: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero.",
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-12T13:21:04.916991+00:00",
+  "finished_at": "2026-11-12T13:21:06.161086+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/g1_rescore_behavioral.py",
+    "--model",
+    "qwen_base",
+    "--limit",
+    "5",
+    "--device",
+    "cuda:0",
+    "--run-id",
+    "g1_smoke_002"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    " M behavioral/primary/run_behavioral_aipsy.py",
+    " M docs/decision_log.md",
+    " M src/affective_empathy_eval/__pycache__/likelihood.cpython-312.pyc",
+    " M src/affective_empathy_eval/likelihood.py",
+    " M v3/primary/run_rq1_state_induction.py",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_g1_scoring.yaml",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? \"iclr2027/ICLR 2027_JP/\"",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py",
+    "?? src/affective_empathy_eval/scoring_variants.py",
+    "?? tests/test_reanalysis.py",
+    "?? tests/test_rebuttal_g1.py",
+    "?? tests/test_rebuttal_r2_r3.py",
+    "?? tests/test_rebuttal_r4_r5.py"
+  ],
+  "config_path": "configs/rebuttal_g1_scoring.yaml",
+  "config_sha256": "f2f58f2c83cc33666d0b21f8921314d9622536f2f53cd839595784a1e4badb5d",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "v1/data/processed/aipsy_4split_all.csv": "192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce",
+    "configs/models.yaml": "603ba6cd2cc93059a7091cf445ddd06fd33184bb21dc8a58bbe0e74b68bff0f6"
+  },
+  "outputs_sha256": {},
+  "notes": [
+    "dry_run=false",
+    "kind=g1a_behavioral_rescore（主解析を置き換えない感度分析用の記録）",
+    "limit=5（先頭 5 刺激のみ）"
+  ]
+}

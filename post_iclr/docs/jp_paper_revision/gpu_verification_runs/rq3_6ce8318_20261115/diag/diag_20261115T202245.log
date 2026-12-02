@@ -1,0 +1,131 @@
+=== 2026-11-15T20:22:45+09:00 host=iag-02 SLURM_JOB_ID=125543 ===
+CUDA_VISIBLE_DEVICES=0
+GPU_DEVICE_ORDINAL=0
+SLURM_GPUS_ON_NODE=1
+SLURM_JOB_ID=125543
+SLURM_JOB_NODELIST=iag-02
+SLURM_JOB_PARTITION=h100
+SLURM_STEP_GPUS=2
+--- nvidia-smi
+Sun Nov 15 20:22:45 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.142                Driver Version: 580.142        CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H100                    Off |   00000000:AF:00.0 Off |                    0 |
+| N/A   28C    P0             68W /  700W |      93MiB /  95830MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+--- nvidia-smi -q (ECC/温度/電力/クロック)
+
+==============NVSMI LOG==============
+
+Timestamp                                              : Sun Nov 15 20:22:45 2026
+Driver Version                                         : 580.142
+CUDA Version                                           : 13.0
+
+Attached GPUs                                          : 1
+GPU 00000000:AF:00.0
+    Performance State                                  : P0
+    Clocks Event Reasons
+        Idle                                           : Active
+        Applications Clocks Setting                    : Not Active
+        SW Power Cap                                   : Not Active
+        HW Slowdown                                    : Not Active
+            HW Thermal Slowdown                        : Not Active
+            HW Power Brake Slowdown                    : Not Active
+        Sync Boost                                     : Not Active
+        SW Thermal Slowdown                            : Not Active
+        Display Clock Setting                          : Not Active
+    Clocks Event Reasons Counters
+        SW Power Capping                               : 857580179213 us
+        Sync Boost                                     : 0 us
+        SW Thermal Slowdown                            : 0 us
+        HW Thermal Slowdown                            : 0 us
+        HW Power Braking                               : 0 us
+    Sparse Operation Mode                              : Disabled
+    FB Memory Usage
+        Total                                          : 95830 MiB
+        Reserved                                       : 511 MiB
+        Used                                           : 93 MiB
+        Free                                           : 95228 MiB
+    BAR1 Memory Usage
+        Total                                          : 131072 MiB
+        Used                                           : 93 MiB
+        Free                                           : 130979 MiB
+    Conf Compute Protected Memory Usage
+        Total                                          : 0 MiB
+        Used                                           : 0 MiB
+        Free                                           : 0 MiB
+    ECC Mode
+        Current                                        : Enabled
+        Pending                                        : Enabled
+    ECC Errors
+        Volatile
+            SRAM Correctable                           : 0
+            SRAM Uncorrectable Parity                  : 0
+            SRAM Uncorrectable SEC-DED                 : 0
+            DRAM Correctable                           : 3
+            DRAM Uncorrectable                         : 0
+        Aggregate
+            SRAM Correctable                           : 0
+            SRAM Uncorrectable Parity                  : 0
+            SRAM Uncorrectable SEC-DED                 : 0
+            DRAM Correctable                           : 10
+            DRAM Uncorrectable                         : 0
+            SRAM Threshold Exceeded                    : No
+        Aggregate Uncorrectable SRAM Sources
+            SRAM L2                                    : 0
+            SRAM SM                                    : 0
+            SRAM Microcontroller                       : 0
+            SRAM PCIE                                  : 0
+            SRAM Other                                 : 0
+        Channel Repair Pending                         : No
+        TPC Repair Pending                             : No
+    Temperature
+        GPU Current Temp                               : 28 C
+        GPU T.Limit Temp                               : 49 C
+        GPU Shutdown T.Limit Temp                      : -8 C
+        GPU Slowdown T.Limit Temp                      : -2 C
+        GPU Max Operating T.Limit Temp                 : 0 C
+        GPU Target Temperature                         : N/A
+        Memory Current Temp                            : 46 C
+        Memory Max Operating T.Limit Temp              : 0 C
+    GPU Power Readings
+        Average Power Draw                             : 68.74 W
+        Instantaneous Power Draw                       : 68.59 W
+        Current Power Limit                            : 700.00 W
+        Requested Power Limit                          : 700.00 W
+        Default Power Limit                            : 700.00 W
+        Min Power Limit                                : 200.00 W
+        Max Power Limit                                : 700.00 W
+    Power Samples
+        Duration                                       : 2.36 sec
+        Number of Samples                              : 119
+        Max                                            : 69.44 W
+        Min                                            : 67.75 W
+        Avg                                            : 68.68 W
+    GPU Memory Power Readings 
+        Average Power Draw                             : 40.85 W
+        Instantaneous Power Draw                       : N/A
+    Module Power Readings
+        Average Power Draw                             : N/A
+        Instantaneous Power Draw                       : N/A
+        Current Power Limit                            : N/A
+        Requested Power Limit                          : N/A
+        Default Power Limit                            : N/A
+        Min Power Limit                                : N/A
+        Max Power Limit                                : N/A
+
+DIAG_JSON={"checks": [{"name": "SLURM ジョブ内で実行している", "ok": true, "detail": "SLURM_JOB_ID=125543", "warn": false}, {"name": "SLURM が割り当てた GPU がちょうど 1 枚", "ok": true, "detail": "割り当て='2'（SLURM_GPUS_ON_NODE=1）", "warn": false}, {"name": "CUDA_VISIBLE_DEVICES が設定され、1 枚だけを指す", "ok": true, "detail": "CUDA_VISIBLE_DEVICES='0'", "warn": false}, {"name": "nvidia-smi -L が成功し、可視デバイスが 1 枚", "ok": true, "detail": "rc=0 台数=1 出力=GPU 0: NVIDIA H100 (UUID: GPU-91d12958-6d46-ba66-1e90-89df74b92159)", "warn": false}, {"name": "nvidia-smi --query-gpu（基本項目）が成功し、1 枚分の値が取れる", "ok": true, "detail": "rc=0 0, NVIDIA H100, GPU-91d12958-6d46-ba66-1e90-89df74b92159, 00000000:AF:00.0, 95830, 93", "warn": false}, {"name": "GPU が『リセットが必要（GPU requires reset）』『Unknown Error』『ERR』の状態でない", "ok": true, "detail": "telemetry=28, 68.73, 0", "warn": false}, {"name": "メモリ使用が小さい（他のプロセスが使っていない）", "ok": true, "detail": "memory.used=93 MiB", "warn": false}, {"name": "温度・電力・使用率が取得できる", "ok": true, "detail": "取得不可: []（値: {'temperature.gpu': '28', 'power.draw': '68.73', 'utilization.gpu': '0'}）", "warn": true}, {"name": "ECC 訂正不能エラーが 0", "ok": true, "detail": "uncorrected(volatile)=0", "warn": false}, {"name": "HW スローダウンなし", "ok": false, "detail": "hw_slowdown='Not Active'", "warn": true}, {"name": "可視デバイスの PCI バス ID が、割り当てられた物理 GPU と一致", "ok": true, "detail": "割り当て index=2 → 0000:af:00.0、可視=00000000:af:00.0", "warn": false}, {"name": "dmesg に NVRM/Xid の直近の記録がない", "ok": true, "detail": "", "warn": false}, {"name": "torch.cuda.is_available()", "ok": true, "detail": "True", "warn": false}, {"name": "torch.cuda.device_count() == 1", "ok": true, "detail": "1", "warn": false}, {"name": "PyTorch が見ているデバイスと nvidia-smi の UUID が一致", "ok": true, "detail": "torch=91d12958-6d46-ba66-1e90-89df74b92159 smi=GPU-91d12958-6d46-ba66-1e90-89df74b92159", "warn": false}, {"name": "fp32 行列積が CPU の結果と一致（相対最大誤差 < 1e-4）", "ok": true, "detail": "rel=2.378e-06", "warn": false}, {"name": "bf16 行列積が fp32 参照に近い（相対最大誤差 < 5e-2）", "ok": true, "detail": "rel=3.465e-03", "warn": false}, {"name": "softmax の和が 1", "ok": true, "detail": "maxdev=2.38e-07", "warn": false}, {"name": "NaN/Inf がない", "ok": true, "detail": "", "warn": false}, {"name": "同一の行列積を 50 回繰り返して結果がビット一致", "ok": true, "detail": "", "warn": false}, {"name": "GPU メモリ（約 4.0 GiB）の書き込みと読み戻しが一致", "ok": true, "detail": "sum=576460751766552576 期待=576460751766552576", "warn": false}, {"name": "CUDA 初期化から演算までの所要時間が妥当（< 120 秒）", "ok": true, "detail": "1.7s", "warn": true}], "status": "PASS_WITH_WARN", "warnings": ["HW スローダウンなし: hw_slowdown='Not Active'"], "failures": [], "env": {"SLURM_JOB_ID": "125543", "SLURM_JOB_GPUS": null, "SLURM_STEP_GPUS": "2", "SLURM_GPUS_ON_NODE": "1", "CUDA_VISIBLE_DEVICES": "0", "GPU_DEVICE_ORDINAL": "0", "SLURMD_NODENAME": "iag-02"}, "hostname": "iag-02", "nvidia_smi_L": "GPU 0: NVIDIA H100 (UUID: GPU-91d12958-6d46-ba66-1e90-89df74b92159)", "nvidia_smi_query_core": "0, NVIDIA H100, GPU-91d12958-6d46-ba66-1e90-89df74b92159, 00000000:AF:00.0, 95830, 93", "nvidia_smi_query_extra": {"telemetry": "28, 68.73, 0", "ecc": "0, 3", "slowdown": "Not Active"}, "smi": {"index": "0", "name": "NVIDIA H100", "uuid": "GPU-91d12958-6d46-ba66-1e90-89df74b92159", "pci.bus_id": "00000000:AF:00.0", "memory.total": "95830", "memory.used": "93", "temperature.gpu": "28", "power.draw": "68.73", "utilization.gpu": "0", "ecc.errors.uncorrected.volatile.total": "0", "ecc.errors.corrected.volatile.total": "3", "clocks_event_reasons.hw_slowdown": "Not Active"}, "phys_bus_ids": ["0000:1d:00.0", "0000:2e:00.0", "0000:af:00.0", "0000:c1:00.0"], "dmesg": "", "torch": {"version": "2.14.0+cu130", "cuda": "13.0"}, "torch_device": {"name": "NVIDIA H100", "uuid": "91d12958-6d46-ba66-1e90-89df74b92159", "total_memory": 99949674496, "capability": "9.0"}, "gpu_uuid": "GPU-91d12958-6d46-ba66-1e90-89df74b92159"}

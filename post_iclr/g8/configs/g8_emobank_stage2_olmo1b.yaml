@@ -1,0 +1,191 @@
+# G8 独立公開データセット多モデル拡張設定: emobank / Stage 2 (olmo1b)
+# モデル: allenai/OLMo-2-0425-1B-Instruct (set=primary_small, L=16, single=11, window=[9, 10, 11, 12, 13])
+# 結果を見て spec を変更しないこと。
+experiment_id: g8
+spec:
+  stage: stage2
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: olmo
+    variant: instruct
+    task: self
+    prompt_format: chat
+    expected_chat_template_sha256: fe689ffbd6a4e2d0532d7480696b065b10e0e1eff3f9b9fc4bea415761e4bf4a
+  space: va81
+  hook_point: POST_MLP_RESID
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  data:
+    g8_data_dir: g8/data/emobank_192
+    pairs_csv: g8/data/emobank_192/g8_pairs.csv
+    split_json: g8/data/emobank_192/g8_split.json
+    manifest_json: g8/data/emobank_192/g8_manifest.json
+    expected_n_discovery: 96
+    expected_n_confirmation: 96
+  sites:
+    n_layers: 16
+    layers:
+      single:
+      - 11
+      window:
+      - 9
+      - 10
+      - 11
+      - 12
+      - 13
+    span_len: 8
+    pre_A_state: row_wise
+    positions:
+    - prompt_end
+    - pre_V
+    - pre_A
+  selection:
+    priority:
+      layer_condition:
+      - single
+      - window
+      span_condition:
+      - token
+      - window
+      position:
+      - prompt_end
+      - pre_V
+      - pre_A
+    registered_config_ids:
+    - single-token-prompt_end
+    - single-token-pre_V
+    - single-token-pre_A
+    - single-window-prompt_end
+    - single-window-pre_V
+    - single-window-pre_A
+    - window-token-prompt_end
+    - window-token-pre_V
+    - window-token-pre_A
+    - window-window-prompt_end
+    - window-window-pre_V
+    - window-window-pre_A
+    target_axes:
+    - V
+    rule: first_config_with_target_axes_success
+    on_none: no_confirmation
+  criteria:
+    P0a_natural_difference:
+      statistic: aligned_natural
+      ci_lower_gt: 0.0
+    P0b_identity:
+      abs_diff: 0.0
+      pre_A_basis: all_candidates
+    P0c_nondegenerate:
+      sum_n_squared_gt: 0.0
+    P1_detection:
+      statistic: beta_matched
+      ci_lower_gt: 0.0
+    P3_specificity:
+      statistic: delta_beta
+      ci_lower_gt: 0.0
+    overall: target_axes_required
+    theta_pos: null
+  necessity_sites:
+    positions:
+    - pre_A
+    registered_config_ids:
+    - single-token-pre_A
+    - single-window-pre_A
+    - window-token-pre_A
+    - window-window-pre_A
+  necessity:
+    ridge_alpha: 1.0
+    subspace_dim: 2
+    rates:
+      identity: 0.0
+      main: 1.0
+    random_control:
+      k: 5
+      seed: 42
+      same_dim: true
+    split_rule: alternate_within_emotion_sorted_by_pair_id
+  necessity_criteria:
+    N0a_natural_difference:
+      statistic: aligned_natural
+      ci_lower_gt: 0.0
+    N0b_identity:
+      rate: 0.0
+      abs_diff: 0.0
+      basis: all_candidates
+    N0c_nondegenerate:
+      sum_removal_squared_gt: 0.0
+    N1_necessity:
+      statistic: toward_neutral
+      ci_lower_gt: 0.0
+    N3_specificity:
+      statistic: delta_toward_neutral_vs_random
+      ci_lower_gt: 0.0
+    overall: target_axes_required
+  sign_table:
+    source: affective_empathy_eval.affect_directions.AIPSY_EXPECTED_DIRECTION
+    version: 1.0.0
+    hash: af53da940c835a9b
+    emotion_column: target_emotion_aff
+  reference_all_layers:
+    positions:
+    - prompt_end
+    - pre_V
+    - pre_A
+    span: token
+  axes:
+  - V
+  - A
+  stats:
+    bootstrap:
+      unit: pair_id
+      n_boot: 1000
+      seed: 42
+      level: 0.95
+  verdict:
+    manifest: inconclusive
+    labels:
+    - method_established_independent
+    - method_not_established_independent
+experiment:
+  analysis: g8_independent_eval
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  dry_run_n_pairs: 12
+  dry_run_donor_pool: 12
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  identity_check_n_pairs:
+    dry_run: 4
+    production: 2
+upstream:
+  random_donor_spec:
+    k: 5
+    seed: 42
+  identity_tolerance: 0.0
+  discovery_run: null
+  stage1_confirmation_run: null
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+  phase: null
+required:
+  dry_run:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.random_donor_spec
+  - upstream.identity_tolerance
+  production:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.random_donor_spec
+  - upstream.identity_tolerance
+  - upstream.stage1_confirmation_run
+  production:confirmation:
+  - upstream.discovery_run

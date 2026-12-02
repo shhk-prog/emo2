@@ -1,0 +1,34 @@
+{
+  "n_pairs": 12,
+  "n_fit": 7,
+  "n_eval": 5,
+  "n_configs": 4,
+  "identity_max_abs_diff": 0.0,
+  "identity_by_config": {
+    "single-token-pre_A": 0.0,
+    "single-window-pre_A": 0.0,
+    "window-token-pre_A": 0.0,
+    "window-window-pre_A": 0.0
+  },
+  "identity_basis": "all_candidates(λ=0。全 81 候補と ev・ea)",
+  "span_boundaries_consistent": true,
+  "subspace_rank_by_layer": {
+    "18": 2,
+    "19": 2,
+    "20": 2,
+    "21": 2,
+    "22": 2
+  },
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 241,
+    "n_checked": 24,
+    "max_joint_length_by_task": {
+      "self": 241
+    }
+  },
+  "registry_sha256": "c495d3fb11b8a8dd22662282f501b7a24eedf62e0f0dc0f7d397be3d8ac0a4ed",
+  "confirmation_used": false,
+  "note": "dry_run: 恒等性・スパン境界・数値規約・所要時間だけを検査する。効果は保存しない"
+}

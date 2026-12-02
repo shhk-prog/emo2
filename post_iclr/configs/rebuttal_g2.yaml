@@ -1,0 +1,107 @@
+# G2(V3 陽性対照)の設定。4 つのセクション: spec / experiment / upstream / runtime。
+#   spec        : 承認済みの科学的仕様(固定。このセクションのハッシュを spec_ref に記録する)
+#   experiment  : 実験ごとに変更できる設定
+#   upstream    : 結果やユーザーの決定に依存する値。未確定は null(仮値を置かない)
+#   runtime     : 環境の設定(実行時に与える)
+# 根拠: aidlc/spaces/default/intents/261113-rebuttal-g2-g5/construction/u1-g2-positive-control/
+#       functional-design/{functional-spec,rules}.md(BR1.1〜BR6.3)、契約 C6・C7
+experiment_id: g2
+
+spec:
+  model:
+    # モデル ID と revision は configs/models.yaml が唯一の正本(コードにも書かない)
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variant: instruct
+    task: self
+  site:
+    layer: 14
+    position: prompt_end
+    hook_point: POST_MLP_RESID
+  data:
+    dataset_path: v1/data/processed/aipsy_4split_all.csv
+    train_ratio: 0.7
+    split_seed: 42
+    expected_n_test_pairs: 58
+    expected_n_train_pairs: 134
+    # G1-b の保存結果の test pair_id 集合と一致することを検証する(BR1.2)
+    reference_records: results/rebuttal/g1_scoring/g1b_qwen_001/v3_gate/qwen/records.csv
+  candidates: va81
+  # 数値計算の規約(案 C。科学的な estimand は変えない。2026-11-16 承認)。
+  #   batch_aligned: 置換用の活性を、尤度計算と同じ形(81 候補のバッチ、固定長 pad_to)の前向き計算の
+  #   中で取り、すべての尤度計算も pad_to に揃える。legacy_single(従来の実装)の値とは直接プールしない。
+  #   pad_to: 全 192 ペアの結合列(self と reader、Clinical と Neutral)の最大長 313 を、32 の倍数に
+  #   切り上げた値。効果量を見ずに、トークン長だけから決めた。超える入力があれば実行前に拒否する。
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  likelihood:
+    normalize_length: true
+    temperature: 1.0
+  conditions:
+    p1: {description: "Neutral の prompt_end の活性を、同じペアの Clinical の活性で置換"}
+    s1: {k: 5, seed: 42, description: "別ペアの Clinical の活性で置換(i 以外の 5 ペアを非復元抽出)"}
+    s2: {description: "同じペアの Neutral 自身の活性での恒等置換"}
+    s3: {k: 5, description: "P2 と同じノルムのランダム方向(各軸 5 本)の注入"}
+    p2:
+      # 事前固定の探索的な格子。結果を見て最良の α を選ばない。|α| > 2 は既存の結果で妥当性が
+      # 確認された値ではない。
+      alphas: [2.0, 4.0, 8.0, 16.0]
+      signs: [-1, 1]
+  stats:
+    bootstrap: {unit: pair_id, n_boot: 1000, seed: 42, level: 0.95}
+    permutation: {b_perm: 100000, seed: 42}
+    holm: display_only
+  expected_direction:
+    # AIPSY_EXPECTED_DIRECTION(結果を見て変更しない)
+    version: "1.0.0"
+    hash: af53da940c835a9b
+    emotion_column: target_emotion
+  verdict:
+    allowed: [inconclusive, not_applicable]
+    primary_reason: method_unvalidated
+
+experiment:
+  analysis: g2_positive_control
+  output_root: results/rebuttal
+  u0_config: configs/rebuttal_u0.yaml
+  # 実行環境の固定(2026-11-17 のあなたの決定)。dry_run と production は、このホスト・GPU 型番と
+  # 完全に一致する環境でだけ起動できる(不一致は出力先を作る前に拒否。cpu_test は対象外)。
+  # 別の GPU の結果は、この実験の結果に直接プールしない。基準の dry-run は g2_qwen_dry_004。
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  # RQ1 の規約: control 方向の seed は base + 10 + k(V)、base + 100 + k(A)
+  control_seed_base: 42
+  spec_ref_note: "spec セクションの正規化 JSON の SHA-256 を manifest の spec_ref に記録する"
+
+upstream:
+  # S2 の許容誤差 τ。S2 恒等性(同一実行内で、同じ活性による置換が clean と一致すること)の数値検証
+  # 基準にだけ使う。効果量の同等性判定には使わない。τ=0(ビット一致)を、2026-11-17 に固定した。
+  # 根拠: batch_aligned の dry-run が、iag-03(H100 NVL)の独立した 2 つの SLURM ジョブ(g2_qwen_dry_006 =
+  # ジョブ 125991、g2_qwen_dry_007 = ジョブ 125992)で、S2−clean と clean 再計算が 0 かつ全 record が
+  # ビット一致(docs/rebuttal_g2_batch_aligned_capture/evidence/reproducibility_006_007.md)。
+  # ジョブ間の clean の再現性は別の確認であり、この τ の適用範囲ではない。
+  s2_tolerance: 0.0
+  # G-N2(分母の安定性)の基準(U1-O1)。候補 A を採用(2026-11-17 承認。P1 の GPU 結果を見る前に固定)。
+  # 根拠: docs/rebuttal_g2_batch_aligned_capture/gn2_criteria_candidates.md(58 ペアの自然差の実測値は
+  # 見ずに、G-N2 の定義と N=58 から導いた)。3 条件をすべて満たすことを要求する。未達は inconclusive
+  # (evaluability_gate_failed:G-N2)。ブートストラップの方式・回数・seed は spec.stats.bootstrap
+  # (pair_id 単位、B=1000、seed=42、95%)のとおり。結果を見た後に、基準もブートストラップも変更しない。
+  gn2_criteria:
+    min_n_eff: 12
+    max_leverage: 0.20
+    min_denominator_ratio_q025: 0.50
+
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+
+required:
+  # dry-run は S2 と clean の再計算だけを行い、τ を測定する(τ は不要)
+  dry_run: [runtime.device, runtime.batch_size]
+  production: [runtime.device, runtime.batch_size, upstream.s2_tolerance, upstream.gn2_criteria]

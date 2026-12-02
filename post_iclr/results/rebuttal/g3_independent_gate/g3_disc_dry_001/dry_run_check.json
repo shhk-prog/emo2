@@ -1,0 +1,25 @@
+{
+  "n_pairs": 4,
+  "shapes": {
+    "prompt_end": [
+      4,
+      28,
+      1536
+    ],
+    "pre_V": [
+      4,
+      28,
+      1536
+    ],
+    "pre_A": [
+      4,
+      28,
+      1536
+    ]
+  },
+  "split": {
+    "n_discovery": 96,
+    "n_confirmation": 96
+  },
+  "note": "dry_run: 隠れ状態の取得と分割だけ。選択と評価は行わない。所要時間は run.log を参照"
+}

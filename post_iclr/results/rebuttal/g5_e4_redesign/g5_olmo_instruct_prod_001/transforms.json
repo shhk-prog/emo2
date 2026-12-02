@@ -1,0 +1,86 @@
+{
+  "condition_transforms": {
+    "R": "none",
+    "O": "mu_r,mu_s",
+    "P": "q,s",
+    "OP": "qc,sc,mu_r,mu_s"
+  },
+  "fit_data": "discovery_neutral_only",
+  "fit_pair_ids_sha256": "7edde224af4857900fe2d096dc3cd20d7c68aff2c4895b0825dd20139784f9a8",
+  "transform_sha256": "4d595e672fd9146119d2a2f582fb90ae1ace43fe2ad1292a1fd5c6622d08310d",
+  "fit_config": {
+    "method": "pca_procrustes",
+    "pca": {
+      "k": 32,
+      "basis_from": "both"
+    },
+    "outside_subspace": "keep",
+    "stability": {
+      "n_splits": 20,
+      "seed": 20261117,
+      "max_rotation_angle_deg": 30,
+      "max_scale_relative_range": 0.2,
+      "max_heldout_residual": 0.5
+    }
+  },
+  "fit_diagnostics": {
+    "effective_rank": 190,
+    "k": 32,
+    "n_fit": 96,
+    "residual_p": 0.00391947511382911,
+    "residual_op": 0.050704370156880445,
+    "s": 1.05676065175838,
+    "s_c": 1.0314004404092956,
+    "q_vs_qc_rotation_angles_deg": {
+      "max": 13.033054582394264,
+      "mean": 0.9169592541032868
+    },
+    "note": "P と OP は回転・スケールも異なり得る。Q と Q_c の相対回転角と s、s_c を記録する"
+  },
+  "stability": {
+    "n_splits": 20,
+    "criteria": {
+      "n_splits": 20,
+      "seed": 20261117,
+      "max_rotation_angle_deg": 30,
+      "max_scale_relative_range": 0.2,
+      "max_heldout_residual": 0.5
+    },
+    "by_condition": {
+      "P": {
+        "max_rotation_angle_deg": 29.329193847033068,
+        "scale_relative_range": 0.005713801346442931,
+        "max_heldout_residual": 0.0070911344371146,
+        "stable": true
+      },
+      "OP": {
+        "max_rotation_angle_deg": 29.205587468795798,
+        "scale_relative_range": 0.02097992259112415,
+        "max_heldout_residual": 0.08868141222364324,
+        "stable": true
+      }
+    }
+  },
+  "arrays_file": "transforms.npz",
+  "arrays_sha256": "93c853076007136f550fb25ca8720d271eb021d443a8646ed6dbde5c5d17b60e",
+  "cache": {
+    "npz": "v1/results/cache/olmo_instruct/hidden_states_n192.npz",
+    "npz_sha256": "cbc514c2143cf51cf289a375ca1d00ccd7a85bfd3d7d41608b2feadd876d6ab8",
+    "meta_sha256": "3024aaa4daae62281b760d3be9ba494891b26e2dd77a9b27fb89fc1e362d5679",
+    "meta": {
+      "model_id": "allenai/OLMo-2-0425-1B-Instruct",
+      "model_revision": "48d788eca847d4d7548f375ad03d3c9312f6139e",
+      "tokenizer_revision": "allenai/OLMo-2-0425-1B-Instruct",
+      "dtype": "torch.bfloat16",
+      "torch_version": "2.14.0+cu130",
+      "transformers_version": "5.17.0",
+      "git_commit": "cc8e76b",
+      "dataset_hash": "3d4075170eee5945",
+      "prompt_hash": "07f0cb39498b1959",
+      "candidate_schema": "vad_triplets_729",
+      "intervention_position": "prompt_end",
+      "tokenizer": "TokenizersBackend_v100278",
+      "code_version": "2.3.0"
+    }
+  }
+}

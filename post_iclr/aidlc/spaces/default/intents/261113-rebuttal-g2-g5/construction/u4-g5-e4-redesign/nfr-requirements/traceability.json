@@ -1,0 +1,13 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u4-g5-e4-redesign",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6"],
+  "coverage": [
+    { "id": "NFR1", "status": "N/A", "target": "U4 固有の追加なし。U0 の NFR1.1〜NFR1.6 を継承（学習の安定性は NFR2.41）" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.41, NFR2.42, NFR2.43, NFR2.44" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.41, NFR3.42" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.41" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.41" },
+    { "id": "NFR6", "status": "N/A", "target": "U4 固有の追加なし。U0 の NFR6.1、NFR6.2 を継承" }
+  ]
+}

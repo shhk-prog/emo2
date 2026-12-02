@@ -1,0 +1,87 @@
+# E2（状態数を絞った感度分析）の設定。計画: code-generation-plan.md §4.2。
+# 位置づけ: 状態数を変えたときの主解析の相関（delta_coupling）の頑健性と、候補分布の識別性の確認。
+# 判定の語は「基準の範囲で矛盾なし」と「未確認」の 2 つだけ。妥当性の証明とは書かない。
+# 125・27 状態は 729 状態の格子の**制限**（尺度を 5・3 段階に変えた再測定ではない）。
+experiment_id: e2
+
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variants: [base, instruct]
+  # 読み取り専用で import する上流コード（G6 が並行して変更中）の固定（R-01）。E2 が使うのは
+  # load_pinned_model だけ。SHA-256 と引数名が一致しなければ全 run 種別（cpu_test を含む）で停止する。
+  # 固定値の更新は著者が行う。u0_synthetic.py は計画 §1.2 の依存として SHA-256 だけ固定する。
+  upstream_api:
+    files:
+      scripts/rebuttal/u0_model.py:
+        sha256: 9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e
+        symbols:
+          load_pinned_model: [model_id, device, models_config]
+      scripts/rebuttal/u0_synthetic.py:
+        sha256: 34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8
+  spaces: [va81, vad729, vad125_restricted, vad27_restricted]
+  restriction:
+    kind: lattice_subset_of_vad729
+    renormalization: softmax_over_subset_of_stored_token_mean_ll   # p_S(c)=exp(m_c−max_S m)/Σ_S exp(m_c'−max_S m)
+    expected_value_units: original_1_to_9
+    levels: {vad125_restricted: [1, 3, 5, 7, 9], vad27_restricted: [1, 5, 9]}
+    names_forbidden_in_reports: ["5段階", "3段階で再測定"]
+  comparison:
+    primary_correlation: delta_coupling      # Reader と Self の Δ（Clinical − Neutral）の Pearson r
+    unit: pair_id
+    n_pairs_expected: 192
+    axes: [V, A]                             # VA-81 に D が無いので空間間の比較は V・A
+    reference_space: vad729
+    published_csv: behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv
+    ci: {kind: percentile_bootstrap_pairs, n_boot: 1000, level: 0.95, seed: 42}
+    difference_ci: {kind: paired_bootstrap_shared_indices, n_boot: 1000, level: 0.95, seed: 42}
+    # 暫定値（評価データを見る前に e2_precheck.py で根拠と推定精度を確認し、決定ログに登録して確定する）
+    delta: 0.10
+    delta_status: provisional
+    equivalence: difference_ci_inside_minus_delta_plus_delta
+    sign_condition: only_if_reference_ci_excludes_zero
+    reproduction_check: {tolerance_source: g1_TOL_COUPLING_R}
+  identifiability:
+    quantity: D                              # D = 1 − H（H の分位点は使わない）
+    null_percentile: 95                      # 片側 5%（暫定）
+    one_sided_status: provisional
+    statistic: median_over_pairs_of_D_pair   # D_pair = (D[Clinical] + D[Neutral]) / 2
+    condition: evaluation_ci_lower_gt_tau_d
+    bootstrap: {n_boot: 1000, level: 0.95, seed: 42}
+    degenerate_null: not_evaluable
+  null_controls:
+    m: 200                                   # 暫定
+    m_status: provisional
+    seed: 42
+    construction: shuffled_words_length_matched   # 決定論的。LLM を使わない
+    length_source: aipsy_word_count_column        # 語数の分布だけ使う（内容は使わない）
+    pool:
+      source_path: null                      # U13: EmoBank の利用条件が確認できるまで実データを取り込まない
+      license_confirmed: false
+      near_duplicate: {shingle_n: 5, jaccard_ge: 0.5}
+  g1_reuse:
+    prefer_reuse: true
+    runs:
+      qwen_instruct: results/rebuttal/g1_scoring/g1a_qwen_instruct_001/behavioral/qwen_instruct
+      qwen_base: results/rebuttal/g1_scoring/g1_beh_qwen_base_001/behavioral/qwen_base
+    on_mismatch: stop_and_request_gpu_approval   # GPU 再計算はしない（U11）
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+
+experiment:
+  analysis: e2_state_space
+  output_root: results/future
+  cpu_test_output_root: scratch/future_cpu_test
+  dry_run_output_root: scratch/future_dry_run   # GPU の dry_run も results/ に書かない（R-03）
+  decision_log: docs/decision_log.md
+  protect_roots: [results, data/raw, v1/data/processed]
+  stimuli_path: v1/data/processed/aipsy_4split_all.csv
+  dry_run_n_pairs: 4
+
+runtime:
+  gpu_run_kinds: [dry_run, production]
+  approval_required: true
+  slurm_job_id_required: true

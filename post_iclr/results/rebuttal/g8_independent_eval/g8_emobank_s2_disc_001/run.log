@@ -1,0 +1,4 @@
+2026-11-23T10:26:45Z	allocate	run_id=g8_emobank_s2_disc_001 run_kind=production experiment_id=g8
+2026-11-23T10:26:49Z	begin	manifest.start.json を作成
+2026-11-23T10:27:02Z	exception	KeyError: "No family found matching model_id 'meta-llama/Llama-3.2-3B-Instruct' in set 'primary_small'. Available families: ['qwen', 'llama', 'gemma', 'olmo']"
+2026-11-23T10:27:02Z	finish	status=failed error=KeyError: "No family found matching model_id 'meta-llama/Llama-3.2-3B-Instruct' in set 'primary_small'. Available families: ['qwen', 'llama', 'gemma', 'olmo']"

@@ -1,0 +1,30 @@
+{
+  "table22": {
+    "n_models": 8,
+    "n_models_published_row_not_primary": 8,
+    "min_q_fdr_primary": 0.3530966989329925,
+    "any_primary_significant_q_lt_0_05": false,
+    "max_abs_self_to_self": 0.0027441716210142
+  },
+  "h1": {
+    "n_family_axis": 6,
+    "n_pass_literal_p49": 0,
+    "n_pass_sign_aligned_post_hoc": 2,
+    "passing_sign_aligned_with_causal_peak_at_layer0": 2,
+    "qwen_reference": {
+      "discovery_model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "empirical_values": {
+        "valence": {
+          "delta_d_peak": -0.11111111111111116,
+          "delta_d_center": -0.12769604821200975
+        },
+        "arousal": {
+          "delta_d_peak": -0.07407407407407407,
+          "delta_d_center": 0.03869984224697709
+        }
+      },
+      "criterion_status": "sign-aligned criterion introduced 2026-09-25 after replication outputs (completed 2026-09-21); not treated as pre-specified"
+    }
+  },
+  "problems": []
+}

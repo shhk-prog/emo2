@@ -1,0 +1,24 @@
+{
+  "n_inputs": 8,
+  "n_identical": 8,
+  "all_identical": true,
+  "differing_inputs": [],
+  "model_info": {
+    "model_id": "google/gemma-3-1b-pt",
+    "revision": "fcf18a2a879aab110ca39f8bffbccd5d49d8eb29",
+    "dtype": "torch.bfloat16",
+    "tokenizer_class": "GemmaTokenizer",
+    "tokenizer_vocab_size": 262145,
+    "chat_template_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "attn_implementation": "sdpa",
+    "numerics": {
+      "capture_mode": "legacy_single",
+      "pad_to": null,
+      "max_capture_row_spread": 0.0,
+      "n_batch_captures": 0
+    },
+    "prompt_format": "plain",
+    "greedy_sdpa_backend": "MATH"
+  },
+  "note": "同じ入力の raw_text を 2 回生成して一致を確認する。一致しなければ production に進まない。"
+}

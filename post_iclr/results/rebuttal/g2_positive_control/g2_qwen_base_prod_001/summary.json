@@ -1,0 +1,692 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g2",
+  "run_id": "g2_qwen_base_prod_001",
+  "model": "qwen_base",
+  "scientific_verdict": "inconclusive",
+  "verdict_basis": [
+    {
+      "criterion_id": "delta_beta:V",
+      "pass": null,
+      "detail": "Δβ=0.12126124182575924, 95%CI=[0.048018530358167937, 0.21343984143831837](記述的。成功の基準にしない)"
+    },
+    {
+      "criterion_id": "delta_beta:A",
+      "pass": null,
+      "detail": "Δβ=0.0005566317253427877, 95%CI=[-0.014877959082232007, 0.016988177521770592](記述的。成功の基準にしない)"
+    }
+  ],
+  "negative_result": false,
+  "primary_delta_beta": {
+    "V": {
+      "estimate": 0.12126124182575924,
+      "ci_lower": 0.048018530358167937,
+      "ci_upper": 0.21343984143831837,
+      "ci_level": 0.95,
+      "n_boot": 1000,
+      "n_undefined": 0,
+      "seed": null,
+      "unit": "pair_id"
+    },
+    "A": {
+      "estimate": 0.0005566317253427877,
+      "ci_lower": -0.014877959082232007,
+      "ci_upper": 0.016988177521770592,
+      "ci_level": 0.95,
+      "n_boot": 1000,
+      "n_undefined": 0,
+      "seed": null,
+      "unit": "pair_id"
+    }
+  },
+  "interpretation_constraints": [
+    "介入は 14 層・prompt_end の 1 つの活性の置換で、ほかの層・位置・方法の結論は含まない。",
+    "自然な差の符号が期待方向と一致するかを軸ごとに記録した(sign_agreement)。自然差の大半が感情によらない一方向のシフトの場合、β は n 自身の符号を使うため、期待どおりの感情方向の変化の再現とは別である。",
+    "回復量の数値基準(θ)は置かない。有意差がない、または検出できないことを、効果不存在と解釈しない。",
+    "|α| > 2 の値は探索的で、既存の結果で妥当性が確認された値ではない。",
+    "Δβ > 0 は、このペアの donor が別ペアの donor より、このペアの自然差の方向に大きく動かすことを意味する。臨床状態(感情の内容)の転移量が実質的に大きいことは保証せず、感情の内容と話題・文脈の転移を区別できない。",
+    "確認的検定を採用していない(U0 の NFR2.3、NFR2.7)。探索的 p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。",
+    "Δβ の完全転移での値(合成検証での参考値 0.4〜0.5)は合成条件の下での参考値で、一般的な理論上限として扱わない。",
+    "G2 は常に inconclusive のため、G3 の NO_GO を効果不存在の証拠にしない。"
+  ],
+  "recovery_rate": {
+    "V": {
+      "estimate": 0.12699223935415815,
+      "ci_lower": 0.060272518940248085,
+      "ci_upper": 0.1861004687879648
+    },
+    "A": {
+      "estimate": -0.0073210351708448826,
+      "ci_lower": -0.03032862946701662,
+      "ci_upper": 0.010292495816657702
+    }
+  },
+  "sham_check": {
+    "passed": true,
+    "detail": {
+      "max_abs_diff": {
+        "V": 0.0,
+        "A": 0.0
+      },
+      "max_abs_diff_all": 0.0,
+      "tolerance": 0.0,
+      "passed": true
+    }
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g2_qwen_base.yaml",
+    "sha256": "6c69e7e115b82e18f6cea9f414e0cdc7266f16130fd29434a499f78d49c547ca"
+  },
+  "verdict_reasons": [
+    "method_unvalidated",
+    "evaluability_gate_failed:G-N1",
+    "evaluability_gate_failed:G-N2"
+  ],
+  "axis_verdicts": {
+    "V": {
+      "verdict": "inconclusive",
+      "verdict_reasons": [
+        "method_unvalidated",
+        "evaluability_gate_failed:G-N1",
+        "evaluability_gate_failed:G-N2"
+      ]
+    },
+    "A": {
+      "verdict": "inconclusive",
+      "verdict_reasons": [
+        "method_unvalidated"
+      ]
+    }
+  },
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_matches_reference",
+        "passed": true
+      },
+      "E-2": {
+        "name": "s2_identity_within_tolerance",
+        "passed": true,
+        "detail": {
+          "max_abs_diff": {
+            "V": 0.0,
+            "A": 0.0
+          },
+          "max_abs_diff_all": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval",
+        "passed": true,
+        "note": "開始記録の検証に通っている。保護の前後比較は manifest.protection に記録する。"
+      },
+      "E-4": {
+        "name": "no_missing_results",
+        "passed": true
+      }
+    },
+    "evaluability": {
+      "V": {
+        "G-N1": {
+          "passed": false,
+          "n_mean_ci": [
+            -0.0034279883861393864,
+            0.006881086707866922
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": false,
+          "checks": {
+            "n_eff": false,
+            "max_leverage": false,
+            "denominator_ratio_q025": false
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 8.384851150422712,
+            "max_leverage": 0.2934884410320386,
+            "denominator_ratio_q025": 0.4908673914456163,
+            "denominator_ratio_q500": 0.9593447389929324,
+            "denominator_ratio_q975": 1.7441354185695446
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.5172413793103449
+        }
+      },
+      "A": {
+        "G-N1": {
+          "passed": true,
+          "n_mean_ci": [
+            -0.01574652571974148,
+            -0.00746771297852045
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 16.702386340181487,
+            "max_leverage": 0.16585793793695763,
+            "denominator_ratio_q025": 0.6660741359394894,
+            "denominator_ratio_q500": 0.9904107539020921,
+            "denominator_ratio_q975": 1.4328930271801985
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.3620689655172414
+        }
+      }
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "p_exploratory": {
+    "V": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.0041399586004139954,
+      "statistic_observed": 0.12126124182575924,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    },
+    "A": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.47370526294737053,
+      "statistic_observed": 0.0005566317253427877,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    }
+  },
+  "holm_display": {
+    "primary_p1_minus_s1": {
+      "comparison_family": "display_only",
+      "correction_method": "holm_display",
+      "m": 2,
+      "adjusted": {
+        "p1_minus_s1:V": 0.008279917200827991,
+        "p1_minus_s1:A": 0.47370526294737053
+      },
+      "note": "表示用。Holm 補正済み p 値も確認的な有意性の証拠とは扱わない。"
+    },
+    "p2_minus_s3": {
+      "comparison_family": "display_only",
+      "correction_method": "holm_display",
+      "m": 16,
+      "adjusted": {
+        "p2_minus_s3:A:alpha=-4": 0.00015999840001599985,
+        "p2_minus_s3:A:alpha=-8": 0.00015999840001599985,
+        "p2_minus_s3:A:alpha=-16": 0.00015999840001599985,
+        "p2_minus_s3:A:alpha=-2": 0.0006499935000649994,
+        "p2_minus_s3:V:alpha=+4": 1.0,
+        "p2_minus_s3:V:alpha=+2": 1.0,
+        "p2_minus_s3:V:alpha=-4": 1.0,
+        "p2_minus_s3:V:alpha=+8": 1.0,
+        "p2_minus_s3:V:alpha=-8": 1.0,
+        "p2_minus_s3:V:alpha=-16": 1.0,
+        "p2_minus_s3:V:alpha=+16": 1.0,
+        "p2_minus_s3:V:alpha=-2": 1.0,
+        "p2_minus_s3:A:alpha=+2": 1.0,
+        "p2_minus_s3:A:alpha=+4": 1.0,
+        "p2_minus_s3:A:alpha=+8": 1.0,
+        "p2_minus_s3:A:alpha=+16": 1.0
+      },
+      "note": "表示用。Holm 補正済み p 値も確認的な有意性の証拠とは扱わない。"
+    }
+  },
+  "natural_difference": {
+    "V": {
+      "n_mean": {
+        "estimate": 0.0016295593034565173,
+        "ci_lower": -0.0034279883861393864,
+        "ci_upper": 0.006881086707866922,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "diagnostics": {
+        "n_eff": 8.384851150422712,
+        "max_leverage": 0.2934884410320386,
+        "denominator_ratio_q025": 0.4908673914456163,
+        "denominator_ratio_q500": 0.9593447389929324,
+        "denominator_ratio_q975": 1.7441354185695446,
+        "sign_agreement": 0.5172413793103449,
+        "n_valid_sigma": 58
+      }
+    },
+    "A": {
+      "n_mean": {
+        "estimate": -0.011443885710895592,
+        "ci_lower": -0.01574652571974148,
+        "ci_upper": -0.00746771297852045,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "diagnostics": {
+        "n_eff": 16.702386340181487,
+        "max_leverage": 0.16585793793695763,
+        "denominator_ratio_q025": 0.6660741359394894,
+        "denominator_ratio_q500": 0.9904107539020921,
+        "denominator_ratio_q975": 1.4328930271801985,
+        "sign_agreement": 0.3620689655172414,
+        "n_valid_sigma": 58
+      }
+    }
+  },
+  "p2_exploratory": {
+    "p2_minus_s3:V:alpha=-2": {
+      "axis": "V",
+      "alpha": -2.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.979290207097929,
+        "statistic_observed": -0.07016472271088511,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=-4": {
+      "axis": "V",
+      "alpha": -4.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.35056649433505666,
+        "statistic_observed": 0.021742526320978194,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=-8": {
+      "axis": "V",
+      "alpha": -8.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.8130318696813031,
+        "statistic_observed": -0.10260950319471698,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=-16": {
+      "axis": "V",
+      "alpha": -16.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.8764112358876411,
+        "statistic_observed": -0.31289921154060896,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=+2": {
+      "axis": "V",
+      "alpha": 2.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.22592774072259278,
+        "statistic_observed": 0.032375086345309986,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=+4": {
+      "axis": "V",
+      "alpha": 4.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.2110678893211068,
+        "statistic_observed": 0.048063731993100337,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=+8": {
+      "axis": "V",
+      "alpha": 8.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.4180358196418036,
+        "statistic_observed": 0.016589340360302737,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:V:alpha=+16": {
+      "axis": "V",
+      "alpha": 16.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.8986410135898641,
+        "statistic_observed": -0.12404715900569453,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=-2": {
+      "axis": "A",
+      "alpha": -2.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 4.999950000499995e-05,
+        "statistic_observed": 0.032860657842125024,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=-4": {
+      "axis": "A",
+      "alpha": -4.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 9.99990000099999e-06,
+        "statistic_observed": 0.07054950788237933,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=-8": {
+      "axis": "A",
+      "alpha": -8.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 9.99990000099999e-06,
+        "statistic_observed": 0.13492205666259433,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=-16": {
+      "axis": "A",
+      "alpha": -16.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 9.99990000099999e-06,
+        "statistic_observed": 0.3492594559700474,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=+2": {
+      "axis": "A",
+      "alpha": 2.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.997780022199778,
+        "statistic_observed": -0.02237064398051861,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=+4": {
+      "axis": "A",
+      "alpha": 4.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 0.999870001299987,
+        "statistic_observed": -0.042056664893370246,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=+8": {
+      "axis": "A",
+      "alpha": 8.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 1.0,
+        "statistic_observed": -0.09345255429402481,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    },
+    "p2_minus_s3:A:alpha=+16": {
+      "axis": "A",
+      "alpha": 16.0,
+      "p_exploratory": {
+        "p_type": "exploratory",
+        "method": "label_permutation_k_plus_1",
+        "value": 1.0,
+        "statistic_observed": -0.2363973605816362,
+        "B_perm": 100000,
+        "seed": 42,
+        "design": {
+          "label_unit": "pair",
+          "own": "p2",
+          "others": "s3_random_directions",
+          "k": 5
+        },
+        "notes": [
+          "第一種の誤りの制御を主張しない。",
+          "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+          "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+        ]
+      }
+    }
+  }
+}

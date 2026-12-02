@@ -1,0 +1,18 @@
+{
+  "model_id": "google/gemma-3-1b-it",
+  "revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+  "dtype": "torch.bfloat16",
+  "tokenizer_class": "GemmaTokenizer",
+  "tokenizer_vocab_size": 262145,
+  "chat_template_sha256": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+  "attn_implementation": "sdpa",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_capture_row_spread": 0.0,
+    "n_batch_captures": 576,
+    "pre_A_row_spread": 512.0
+  },
+  "prompt_format": "chat",
+  "greedy_sdpa_backend": "MATH"
+}

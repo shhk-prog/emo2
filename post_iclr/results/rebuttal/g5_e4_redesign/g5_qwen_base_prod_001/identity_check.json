@@ -1,0 +1,50 @@
+{
+  "n_pairs": 2,
+  "n_checks": 4,
+  "max_abs_diff": 0.0,
+  "identity_max_abs_diff_by_task": {
+    "self": 0.0,
+    "reader": 0.0
+  },
+  "tolerance": 0.0,
+  "within_tolerance": true,
+  "checks": [
+    {
+      "pair_id": "P_rage-d1-v2",
+      "task": "self",
+      "identity_abs_diff_V": 0.0,
+      "identity_abs_diff_A": 0.0,
+      "recompute_abs_diff_V": 0.0,
+      "recompute_abs_diff_A": 0.0,
+      "identity_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_rage-d1-v2",
+      "task": "reader",
+      "identity_abs_diff_V": 0.0,
+      "identity_abs_diff_A": 0.0,
+      "recompute_abs_diff_V": 0.0,
+      "recompute_abs_diff_A": 0.0,
+      "identity_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_rage-d2-v3",
+      "task": "self",
+      "identity_abs_diff_V": 0.0,
+      "identity_abs_diff_A": 0.0,
+      "recompute_abs_diff_V": 0.0,
+      "recompute_abs_diff_A": 0.0,
+      "identity_max_abs_loglik_diff": 0.0
+    },
+    {
+      "pair_id": "P_rage-d2-v3",
+      "task": "reader",
+      "identity_abs_diff_V": 0.0,
+      "identity_abs_diff_A": 0.0,
+      "recompute_abs_diff_V": 0.0,
+      "recompute_abs_diff_A": 0.0,
+      "identity_max_abs_loglik_diff": 0.0
+    }
+  ],
+  "note": "恒等置換と clean、clean の再計算の差。0.0(ビット一致)が期待値。許容誤差を超えれば production は評価に進まない。"
+}

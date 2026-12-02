@@ -1,0 +1,44 @@
+# E3（3B/7B のスケール検証）の設定。計画: code-generation-plan.md §4.3。優先度は E1・E2 より低い。
+# 実行本体は既存の `python -m affective_empathy_eval.run`（新コードなし）。このファイルは前提検査
+# （revision 固定、family・Stage の制限、7B の開始条件）と、コマンド案の生成に使う。
+# 出力は `io.py` の規約で results/ablation/<model_set>/ に物理的に分かれる。既存の results は変更しない。
+experiment_id: e3
+
+spec:
+  models_config: configs/models.yaml
+  families: [qwen, llama]        # OLMo・gemma・mistral は対象外
+  stages: [behavioral, v1]       # V2・V3 は対象外
+  order: [scale_3b, scale_7b]    # 3B を先行
+  # 主解析と同じもの（変えるのは model set だけ）
+  unchanged_vs_primary: [stimuli, prompts, inference_parameters, metrics, statistics]
+  layer_comparison: relative_depth        # d = l / (L − 1)
+  results_policy: report_separately_never_replace_primary
+  model_sets:
+    scale_3b: {output_root: results/ablation/scale_3b}
+    scale_7b: {output_root: results/ablation/scale_7b}
+  # 規模以外の差の表（e3_preflight.py が出力）
+  architecture_table_fields:
+    - num_layers
+    - hidden_size
+    - attention_kind
+    - vocab_size
+    - tokenizer_version
+    - candidate_token_length_va81
+    - candidate_token_length_vad729
+    - pinned_revision
+  # U2: 7B の開始条件。3 つがすべて**記録で確認できる**まで 7B のコマンドは出さない（自己申告では通らない）。
+  #   scale_3b_completed: 3B の完了を記した docs のファイルのパス。加えて、対象 4 モデル × behavioral・v1 の
+  #                       完了を results/ablation/scale_3b の実行記録（manifest と summary）で確認する。
+  #   author_approval_ref / gpu_admin_approval_ref: ``decision_log:ID``。決定ログに、それぞれ
+  #                       FUTURE_E3_7B_AUTHOR_APPROVAL / FUTURE_E3_7B_GPU_ADMIN_APPROVAL と ID を含む行が必要。
+  # gpu_admin_approval_ref は空のままコミットし、管理者の承認が得られた時点で著者が記入する。
+  scale_7b_gate:
+    scale_3b_completed: null        # 3B の完了を記した docs のファイルのパス
+    author_approval_ref: null       # decision_log:ID（著者の承認）
+    gpu_admin_approval_ref: null    # decision_log:ID（GPU 管理者の承認。根拠・手続きは未確定）
+
+experiment:
+  analysis: e3_scale
+  decision_log: docs/decision_log.md
+  dry_run_output_note: "run.py --dry-run は results/ablation/<model_set>/dry_run/ に隔離される"
+  plan_doc: docs/acceptance_experiment_plan/implementation_plan.md

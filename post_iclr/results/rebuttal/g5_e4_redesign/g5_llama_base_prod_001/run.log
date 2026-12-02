@@ -1,0 +1,6 @@
+2026-11-20T04:39:13Z	allocate	run_id=g5_llama_base_prod_001 run_kind=production experiment_id=g5
+2026-11-20T04:39:20Z	begin	manifest.start.json を作成
+2026-11-20T04:39:20Z	fit	transform_sha256=03a42f91838223ffda0d1b83205cd70405bca97053dec8675df53501c33e542e
+2026-11-20T04:42:05Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 288, "n_checked": 384, "max_joint_length_by_task": {"self": 286, "reader": 288}}
+2026-11-20T04:42:37Z	identity_check	within_tolerance=True max_abs_diff=0.0
+2026-11-20T07:31:19Z	finish	status=completed error=None

@@ -1,0 +1,26 @@
+{
+  "confirmation": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 281,
+    "n_checked": 288,
+    "max_joint_length_by_task": {
+      "self": 281,
+      "topic": 234
+    }
+  },
+  "discovery_run": {
+    "run_id": "g3_llama_base_disc_001",
+    "numerics": {
+      "capture_mode": "legacy_single",
+      "pad_to": null
+    },
+    "note": "Discovery の方向・対照・mu_neu は従来の数値規約(単独 capture の隠れ状態)から推定した。再計算・再選択しない。Confirmation は batch_aligned(混在を記録する)"
+  },
+  "mixed_numerics": true,
+  "spec_sha256": {
+    "discovery_run": "3dcd34facc943479654cb5043ca3a6a8e6aef5165f4935fe4821a00db8faca13",
+    "confirmation": "3dcd34facc943479654cb5043ca3a6a8e6aef5165f4935fe4821a00db8faca13",
+    "changed_by_spec_numerics": false
+  }
+}

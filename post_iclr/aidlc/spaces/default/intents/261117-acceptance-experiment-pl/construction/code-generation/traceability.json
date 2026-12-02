@@ -1,0 +1,193 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR1.3",
+    "FR1.4",
+    "FR1.5",
+    "FR1.6",
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR2.4",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR3.4",
+    "FR3.5",
+    "FR4.1",
+    "FR4.2",
+    "FR4.3",
+    "FR5.1",
+    "FR5.2",
+    "FR6.1",
+    "FR6.2",
+    "FR7.1",
+    "FR7.2",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4",
+    "NFR5",
+    "NFR6",
+    "NFR7"
+  ],
+  "coverage": [
+    {
+      "id": "FR1.1",
+      "status": "OK",
+      "target": "scripts/future/e1_positive_control.py"
+    },
+    {
+      "id": "FR1.2",
+      "status": "OK",
+      "target": "scripts/future/e1_gate_calibration.py"
+    },
+    {
+      "id": "FR1.3",
+      "status": "OK",
+      "target": "src/affective_empathy_eval/future_prereg.py"
+    },
+    {
+      "id": "FR1.4",
+      "status": "OK",
+      "target": "scripts/future/e1_gate_calibration.py"
+    },
+    {
+      "id": "FR1.5",
+      "status": "OK",
+      "target": "scripts/future/e1_gate_calibration.py"
+    },
+    {
+      "id": "FR1.6",
+      "status": "OK",
+      "target": "configs/future_e1_positive_control.yaml"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "src/affective_empathy_eval/state_space.py"
+    },
+    {
+      "id": "FR2.2",
+      "status": "OK",
+      "target": "scripts/future/e2_state_space.py"
+    },
+    {
+      "id": "FR2.3",
+      "status": "OK",
+      "target": "src/affective_empathy_eval/state_space.py"
+    },
+    {
+      "id": "FR2.4",
+      "status": "OK",
+      "target": "configs/future_e2_state_space.yaml"
+    },
+    {
+      "id": "FR3.1",
+      "status": "OK",
+      "target": "scripts/future/e3_preflight.py"
+    },
+    {
+      "id": "FR3.2",
+      "status": "OK",
+      "target": "scripts/future/e3_preflight.py"
+    },
+    {
+      "id": "FR3.3",
+      "status": "OK",
+      "target": "configs/future_e3_scale.yaml"
+    },
+    {
+      "id": "FR3.4",
+      "status": "OK",
+      "target": "scripts/future/e3_preflight.py"
+    },
+    {
+      "id": "FR3.5",
+      "status": "OK",
+      "target": "docs/acceptance_experiment_plan/walkthrough.md"
+    },
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "scripts/future/estimate_resources.py"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "scripts/future/slurm/e3_scale.sbatch"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "scripts/future/README.md"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "docs/decision_log.md"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "docs/acceptance_experiment_plan/walkthrough.md"
+    },
+    {
+      "id": "FR6.1",
+      "status": "OK",
+      "target": "tests/test_future_prereg.py"
+    },
+    {
+      "id": "FR6.2",
+      "status": "OK",
+      "target": "tests/test_future_e1.py"
+    },
+    {
+      "id": "FR7.1",
+      "status": "OK",
+      "target": "docs/acceptance_experiment_plan/implementation_plan.md"
+    },
+    {
+      "id": "FR7.2",
+      "status": "Deferred",
+      "target": "各実験の著者の承認は GPU 実行の前に run_id ごとに行う（この段階では未実施）"
+    },
+    {
+      "id": "NFR1",
+      "status": "OK",
+      "target": "src/affective_empathy_eval/future_runs.py"
+    },
+    {
+      "id": "NFR2",
+      "status": "OK",
+      "target": "src/affective_empathy_eval/future_runs.py"
+    },
+    {
+      "id": "NFR3",
+      "status": "OK",
+      "target": "configs/future_e1_positive_control.yaml"
+    },
+    {
+      "id": "NFR4",
+      "status": "OK",
+      "target": "docs/decision_log.md"
+    },
+    {
+      "id": "NFR5",
+      "status": "OK",
+      "target": "docs/acceptance_experiment_plan/walkthrough.md"
+    },
+    {
+      "id": "NFR6",
+      "status": "OK",
+      "target": "configs/future_e1_positive_control.yaml"
+    },
+    {
+      "id": "NFR7",
+      "status": "OK",
+      "target": "docs/acceptance_experiment_plan/implementation_plan.md"
+    }
+  ]
+}

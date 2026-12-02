@@ -1,0 +1,181 @@
+{
+  "kind": "g1b_postprocess_v3_gate",
+  "family": "qwen",
+  "dry_run_input": false,
+  "n_test_rows": 58,
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "reproducibility_verified_against_same_run_rq1_results": true,
+  "primary_reproduction": {
+    "status": "reproduced",
+    "decision_primary": "NO_GO",
+    "decision_rerun_mean_softmax": "NO_GO",
+    "note": "判定が違っても閾値は変えず、そのまま報告する（隠さない）"
+  },
+  "status": "事後的な感度分析（主解析の Gate 判定を置き換えない）",
+  "fixed_constraints": {
+    "directions": "d_V・d_A は主解析（mean-softmax の Reader 予測を目標とした ridge）で推定済み。後処理では推定し直さない",
+    "other_fixed": [
+      "h_std",
+      "mu_neu",
+      "train/test 分割",
+      "対照方向",
+      "介入位置・強度・層"
+    ],
+    "consequence": "スコア方式を変えたときに方向を推定し直した場合の結果は分からない"
+  },
+  "thresholds": {
+    "absolute_gate_criteria": {
+      "min_sufficiency_slope": 0.1,
+      "min_specificity_diff": 0.05,
+      "min_necessity_attenuation": 0.05,
+      "max_topic_tvd": 0.15,
+      "bootstrap_n": 1000,
+      "ci_level": 0.95
+    },
+    "attenuation_min_natural_shift": 0.05,
+    "note": "gate_decisions.csv / gate_quantities.csv は絶対閾値を全スコア方式で維持。recalibration_descriptive.csv は別の記述的な表で、Gate 判定としては出さない"
+  },
+  "variants": [
+    {
+      "name": "mean_softmax",
+      "role": "primary_reproduction",
+      "base": "mean",
+      "temperature": 1.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax",
+      "role": "sensitivity",
+      "base": "sum",
+      "temperature": 1.0,
+      "mode": false
+    },
+    {
+      "name": "mode",
+      "role": "sensitivity",
+      "base": "sum",
+      "temperature": null,
+      "mode": true
+    },
+    {
+      "name": "sum_softmax_T0.5",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 0.5,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T2",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 2.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T4",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 4.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T8",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 8.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T15",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 15.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T17",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 17.0,
+      "mode": false
+    },
+    {
+      "name": "sum_softmax_T32",
+      "role": "temperature_sweep",
+      "base": "sum",
+      "temperature": 32.0,
+      "mode": false
+    },
+    {
+      "name": "mode_mean",
+      "role": "sensitivity",
+      "base": "mean",
+      "temperature": null,
+      "mode": true
+    },
+    {
+      "name": "sum_softmax_T12",
+      "role": "primary_equivalent_check",
+      "base": "sum",
+      "temperature": 12.0,
+      "mode": false
+    }
+  ],
+  "decisions": {
+    "mean_softmax": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "mode": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T0.5": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T2": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T4": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T8": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T15": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T17": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T32": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "mode_mean": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    },
+    "sum_softmax_T12": {
+      "decision": "NO_GO",
+      "matches_mean_softmax": true
+    }
+  },
+  "not_verified": [
+    "実データでの再現性（dry-run の合成記録では証明できない。GPU 本番 run の rq1_results.json との一致で初めて検証される）",
+    "方向を各スコア方式で推定し直した場合の結果",
+    "Topic の長さ違いの扱いが他の Topic 候補集合・他モデルでも同じ結論になるか"
+  ],
+  "max_abs_diff_vs_primary_v3_rq1_results": 0.008290964557657286
+}

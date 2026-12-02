@@ -1,0 +1,40 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix/summarize_v3_causal_utilization.py	2026-11-15 01:55:21.317634616 +0900
++++ scripts/summarize_v3_causal_utilization.py	2026-11-15 01:55:30.695634097 +0900
+@@ -95,6 +95,9 @@
+         r"\small",
+         r"\caption{V3 State-Induction Gate 判定結果：因果介入パイプライン継続可否の評価規約。各判定軸の信頼区間下限／上限が 1--9 raw scale 閾値（Sufficiency: 0.10, Specificity: 0.05, Endogenous: 0.05）および TVD 上限（0.15）を満たすかを判定。}",
+         r"\label{tab:v3_gate_decision}",
++        r"% [LAYOUT-FIX 2026-11-15 02:15 / PDF表示の修正] 表が本文幅を約 38pt 超えたため、tabular を \resizebox{\linewidth}{!}{...} で囲んだ。数値・判定・文言は不変",
++        r"% 修正前: tabular を \resizebox なしで直接配置",
++        r"\resizebox{\linewidth}{!}{%",
+         r"\begin{tabular}{l cccc cccc c}",
+         r"\toprule",
+         r"\textbf{Axis} & \multicolumn{2}{c}{\textbf{Sufficiency ({\color{red}$\gamma$})}} & \multicolumn{2}{c}{\textbf{Specificity ({\color{red}$S$})}} & \multicolumn{2}{c}{\textbf{Endogenous ($M$)}} & \multicolumn{2}{c}{\textbf{Topic Control (TVD)}} & \textbf{Gate Decision} \\",
+@@ -121,7 +124,7 @@
+ 
+     tex_lines.extend([
+         r"\bottomrule",
+-        r"\end{tabular}",
++        r"\end{tabular}}% resizebox 終了",
+         r"\vspace{1ex}",
+         r"\begin{minipage}{\linewidth}",
+         r"\footnotesize",
+@@ -250,6 +253,9 @@
+         r"\small",
+         r"\caption[V3 cross-family replication details]{V3 cross-family replication details。Llama 3.2、Gemma 3、OLMo 2におけるH1--H4のValence / Arousal別推定値、family-specific 95\% confidence interval、replication criterion、およびPass / Failを示す。{\color{red}H1の符号付き方向基準は、Qwen Discoveryで観測された方向に合わせて、他のファミリーの再現結果を算出した後に導入した事後的な基準であり、事前に固定したものではない。}}",
+         r"\label{tab:v3_confirmatory_details}",
++        r"% [LAYOUT-FIX 2026-11-15 02:15 / PDF表示の修正] 表が本文幅を約 59pt 超えたため、tabular を \resizebox{\linewidth}{!}{...} で囲んだ。数値・判定・文言は不変",
++        r"% 修正前: tabular を \resizebox なしで直接配置",
++        r"\resizebox{\linewidth}{!}{%",
+         r"\begin{tabular}{ll cccc c}",
+         r"\toprule",
+         r"\textbf{Family} & \textbf{Hypothesis} & \textbf{Axis} & \textbf{Estimate} & \textbf{Family 95\% CI} & \textbf{Threshold} & \textbf{Pass/Fail} \\",
+@@ -321,7 +327,7 @@
+ 
+     tex_lines.extend([
+         r"\bottomrule",
+-        r"\end{tabular}",
++        r"\end{tabular}}% resizebox 終了",
+         r"\vspace{1ex}",
+         r"\begin{minipage}{\linewidth}",
+         r"\footnotesize",

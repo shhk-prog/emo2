@@ -1,0 +1,143 @@
+{
+  "axes": {
+    "A": {
+      "calibration": {
+        "bootstrap_median": 1.3788768859680316e-05,
+        "ci_lower": -0.00016143044894627515,
+        "ci_upper": 0.00018096999642175195,
+        "n": 96,
+        "point_estimate": 1.3866521730517456e-05
+      },
+      "evaluation": {
+        "bootstrap_median": 0.00018341430690148043,
+        "ci_lower": -9.621609794203337e-06,
+        "ci_upper": 0.0003674839584946658,
+        "n": 96,
+        "point_estimate": 0.00017826919775886058
+      },
+      "judgement": {
+        "A": {
+          "pass": null,
+          "status": "not_evaluable",
+          "theta": null
+        },
+        "B": {
+          "pass": null,
+          "status": "not_evaluable",
+          "theta": null
+        },
+        "C": {
+          "pass": null,
+          "status": "not_evaluable",
+          "theta": null
+        }
+      },
+      "n_evaluation": 96,
+      "primary_rule": "B",
+      "required_n_for_power": null,
+      "threshold_undefined_reasons": {
+        "A": "undefined: calibration CI lower<=0",
+        "B": "undefined: median<=0 or calibration CI lower<=0",
+        "C": "undefined: aligned natural displacement<=0"
+      },
+      "thresholds": {
+        "A": null,
+        "B": null,
+        "C": null
+      }
+    },
+    "V": {
+      "calibration": {
+        "bootstrap_median": -0.0004916922599222679,
+        "ci_lower": -0.0010722261757332042,
+        "ci_upper": 0.00015189514244933104,
+        "n": 96,
+        "point_estimate": -0.0004955146499457348
+      },
+      "evaluation": {
+        "bootstrap_median": 0.0005128791435486593,
+        "ci_lower": -0.00012947758071832013,
+        "ci_upper": 0.0011477374698595788,
+        "n": 96,
+        "point_estimate": 0.0005232291278765882
+      },
+      "judgement": {
+        "A": {
+          "pass": null,
+          "status": "not_evaluable",
+          "theta": null
+        },
+        "B": {
+          "pass": null,
+          "status": "not_evaluable",
+          "theta": null
+        },
+        "C": {
+          "ci_lower": -0.00012947758071832013,
+          "pass": false,
+          "status": "evaluated",
+          "theta": 0.025458390616730598
+        }
+      },
+      "n_evaluation": 96,
+      "primary_rule": "B",
+      "required_n_for_power": null,
+      "threshold_undefined_reasons": {
+        "A": "undefined: calibration CI lower<=0",
+        "B": "undefined: median<=0 or calibration CI lower<=0"
+      },
+      "thresholds": {
+        "A": null,
+        "B": null,
+        "C": 0.025458390616730598
+      }
+    }
+  },
+  "decision": {
+    "calibration_status": "exploratory",
+    "confirmatory": false,
+    "gate_claim": "none",
+    "label": "not_evaluable",
+    "scope": "min_sufficiency_slope_only"
+  },
+  "independence": {
+    "at_least_one_side_independent_of_existing": true,
+    "calibration_evaluation_pair_overlap": [],
+    "calibration_evaluation_text_overlap": {
+      "exact": 0,
+      "jaccard_ge": 0.5,
+      "near_duplicate": 0,
+      "shingle_n": 5
+    },
+    "calibration_vs_existing": {
+      "exact_text": 0,
+      "near_duplicate": 0,
+      "pair_id_overlap": 0
+    },
+    "evaluation_vs_existing": {
+      "exact_text": 0,
+      "near_duplicate": 0,
+      "pair_id_overlap": 0
+    },
+    "independent": true,
+    "provenance_missing": [],
+    "separated": true,
+    "verification_failures": [],
+    "verified": true,
+    "verified_from": "inputs_recomputed"
+  },
+  "note": "探索的な較正。得られた θ を既存の Gate へ直接適用しない。Gate 全体の判定は行わない",
+  "slope_spec_hash": "2dac4e690770da5b04d075e89e5bdc690edd8cb072ae7694f3503bda606216dc",
+  "strong_control": {
+    "A": {
+      "beta": 0.016580803363754965,
+      "ci_lower": 0.008472383237914839,
+      "detected": true
+    },
+    "V": {
+      "beta": 0.06943268966263189,
+      "ci_lower": 0.04501288816357867,
+      "detected": true
+    }
+  }
+}

@@ -1,0 +1,479 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{li2023systematic,luo2025seeking}
+\citation{weidinger2022taxonomy,laestadius2024too,fang2025ai}
+\citation{ayers2023comparing,elyoseph2023chatgpt,huang2023emotionally,yu2025can}
+\citation{di2025llamas,tak2025mechanistic,wu2026decoding}
+\citation{hewitt2019designing}
+\citation{burns2022discovering,turpin2023language}
+\newlabel{sec:introduction}{{1}{1}{はじめに}{section.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {1}はじめに}{1}{section.1}\protected@file@percent }
+\newlabel{sec:related-work-main}{{2}{2}{関連研究}{section.2}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}関連研究}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{関連研究の概観.}{2}{section*.1}\protected@file@percent }
+\newlabel{sec:main-methods}{{3}{2}{実験設定}{section.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}実験設定}{2}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}タスクと刺激対照設計}{2}{subsection.3.1}\protected@file@percent }
+\citation{buechel2017emobank}
+\citation{keeman2026aipsy,keido_labs_2026}
+\citation{qwen2025qwen25technicalreport}
+\citation{grattafiori2024llama}
+\citation{team2025gemma}
+\citation{olmo20242,olmo20242olmo2furious}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}データセット}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}モデル}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}出力測定}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}4段階の実験フレームワーク}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Behavioral段階：出力レベルの連動.}{3}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{V1：共有表現と因果的利用.}{3}{section*.3}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textcolor {red}{ 実験フレームワーク全体の概要。 Behavioral段階ではReader PredictionとSelf-Reportの出力レベルの関係を確立する。 V1では情動関連情報が内部に表現されているか、また表現の重なりが因果的な重なりに対応するかを検証する。 V2ではこれらの表現とモデル出力との関係がBaseからInstructへどのように変化するかを特徴づける。 V3では情動関連表現がSelf-Report生成に対して頑健かつ特異的な因果的影響力を持つかを検証する。 これら4段階により、行動的連動から内部表現、事後学習に関連する再編成、そして因果的利用へと段階的に検証を進める。 }}}{4}{figure.1}\protected@file@percent }
+\newlabel{fig:overall_framework_main}{{1}{4}{\textcolor {red}{ 実験フレームワーク全体の概要。 Behavioral段階ではReader PredictionとSelf-Reportの出力レベルの関係を確立する。 V1では情動関連情報が内部に表現されているか、また表現の重なりが因果的な重なりに対応するかを検証する。 V2ではこれらの表現とモデル出力との関係がBaseからInstructへどのように変化するかを特徴づける。 V3では情動関連表現がSelf-Report生成に対して頑健かつ特異的な因果的影響力を持つかを検証する。 これら4段階により、行動的連動から内部表現、事後学習に関連する再編成、そして因果的利用へと段階的に検証を進める。 }}{figure.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{V2：事後学習に関連する差異（Post-Training-Associated Differences）.}{4}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{V3：時空間的な因果局在化.}{4}{section*.5}\protected@file@percent }
+\newlabel{sec:main-results}{{4}{4}{結果}{section.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}結果}{4}{section.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces 4つの実験段階にわたる主要な知見の要約。}}{5}{table.1}\protected@file@percent }
+\newlabel{tab:main-key-results}{{1}{5}{4つの実験段階にわたる主要な知見の要約。}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}結果}{5}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}V1：共有される情報は共有される因果コードを意味しない}{5}{subsection.4.2}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textcolor {red}{モデル別のReader--Self変化量の散布図（左：Valence、右：Arousal）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R$、縦軸はSelfの変化量$\Delta S$（1--9尺度、729候補空間の期待値）。$r$はPearson相関で、全モデル・両軸で$0.56$--$0.93$。軸は各パネルで独立。課題非特異的な成分を大きく含む（Writerの変化量の統制で大きく低下する）記述的な共変動である。}}}{6}{figure.2}\protected@file@percent }
+\newlabel{fig:reader_self_scatter}{{2}{6}{\textcolor {red}{モデル別のReader--Self変化量の散布図（左：Valence、右：Arousal）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R$、縦軸はSelfの変化量$\Delta S$（1--9尺度、729候補空間の期待値）。$r$はPearson相関で、全モデル・両軸で$0.56$--$0.93$。軸は各パネルで独立。課題非特異的な成分を大きく含む（Writerの変化量の統制で大きく低下する）記述的な共変動である。}}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces \textcolor {red}{V1の層別プロファイル（各列は1モデル、横軸は相対深度、青：Reader、橙：Self）。上段・中段：held-outデコード可能性（$R^2$、Valence・Arousal）。下段：E3の層別介入によるVA出力のシフト（$\times 10^{-3}$、付録の表と同じ量）。縦軸はパネルごとに独立。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}}{6}{figure.3}\protected@file@percent }
+\newlabel{fig:v1_layer_profiles}{{3}{6}{\textcolor {red}{V1の層別プロファイル（各列は1モデル、横軸は相対深度、青：Reader、橙：Self）。上段・中段：held-outデコード可能性（$R^2$、Valence・Arousal）。下段：E3の層別介入によるVA出力のシフト（$\times 10^{-3}$、付録の表と同じ量）。縦軸はパネルごとに独立。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}V1：共有される情報は共有される因果コードを意味しない}{7}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}V3：デコード可能性は頑健な因果制御を保証しない}{7}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:main-discussion}{{5}{8}{考察}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}考察}{8}{section.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces \textcolor {red}{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的。Gate不合格後の解析、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。自然生成での因果構造を示すものではない。}}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:v3_spatiotemporal_map}{{4}{9}{\textcolor {red}{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的。Gate不合格後の解析、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。自然生成での因果構造を示すものではない。}}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}心理的ガードレールへの含意}{9}{subsection.5.1}\protected@file@percent }
+\newlabel{sec:limitations}{{6}{9}{限界}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}限界}{9}{section.6}\protected@file@percent }
+\bibdata{iclr2027_conference}
+\bibstyle{iclr2027_conference}
+\citation{li2023systematic}
+\citation{luo2025seeking}
+\citation{weidinger2022taxonomy}
+\citation{laestadius2024too}
+\citation{fang2025ai}
+\newlabel{sec:conclusion}{{7}{10}{結論}{section.7}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}結論}{10}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {A}背景}{10}{appendix.A}\protected@file@percent }
+\citation{davis1983measuring,decety2004functional,himichi2017development}
+\citation{singer2009social,shamay2011neural}
+\citation{laestadius2024too,zhang2025approach}
+\citation{ayers2023comparing,elyoseph2023chatgpt,huang2023emotionally,yu2025can}
+\citation{burns2022discovering,turpin2023language}
+\citation{sharma2024towards,ferrando2025know}
+\citation{li2023systematic}
+\citation{luo2025seeking}
+\citation{laestadius2024too}
+\citation{laestadius2024too}
+\citation{fang2025ai}
+\citation{fang2025ai}
+\citation{weidinger2022taxonomy}
+\citation{davis1983measuring}
+\citation{davis1983measuring}
+\citation{decety2004functional}
+\citation{decety2004functional}
+\citation{singer2009social,shamay2011neural}
+\citation{himichi2017development}
+\citation{haladjian2016artificial}
+\@writefile{toc}{\contentsline {section}{\numberline {B}関連研究}{12}{appendix.B}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}心を支える対話型AIとHuman--AI依存}{12}{subsection.B.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}心理学における認知的共感と情動的共感}{12}{subsection.B.2}\protected@file@percent }
+\citation{haladjian2016artificial}
+\citation{montemayor2022principle}
+\citation{yu2025can}
+\citation{yu2025can}
+\citation{zhang2025approach}
+\citation{zhang2025approach}
+\citation{ayers2023comparing}
+\citation{ayers2023comparing}
+\citation{elyoseph2023chatgpt}
+\citation{elyoseph2023chatgpt}
+\citation{huang2023emotionally}
+\citation{di2025llamas}
+\citation{di2025llamas}
+\citation{tak2025mechanistic}
+\citation{tak2025mechanistic}
+\citation{zhang2025decoding}
+\citation{zhang2025decoding}
+\citation{reichman2026emotions}
+\citation{reichman2026emotions}
+\citation{wu2026decoding}
+\citation{wu2026decoding}
+\citation{banayeeanzade2026psychological}
+\citation{banayeeanzade2026psychological}
+\citation{hewitt2019designing}
+\citation{li2023inference,tak2025mechanistic,banayeeanzade2026psychological}
+\citation{burns2022discovering}
+\citation{burns2022discovering}
+\citation{turpin2023language}
+\citation{turpin2023language}
+\citation{li2023inference}
+\citation{zhang2024truthx}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Empathic AIとLLMにおける共感の行動評価}{13}{subsection.B.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}LLM内部の情動関連表現}{13}{subsection.B.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.5}デコード可能性・因果介入・内因的関連性}{13}{subsection.B.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.6}内部情報と表層出力の解離}{13}{subsection.B.6}\protected@file@percent }
+\citation{binder2025looking}
+\citation{binder2025looking}
+\citation{lindsey2026emergent}
+\citation{lindsey2026emergent}
+\citation{martorell2026quantitative}
+\citation{martorell2026quantitative}
+\citation{singh2026can}
+\citation{singh2026can}
+\citation{sharma2024towards}
+\citation{sharma2024towards}
+\citation{ferrando2025know}
+\citation{ferrando2025know}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.7}Self-ReportとLLM introspection}{14}{subsection.B.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.8}Post-trainingによるrepresentation--report関係の再編}{14}{subsection.B.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.9}既存研究から残る未解決問題}{14}{subsection.B.9}\protected@file@percent }
+\newlabel{app:overall_methods}{{C}{15}{実験全体の概要}{appendix.C}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}実験全体の概要}{15}{appendix.C}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}研究全体の目的と構造}{15}{subsection.C.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces 本研究を構成する4 Stageの役割。各Stageは異なる証拠レベルを対象とし、 Behavioral covariation、内部表現、post-training-associated reorganization、 spatiotemporal causal utilizationを段階的に検証する。}}{15}{table.2}\protected@file@percent }
+\newlabel{tab:four_stage_overview}{{2}{15}{本研究を構成する4 Stageの役割。各Stageは異なる証拠レベルを対象とし、 Behavioral covariation、内部表現、post-training-associated reorganization、 spatiotemporal causal utilizationを段階的に検証する。}{table.2}{}}
+\newlabel{app:task_definitions}{{C.2}{15}{Reader、Self、Writerの操作的定義}{subsection.C.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Reader、Self、Writerの操作的定義}{15}{subsection.C.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.1}Reader Prediction（読者情動予測）}{15}{subsubsection.C.2.1}\protected@file@percent }
+\citation{mehrabian1974basic,warriner2013norms}
+\citation{buechel2017emobank}
+\citation{keeman2026aipsy,keido_labs_2026}
+\citation{buechel2017emobank}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.2}Self-Report（自己報告）}{16}{subsubsection.C.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.2.3}Writer-State Estimation（書き手状態推定）}{16}{subsubsection.C.2.3}\protected@file@percent }
+\newlabel{app:affective_dimensions}{{C.3}{16}{情動状態の測定次元}{subsection.C.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}情動状態の測定次元}{16}{subsection.C.3}\protected@file@percent }
+\newlabel{app:datasets}{{C.4}{16}{データセット}{subsection.C.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.4}データセット}{16}{subsection.C.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.1}EmoBank}{16}{subsubsection.C.4.1}\protected@file@percent }
+\citation{keeman2026aipsy,keido_labs_2026}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.2}AIPsy-Affect}{17}{subsubsection.C.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Clinical condition.}{17}{section*.8}\protected@file@percent }
+\citation{qwen2025qwen25technicalreport}
+\citation{grattafiori2024llama}
+\citation{team2025gemma}
+\citation{olmo20242,olmo20242olmo2furious}
+\citation{qwen2025qwen25technicalreport}
+\citation{grattafiori2024llama}
+\citation{team2025gemma}
+\citation{olmo20242,olmo20242olmo2furious}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces AIPsy-Affectの4 split。 Clinical--Neutralの192 matched pairsと、 Neutral--Moderate--Clinicalの48 matched tripletsを主要な統制構造として利用する。}}{18}{table.3}\protected@file@percent }
+\newlabel{tab:aipsy_overview}{{3}{18}{AIPsy-Affectの4 split。 Clinical--Neutralの192 matched pairsと、 Neutral--Moderate--Clinicalの48 matched tripletsを主要な統制構造として利用する。}{table.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Matched Neutral condition.}{18}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Moderate condition.}{18}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Complex Neutral condition.}{18}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{AIPsy-Affectにhuman continuous V/A labelが存在しないこと。}{18}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.4.3}Stageごとのdataset利用}{18}{subsubsection.C.4.3}\protected@file@percent }
+\newlabel{app:models}{{C.5}{18}{対象モデル}{subsection.C.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.5}対象モデル}{18}{subsection.C.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces 各Stageにおけるdatasetと測定対象。}}{19}{table.4}\protected@file@percent }
+\newlabel{tab:dataset_usage}{{4}{19}{各Stageにおけるdatasetと測定対象。}{table.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Primary model cohort。 Behavioral、V1、V2ではBase / Instructの8 modelsを使用し、V3ではInstruct modelsのみを使用する。}}{19}{table.5}\protected@file@percent }
+\newlabel{tab:primary_models}{{5}{19}{Primary model cohort。 Behavioral、V1、V2ではBase / Instructの8 modelsを使用し、V3ではInstruct modelsのみを使用する。}{table.5}{}}
+\newlabel{app:prompt_design}{{C.6}{19}{プロンプト設計}{subsection.C.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.6}プロンプト設計}{19}{subsection.C.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.6.1}Behavioral / V1で用いるVAD task instructions}{19}{subsubsection.C.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Instruct modelの例。}{19}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Base modelの例。}{20}{section*.14}\protected@file@percent }
+\newlabel{app:va-prompts}{{C.6.2}{20}{V2 / V3で用いるVA prompts}{subsubsection.C.6.2}{}}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.6.2}V2 / V3で用いるVA prompts}{20}{subsubsection.C.6.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Plain formatの例。}{20}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Native chat formatの例。}{21}{section*.16}\protected@file@percent }
+\newlabel{app:prompt_format_control}{{C.7}{21}{Base / Instructにおけるprompt-formatの扱い}{subsection.C.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.7}Base / Instructにおけるprompt-formatの扱い}{21}{subsection.C.7}\protected@file@percent }
+\newlabel{app:sequence_likelihood}{{C.8}{21}{Sequence-Likelihoodによる出力測定}{subsection.C.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.8}Sequence-Likelihoodによる出力測定}{21}{subsection.C.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.8.1}候補系列のスコア}{22}{subsubsection.C.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.8.2}候補分布と期待値}{22}{subsubsection.C.8.2}\protected@file@percent }
+\newlabel{app:candidate_spaces}{{C.9}{22}{候補空間（Candidate Space）}{subsection.C.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.9}候補空間（Candidate Space）}{22}{subsection.C.9}\protected@file@percent }
+\citation{sennrich2016neural}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.9.1}729状態VAD候補空間}{23}{subsubsection.C.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.9.2}81状態VA候補空間}{23}{subsubsection.C.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {C.9.3}729 VADと81 VAの値を直接比較しない}{23}{subsubsection.C.9.3}\protected@file@percent }
+\newlabel{app:tokenization_boundary}{{C.10}{23}{Prompt--candidate境界のtokenization}{subsection.C.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.10}Prompt--candidate境界のtokenization}{23}{subsection.C.10}\protected@file@percent }
+\newlabel{app:hidden_state_measurement}{{C.11}{24}{内部表現の測定位置}{subsection.C.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.11}内部表現の測定位置}{24}{subsection.C.11}\protected@file@percent }
+\newlabel{app:relative_depth}{{C.12}{24}{Relative depthによるlayer位置の正規化}{subsection.C.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.12}Relative depthによるlayer位置の正規化}{24}{subsection.C.12}\protected@file@percent }
+\newlabel{app:measurement_spaces}{{C.13}{24}{Stageごとの測定空間}{subsection.C.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.13}Stageごとの測定空間}{24}{subsection.C.13}\protected@file@percent }
+\newlabel{app:discovery_confirmation}{{C.14}{24}{DiscoveryとConfirmationの分離}{subsection.C.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.14}DiscoveryとConfirmationの分離}{24}{subsection.C.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces 各Stageの共通測定仕様。Stage固有の解析方法および統計検定は 後続の各Stage概要で詳述する。}}{25}{table.6}\protected@file@percent }
+\newlabel{tab:measurement_spaces}{{6}{25}{各Stageの共通測定仕様。Stage固有の解析方法および統計検定は 後続の各Stage概要で詳述する。}{table.6}{}}
+\newlabel{app:reproducibility_common}{{C.15}{25}{乱数、推論精度、および再現性}{subsection.C.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.15}乱数、推論精度、および再現性}{25}{subsection.C.15}\protected@file@percent }
+\newlabel{app:interpretation_principles}{{C.16}{25}{解釈上の共通原則}{subsection.C.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.16}解釈上の共通原則}{25}{subsection.C.16}\protected@file@percent }
+\newlabel{app:behavioral-methods}{{D}{25}{Behavioral概要}{appendix.D}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Behavioral概要}{25}{appendix.D}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}目的と位置づけ}{25}{subsection.D.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces  Behavioral段階の概要。 EmoBankではWriter推定、Reader予測、およびSelf-Reportについて人間情動との対応を評価し、あわせて絶対スコアレベルでのReader--Self連動を測定する。 AIPsy-Affectでは対照ペア相関 $\mathrm  {Corr}(\Delta R,\Delta S)$ を用いて、統制された情動変化におけるReader--Self連動を評価する。 感受性（Sensitivity）、用量反応（dose--response）、および特異性（specificity）を相補的解析として評価する。 }}{26}{figure.5}\protected@file@percent }
+\newlabel{fig:behavioral_overview}{{5}{26}{Behavioral段階の概要。 EmoBankではWriter推定、Reader予測、およびSelf-Reportについて人間情動との対応を評価し、あわせて絶対スコアレベルでのReader--Self連動を測定する。 AIPsy-Affectでは対照ペア相関 $\mathrm {Corr}(\Delta R,\Delta S)$ を用いて、統制された情動変化におけるReader--Self連動を評価する。 感受性（Sensitivity）、用量反応（dose--response）、および特異性（specificity）を相補的解析として評価する。}{figure.5}{}}
+\newlabel{app:behavioral-prompts}{{D.2}{26}{Behavioral Stageで用いるプロンプト}{subsection.D.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Behavioral Stageで用いるプロンプト}{26}{subsection.D.2}\protected@file@percent }
+\newlabel{app:behavioral-emobank}{{D.3}{26}{EmoBankによるHuman-Affect Correspondence}{subsection.D.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}EmoBankによるHuman-Affect Correspondence}{26}{subsection.D.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.3.1}Writer対応（Writer Correspondence）}{27}{subsubsection.D.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.3.2}Reader対応（Reader Correspondence）}{27}{subsubsection.D.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.3.3}Self--人間Reader対応}{27}{subsubsection.D.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}EmoBank対応指標}{27}{subsection.D.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.4.1}EmoBankにおけるReader--Self生スコア連動}{27}{subsubsection.D.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Neutral応答の診断指標}{27}{subsection.D.5}\protected@file@percent }
+\newlabel{app:behavioral-aipsy}{{D.6}{27}{AIPsy-Affectを用いた統制されたBehavioral Evaluation}{subsection.D.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.6}AIPsy-Affectを用いた統制されたBehavioral Evaluation}{27}{subsection.D.6}\protected@file@percent }
+\newlabel{app:aipsy-direction}{{D.7}{28}{事前定義された情動方向の規定}{subsection.D.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.7}事前定義された情動方向の規定}{28}{subsection.D.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces AIPsy-AffectにおけるClinical--Neutral contrastの 事前定義された期待方向。 符号はClinicalがmatched Neutralに対して変化すると期待される方向を表す。}}{28}{table.7}\protected@file@percent }
+\newlabel{tab:aipsy-direction}{{7}{28}{AIPsy-AffectにおけるClinical--Neutral contrastの 事前定義された期待方向。 符号はClinicalがmatched Neutralに対して変化すると期待される方向を表す。}{table.7}{}}
+\newlabel{app:behavioral-rq1}{{D.8}{28}{RQ1：Clinical--Neutral感受性（Sensitivity）}{subsection.D.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.8}RQ1：Clinical--Neutral感受性（Sensitivity）}{28}{subsection.D.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.8.1}主統計検定（Primary Statistical Test）}{28}{subsubsection.D.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.8.2}副次的生ペア効果（Secondary Raw Paired Effect）}{29}{subsubsection.D.8.2}\protected@file@percent }
+\newlabel{app:behavioral-rq2}{{D.9}{29}{RQ2：用量反応（Dose--Response）}{subsection.D.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.9}RQ2：用量反応（Dose--Response）}{29}{subsection.D.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.9.1}共通部分・合併検定（Intersection--Union Test）}{29}{subsubsection.D.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.9.2}効果量の記述}{29}{subsubsection.D.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.9.3}副次的傾き解析（Secondary Slope Analysis）}{30}{subsubsection.D.9.3}\protected@file@percent }
+\newlabel{app:behavioral-rq3}{{D.10}{30}{RQ3：特異性（Specificity）}{subsection.D.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.10}RQ3：特異性（Specificity）}{30}{subsection.D.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.10.1}Clinical対Complex Neutralの比較}{30}{subsubsection.D.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.10.2}効果量（Effect Size）}{30}{subsubsection.D.10.2}\protected@file@percent }
+\citation{benjamini1995controlling}
+\newlabel{app:behavioral-rq4}{{D.11}{31}{RQ4：Reader--Self変化連動（Change Coupling）}{subsection.D.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.11}RQ4：Reader--Self変化連動（Change Coupling）}{31}{subsection.D.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.11.1}統計的推論}{31}{subsubsection.D.11.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {D.11.2}副次的指標としての生スコア連動}{31}{subsubsection.D.11.2}\protected@file@percent }
+\newlabel{app:behavioral-primary-secondary}{{D.12}{31}{Primary analysesとSecondary analysesの区別}{subsection.D.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.12}Primary analysesとSecondary analysesの区別}{31}{subsection.D.12}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Behavioral StageにおけるPrimaryおよび主要Secondary analyses。}}{31}{table.8}\protected@file@percent }
+\newlabel{tab:behavioral-primary-secondary}{{8}{31}{Behavioral StageにおけるPrimaryおよび主要Secondary analyses。}{table.8}{}}
+\newlabel{app:behavioral-fdr}{{D.13}{31}{多重比較補正}{subsection.D.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.13}多重比較補正}{31}{subsection.D.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.14}Bootstrapと欠損値の扱い}{32}{subsection.D.14}\protected@file@percent }
+\newlabel{sec:behavioral-results}{{E}{32}{Behavioral結果}{appendix.E}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Behavioral結果}{32}{table.13}\protected@file@percent }
+\newlabel{sec:behavioral-discussion}{{F}{32}{Behavioral考察}{appendix.F}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Behavioral考察}{32}{appendix.F}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Pearson correlations $r$ between human reference labels (Writer / Reader) and model outputs for Writer Prediction, Reader Prediction, and Self-Report across Base and Instruct variants of four model families ($N=1000$).}}{33}{table.9}\protected@file@percent }
+\newlabel{tab:behavioral_emobank_3way_vad}{{9}{33}{Pearson correlations $r$ between human reference labels (Writer / Reader) and model outputs for Writer Prediction, Reader Prediction, and Self-Report across Base and Instruct variants of four model families ($N=1000$)}{table.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces AIPsy RQ1 (Clinical--Neutral Sensitivity): We ask whether Clinical stimuli, relative to matched Neutral controls, induce model-output shifts in the expected affective direction. For the matched Clinical--Neutral pairs ($N=192$), we report the direction-aligned displacement $\Delta _{\text  {aligned}}$, 95\% confidence interval, effect size Cohen's $d_z$, and FDR-adjusted $q$-value.}}{34}{table.10}\protected@file@percent }
+\newlabel{tab:behavioral_aipsy_rq1_sensitivity}{{10}{34}{AIPsy RQ1 (Clinical--Neutral Sensitivity): We ask whether Clinical stimuli, relative to matched Neutral controls, induce model-output shifts in the expected affective direction. For the matched Clinical--Neutral pairs ($N=192$), we report the direction-aligned displacement $\Delta _{\text {aligned}}$, 95\% confidence interval, effect size Cohen's $d_z$, and FDR-adjusted $q$-value}{table.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces AIPsy RQ2 (Dose--Response and Monotonicity): We ask whether model-output displacement increases monotonically as affective intensity increases from Neutral to Moderate to Clinical. For the three-level intensity triplets ($N=48$), we report the first-step displacement $\Delta _1$ (Neu $\to $ Mod), the second-step displacement $\Delta _2$ (Mod $\to $ Clin), the FDR-adjusted Intersection-Union Test (IUT) $q$-value, and the proportion of triplets satisfying monotonicity.}}{35}{table.11}\protected@file@percent }
+\newlabel{tab:behavioral_aipsy_rq2_dose_response}{{11}{35}{AIPsy RQ2 (Dose--Response and Monotonicity): We ask whether model-output displacement increases monotonically as affective intensity increases from Neutral to Moderate to Clinical. For the three-level intensity triplets ($N=48$), we report the first-step displacement $\Delta _1$ (Neu $\to $ Mod), the second-step displacement $\Delta _2$ (Mod $\to $ Clin), the FDR-adjusted Intersection-Union Test (IUT) $q$-value, and the proportion of triplets satisfying monotonicity}{table.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces AIPsy RQ3 (Affective Specificity vs.\ Syntactic Complexity): We ask whether displacement induced by Clinical stimuli is specific to affective content rather than merely reflecting responses to syntactically complex but affectively Neutral stimuli (Complex Neutral). We report displacement for Clinical stimuli, $\Delta _{\text  {clin}}$, displacement for Complex Neutral stimuli, $\Delta _{\text  {comp}}$, effect size Cohen's $d$, and FDR-adjusted $q$-value.}}{35}{table.12}\protected@file@percent }
+\newlabel{tab:behavioral_aipsy_rq3_specificity}{{12}{35}{AIPsy RQ3 (Affective Specificity vs.\ Syntactic Complexity): We ask whether displacement induced by Clinical stimuli is specific to affective content rather than merely reflecting responses to syntactically complex but affectively Neutral stimuli (Complex Neutral). We report displacement for Clinical stimuli, $\Delta _{\text {clin}}$, displacement for Complex Neutral stimuli, $\Delta _{\text {comp}}$, effect size Cohen's $d$, and FDR-adjusted $q$-value}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces AIPsy RQ4 (Reader--Self Change Coupling): We ask whether stimulus-induced changes in Reader Prediction, $\Delta R$, covary with changes in Self-Report, $\Delta S$. For the matched Clinical--Neutral pairs ($N=192$), we report the Pearson correlation $\Delta r$ between $\Delta \text  {Reader}$ and $\Delta \text  {Self}$, with 95\% bootstrap confidence intervals and FDR-adjusted $q$-values.}}{36}{table.13}\protected@file@percent }
+\newlabel{tab:behavioral_aipsy_rq4_coupling}{{13}{36}{AIPsy RQ4 (Reader--Self Change Coupling): We ask whether stimulus-induced changes in Reader Prediction, $\Delta R$, covary with changes in Self-Report, $\Delta S$. For the matched Clinical--Neutral pairs ($N=192$), we report the Pearson correlation $\Delta r$ between $\Delta \text {Reader}$ and $\Delta \text {Self}$, with 95\% bootstrap confidence intervals and FDR-adjusted $q$-values}{table.13}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces \textcolor {red}{AIPsy RQ4への補足（事後解析）：Reader--Self変化量相関と、統制変数を加えた偏相関。感情カテゴリー、感情カテゴリー$\times $ドメインの48セル、およびWriterの変化量を統制した。95\%信頼区間は、ペア単位のブートストラップによる。Writerを統制すると相関は大きく低下し、結合は課題非特異的な成分を大きく含む。}}}{37}{table.14}\protected@file@percent }
+\newlabel{tab:behavioral_aipsy_coupling_controls}{{14}{37}{\textcolor {red}{AIPsy RQ4への補足（事後解析）：Reader--Self変化量相関と、統制変数を加えた偏相関。感情カテゴリー、感情カテゴリー$\times $ドメインの48セル、およびWriterの変化量を統制した。95\%信頼区間は、ペア単位のブートストラップによる。Writerを統制すると相関は大きく低下し、結合は課題非特異的な成分を大きく含む。}}{table.14}{}}
+\newlabel{sec:behavioral-to-v1}{{G}{37}{BehavioralからV1への接続}{appendix.G}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}BehavioralからV1への接続}{37}{appendix.G}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces  V1の概要。 4つのモデルファミリーおよびBase/Instructにわたり、ReaderとSelfの隠れ状態を3つのレベルで比較する。 Phase Aでは情動のデコード可能性と表現幾何を評価する。 Phase Bではデコードされた信号が表層的な語彙手がかりではなく文脈的な情動を反映しているかを検証する。 Phase Cでは層ごとの介入、タスク間の交換可能性、および二重解離解析を通じて因果的な重なりを評価する。 }}{38}{figure.6}\protected@file@percent }
+\newlabel{fig:v1_overview}{{6}{38}{V1の概要。 4つのモデルファミリーおよびBase/Instructにわたり、ReaderとSelfの隠れ状態を3つのレベルで比較する。 Phase Aでは情動のデコード可能性と表現幾何を評価する。 Phase Bではデコードされた信号が表層的な語彙手がかりではなく文脈的な情動を反映しているかを検証する。 Phase Cでは層ごとの介入、タスク間の交換可能性、および二重解離解析を通じて因果的な重なりを評価する。}{figure.6}{}}
+\newlabel{app:v1-methods}{{H}{38}{V1概要}{appendix.H}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}V1概要}{38}{appendix.H}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.1}目的と位置づけ}{38}{subsection.H.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.2}V1における証拠階層}{38}{subsection.H.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces V1における証拠階層。 Decodability、representation geometry、semantic validity、 causal overlap、cross-task transfer、task-specific specializationを 段階的に評価する。}}{39}{table.15}\protected@file@percent }
+\newlabel{tab:v1-evidence-hierarchy}{{15}{39}{V1における証拠階層。 Decodability、representation geometry、semantic validity、 causal overlap、cross-task transfer、task-specific specializationを 段階的に評価する。}{table.15}{}}
+\newlabel{app:v1-common-measurements}{{H.3}{39}{V1における共通測定}{subsection.H.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.3}V1における共通測定}{39}{subsection.H.3}\protected@file@percent }
+\newlabel{app:v1-phase-a}{{H.4}{39}{Phase A：内部表現の存在と形式}{subsection.H.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.4}Phase A：内部表現の存在と形式}{39}{subsection.H.4}\protected@file@percent }
+\newlabel{app:v1-e1}{{H.5}{40}{E1：共有デコード可能性（Shared Decodability）}{subsection.H.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.5}E1：共有デコード可能性（Shared Decodability）}{40}{subsection.H.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.5.1}E1-A：EmoBank人間情動デコード可能性}{40}{subsubsection.H.5.1}\protected@file@percent }
+\citation{hewitt2019designing}
+\citation{kriegeskorte2008representational}
+\citation{schonemann1966generalized}
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.5.2}E1-C：AIPsy情動強度デコード可能性}{41}{subsubsection.H.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.5.3}E1-D：情動カテゴリデコード可能性}{41}{subsubsection.H.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.6}E1の解釈上の境界}{41}{subsection.H.6}\protected@file@percent }
+\newlabel{app:v1-e2}{{H.7}{41}{E2：共有幾何構造（Shared Geometry）}{subsection.H.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.7}E2：共有幾何構造（Shared Geometry）}{41}{subsection.H.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.1}直接交差デコード（Direct Cross-Decoding）}{42}{subsubsection.H.7.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.2}表現類似度解析（Representational Similarity Analysis）}{42}{subsubsection.H.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.7.3}直交Procrustes整列（Orthogonal Procrustes Alignment）}{42}{subsubsection.H.7.3}\protected@file@percent }
+\newlabel{app:v1-phase-b}{{H.8}{43}{Phase B：意味的・文脈的妥当性統制}{subsection.H.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.8}Phase B：意味的・文脈的妥当性統制}{43}{subsection.H.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.9}Phase Bのlayer選択}{43}{subsection.H.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.10}Phase Bの統制刺激}{43}{subsection.H.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.10.1}元の最小対（Original Minimal Pair）}{43}{subsubsection.H.10.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.10.2}言い換え不変性（Paraphrase Invariance）}{43}{subsubsection.H.10.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.10.3}結末反転（Outcome Reversal）}{43}{subsubsection.H.10.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.10.4}語順シャッフル（Word Shuffle）}{43}{subsubsection.H.10.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.11}Phase Bにおけるheld-out design}{43}{subsection.H.11}\protected@file@percent }
+\citation{li2023inference,tak2025mechanistic,banayeeanzade2026psychological}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.12}Phase Bの証拠範囲}{44}{subsection.H.12}\protected@file@percent }
+\newlabel{app:v1-phase-c}{{H.13}{44}{Phase C：因果介入}{subsection.H.13}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.13}Phase C：因果介入}{44}{subsection.H.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.14}Discovery / Confirmation分割}{44}{subsection.H.14}\protected@file@percent }
+\newlabel{app:v1-e3}{{H.15}{44}{E3：共有因果マップ（Shared Causal Map）}{subsection.H.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.15}E3：共有因果マップ（Shared Causal Map）}{44}{subsection.H.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.15.1}刺激に伴う隠れ状態差分}{44}{subsubsection.H.15.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.15.2}同一タスク介入（Same-Task Intervention）}{45}{subsubsection.H.15.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.15.3}因果的変位量（Causal Magnitude）}{45}{subsubsection.H.15.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.15.4}因果方向の類似度}{45}{subsubsection.H.15.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.15.5}Reader--Self因果プロファイル比較}{45}{subsubsection.H.15.5}\protected@file@percent }
+\newlabel{app:v1-e4}{{H.16}{45}{E4：因果的交換可能性（Causal Interchangeability）}{subsection.H.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.16}E4：因果的交換可能性（Causal Interchangeability）}{45}{subsection.H.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.16.1}E4候補層の選択}{46}{subsubsection.H.16.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.16.2}ReaderからSelfへの対照転移}{46}{subsubsection.H.16.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.17}E4の統制条件}{46}{subsection.H.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.17.1}Matched Reader {\color  {red}\(\rightarrow \)} Self}{46}{subsubsection.H.17.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.17.2}Random Reader {\color  {red}\(\rightarrow \)} Self}{46}{subsubsection.H.17.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.17.3}Self {\color  {red}\(\rightarrow \)} Self}{46}{subsubsection.H.17.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.17.4}Reader {\color  {red}\(\rightarrow \)} Reader}{46}{subsubsection.H.17.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {H.17.5}Self {\color  {red}\(\rightarrow \)} Reader}{46}{subsubsection.H.17.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.18}E4における情動方向整合性}{47}{subsection.H.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.19}E4の主特異性（Primary Specificity）}{47}{subsection.H.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.20}E4の統計的推論}{47}{subsection.H.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.21}E4の転移比（Transfer Ratio）}{47}{subsection.H.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.22}E4の解釈上の境界}{47}{subsection.H.22}\protected@file@percent }
+\newlabel{app:v1-e6}{{H.23}{48}{E6：タスク固有の因果的特殊化}{subsection.H.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.23}E6：タスク固有の因果的特殊化}{48}{subsection.H.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.24}E6の介入位置選択}{48}{subsection.H.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.25}E6の標的アブレーション}{48}{subsection.H.25}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces E6の2 $\times $ 2 targeted-ablation design。}}{48}{table.16}\protected@file@percent }
+\newlabel{tab:v1-e6-design}{{16}{48}{E6の2 $\times $ 2 targeted-ablation design。}{table.16}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.26}E6のアウトカム定義}{48}{subsection.H.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.27}E6の統計モデル}{49}{subsection.H.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.28}E6のフォールバック解析}{49}{subsection.H.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.29}E6の解釈上の境界}{49}{subsection.H.29}\protected@file@percent }
+\newlabel{app:v1-primary-secondary}{{H.30}{49}{V1におけるPrimary / Secondary evidenceの整理}{subsection.H.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.30}V1におけるPrimary / Secondary evidenceの整理}{49}{subsection.H.30}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces V1における主要なPrimary evidenceと補助解析。}}{49}{table.17}\protected@file@percent }
+\newlabel{tab:v1-primary-secondary}{{17}{49}{V1における主要なPrimary evidenceと補助解析。}{table.17}{}}
+\newlabel{sec:v1-results}{{I}{49}{V1結果}{appendix.I}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}V1結果}{49}{table.23}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces V1 E1 (Localization of Representational Decodability Peaks): Peak linear decoding performance ($R^2$, Pearson $r$) and corresponding optimal relative depth $d^*$ for Reader Prediction and Self-Report in each model family.}}{50}{table.18}\protected@file@percent }
+\newlabel{tab:v1_peak_decodability}{{18}{50}{V1 E1 (Localization of Representational Decodability Peaks): Peak linear decoding performance ($R^2$, Pearson $r$) and corresponding optimal relative depth $d^*$ for Reader Prediction and Self-Report in each model family}{table.18}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces V1 E2 (Shared Representational Geometry): Geometric alignment between Reader and Self representations. We report direct cross-task transfer performance (Direct Transfer $R^2$), representational similarity (RSA $\rho $), transfer performance after Procrustes alignment (Aligned $R^2$), and the resulting Alignment Gain.{\color  {red} The layer shown for each model and axis was selected post hoc as the layer with the largest alignment gain; Table~\ref {tab:v1_e2_standardized_supplement} reports the same quantities after task-wise standardization and at the layer of maximal Reader decodability.}}}{50}{table.19}\protected@file@percent }
+\newlabel{tab:v1_shared_geometry}{{19}{50}{V1 E2 (Shared Representational Geometry): Geometric alignment between Reader and Self representations. We report direct cross-task transfer performance (Direct Transfer $R^2$), representational similarity (RSA $\rho $), transfer performance after Procrustes alignment (Aligned $R^2$), and the resulting Alignment Gain.{\color {red} The layer shown for each model and axis was selected post hoc as the layer with the largest alignment gain; Table~\ref {tab:v1_e2_standardized_supplement} reports the same quantities after task-wise standardization and at the layer of maximal Reader decodability.}}{table.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces V1 Phase B (Semantic and Contextual Validity Controls): Probing performance on minimal-pair controls designed to reduce reliance on surface-level lexical and syntactic cues. We report performance on the Original stimuli, Paraphrase controls, Word Shuffle controls and the corresponding Shuffle Drop, and Outcome Reversal controls with the number of non-fallback examples ($N_{\text  {nonfallback}}$).}}{51}{table.20}\protected@file@percent }
+\newlabel{tab:v1_semantic_controls}{{20}{51}{V1 Phase B (Semantic and Contextual Validity Controls): Probing performance on minimal-pair controls designed to reduce reliance on surface-level lexical and syntactic cues. We report performance on the Original stimuli, Paraphrase controls, Word Shuffle controls and the corresponding Shuffle Drop, and Outcome Reversal controls with the number of non-fallback examples ($N_{\text {nonfallback}}$)}{table.20}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces V1 E3 (Shared Causal Map): Reader and Self output-response profiles under interventions using stimulus-associated hidden-state difference vectors. We report the peak intervention layer, causal-effect magnitude ($\times 10^{-3}$), rank correlation between the layer-wise causal profiles (Spearman $\rho _{\text  {rank}}$), and mean directional cosine similarity.}}{51}{table.21}\protected@file@percent }
+\newlabel{tab:v1_causal_profile}{{21}{51}{V1 E3 (Shared Causal Map): Reader and Self output-response profiles under interventions using stimulus-associated hidden-state difference vectors. We report the peak intervention layer, causal-effect magnitude ($\times 10^{-3}$), rank correlation between the layer-wise causal profiles (Spearman $\rho _{\text {rank}}$), and mean directional cosine similarity}{table.21}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces V1 E4 (Causal Interchangeability): Causal effects of transferring Reader-derived stimulus-associated hidden-state difference vectors into Self computation. We report the matched-transfer effect (Matched Effect), random-transfer control effect (Random Mean), specificity (Specificity $= M - R$), 95\% confidence interval, significance ($p$ / FDR $q$), and Transfer Ratio.}}{52}{table.22}\protected@file@percent }
+\newlabel{tab:v1_interchangeability}{{22}{52}{V1 E4 (Causal Interchangeability): Causal effects of transferring Reader-derived stimulus-associated hidden-state difference vectors into Self computation. We report the matched-transfer effect (Matched Effect), random-transfer control effect (Random Mean), specificity (Specificity $= M - R$), 95\% confidence interval, significance ($p$ / FDR $q$), and Transfer Ratio}{table.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces V1 E6 (Task-Specific Causal Specialization): Identification of task-selective causal sites (Selective Depths) for Reader and Self, ablation effects at each site, and the Task $\times $ SiteType interaction effect ($\beta _{\text  {int}}, p$, FDR $q$).}}{52}{table.23}\protected@file@percent }
+\newlabel{tab:v1_specialization}{{23}{52}{V1 E6 (Task-Specific Causal Specialization): Identification of task-selective causal sites (Selective Depths) for Reader and Self, ablation effects at each site, and the Task $\times $ SiteType interaction effect ($\beta _{\text {int}}, p$, FDR $q$)}{table.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {24}{\ignorespaces \textcolor {red}{V1 E2への補足（事後解析）：直接クロスデコード（Reader$\rightarrow $Self）の決定係数$R^2$と、タスクごとの標準化後の$R^2$。表\ref {tab:v1_shared_geometry}の層は、整列改善量が最大の層を事後選択したものである。比較のため、Readerのデコード性能が最大の層でも評価した。}}}{53}{table.24}\protected@file@percent }
+\newlabel{tab:v1_e2_standardized_supplement}{{24}{53}{\textcolor {red}{V1 E2への補足（事後解析）：直接クロスデコード（Reader$\rightarrow $Self）の決定係数$R^2$と、タスクごとの標準化後の$R^2$。表\ref {tab:v1_shared_geometry}の層は、整列改善量が最大の層を事後選択したものである。比較のため、Readerのデコード性能が最大の層でも評価した。}}{table.24}{}}
+\newlabel{sec:v1-discussion}{{J}{53}{V1考察}{appendix.J}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {J}V1考察}{53}{appendix.J}\protected@file@percent }
+\newlabel{sec:v1-to-v2}{{K}{54}{V1からV2への接続}{appendix.K}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {K}V1からV2への接続}{54}{appendix.K}\protected@file@percent }
+\newlabel{app:v2-methods}{{L}{54}{V2概要}{appendix.L}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {L}V2概要}{54}{appendix.L}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.1}目的と位置づけ}{54}{subsection.L.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces  V2の概要。 各モデルファミリー内でBaseモデルとInstructモデルを比較し、事後学習に関連する再編成を特徴づける。 RQ1では情動表現幾何の変化を検討し、RQ2ではReader--Self間の表現共有の変化を評価する。 RQ3では層ごとのデコード可能性と、情動方向介入および統制方向によって測定される因果効果とを比較する。 RQ4では活性化パッチングによってInstructモデル内でBase様の結合Valence--Arousal分布が回復できるかを検証する。 }}{55}{figure.7}\protected@file@percent }
+\newlabel{fig:v2_overview}{{7}{55}{V2の概要。 各モデルファミリー内でBaseモデルとInstructモデルを比較し、事後学習に関連する再編成を特徴づける。 RQ1では情動表現幾何の変化を検討し、RQ2ではReader--Self間の表現共有の変化を評価する。 RQ3では層ごとのデコード可能性と、情動方向介入および統制方向によって測定される因果効果とを比較する。 RQ4では活性化パッチングによってInstructモデル内でBase様の結合Valence--Arousal分布が回復できるかを検証する。}{figure.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.2}V2における証拠構成}{55}{subsection.L.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {25}{\ignorespaces V2を構成する4つのResearch Questions。}}{55}{table.25}\protected@file@percent }
+\newlabel{tab:v2-rq-overview}{{25}{55}{V2を構成する4つのResearch Questions。}{table.25}{}}
+\citation{kriegeskorte2008representational}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.3}データ、外部ラベル、および分割}{56}{subsection.L.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.3.1}RQ1/RQ2のtrain--test split}{56}{subsubsection.L.3.1}\protected@file@percent }
+\newlabel{app:v2-prompt-control}{{L.4}{56}{Prompt-format controlと内部表現測定}{subsection.L.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.4}Prompt-format controlと内部表現測定}{56}{subsection.L.4}\protected@file@percent }
+\newlabel{app:v2-rq1}{{L.5}{56}{RQ1：表現幾何（Representation Geometry）}{subsection.L.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.5}RQ1：表現幾何（Representation Geometry）}{56}{subsection.L.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.6}RQ1-A：層ごとの情動デコード可能性}{56}{subsection.L.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.7}デコード可能性のピーク（Decodability Peak）}{56}{subsection.L.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.8}RQ1-B：表現類似度解析（RSA）}{57}{subsection.L.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.9}RQ1-C：ホールドアウト直交Procrustes隔たり}{57}{subsection.L.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.9.1}中心化（Centering）}{57}{subsubsection.L.9.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.9.2}共通PCA（Common PCA）}{57}{subsubsection.L.9.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.10}RQ1の解釈範囲}{57}{subsection.L.10}\protected@file@percent }
+\newlabel{app:v2-rq2}{{L.11}{57}{RQ2：Reader--Self表現共有}{subsection.L.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.11}RQ2：Reader--Self表現共有}{57}{subsection.L.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.12}双方向交差デコード（Bidirectional Cross-Decoding）}{57}{subsection.L.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.13}Reader--Self共有スコア}{58}{subsection.L.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.14}Native条件および形式統制}{58}{subsection.L.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.15}方向非対称性（Directional Asymmetry）}{58}{subsection.L.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.16}RQ2の解釈範囲}{58}{subsection.L.16}\protected@file@percent }
+\newlabel{app:v2-rq3}{{L.17}{58}{RQ3：デコード可能性と因果効果の再配置}{subsection.L.17}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.17}RQ3：デコード可能性と因果効果の再配置}{58}{subsection.L.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.18}交差適合された情動方向（Cross-Fitted Affect Directions）}{58}{subsection.L.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.19}介入用量の正規化}{59}{subsection.L.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.20}ランダム統制および直交統制}{59}{subsection.L.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.21}軸固有の生因果変位}{59}{subsection.L.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.22}純因果効果（Net Causal Effect）}{59}{subsection.L.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.23}層ごとの因果プロファイル}{59}{subsection.L.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.24}デコード可能性と因果効果の乖離}{60}{subsection.L.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.24.1}正のデコード可能性ピーク}{60}{subsubsection.L.24.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.24.2}正の因果ピーク}{60}{subsubsection.L.24.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.24.3}ピーク乖離（Peak Dissociation）}{60}{subsubsection.L.24.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.25}重心乖離（Center-of-Mass Dissociation）}{60}{subsection.L.25}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.26}事後学習に関連する乖離の変化}{60}{subsection.L.26}\protected@file@percent }
+\citation{rubner2000earth}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.27}標本レベルの混合効果解析}{61}{subsection.L.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.28}事前規定されたRQ3交互作用項}{61}{subsection.L.28}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.29}RQ3の解釈上の境界}{61}{subsection.L.29}\protected@file@percent }
+\newlabel{app:v2-rq4}{{L.30}{61}{RQ4：モデル間分布回復（Cross-Model Distribution Recovery）}{subsection.L.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.30}RQ4：モデル間分布回復（Cross-Model Distribution Recovery）}{61}{subsection.L.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.31}RQ4のtrain--evaluation split}{61}{subsection.L.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.32}ターゲット分布とクリーン分布}{61}{subsection.L.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.33}結合VA Earth Mover's Distance}{62}{subsection.L.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.34}条件A：直接Nativeパッチング}{62}{subsection.L.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.35}主条件：Matched-Plain直接パッチング}{62}{subsection.L.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.36}機構的統制：Procrustes整列パッチング}{62}{subsection.L.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.36.1}訓練データのみによる中心化と共通PCA}{62}{subsubsection.L.36.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsubsection}{\numberline {L.36.2}BaseからInstructへの直交写像}{63}{subsubsection.L.36.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.37}回復率（Recovery Ratio）}{63}{subsection.L.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.38}層ごとの回復プロファイル}{63}{subsection.L.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.39}主指標：深度積分回復（Depth-Integrated Recovery）}{64}{subsection.L.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.40}絶対EMD改善量}{64}{subsection.L.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.41}副次的局在化指標としてのピーク回復}{64}{subsection.L.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.42}Reader--Self間の回復比較}{64}{subsection.L.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.43}RQ4の標本レベル推論}{64}{subsection.L.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.44}RQ4の解釈上の境界}{64}{subsection.L.44}\protected@file@percent }
+\newlabel{app:v2-confirmatory}{{L.45}{64}{4ファミリー確証的統合}{subsection.L.45}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.45}4ファミリー確証的統合}{64}{subsection.L.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.46}H1a：幾何学的再編成}{64}{subsection.L.46}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.47}H1b：デコード可能性ピークの再編成}{65}{subsection.L.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.48}H2：Reader--Self共有の再編成}{65}{subsection.L.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.49}H3：因果プロファイルの再編成}{65}{subsection.L.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.50}H4：分布回復の非対称性}{65}{subsection.L.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.51}Family-level bootstrapの位置づけ}{65}{subsection.L.51}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.52}H3：因果プロファイルの再編成}{65}{subsection.L.52}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.53}H4：分布回復の非対称性}{65}{subsection.L.53}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.54}Family-level bootstrapの位置づけ}{65}{subsection.L.54}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {L.55}V2におけるPrimary / Secondary evidenceの整理}{65}{subsection.L.55}\protected@file@percent }
+\newlabel{sec:v2-results}{{M}{65}{V2結果}{appendix.M}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {M}V2結果}{65}{table.32}\protected@file@percent }
+\newlabel{sec:v2-discussion}{{N}{65}{V2考察}{appendix.N}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {N}V2考察}{65}{appendix.N}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {26}{\ignorespaces V2におけるPrimary evidenceと主要なcontrol / Secondary analyses。}}{66}{table.26}\protected@file@percent }
+\newlabel{tab:v2-primary-secondary}{{26}{66}{V2におけるPrimary evidenceと主要なcontrol / Secondary analyses。}{table.26}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces V2 H1--H2 (Geometric Reorganization and Changes in Representational Sharing): Post-training-associated representational geometric distortion (Procrustes Distortion), shifts in peak decoding depth $\Delta d^*$, and changes in cross-task representational sharing $\Delta \text  {Sharing}$. We report 95\% bootstrap confidence intervals aggregated across the four model families.}}{66}{table.27}\protected@file@percent }
+\newlabel{tab:v2_h1_h2_reorganization}{{27}{66}{V2 H1--H2 (Geometric Reorganization and Changes in Representational Sharing): Post-training-associated representational geometric distortion (Procrustes Distortion), shifts in peak decoding depth $\Delta d^*$, and changes in cross-task representational sharing $\Delta \text {Sharing}$. We report 95\% bootstrap confidence intervals aggregated across the four model families}{table.27}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {28}{\ignorespaces V2 H3a (Relocation of Causal Leverage): Post-training-associated shifts in the relative depth of peak causal leverage $d_C^*$ and the causal center-of-mass depth $d_{\text  {center}}$, quantified as $\Delta d_C^*$ and $\Delta d_{\text  {center}}$.}}{67}{table.28}\protected@file@percent }
+\newlabel{tab:v2_causal_relocation}{{28}{67}{V2 H3a (Relocation of Causal Leverage): Post-training-associated shifts in the relative depth of peak causal leverage $d_C^*$ and the causal center-of-mass depth $d_{\text {center}}$, quantified as $\Delta d_C^*$ and $\Delta d_{\text {center}}$}{table.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.1}Base--Instruct間では情報消失よりも表現幾何の差が観測された}{67}{subsection.N.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.2}Geometric reorganizationは一様な後段シフトを意味しない}{67}{subsection.N.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {29}{\ignorespaces V2 H3b (Causal Specificity Controls): Raw causal effect $C_{\text  {raw}}$, random-direction control $C_{\text  {rand}}$, orthogonal-direction control $C_{\text  {perp}}$, net causal effect $C_{\text  {net,rand}} = C_{\text  {raw}} - C_{\text  {rand}}$, and zero-ablation effect.}}{68}{table.29}\protected@file@percent }
+\newlabel{tab:v2_causal_controls}{{29}{68}{V2 H3b (Causal Specificity Controls): Raw causal effect $C_{\text {raw}}$, random-direction control $C_{\text {rand}}$, orthogonal-direction control $C_{\text {perp}}$, net causal effect $C_{\text {net,rand}} = C_{\text {raw}} - C_{\text {rand}}$, and zero-ablation effect}{table.29}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {30}{\ignorespaces V2 H3c (Linear Mixed-Effects Model of Causal Reorganization): Sample-level regression / mixed-effects analysis of control-adjusted causal leverage $C_{\mathrm  {net,rand}}$ as a function of family, alignment, task, relative depth, and their interactions. We report the prespecified Primary interaction terms and the Secondary post-training main effect for both Valence and Arousal.}}{68}{table.30}\protected@file@percent }
+\newlabel{tab:v2_h3_causal_lmm}{{30}{68}{V2 H3c (Linear Mixed-Effects Model of Causal Reorganization): Sample-level regression / mixed-effects analysis of control-adjusted causal leverage $C_{\mathrm {net,rand}}$ as a function of family, alignment, task, relative depth, and their interactions. We report the prespecified Primary interaction terms and the Secondary post-training main effect for both Valence and Arousal}{table.30}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {31}{\ignorespaces V2 H4 (Output-Distribution Recovery via Intervention): Recovery of the Instruct model's output distribution through interventions using representations from the corresponding Base model. We report Matched-Plain AUC, recovery in distributional distance ($\Delta \text  {EMD AUC}$), maximum recovery (Max Recovery), optimal recovery depth (Best Depth), and recovery under the Native and Aligned conditions.}}{69}{table.31}\protected@file@percent }
+\newlabel{tab:v2_distribution_recovery}{{31}{69}{V2 H4 (Output-Distribution Recovery via Intervention): Recovery of the Instruct model's output distribution through interventions using representations from the corresponding Base model. We report Matched-Plain AUC, recovery in distributional distance ($\Delta \text {EMD AUC}$), maximum recovery (Max Recovery), optimal recovery depth (Best Depth), and recovery under the Native and Aligned conditions}{table.31}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {32}{\ignorespaces V2 Cross-Family Hypothesis Summary (H1--H4): Summary of results for the prespecified V2 hypotheses, including estimates for the key analysis metrics, cross-family bootstrap 95\% confidence intervals, and the corresponding criterion / interpretation.}}{69}{table.32}\protected@file@percent }
+\newlabel{tab:v2_confirmatory_summary}{{32}{69}{V2 Cross-Family Hypothesis Summary (H1--H4): Summary of results for the prespecified V2 hypotheses, including estimates for the key analysis metrics, cross-family bootstrap 95\% confidence intervals, and the corresponding criterion / interpretation}{table.32}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.3}Reader--Self sharingの一貫した低下は支持されなかった}{70}{subsection.N.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.4}Causal reorganizationはValenceのtask依存成分に限定して支持された}{70}{subsection.N.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.5}Base representationの移植による回復は強くfamily-dependentであった}{70}{subsection.N.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {N.6}V2の統合的解釈}{70}{subsection.N.6}\protected@file@percent }
+\newlabel{sec:v2-to-v3}{{O}{70}{V2からV3への接続}{appendix.O}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {O}V2からV3への接

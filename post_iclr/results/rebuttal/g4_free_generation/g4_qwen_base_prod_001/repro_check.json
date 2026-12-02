@@ -1,0 +1,23 @@
+{
+  "n_inputs": 8,
+  "n_identical": 8,
+  "all_identical": true,
+  "differing_inputs": [],
+  "model_info": {
+    "model_id": "Qwen/Qwen2.5-1.5B",
+    "revision": "8faed761d45a263340a0528343f099c05c9a4323",
+    "dtype": "torch.bfloat16",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151665,
+    "chat_template_sha256": "44d5f08f3f72b837eaad09f13a54c1f9f4eb58d75240334548b7fd52a5437fa5",
+    "attn_implementation": "sdpa",
+    "numerics": {
+      "capture_mode": "legacy_single",
+      "pad_to": null,
+      "max_capture_row_spread": 0.0,
+      "n_batch_captures": 0
+    },
+    "prompt_format": "plain"
+  },
+  "note": "同じ入力の raw_text を 2 回生成して一致を確認する。一致しなければ production に進まない。"
+}

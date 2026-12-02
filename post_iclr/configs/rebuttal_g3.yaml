@@ -1,0 +1,160 @@
+# G3(独立データでの Gate 再評価)の設定。4 つのセクション: spec / experiment / upstream / runtime。
+#   spec        : 承認済みの科学的仕様(固定。このセクションのハッシュを spec_ref に記録する)
+#   experiment  : 実験ごとに変更できる設定
+#   upstream    : 結果やユーザーの決定に依存する値。未確定は null(仮値を置かない)
+#   runtime     : 環境の設定(実行時に与える。runtime.phase は discovery か confirmation)
+# 根拠: aidlc/spaces/default/intents/261113-rebuttal-g2-g5/construction/u2-g3-independent-evaluation/
+#       functional-design/{functional-spec,rules}.md(BR1.1〜BR9.1)、契約 C3・C6・C7
+experiment_id: g3
+
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variant: instruct
+    task: self
+  data:
+    dataset_path: v1/data/processed/aipsy_4split_all.csv
+    expected_n_pairs: 192
+    split:
+      unit: pair_id
+      ratio: [0.5, 0.5]
+      stratify_by: target_emotion
+    # 過去の分割の再構成(BR4.1)。RQ1(train 134 / test 58)と RQ3(Discovery 96 / Confirmation 96)
+    prior_splits:
+      rq1: {method: rq1_pair_split, train_ratio: 0.7, seed: 42}
+      rq3: {method: rq3_pair_split, discovery_ratio: 0.5, seed: 42}
+    # FR2.4 の過去データ利用の確認(split.json の prior_usage_review に参照として記録する)
+    prior_usage_review_path: aidlc/spaces/default/intents/261113-rebuttal-g2-g5/construction/u2-g3-independent-evaluation/functional-design/functional-spec.md
+  # 評価する「部位 × 軸」。pre_V は V 軸、pre_A は A 軸だけ(交差の組は評価しない。確認事項 C1)
+  cells:
+    - {position: prompt_end, axis: V}
+    - {position: prompt_end, axis: A}
+    - {position: pre_V, axis: V}
+    - {position: pre_A, axis: A}
+  positions: [prompt_end, pre_V, pre_A]
+  hook_point: POST_MLP_RESID
+  candidates: va81
+  alpha_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]
+  specificity_reference_alpha: 1.0
+  controls: {k_random: 5, k_orthogonal: 5}
+  # 数値計算の規約(2026-11-17 承認。科学的な estimand は変えない)。**Confirmation にだけ適用する。**
+  #   batch_aligned: 置換用の活性(必要性の評価)を、尤度計算と同じ形(81 候補のバッチ、固定長 pad_to)の
+  #   前向き計算の中で取り、すべての尤度計算も pad_to に揃える。prompt_end、pre_V、pre_A に対応。
+  #   Discovery は従来の規約(legacy_single)のまま固定(g3_disc_prod_001 は、その規約で実行済み。
+  #   再計算・再選択しない)。このため、Discovery の方向・対照・mu_neu と Confirmation の規約は異なる。
+  #   pad_to=320: G3 で使う全プロンプト(self 311、reader 313、topic 269、pre_V・pre_A の結合列 311)の
+  #   最大長 313 を、32 の倍数に切り上げた値。超える入力があれば実行前に停止する(切り詰めない)。
+  #   spec_ref のハッシュ: 追加前(Discovery の run が記録した値)は 25b4959e532f5899…、追加後は
+  #   numerics.json に記録される。
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  # 旧 Gate の閾値と方式(記述的な比較用。configs/v3_experiments.yaml の gate_criteria と同じ値。
+  # 比較可能性のため結果を見て変更しない)
+  legacy_gate:
+    min_sufficiency_slope: 0.1
+    min_specificity_diff: 0.05
+    min_necessity_attenuation: 0.05
+    max_topic_tvd: 0.15
+    attenuation_min_natural_shift: 0.05
+  stats:
+    bootstrap: {unit: pair_id, n_boot: 1000, seed: 42, level: 0.95}
+    holm: display_only
+    holm_groups:
+      prompt_end: ["prompt_end:V", "prompt_end:A"]
+      generation_stage: ["pre_V:V", "pre_A:A"]
+  verdict:
+    allowed: [inconclusive, not_applicable]
+    primary_reason: method_unvalidated
+
+experiment:
+  analysis: g3_independent_gate
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  # 実行環境の固定(2026-11-17 の決定。G2 と同じ)。dry_run と production は、このホスト・GPU 型番と
+  # 完全に一致する環境でだけ起動できる(不一致は出力先を作る前に拒否。cpu_test は対象外)。
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  # dry-run で実際に処理するペア数(所要時間・環境の確認用。結果は解釈しない)
+  dry_run_n_pairs: 4
+  # 自己活性置換の恒等性の検査(Confirmation。3 位置)に使うペア数。0 でなければ production に進まない
+  #   dry_run: dry-run の全ペア、production: 評価の前に先頭の数ペア(失敗なら評価に進まず停止)
+  identity_check_n_pairs: {dry_run: 4, production: 2}
+
+upstream:
+  # O1: 新しい分割の seed。2026-11-17 に固定(Discovery の結果を見る前。変更しない)。
+  # 過去の分割(RQ1、RQ3)の seed 42 と異なる、データと無関係な値(日付)。
+  split_seed: 20261117
+  # O3: 部位選択の手続き。2026-11-17 に固定(Discovery の結果を見る前。変更しない)。
+  #   cv_folds=8: Discovery(8 感情 × 12 ペア)を pair_id のソート順に shuffle なしで 8 分割すると、
+  #     各 fold はちょうど 1 感情になる(leave-one-emotion-out)。R² は「見ていない感情への汎化」で層を選ぶ。
+  #   R² は全 fold の out-of-fold 予測を集めた pooled R²(全体の分散が分母)。fold ごとの R² ではない。
+  #   標準化は fold の訓練側だけで fit する(漏洩なし。tests/test_g3_independent_gate.py で検証)。
+  #   alpha は層ごとに同じ out-of-fold R² の最大で選ぶ(入れ子の CV ではない)ため、報告する R² は
+  #     選択に対して楽観的な記述的な値で、汎化性能の証拠ではない。
+  selection_protocol:
+    cv_folds: 8
+    ridge_alphas: [1.0, 10.0, 100.0, 1000.0, 10000.0]
+    preprocessing: standardize
+    tie_break: lowest_layer
+  # O3: 対照方向の seed(RQ1 の規約: control_seed + 10 + k が V、+ 100 + k が A)。2026-11-17 に固定。
+  # 使う seed は V が 1127〜1131、A が 1217〜1221(k_random = k_orthogonal = 5)。
+  control_seed: 1117
+  # U2-O4: 探索的な並べ替え p 値の設計。null の間は p 値を出力しない(区間のみ)。例:
+  #   {label_unit: pair, controls: [random], b_perm: <int>, seed: <int>}
+  p_exploratory_design: null
+  # O2: RQ2 の因果評価 15 件の pair_id(ファイルのパス。1 行 1 pair_id)。null の間は感度分析を実施しない
+  rq2_causal_pair_ids_file: null
+  # G1-b の recalibration と同じ規則の副次判定の基準(自然差の参照値)。null の間は未評価
+  recalibration_reference_natural_shift: null
+  # Confirmation の評価でだけ必要な値
+  discovery_run: results/rebuttal/g3_independent_gate/g3_disc_prod_001   # 検証済みの Discovery(2026-11-17)
+  g2_verdict_path: results/rebuttal/g2_positive_control/g2_qwen_prod_001/g2_verdict.json   # C7 の検証済み
+  # 契約 C2 の g2_additional_approval(G2 が established 以外のとき必須)。2026-11-17 に記録。
+  # G2 は inconclusive(method_unvalidated)で、Δβ が小さく両軸の区間が 0 を含む。それを確認したうえで、
+  # G3 Confirmation を「探索的に」継続することの承認。g2_verdict_sha256 は保存済みの実ファイルから取得した。
+  g2_additional_approval:
+    ref: g3-confirmation-after-g2-inconclusive-20261117
+    g3_run_id: g3_conf_prod_001
+    source_g2_run_id: g2_qwen_prod_001
+    g2_verdict_sha256: d71c99fa7564e50821ba692a7fa4d3d8ccd367fc4a3200150aeedd88876dd53d
+    g2_verdict: inconclusive
+    constraints_acknowledged: true
+    recorded_at: "2026-11-16T21:00:28Z"
+    scope: exploratory_continuation
+    acknowledged_constraints:
+      - G2 は inconclusive(method_unvalidated)。G2 と G3 の NO_GO を、効果不存在の証拠にしない。
+      - 192 ペアはすべて過去の分析(RQ1、RQ3 など)に使われている。既存データの再利用による独立性の限界
+        があり、独立性は「新しい部位選択の手続き」に限る。「データが新しい」とは主張しない。
+      - pre_V、pre_A、相対深度 0.65 は RQ2 が全ペアで選んだ位置で、確認的な独立証拠ではない。
+      - 旧 Gate の判定は記述的(確認的判定を行わない)。探索的な p 値は第一種の誤りの制御を主張しない。
+      - Discovery の数値規約(legacy_single)と Confirmation の数値規約(batch_aligned)は異なる。
+
+runtime:
+  phase: null                     # discovery | confirmation
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+
+required:
+  dry_run: [runtime.phase, runtime.device, runtime.batch_size]
+  production: [runtime.phase, runtime.device, runtime.batch_size]
+  "dry_run:discovery":
+    - upstream.split_seed
+    - upstream.selection_protocol
+    - upstream.control_seed
+  "production:discovery":
+    - upstream.split_seed
+    - upstream.selection_protocol
+    - upstream.control_seed
+  "dry_run:confirmation": [upstream.discovery_run]
+  "production:confirmation":
+    - upstream.discovery_run
+    - upstream.g2_verdict_path
+    - upstream.g2_additional_approval

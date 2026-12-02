@@ -1,0 +1,18 @@
+{
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "dtype": "torch.bfloat16",
+  "tokenizer_class": "TokenizersBackend",
+  "tokenizer_vocab_size": 128256,
+  "chat_template_sha256": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+  "attn_implementation": "sdpa",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_capture_row_spread": 0.0,
+    "n_batch_captures": 576,
+    "pre_A_row_spread": 1.5625
+  },
+  "prompt_format": "chat",
+  "greedy_sdpa_backend": "MATH"
+}

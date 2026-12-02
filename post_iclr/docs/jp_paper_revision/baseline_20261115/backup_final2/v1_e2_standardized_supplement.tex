@@ -1,0 +1,50 @@
+% [REVISION 2026-11-15 JST / 新規挿入の補足表]
+% 生成: scripts/rebuttal/r8_appendix_supplement_tables.py（保存済みの解析結果を書式化するだけ）
+% 詳細: docs/jp_paper_revision/table_revision_log.md
+% 出典: results/rebuttal/r5_v1_alignment/20261112T083215Z_bb1560c_b9bc01dc_ebf71a3f/e2_decomposition.csv
+\begin{table}[htbp]
+\centering
+\small
+% 再修正日時: 2026-11-15 02:51（PDF 検証で、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベルは不変）
+% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま）
+\caption{\textcolor{red}{V1 E2への補足（事後解析）：直接クロスデコード（Reader$\rightarrow$Self）の決定係数$R^2$と、タスクごとの標準化後の$R^2$。表\ref{tab:v1_shared_geometry}の層は、整列改善量が最大の層を事後選択したものである。比較のため、Readerのデコード性能が最大の層でも評価した。}}
+\label{tab:v1_e2_standardized_supplement}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ll cc cc cc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{表\ref{tab:v1_shared_geometry}の層（整列改善量最大、事後選択）}} & \multicolumn{3}{c}{\textbf{Readerのデコード最良層}} \\
+\cmidrule(lr){3-5} \cmidrule(lr){6-8}
+\textbf{Model} & \textbf{Axis} & \textbf{層} & \textbf{直接 $R^2$} & \textbf{標準化後 $R^2$} & \textbf{層} & \textbf{直接 $R^2$} & \textbf{標準化後 $R^2$} \\
+\midrule
+Qwen Base      & Valence  & L15 & $-$52.89 & $-$4.71 & L22 & $-$9.56 & $-$2.77 \\
+               & Arousal  & L19 & $-$47.76 & $-$4.66 & L24 & $-$61.16 & $-$2.86 \\
+\midrule
+Qwen Instruct  & Valence  & L23 & $-$9.09 & $-$2.87 & L15 & $-$10.78 & $-$2.32 \\
+               & Arousal  & L9 & $-$11.70 & $-$3.29 & L17 & $-$141.77 & $-$4.71 \\
+\midrule
+Llama Base     & Valence  & L11 & $-$6.00 & $-$1.68 & L14 & $-$2.69 & $-$0.95 \\
+               & Arousal  & L6 & $-$5.07 & $-$2.84 & L4 & $-$6.04 & $-$2.20 \\
+\midrule
+Llama Instruct & Valence  & L15 & $-$20.77 & $-$5.62 & L6 & $-$30.48 & $-$2.01 \\
+               & Arousal  & L14 & $-$38.30 & $-$8.64 & L8 & $-$18.16 & $-$5.12 \\
+\midrule
+Gemma Base     & Valence  & L9 & $-$2.95 & $-$2.53 & L16 & $-$2.58 & $-$1.79 \\
+               & Arousal  & L11 & $-$9.80 & $-$3.27 & L15 & $-$7.38 & $-$3.63 \\
+\midrule
+Gemma Instruct & Valence  & L12 & $-$16.13 & $-$5.81 & L12 & $-$16.13 & $-$5.81 \\
+               & Arousal  & L20 & $-$13.96 & $-$7.51 & L12 & $-$10.23 & $-$5.50 \\
+\midrule
+OLMo Base      & Valence  & L11 & $-$8.32 & $-$2.30 & L14 & $-$2.36 & $-$1.09 \\
+               & Arousal  & L9 & $-$9.70 & $-$3.98 & L7 & $-$5.06 & $-$2.69 \\
+\midrule
+OLMo Instruct  & Valence  & L9 & $-$4.95 & $-$1.72 & L7 & $-$7.20 & $-$1.44 \\
+               & Arousal  & L11 & $-$57.24 & $-$2.13 & L11 & $-$57.24 & $-$2.13 \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} 事後解析。数値は保存済みの解析結果（R5）を書式化したもので、生の出力ログからの再計算は行っていない。標準化はタスクごとに行う。大きな負の$R^2$には、タスク間のオフセットとスケールの不一致、およびprobeの汎化性能の問題が含まれる。この結果は、座標系の不一致が直接転移の失敗にどの程度寄与したかを決めるものではない。
+\end{minipage}
+\end{table}

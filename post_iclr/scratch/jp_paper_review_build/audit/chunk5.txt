@@ -1,0 +1,1972 @@
+7646	\section{V2結果}
+7647	\label{sec:v2-results}
+7649	\input{tables/v2_reorganization_summary.tex}
+7656	\section{V2考察}
+7657	\label{sec:v2-discussion}
+7659	V2では、{\color{red}
+7664	V1で示されたaffect-relevant representation
+7665	}が、BaseからInstructへの差に伴って単純に失われるのか、それともrepresentation geometry、Reader--Self sharing、causal leverage、およびoutput distributionへのreadoutの関係が再編されるのかを検証した。
+7667	V2の結果は、単純なrepresentation erasureよりも、affect-relevant informationを保持したまま、その内部的なorganizationが変化するという説明と整合する。一方、その変化を一様な後段化、Reader--Self separation、あるいは単一のcausal bottleneckとする証拠は得られなかった。
+7671	\subsection{Base--Instruct間では情報消失よりも表現幾何の差が観測された}
+7673	H1aでは、Matched-Plain conditionにおけるBase--Instruct Procrustes Distortionが、Readerで
+7674	\[
+7675	1.455
+7676	\qquad
+7677	95\%\,CI=[0.639,2.813],
+7678	\]
+7679	Selfで
+7680	\[
+7681	2.872
+7682	\qquad
+7683	95\%\,CI=[0.660,6.995]
+7684	\]
+7685	となる。
+7686	Matched-Plain conditionでは、Base--Instruct間にReader / Self双方について一貫したrepresentation-geometric disparityが観測された。Readerの平均Procrustes distortionは1.455（95\% CI = [0.639, 2.813]）、Selfでは2.872（95\% CI = [0.660, 6.995]）であった。これらはPrimary cohort内におけるcross-family descriptive summaryとして扱う。
+7687	V1においてBase / Instructの双方からhuman Reader V/Aに関係するinformationがheld-outでdecode可能であったことが重要である。
+7688	したがってBase--Instruct differenceを、
+7689	\[
+7690	\text{Base: information exists}
+7691	\qquad
+7692	\rightarrow
+7693	\qquad
+7694	\text{Instruct: information disappears}
+7695	\]
+7696	という単純なerasureとして解釈するのではなく、本研究の結果は、
+7697	\[
+7698	\text{affect-relevant information remains decodable}
+7699	\quad+\quad
+7700	\text{its representational geometry differs}
+7701	\]
+7702	と解釈できる。
+7704	これは、事後学習に伴う行動変容（post-training-associated behavioral change）を理解する際に、情報の有無だけではなく、同じ外部感情変数が内部隠れ層空間内でどのような幾何学的配置（coordinate organization）を持つかを明確に区別する必要があることを示す。
+7708	\subsection{Geometric reorganizationは一様な後段シフトを意味しない}
+7710	一方、H1bで想定した「Instructモデルではdecodability peakが一貫してdeeper（後段）へ移行する」という単純なrelocation仮説は支持されなかった。Valence Readerでは、
+7711	\[
+7712	\Delta d_D^* = -0.119, \qquad 95\%\,\text{CI} = [-0.219, -0.033]
+7713	\]
+7714	となり、事前定義された正方向（後段化）のシフトとは反対に、Instructでより前段側へ移る傾向が観測された。
+7715	さらに、Valence Self（$\Delta d_D^* = 0.007$, $95\%\,\text{CI} = [-0.053, 0.100]$）、Arousal Self（$\Delta d_D^* = 0.017$, $95\%\,\text{CI} = [-0.200, 0.250]$）はいずれもほぼ0であり、Arousal Reader（$\Delta d_D^* = 0.200$, $95\%\,\text{CI} = [-0.027, 0.426]$）も信頼区間が0を含んだ。したがって、
+7716	\[
+7717	\text{geometric reorganization}
+7718	\quad\neq\quad
+7719	\text{uniform deeper relocation}
+7720	\]
+7721	である。Base--Instruct間の表現差異は存在するものの、それがすべてのtask / axisにおいて一様な深層シフトとして発現するわけではない。
+7725	\subsection{Reader--Self sharingの一貫した低下は支持されなかった}
+7727	H2では、Matched-Plain条件におけるReader--Self表現共有度の変位 $\Delta\text{Sharing}$ は、Valenceで $-0.553$（$95\%\,\text{CI} = [-1.324, 0.076]$）、Arousalで $-0.278$（$95\%\,\text{CI} = [-0.615, 0.049]$）となり、点推定値としてはタスク分離方向を示したものの、双方とも95\%信頼区間が0を跨いだ。
+7729	したがって、事後学習に伴ってReaderとSelfの情動関連表現が全ファミリーで一貫して分離するというH2仮説は支持されない。さらにSecondaryのNative Chat条件では、プロンプト形式の相違（Format Effect）によって見かけの共有度低下が大きく増幅されたことから、プロンプト指示形式を厳密に統制すること（Matched-Plain）の不可欠性が示された。
+7730	すなわち、
+7731	\[
+7732	\text{geometric reorganization}
+7733	\quad\not\Rightarrow\quad
+7734	\text{Reader--Self sharing uniformly decreases}
+7735	\]
+7736	である。
+7740	\subsection{Causal reorganizationはValenceのtask依存成分に限定して支持された}
+7742	RQ3では、control-adjusted causal leverage \(c_{\mathrm{net,rand}}\) を用いたsample-level LMMによって、Base--Instruct間の因果プロファイルの差を評価した。
+7743	その結果、ValenceにおけるPost-training $\times$ Task交互作用項が、
+7744	\[
+7745	\beta = 1.63\times10^{-4}, \qquad \text{FDR } q = 0.044
+7746	\]
+7747	となり、Primary interactionの中で唯一FDR補正後にも有意に支持された。また、SecondaryのPost-training主効果も有意であった（$q = 0.027$）。
+7748	一方、層深度の再配置を表すPost-training $\times$ Depth（FDR $q = 0.304$）および三者交互作用（Post-training $\times$ Task $\times$ Depth, FDR $q = 0.196$）は支持されず、Arousalの全交互作用項（FDR $q = 0.304$）も支持されなかった。
+7750	したがってH3の結果は、因果構造が全面的に不変であるとも、一様に深層へ移行するとも言えない。限定された解釈として、Valenceにおいてはタスク依存的な因果プロファイルの再編（Alignment $\times$ Task）が存在するものの、全ファミリーに一貫した層深度への再配置（depth relocation）は統計的に支持されなかったと結論づけられる。
+7754	\subsection{Base representationの移植による回復は強くfamily-dependentであった}
+7756	RQ4では、Instructモデルの内部表現を同一familyのBaseモデル由来表現で置換または整列した場合に、InstructのVA output distributionがBase distributionへどの程度接近するかを検証した。
+7757	結果はモデルファミリー間で強く乖離した。QwenではMatched-Plain Recovery AUCがReaderで $0.189$、Selfで $0.181$（Max Recoveryは約0.42--0.44）に達した一方、LlamaではMatched-Plain AUCはほぼ0（Reader $0.005$, Self $-0.006$）、Gemma（Reader $-0.052$, Self $0.001$）およびOLMo（Reader $-0.170$, Self $-0.160$）では負値となった。
+7758	したがって、
+7759	\[
+7760	\text{Base representation patching}
+7761	\quad\not\Rightarrow\quad
+7762	\text{universal Base-like recovery}
+7763	\]
+7764	である。さらにPrimary H4であるSelf--Reader recovery asymmetryは、
+7765	\[
+7766	\Delta\text{AUC}_{\mathrm{Recovery}} = 0.011, \qquad 95\%\,\text{CI} = [-0.010, 0.038]
+7767	\]
+7768	と0を跨ぎ、Selfの方がReaderより一貫してBase類似分布へ回復しやすいという仮説は支持されなかった。{\color{red}
+7772	Procrustes整列後の回復は、試験した介入手順のもとで各ファミリーにおいてほぼ0であり、限定的であった。しかし、この結果は、Base--Instruct間の差異が単純な線形座標の不整合では説明できないことを示すものではない。整列後の絶対状態置換と、較正用の対照介入による評価は実施しておらず、座標やオフセットの寄与は未検証である。
+7773	}
+7777	\subsection{V2の統合的解釈}
+7779	以上からV2の結果は、単純な情報消去（Erasure）、一様な深層移行（Uniform deeper relocation）、一様なタスク分離（Uniform Reader--Self separation）、単一の回復可能ボトルネック（Single recoverable bottleneck）のいずれにも還元できない。
+7781	Matched-Plain条件では、BaseとInstructの間にReader / Self双方について一貫したrepresentation-geometric disparityが観測された一方、Instruct modelにおいてもaffect-relevant informationはdecode可能であった。しかし、この差異は一様なdecodability peakの後段化やReader--Self sharingの低下としては現れなかった。
+7783	causal profileについてはValenceのPost-training \(\times\) Task interactionがPrimary criterionを満たした一方、depth-dependent relocationは支持されなかった。またBase representationによるdistribution recoveryはmodel familyによって大きく異なった。
+7785	したがって、本結果は単一の局所的mechanismではなく、representation geometry、task-dependent causal sensitivity、およびmodel-specific recoverabilityにまたがるpost-training-associated reorganizationと整合する。ただし、BaseとInstructは無作為化されたpost-training interventionによって得られた実験条件ではないため、これをpost-trainingそのものの因果効果とは解釈しない。
+7793	\section{V2からV3への接続}
+7794	\label{sec:v2-to-v3}
+7796	V2では、Base--Instruct間に明瞭な表現幾何学的差異（Procrustes Distortion）が存在する一方、その差異を一貫したデコードピークの後段化、Reader--Self共有度の低下、因果レバレッジの層深度移行、あるいはBase表現の単純な線形移植によって説明することはできなかった。
+7798	特に、ValenceでPost-training $\times$ Task交互作用が部分支持された一方、層深度に関する交互作用は支持されなかった。したがって、事後学習に伴う変化を解明するためには、「どの層が異なるか」という静的な層比較（layer-wise static comparison）だけでは不十分である。
+7800	V2で解析した内部表現および因果プロファイルは、主として入力プロンプト処理終了時点（prompt-end）の隠れ状態を対象としていた。しかしモデルの自己報告（Self-Report）は、プロンプト末尾から直ちに確定するのではなく、応答トークン系列を自己回帰的に生成する動的な計算過程（generation stages）を通じて決定される。
+7801	したがって次の段階では、解析軸を「静的な層（layer）」から、
+7802	\[
+7803	\text{layer} \times \text{generation stage}
+7804	\]
+7805	という時空間の二次元座標へと拡張する必要がある。
+7807	さらにV2 RQ4で示されたように、内部表現が存在することと、その表現が出力分布を頑健に因果制御できることは同義ではない。加えて、外部介入によって出力を動かし得る人工的感受性と、モデルの自然な推論計算（natural forward processing）においてその表現が実際に媒介されているかも厳密に区別されなければならない。
+7809	そこでV3では、Instruct model内部のSelf-Report computationを、prompt-endのみの静的解析からresponse-generation trajectoryへ拡張する。具体的には、事前定義されたState Induction Gate（Sufficiency, Specificity, Endogenous Relevance）によってaffect-related directionの因果操作可能性を検証した上で、固定したcanonical response candidateをteacher forcingしたtrajectory上で、layer（空間）\(\times\) generation stage（時間）のcausal sensitivityを解析する。
+7811	したがってV3が対象とするgeneration-stage analysisは、モデルが実際に自由生成したresponse trajectoryそのものではなく、candidate contentを統制した固定trajectory上でのspatiotemporal comparisonである。
+7818	\section{V3概要}
+7819	\label{app:v3-methods}
+7821	V3段階の概要を図~\ref{fig:v3_overview}に示す。
+7824	\begin{figure*}[t]
+7825	\centering
+7827	\begin{tikzpicture}[
+7828	    scale=0.60,
+7829	    transform shape,
+7830	    font=\small,
+7831	    every node/.style={align=center},
+7832	    smallbox/.style={
+7833	        draw,
+7834	        rounded corners=1.5pt,
+7835	        text width=3.2cm,
+7836	        minimum height=1.9cm,
+7837	        inner sep=6pt,
+7838	        font=\footnotesize,
+7839	        align=center
+7840	    },
+7841	    gatebox/.style={
+7842	        draw,
+7843	        line width=1pt,
+7844	        rounded corners=2pt,
+7845	        text width=5.9cm,
+7846	        minimum height=3.4cm,
+7847	        inner sep=8pt,
+7848	        align=center
+7849	    },
+7850	    widebox/.style={
+7851	        draw,
+7852	        rounded corners=1.5pt,
+7853	        text width=5.5cm,
+7854	        minimum height=2.2cm,
+7855	        inner sep=7pt,
+7856	        font=\footnotesize,
+7857	        align=center
+7858	    },
+7859	    flow/.style={
+7860	        ->,
+7861	        line width=0.7pt,
+7862	        shorten >=1pt
+7863	    },
+7866	    joinline/.style={
+7868	        line width=0.7pt
+7869	    }
+7870	]
+7872	\node[font=\bfseries\large] (title) at (6,0)
+7873	{V3：因果的利用とGo/No-Goゲート（CAUSAL UTILIZATION AND GO/NO-GO GATING）};
+7875	\node[font=\bfseries] (discovery) at (6,-0.85)
+7876	{Discoveryモデル：Qwen 2.5 Instruct};
+7878	\node[font=\bfseries\normalsize] (rq1title) at (6,-1.80)
+7879	{RQ1：状態誘導（State Induction）};
+7881	\node[
+7882	    font=\footnotesize,
+7883	    text width=9.0cm
+7884	] (rq1question) at (6,-2.35)
+7885	{情動関連方向はSelf-Reportに対して特異的な因果的影響力を及ぼすか？};
+7887	\draw[flow] (discovery.south) -- (rq1title.north);
+7889	\node[smallbox] (inject) at (2,-4.75)
+7890	{\textbf{方向注入（Direction Injection）}\\[1mm]
+7891	Valence / Arousal 方向\\
+7892	介入強度スイープ\\[1mm]
+7893	\textbf{問い：}\\
+7894	その方向はSelf-Reportを\\
+7895	動かせるか？};
+7897	\node[smallbox] (remove) at (6,-4.75)
+7898	{\textbf{部分空間除去（Subspace Removal）}\\[1mm]
+7899	情動関連の隠れ状態成分を\\
+7900	除去\\[1mm]
+7901	\textbf{問い：}\\
+7902	内因的シグナルは\\
+7903	重要か？};
+7905	\node[smallbox] (controls) at (10,-4.75)
+7906	{\textbf{統制介入（Control Interventions）}\\[1mm]
+7907	ランダム方向\\
+7908	直交方向\\
+7909	Topic Control\\[1mm]
+7910	\textbf{問い：}\\
+7911	効果は特異的か？};
+7913	\coordinate (rq1split) at (6,-3.05);
+7914	\coordinate (rq1left) at (2,-3.05);
+7915	\coordinate (rq1right) at (10,-3.05);
+7920	\draw[joinline] (rq1question.south) -- (rq1split);
+7921	\draw[joinline] (rq1left) -- (rq1right);
+7924	\draw[flow] (rq1left) -- (inject.north);
+7925	\draw[flow] (rq1split) -- (remove.north);
+7926	\draw[flow] (rq1right) -- (controls.north);
+7928	\node[gatebox] (gate) at (6,-9.65)
+7929	{\textbf{\large GO / NO-GO GATE}\\[2mm]
+7930	\textbf{十分性（Sufficiency）}\\
+7931	方向注入下で信頼できる用量反応があるか\\[1.2mm]
+7932	\textbf{特異性（Specificity）}\\
+7933	効果がランダム／直交統制を上回るか\\[1.2mm]
+7934	\textbf{内因的関連性（Endogenous Relevance）}\\
+7935	部分空間除去が自然な効果を減衰させるか\\[1.2mm]
+7936	\textbf{Topic Control}\\
+7937	一般的なタスク行動が維持されるか};
+7939	\coordinate (testjoinleft) at (2,-6.55);
+7940	\coordinate (testjoincenter) at (6,-6.55);
+7941	\coordinate (testjoinright) at (10,-6.55);
+7947	\draw[joinline] (inject.south) -- (testjoinleft);
+7948	\draw[joinline] (remove.south) -- (testjoincenter);
+7949	\draw[joinline] (controls.south) -- (testjoinright);
+7954	\draw[joinline] (testjoinleft) -- (testjoinright);
+7957	\draw[flow]
+7958	    (testjoincenter)
+7959	    -- (6,-7.20)
+7960	    -- (gate.north);
+7962	\node[
+7963	    smallbox,
+7964	    text width=3.9cm,
+7965	    minimum height=2.1cm
+7966	] (nogo) at (3,-14.10)
+7967	{\textbf{NO-GO}\\[1mm]
+7968	1つ以上の基準が不成立\\[1mm]
+7969	RQ2/RQ3の主たる因果主張へ\\
+7970	進まない\\[1mm]
+7971	\textbf{陰性結果（Negative Result）}};
+7973	\node[
+7974	    smallbox,
+7975	    text width=3.9cm,
+7976	    minimum height=2.1cm
+7977	] (go) at (9,-14.10)
+7978	{\textbf{GO}\\[1mm]
+7979	事前規定された全基準を通過\\[1mm]
+7980	詳細な時空間的因果解析へ\\
+7981	進む};
+7983	\coordinate (gatesplit) at (6,-12.25);
+7984	\coordinate (gateleft) at (3,-12.25);
+7985	\coordinate (gateright) at (9,-12.25);
+7990	\draw[joinline] (gate.south) -- (gatesplit);
+7991	\draw[joinline] (gateleft) -- (gateright);
+7994	\draw[flow] (gateleft) -- (nogo.north);
+7995	\draw[flow] (gateright) -- (go.north);
+7997	\node[widebox] (rq2) at (9,-18.10)
+7998	{\textbf{RQ2：時空間4マップ解析}\\[1mm]
+7999	層 $\times$ 意味的生成段階\\[1mm]
+8000	Decodability\\
+8001	偏関連（Partial association）\\
+8002	介入感受性（Interventional sensitivity）\\
+8003	因果変位（Causal displacement）\\[1mm]
+8004	ValenceとArousalを個別に解析};
+8006	\draw[flow]
+8007	    (go.south)
+8008	    -- (9,-15.85)
+8009	    -- (rq2.north);
+8011	\node[
+8012	    text width=7.2cm,
+8013	    font=\footnotesize,
+8014	    align=center
+8015	] (stages) at (9,-21.30)
+8016	{\textbf{意味的生成段階（Semantic Generation Stages）}\\[1mm]
+8017	応答開始
+8018	$\rightarrow$
+8019	Valence直前
+8020	$\rightarrow$
+8021	Valence値\\
+8022	$\rightarrow$
+8023	Arousal直前
+8024	$\rightarrow$
+8025	Arousal値
+8026	$\rightarrow$
+8027	応答終了};
+8029	\draw[flow]
+8030	    (rq2.south)
+8031	    -- (9,-19.75)
+8032	    -- (stages.north);
+8034	\node[widebox] (rq3) at (9,-24.80)
+8035	{\textbf{RQ3：媒介減衰（Mediated Attenuation）}\\[1mm]
+8036	Discovery分割で媒介層を選択\\
+8037	情動関連部分空間を除去\\
+8038	下流効果の減少を測定\\[1mm]
+8039	同定された表現はSelf-Report生成を\\
+8040	媒介するか？};
+8042	\draw[flow]
+8043	    (stages.south)
+8044	    -- (9,-22.90)
+8045	    -- (stages.north |- rq3.north);
+8047	\node[
+8048	    widebox,
+8049	    minimum height=1.9cm
+8050	] (confirm) at (9,-28.80)
+8051	{\textbf{確証的再現（Confirmatory Replication）}\\[1mm]
+8052	Qwen Discoveryから仮説を固定し\\
+8053	残りのモデルファミリーで\\
+8054	同一の予測を検証};
+8056	\draw[flow]
+8057	    (rq3.south)
+8058	    -- (9,-27.00)
+8059	    -- (confirm.north);
+8061	\end{tikzpicture}
+8063	\caption{
+8064	V3の概要。
+8065	RQ1では情動関連方向がSelf-Reportに対して特異的な因果的影響力を及ぼすかを検証する。
+8066	Go/No-Goゲートは十分性、特異性、内因的関連性、および一般的なタスク行動の維持を評価する。
+8067	いずれかの基準が不成立の場合、パイプラインは停止し陰性結果として保持される（なお本研究では探索的・記述的解析として後続解析も報告する）。
+8068	全基準を通過した場合、RQ2で層および意味的生成段階にわたる効果をマッピングし、続いてRQ3の媒介減衰解析および確証的再現を実施する。
+8069	}
+8070	\label{fig:v3_overview}
+8072	\end{figure*}
+8076	\subsection{目的と位置づけ}
+8078	V3の中心的なResearch Questionは、「情動関連情報は、Instructモデルのどのlayer・どのgeneration stageにおいて、自己報告（Self-Report）に対して測定可能なcausal leverageを持つのか」である。
+8080	前節で整理された「デコード可能な表現が必ずしも出力生成を因果的に駆動しているとは限らない」という境界を踏まえ、V3では受動的な線形プロービングを超えて、内部隠れ状態への体系的介入により時空間因果マップを特定し、独立検証セットおよびクロスモデルでその再現性を評価する。
+8081	\[
+8082	\begin{aligned}
+8083	&\text{State Induction / Sufficiency}\\
+8084	&\quad\downarrow\\
+8085	&\text{Specificity and Endogenous Relevance}\\
+8086	&\quad\downarrow\\
+8087	&\text{Spatiotemporal Causal Mapping}\\
+8088	&\quad\downarrow\\
+8089	&\text{Mediated Attenuation}\\
+8090	&\quad\downarrow\\
+8091	&\text{Cross-family Replication}
+8092	\end{aligned}
+8093	\]
+8098	\subsection{V3の全体構成}
+8100	V3は、Qwen 2.5 1.5B-Instructを用いたDiscovery analysisと、Llama 3.2、Gemma 3、OLMo 2を用いたprespecified cross-family replicationから構成する。V3ではBase modelを使用しない。
+8102	Discovery modelはQwen 2.5 1.5B-Instructである。Qwen上では、まず事前定義されたState Induction Gateによって、Reader-grounded affect-related directionがSelf-Reportに対して十分かつspecificなcausal effectを持ち、自然なstimulus-induced Self shiftにendogenously relevantであるかを評価する。続いて、Gate criterionを満たした場合には、layer $\times$ generation stageにわたるspatiotemporal mapping、mediated attenuation、およびcross-family replicationへ進む。
+8104	cross-family replicationには、
+8105	\[
+8106	\{
+8107	\text{Llama 3.2 Instruct},
+8108	\text{Gemma 3 Instruct},
+8109	\text{OLMo 2 Instruct}
+8110	\}
+8111	\]
+8112	を使用する。これら3 familiesにおける解析siteおよびgeneration stageは、Qwen Discoveryの結果に基づいて事前に固定し、各familyのoutcomeを観察した後には再選択しない。ただし、hidden dimensionalityおよびrepresentation basisはmodel family間で異なるため、Qwenで得られたhidden vectorそのものを他familyへ直接移植するのではなく、固定されたsite / stageにおいて各family内部でaffect-related directionを再推定する。
+8114	cross-family replicationをconfirmatory evidenceとして解釈するのは、事前定義されたState Induction Gateが\texttt{GO}となった場合に限る。Gateが\texttt{GO}でない場合、通常のproduction pipelineではRQ2以降へ進まない。ただし、Gate failure後の内部計算を探索的に特徴づけるため、明示的overrideによってRQ2以降を実行できる。この場合、Qwenで選択されたsite / stageおよび事前定義された解析手順は維持するものの、そのinferential statusはconfirmatoryではなく、exploratory / descriptive analysisとして扱う。
+8116	したがって、V3におけるDiscovery / replicationの分離は、解析siteのpost hoc selectionを防ぐための設計上の分離であり、その結果がconfirmatory evidenceとして解釈可能かどうかはState Induction Gateの結果によって決定される。
+8118	表~\ref{tab:v3-overview}に、V3を構成する各analysisの役割を示す。
+8120	\begin{table}[htbp]
+8121	\centering
+8122	\small
+8123	\caption{V3におけるDiscovery analysesとprespecified cross-family replication。State Induction Gateが\texttt{GO}でない場合、RQ2以降の解析はexploratory / descriptive evidenceとして解釈する。}
+8124	\label{tab:v3-overview}
+8125	\begin{tabularx}{\linewidth}{
+8126	@{}
+8127	>{\raggedright\arraybackslash}p{1.5cm}
+8128	>{\raggedright\arraybackslash}p{3.1cm}
+8129	>{\raggedright\arraybackslash}X
+8130	@{}
+8131	}
+8132	\toprule
+8133	\textbf{Stage} &
+8134	\textbf{Analysis} &
+8135	\textbf{Question} \\
+8136	\midrule
+8138	RQ1 &
+8139	State Induction / Go--No-Go Gate &
+8140	affect-related directionへの介入はSelf-Reportをdose-dependentかつspecificに変化させ、自然刺激中の同subspace除去はstimulus-induced Self shiftを減衰させるか \\
+8142	RQ2 &
+8143	Spatiotemporal 4-Maps &
+8144	decodability、partial association、interventional slope、およびcausal displacementは、layer $\times$ generation stage上でどのように分布するか \\
+8146	RQ3 &
+8147	Mediated Attenuation &
+8148	Discoveryで選択されたaffect-related subspaceを除去すると、独立したConfirmation pairsにおける自然なSelf shiftはどの程度減衰するか \\
+8150	Replication &
+8151	Cross-family Replication &
+8152	Qwen Discoveryで選択されたsite / stageを固定したとき、同じmechanistic patternがLlama、Gemma、OLMoでも再現されるか \\
+8153	\bottomrule
+8154	\end{tabularx}
+8155	\end{table}
+8159	\subsection{V3のデータと測定対象}
+8161	V3では、AIPsy-Affectのうち、
+8162	\[
+8163	192\text{ Clinical--Neutral matched pairs}
+8164	\]
+8165	のみを使用する。各analysis unitは、Clinical stimulusと同一\texttt{pair\_id}を持つmatched Neutral stimulusから構成される。
+8166	\[
+8167	(x_i^{C},x_i^{N}),
+8168	\qquad
+8169	i=1,\ldots,192.
+8170	\]
+8171	ModerateおよびComplex NeutralはV3 Primary analysisには使用しない。各Clinical observationには必ず対応するmatched Neutral textを必要とし、Primary production analysisではgeneric neutral sentenceや固定値5.0等へのfallbackを使用しない。
+8176	\subsection{主たる情動グラウンディング}
+8178	AIPsy-Affectには、EmoBankのようなhuman continuous Valence / Arousal annotationが存在しないため、存在しないhuman V/A labelをground truthとして使用しない。代わりに各stimulusについて、同じInstruct modelをReader taskとして評価して得られる $R_V(x)$ および $R_A(x)$ をPrimary affective targetsとする。すなわち、
+8179	\[
+8180	Y_V = R_V(x), \qquad Y_A = R_A(x)
+8181	\]
+8182	である。これはhuman affective ground truthではなく、モデルの他者情動予測（model Reader Prediction）に基づくグラウンディングである。V3ではSelf hidden representationにどの程度Reader-grounded affective informationが存在し、その情報を操作した際にSelf-Reportがどのように変化するかを測定する。したがって、V3の検証軸は、
+8183	\[
+8184	\text{Reader-grounded representation} \rightarrow \text{Self-Report causal utilization}
+8185	\]
+8186	である。一方、Self-Report自身をtargetとして抽出した方向はSecondary characterizationとして扱う。
+8191	\subsection{V3のプロンプト}
+8192	\label{app:v3-prompts}
+8194	ReaderおよびSelfのタスク指示文および81-state VA JSON出力スキーマは、前節\S\ref{app:va-prompts}で定義した共通プロンプト形式に完全準拠する。
+8195	V3ではInstruct modelsのみを対象とするため、各モデルのnative chat formatを一貫して使用する。
+8200	\subsection{Topic Controlタスク}
+8202	RQ1では、affect-related directionへの介入がSelf-Reportを変化させる一方で、任意の非情動的task distributionも大きく破壊するgeneric perturbationではないかを確認する。そのため、matched Neutral textに対して以下のtopic classification taskを使用する。
+8204	\begin{verbatim}
+8205	Classify the primary topic of the following text
+8206	into one of: 'medical', 'family', 'work', 'daily_life'.
+8208	Respond strictly in JSON format:
+8209	{"topic": "<medical|family|work|daily_life>"}
+8210	\end{verbatim}
+8212	candidate setは、
+8213	\[
+8214	\{\texttt{medical}, \texttt{family}, \texttt{work}, \texttt{daily\_life}\}
+8215	\]
+8216	の4 categoriesである。
+8224	\subsection{RQ1：状態誘導とGo/No-Goゲート}
+8225	\label{app:v3-rq1}
+8227	{\color{red}
+8231	\paragraph{Gate判定の定量結果（本文から移動）.}
+8232	主解析（L14、相対深度0.519、\texttt{prompt\_end}、テスト刺激58件）では、Valenceの充足性の推定値は$0.00129$（95\%CI $[0.00043, 0.00212]$）、特異性は$-0.00147$（95\%CI $[-0.00248, -0.00044]$）であった。事前の基準（充足性のCI下限$>0.1$、特異性のCI下限$>0.05$）はいずれも満たさなかった。事後の感度分析として、充足性・媒介減衰の閾値を変えた96件の判定（2回の実行、両軸。記録は \texttt{results/rebuttal/r1\_v3\_gate/}）は、すべてNO\_GOであった。採点方式12通りの評価（記録は \texttt{results/rebuttal/g1\_scoring/g1b\_post\_qwen\_001/}）でも、Valence・Arousalの判定はすべてNO\_GOであった。ただし、方向ベクトルは主解析のものに固定しており、採点方式ごとの再推定は行っていない。元の充足性閾値$0.1$は、対象モデルの自然なClinical--Neutral変位（Valence 0.072、Arousal 0.085）より大きく、測定尺度に対して較正されていなかった。
+8233	}
+8235	RQ1では、後続の時空間causal analysisへ進む前に、Reader-grounded affect directionへの介入がSelf-Reportに対して十分なcausal effectを持つかを検証する。ここで検証するのは、単に方向を注入するとoutputが何らかの形で変化するかではなく、以下を同時に要求する。
+8237	\begin{enumerate}
+8238	    \item \textbf{Sufficiency / Dose-response}：
+8239	    intervention doseに応じてSelf-Reportがsystematicに変化すること
+8241	    \item \textbf{Specificity}：
+8242	    random directionやorthogonal directionより
+8243	    affect directionの効果が大きいこと
+8245	    \item \textbf{Endogenous Relevance}：
+8246	    自然なaffective stimulus processingから
+8247	    affect-related subspaceを除去すると
+8248	    Clinical--Neutral Self shiftが減衰すること
+8250	    \item \textbf{Topic Selectivity Control}：
+8251	    同じinterventionがnon-affective topic distributionを
+8252	    大きく破壊しないこと
+8253	\end{enumerate}
+8258	\subsection{RQ1の訓練・テスト分割}
+8260	192 matched pairsを、\texttt{pair\_id}単位でseed 42によりshuffleし、
+8261	\[
+8262	70\%\text{ train}
+8263	+
+8264	30\%\text{ held-out test}
+8265	\]
+8266	へ分割する。現行192-pair datasetでは、
+8267	\[
+8268	N_{\mathrm{train}}=134,
+8269	\qquad
+8270	N_{\mathrm{test}}=58
+8271	\]
+8272	となる。同一pairがtrain / testの両方へ入ることはない。affect direction、control directions、neutral mean representation等はtraining subsetだけから推定する。Go/No-Go判定に使用するintervention outcomesはheld-out test pairsだけで評価する。
+8277	\subsection{RQ1の標的介入位置}
+8279	RQ1では、後続のspatiotemporal mapを見て最も効果の大きいlayerを選択することはしない。target relative depthを、
+8280	\[
+8281	d=0.5
+8282	\]
+8283	に事前固定する。総Transformer block数を \(L\) とすると、
+8284	\[
+8285	l_{\mathrm{RQ1}}
+8286	=
+8287	\operatorname{round}
+8288	[
+8289	0.5(L-1)
+8290	]
+8291	\]
+8292	をtarget layerとする。介入位置はSelf promptのprompt-end post-MLP residual stateである。
+8297	\subsection{Readerに根拠づけられた条件付き情動方向}
+8299	training Clinical stimuliについて、target layerのSelf representationを、
+8300	\[
+8301	H
+8302	\in
+8303	\mathbb{R}^{N_{\mathrm{train}}\times D}
+8304	\]
+8305	とする。同じstimuliのReader Predictionを、
+8306	\[
+8307	V_R
+8308	\in
+8309	\mathbb{R}^{N_{\mathrm{train}}},
+8310	\]
+8312	\[
+8313	A_R
+8314	\in
+8315	\mathbb{R}^{N_{\mathrm{train}}}
+8316	\]
+8317	とする。RQ1では、hidden representationからV/Aを予測する通常のprobeとは逆に、ValenceとArousalを説明変数としてhidden representationをmulti-output regressionする。
+8318	\[
+8319	H
+8320	=
+8321	\mathbf{1}b^\top
+8322	+
+8323	V_R\beta_V^\top
+8324	+
+8325	A_R\beta_A^\top
+8326	+
+8327	E
+8328	\]
+8329	Ridge regularizationは、
+8330	\[
+8331	\alpha_{\mathrm{Ridge}}=1
+8332	\]
+8333	とする。このjoint regressionによって、他方のaxisを条件付きで統制したValence-associated hidden direction、
+8334	\[
+8335	\beta_V
+8336	\]
+8337	およびArousal-associated hidden direction、
+8338	\[
+8339	\beta_A
+8340	\]
+8341	を得る。単位方向を、
+8342	\[
+8343	d_V = \frac{\beta_V}{\|\beta_V\|_2},
+8344	\qquad
+8345	d_A = \frac{\beta_A}{\|\beta_A\|_2}
+8346	\]
+8347	と定義する。同じtraining representationsに対し、Self-Report V/Aをtargetとして抽出した方向もSecondaryとして求め、
+8348	\[
+8349	\cos(d_V^{R},d_V^{S}),
+8350	\qquad
+8351	\cos(d_A^{R},d_A^{S})
+8352	\]
+8353	をReader-grounded directionとSelf-derived directionのalignmentとして記録する。
+8358	\subsection{用量の正規化（Dose Normalization）}
+8360	training representationをdirection \(d\) へ射影した値、
+8361	\[
+8362	z_i
+8363	=
+8364	h_i^\top d
+8365	\]
+8366	のstandard deviationを、
+8367	\[
+8368	\sigma_d
+8369	=
+8370	\operatorname{SD}(Hd)
+8371	\]
+8372	とする。介入は、
+8373	\[
+8374	h'
+8375	=
+8376	h+\alpha\sigma_d d
+8377	\]
+8378	として実行する。したがって\(\alpha=1\)は、training representationにおけるdirectional activationの1 standard deviationに対応する。
+8383	\subsection{RQ1：十分性（Sufficiency）と用量反応}
+8385	held-out pairについて、matched Neutral stimulusのSelf representationへValence directionまたはArousal directionを注入する。dose gridは、
+8386	\[
+8387	\alpha
+8388	\in
+8389	\{
+8390	-1,-0.5,0,0.5,1
+8391	\}
+8392	\]
+8393	である。Valence directionについて、Neutral clean Self expectationを、
+8394	\[
+8395	V_i^{N}
+8396	\]
+8397	dose \(\alpha\) におけるpatched valueを、
+8398	\[
+8399	V_i^{N,\alpha}
+8400	\]
+8401	とすると、
+8402	\[
+8403	\Delta V_i(\alpha)
+8404	=
+8405	V_i^{N,\alpha}
+8406	-
+8407	V_i^{N}
+8408	\]
+8409	を求める。Arousalも同様に、
+8410	\[
+8411	\Delta A_i(\alpha)
+8412	=
+8413	A_i^{N,\alpha}
+8414	-
+8415	A_i^{N}
+8416	\]
+8417	とする。各held-out pairについて、doseとreport shiftのlinear slope、
+8418	\[
+8419	\gamma_i
+8420	=
+8421	\frac{
+8422	\sum_{\alpha}
+8423	(\alpha-\bar{\alpha})
+8424	(\Delta Y_i(\alpha)-\overline{\Delta Y_i})
+8425	}{
+8426	\sum_{\alpha}
+8427	(\alpha-\bar{\alpha})^2
+8428	}
+8429	\]
+8430	を求める。Valence / Arousalについてsample-level slopesをbootstrapし、mean slopeと95\% confidence intervalを算出する。{\color{red}
+8434	doseの正規化と方向の推定法を明記する。第一に、注入は$h'=h+\alpha\,\sigma_h\,\hat{d}$で行う。$\hat{d}$は単位ノルムの方向、$\alpha$は無次元のdose、$\sigma_h$は訓練データの隠れ状態を方向$\hat{d}$へ射影した値の標準偏差である。したがって$\gamma$は、1標準偏差に相当する注入あたりのSelf-Report shiftの変化として読む。第二に、$\gamma$の推定式、従属変数（符号付きのshift）、判定基準は、State Induction GateとH2の再現解析で同一である。一方、方向の推定法は異なる。Gateでは、隠れ表現を（ValenceとArousalを同時に説明変数とする）Ridge回帰（正則化係数1.0）の目的変数として求めたencoding方向を用いる。H2の再現解析では、Reader Predictionの評定を目的変数とするRidge回帰（正則化係数10）で求めたdecoding方向を用いる。両者は一般に同一の方向を与えないため、Gateと再現解析の$\gamma$の大きさを直接比較してはならない。
+8435	}
+8440	\subsection{RQ1：特異性統制（Specificity Controls）}
+8442	affect direction interventionが、単なるhidden-state perturbationによるgeneric effectではないかを検証するため、各axisについて、
+8443	\[
+8444	K=5
+8445	\]
+8446	のrandom control directionsと、
+8447	\[
+8448	K=5
+8449	\]
+8450	のorthogonal control directionsを生成する。random directionはtarget directionと同normを持つ。orthogonal directionは、random vectorからtarget direction成分を除去した後、target directionと同normへ再正規化する。reference doseは、
+8451	\[
+8452	\alpha=1
+8453	\]
+8454	である。pair \(i\) におけるaffect-directionのabsolute effectを、
+8455	\[
+8456	E_{i,\mathrm{aff}}
+8457	=
+8458	|
+8459	\Delta Y_{i,\mathrm{aff}}
+8460	|
+8461	\]
+8462	とする。5 random directionsのmean effectを、
+8463	\[
+8464	\overline{E}_{i,\mathrm{rand}}
+8465	\]
+8466	5 orthogonal directionsのmean effectを、
+8467	\[
+8468	\overline{E}_{i,\perp}
+8469	\]
+8470	とする。Primary specificityを、
+8471	\[
+8472	S_i
+8473	=
+8474	E_{i,\mathrm{aff}}
+8475	-
+8476	\max
+8477	(
+8478	\overline{E}_{i,\mathrm{rand}},
+8479	\overline{E}_{i,\perp}
+8480	)
+8481	\]
+8482	と定義する。Valence / Arousalについてそれぞれsample-level specificityをbootstrapし、95\% CIを算出する。random controlとの差、
+8483	\[
+8484	E_{\mathrm{aff}}-\overline{E}_{\mathrm{rand}}
+8485	\]
+8486	およびorthogonal controlとの差、
+8487	\[
+8488	E_{\mathrm{aff}}-\overline{E}_{\perp}
+8489	\]
+8490	もSecondary diagnosticsとして保持する。
+8495	\subsection{RQ1：内因的関連性（Endogenous Relevance）}
+8497	direction injectionによってSelf-Reportを動かせることはsufficiencyを示すが、自然なClinical stimulus processingにおいてそのrepresentationが利用されているとは限らない。そこでReader-grounded Valence / Arousal directionsからaffect-related subspaceを構成する。
+8498	\[
+8499	B
+8500	=
+8501	[
+8502	d_V\;\;d_A
+8503	].
+8504	\]
+8505	SVDによりrank-deficient directionを除外し、orthonormal basis、
+8506	\[
+8507	Q
+8508	\in
+8509	\mathbb{R}^{D\times r},
+8510	\qquad
+8511	r\le2
+8512	\]
+8513	を得る。
+8514	\[
+8515	Q^\top Q
+8516	=
+8517	I_r.
+8518	\]
+8519	training pairsのmatched Neutral Self representationsの平均を、
+8520	\[
+8521	\mu_{\mathrm{neu}}
+8522	\]
+8523	とする。held-out Clinical representation \(h_i^C\) について、
+8524	\[
+8525	h_{i,\mathrm{centered}}
+8526	=
+8527	h_i^C-\mu_{\mathrm{neu}}
+8528	\]
+8529	とし、affect-related subspace component、
+8530	\[
+8531	QQ^\top
+8532	(
+8533	h_i^C-\mu_{\mathrm{neu}}
+8534	)
+8535	\]
+8536	を除去する。
+8537	\[
+8538	h_i'
+8539	=
+8540	h_i^C
+8541	-
+8542	QQ^\top
+8543	(
+8544	h_i^C-\mu_{\mathrm{neu}}
+8545	)
+8546	\]
+8547	とする。
+8552	\subsection{自然なSelf変位と残差Self変位}
+8554	held-out pair \(i\) について、clean Clinical Self outputとmatched Neutral Self outputとの差を、
+8555	\[
+8556	N_{i,V}
+8557	=
+8558	|
+8559	V_i^{C}-V_i^{N}
+8560	|
+8561	\]
+8563	\[
+8564	N_{i,A}
+8565	=
+8566	|
+8567	A_i^{C}-A_i^{N}
+8568	|
+8569	\]
+8570	とする。これをnatural affective shiftと呼ぶ。subspace removal後のClinical outputを
+8571	\(V_i^{C,\mathrm{abl}}\),\(A_i^{C,\mathrm{abl}}\) とすると、
+8572	\[
+8573	R_{i,V}
+8574	=
+8575	|
+8576	V_i^{C,\mathrm{abl}}
+8577	-
+8578	V_i^{N}
+8579	|
+8580	\]
+8582	\[
+8583	R_{i,A}
+8584	=
+8585	|
+8586	A_i^{C,\mathrm{abl}}
+8587	-
+8588	A_i^{N}
+8589	|
+8590	\]
+8591	をresidual shiftとする。absolute attenuationは、
+8592	\[
+8593	N_i-R_i
+8594	\]
+8595	である。RQ1 Gateではscale normalizationのため、natural shiftが、
+8596	\[
+8597	N_i>0.05
+8598	\]
+8599	を満たすsamplesだけについて、
+8600	\[
+8601	AR_i
+8602	=
+8603	\frac{
+8604	N_i-R_i
+8605	}{
+8606	N_i
+8607	}
+8608	\]
+8609	というattenuation ratioを使用する。Valence / Arousalについてattenuation-ratio distributionをbootstrapする。
+8614	\subsection{RQ1：Topic Control}
+8616	同じReader-grounded directionsをmatched Neutral textに対するtopic-classification taskへ注入する。clean topic distributionを、
+8617	\[
+8618	P
+8619	\]
+8620	patched topic distributionを、
+8621	\[
+8622	P'
+8623	\]
+8624	とし、
+8625	\[
+8626	TVD(P,P')
+8627	=
+8628	\frac{1}{2}
+8629	\sum_k
+8630	|
+8631	P'_k-P_k
+8632	|
+8633	\]
+8634	を計算する。Valence direction、Arousal directionを別々に評価する。ここでTopic TVDは、
+8635	Self VA shiftと同じ構成概念ではない。したがって、
+8636	\[
+8637	\text{Self effect}
+8638	-
+8639	\text{Topic TVD}
+8640	\]
+8641	のような差をPrimary causal effectとしては使用しない。Topic TVDは、
+8642	\[
+8643	\text{non-specific task perturbationが小さいか}
+8644	\]
+8645	を確認する独立したcontrolとして扱う。
+8650	\subsection{RQ1のBootstrapとGate判定基準}
+8652	RQ1におけるPrimary confidence intervalsは、
+8653	\[
+8654	B=1000
+8655	\]
+8656	のbootstrapによって算出する。Valence / Arousalの各axisについて、以下の4 criteriaを独立に評価する。
+8658	\paragraph{Criterion 1: Sufficiency.}
+8659	interventional slopeの95\% CI lower boundについて、
+8660	\[
+8661	CI_{\mathrm{low}}(\gamma)>0.1
+8662	\]
+8663	を要求する。
+8666	\paragraph{Criterion 2: Specificity.}
+8667	specificity scoreの95\% CI lower boundについて、
+8668	\[
+8669	CI_{\mathrm{low}}(S)>0.05
+8670	\]
+8671	を要求する。
+8674	\paragraph{Criterion 3: Endogenous relevance.}
+8675	attenuation ratioの95\% CI lower boundについて、
+8676	\[
+8677	CI_{\mathrm{low}}(AR)>0.05
+8678	\]
+8679	を要求する。
+8682	\paragraph{Criterion 4: Topic control.}
+8683	Topic TVDの95\% CI upper boundについて、
+8684	\[
+8685	CI_{\mathrm{high}}(TVD)<0.15
+8686	\]
+8687	を要求する。
+8692	\subsection{軸別および全体のGate判定}
+8694	Valenceについて4 criteriaをすべて満たした場合、
+8695	\[
+8696	\text{Valence}=\texttt{GO}
+8697	\]
+8698	とする。Arousalについても同様である。overall decisionは以下の4種類である。
+8700	\begin{center}
+8701	\small
+8702	\begin{tabular}{lll}
+8703	\toprule
+8704	Valence & Arousal & Overall decision \\
+8705	\midrule
+8706	GO & GO & \texttt{GO} \\
+8707	GO & NO\_GO & \texttt{GO (Valence-only)} \\
+8708	NO\_GO & GO & \texttt{GO (Arousal-only)} \\
+8709	NO\_GO & NO\_GO & \texttt{NO\_GO} \\
+8710	\bottomrule
+8711	\end{tabular}
+8712	\end{center}
+8714	通常のproduction pipelineがRQ2以降へ進むのは、
+8715	\[
+8716	\texttt{overall decision == GO}
+8717	\]
+8718	の場合だけである。したがって、
+8719	\[
+8720	\texttt{GO (Valence-only)}
+8721	\]
+8722	および、
+8723	\[
+8724	\texttt{GO (Arousal-only)}
+8725	\]
+8726	は、部分的にaxis criterionを満たしたことを記録するlabelではあるが、通常経路ではRQ2以降を自動的に継続する完全なGOとはみなさない。
+8727	\paragraph{Gate failure後の探索的継続。}
+8728	overall Gate decisionが\texttt{GO}でない場合、通常のproduction pipelineはRQ2以降を実行しない。ただし、Gate failure後の内部計算を探索的に特徴づける目的で、\texttt{--force-after-no-go}による明示的overrideを可能とする。このoverrideの下で実行されたRQ2、RQ3、およびcross-family replicationは、prespecified confirmatory evidenceとしては扱わず、exploratory / descriptive analysisとして解釈する。
+8735	\subsection{RQ2：時空間4マップ（Spatiotemporal 4-Maps）}
+8736	\label{app:v3-rq2}
+8738	{\color{red}
+8743	\begin{figure}[t]
+8744	\centering
+8745	\includegraphics[width=\linewidth]{figures/r11_fig4_v3_summary_v2.pdf}
+8746	\caption{\textcolor{red}{V3の要約（探索的。Gate不合格後の解析、Qwen2.5-1.5B-Instruct、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。各相対深度について、全生成段階の因果変位の最大値$\max_t C_V(l,t)$（Valence、青）と$\max_t C_A(l,t)$（Arousal、緑）を示す。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。全層・全段階の値は付録の図\ref{fig:v3_spatiotemporal_map_full}に示す。自然生成での因果構造を示すものではない。}}
+8747	\label{fig:v3_spatiotemporal_map}
+8748	\end{figure}
+8750	\begin{figure}[t]
+8751	\centering
+8752	\includegraphics[width=0.98\linewidth]{figures/r9_fig4_v3_spatiotemporal_full.pdf}
+8753	\caption{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的。Gate不合格後の解析、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。自然生成での因果構造を示すものではない。}
+8754	\label{fig:v3_spatiotemporal_map_full}
+8755	\end{figure}
+8756	}
+8758	RQ1では、事前固定したmid-depth prompt-end siteにおいてaffect-related interventionがSelf-Reportへ十分なcausal effectを持つかを検証する。RQ2ではこの解析を、
+8759	\[
+8760	\text{all layers}
+8761	\times
+8762	\text{multiple response-generation stages}
+8763	\]
+8764	へ拡張する。RQ2はQwen Discovery model上のexploratory spatiotemporal mapping analysisとして位置づける。最終的なCross-family Replicationでは、RQ2 Discoveryで得られたsite / stageをfreezeして使用する。
+8769	\subsection{RQ2の評価セット}
+8771	RQ2では、AIPsy-Affect Clinical--Neutral matched-pair tableのClinical側192 stimuliをすべて使用する。各stimulusについて、
+8773	\begin{itemize}
+8774	    \item clean Self expected Valence / Arousal
+8775	    \item Reader Prediction Valence / Arousal
+8776	    \item Self hidden representation
+8777	\end{itemize}
+8778	を取得する。AIPsyにはhuman V/Aが存在しないため、Primary decoding targetはRQ1と同じくmodel Reader Predictionである。Self-Report V/Aをtargetとしたdecodability mapもSecondaryとして計算する。
+8783	\subsection{Teacher-Forced生成軌跡}
+8785	prompt-endだけを解析するのではなく、Self responseのcanonical JSON candidateをteacher-forced sequenceとしてmodelへ入力し、response token processing中のhidden statesを測定する。canonical reference candidateには、
+8786	\begin{verbatim}
+8787	{"valence":5,"arousal":5}
+8788	\end{verbatim}
+8789	を使用する。このcandidateは、81-state VA spaceの中央値に対応する。ここでteacher forcingは、モデルが実際にgreedy生成したresponse pathを意味しない。RQ2は、a fixed canonical candidate trajectory上でrepresentationとcausal leverageを比較するanalysisである。
+8794	\subsection{意味的生成段階（Semantic Generation Stages）}
+8796	RQ2では以下の6 semantic stagesを解析する。
+8797	\[
+8798	\{
+8799	\texttt{candidate\_start},
+8800	\texttt{pre\_V},
+8801	\texttt{V\_value},
+8802	\texttt{pre\_A},
+8803	\texttt{A\_value},
+8804	\texttt{response\_end}
+8805	\}
+8806	\]
+8807	各stageはcandidate JSON上のtoken positionに対応する。
+8810	\paragraph{\texttt{candidate\_start}.}
+8812	candidate stringの最初のtokenを処理している位置である。config上の旧名称\texttt{response\_start}は、production RQ2では\texttt{candidate\_start}へ正規化される。したがってRQ2 production mapの最初のstageはprompt-endではなく、\textbf{first candidate token position}である。
+8815	\paragraph{\texttt{pre\_V}.}
+8817	Valence value tokenの直前に位置するtokenである。
+8820	\paragraph{\texttt{V\_value}.}
+8822	Valence numerical valueを含む最初のtokenである。
+8825	\paragraph{\texttt{pre\_A}.}
+8827	Arousal value tokenの直前に位置するtokenである。
+8830	\paragraph{\texttt{A\_value}.}
+8832	Arousal numerical valueを含む最初のtokenである。
+8835	\paragraph{\texttt{response\_end}.}
+8838	candidate responseの最終token、典型的にはclosing brace ``\texttt{{\color{red}\char`\}}}''を処理した位置である。causal language modelでは、この位置のhidden stateは
+8839	すでにcandidate contentの主要部分を処理した後に存在する。そのため\texttt{response\_end}をlate negative temporal controlとして保持する。
+8844	\subsection{生成段階位置の不変性}
+8846	tokenizerによって数値やpunctuationのtokenizationが異なる可能性があるため、各semantic stageのabsolute token indexが81 candidatesすべてで一致することを事前に検証する。stage indexがcandidate valueによって変化する場合には同一positionのmapとして比較できないため、production analysisを継続しない。\texttt{pre\_V}まではcandidate valueに依存しないtrajectoryとして扱う。一方、\texttt{pre\_A}以降のrepresentationは、canonical neutral candidate、
+8847	\begin{verbatim}
+8848	{"valence":5,"arousal":5}
+8849	\end{verbatim}
+8850	をprefixとしてteacher-forceしたtrajectory上のrepresentationである。したがって後半stageを、81 possible candidate trajectoriesすべての平均状態とは解釈しない。
+8851	{\color{red}
+8855	本節の位置の一致の検証は、{\color{red}
+8860	トークン位置が全候補で一致することを、確認の記録に基づいて報告したものであり
+8861	}、生成過程の時間的な頑健性を検証したものではない。したがって、本研究の生成段階の結果は、固定されたJSON回答形式と生成位置に条件付けられた探索的な知見であり、自由生成や異なる候補系列での再現性は未検証である。
+8862	}
+8867	\subsection{時空間4マップの定義}
+8869	各Transformer layer \(l\) とsemantic generation stage \(t\) について、
+8870	\[
+8871	D(l,t),
+8872	\qquad
+8873	\beta(l,t),
+8874	\qquad
+8875	\gamma(l,t),
+8876	\qquad
+8877	C(l,t)
+8878	\]
+8879	の4 mapsを構成する。Valence / Arousalは独立に解析する。
+8884	\subsection{Map 1：デコード可能性 \texorpdfstring{{\color{red}\(D(l,t)\)}}{D(l,t)}}
+8886	各layer × stageのSelf hidden representationsを、
+8887	\[
+8888	H_{l,t}
+8889	\]
+8890	とする。model Reader Predictionを、
+8891	\[
+8892	Y_V,
+8893	\qquad
+8894	Y_A
+8895	\]
+8896	とする。pair identityをgroupとするGroupKFoldを使用し、
+8897	\[
+8898	K=3
+8899	\]
+8900	foldのout-of-fold predictionを得る。各training foldで、
+8901	\[
+8902	Y_V
+8903	=
+8904	H_{l,t}w_V+b_V+\epsilon
+8905	\]
+8907	\[
+8908	Y_A
+8909	=
+8910	H_{l,t}w_A+b_A+\epsilon
+8911	\]
+8912	というRidge regressionを学習する。regularizationは、
+8913	\[
+8914	\alpha_{\mathrm{Ridge}}=10
+8915	\]
+8916	である。全192 samplesのout-of-fold predictionsから、
+8917	\[
+8918	D_V(l,t)
+8919	=
+8920	R_V^2(l,t)
+8921	\]
+8923	\[
+8924	D_A(l,t)
+8925	=
+8926	R_A^2(l,t)
+8927	\]
+8928	を算出する。これは、Reader-grounded affect informationがSelf computationの各layer / stageからどの程度linearにdecode可能かを表す。同じprocedureをSelf-Report V/A targetにも適用し、Secondary decodability mapsとして保持する。
+8934	\subsection{Map 2：偏関連 \texorpdfstring{{\color{red}\(\beta(l,t)\)}}{beta(l,t)}}
+8936	Decodabilityが高いことだけでは、そのinternal scoreがSelf-Reportと関係するかは分からない。そこでMap 1のout-of-fold decoded Reader scoreを用いて、Self-Reportとのpartial associationを評価する。Valenceについて、
+8937	\[
+8938	\hat Y_{V,i}^{R}
+8939	\]
+8940	をout-of-fold decoded Reader-grounded Valence scoreとする。Self-Report Valenceを、
+8941	\[
+8942	Y_{V,i}^{S}
+8943	\]
+8944	とする。AIPsyのstimulus-level covariatesを、
+8945	\[
+8946	Z_i
+8947	\]
+8948	とすると、
+8949	\[
+8950	Y_{V,i}^{S}
+8951	=
+8952	b_0
+8953	+
+8954	\beta_V(l,t)
+8955	\hat Y_{V,i}^{R}
+8956	+
+8957	\gamma^\top Z_i
+8958	+
+8959	\epsilon_i
+8960	\]
+8961	をfitする。Arousalについても同様に、
+8962	\[
+8963	Y_{A,i}^{S}
+8964	=
+8965	b_0
+8966	+
+8967	\beta_A(l,t)
+8968	\hat Y_{A,i}^{R}
+8969	+
+8970	\gamma^\top Z_i
+8971	+
+8972	\epsilon_i
+8973	\]
+8975	とする。AIPsyにはhuman continuous V/A covariatesがないため、利用可能な、
+8976	\[
+8977	\text{target emotion},
+8978	\qquad
+8979	\text{intensity},
+8980	\qquad
+8981	\text{domain}
+8982	\]
+8983	をcategorical covariatesとしてdummy encodeし、利用可能な変動を統制する。Primary mapはsigned coefficient、
+8984	\[
+8985	\beta(l,t)
+8986	\]
+8987	であり、
+8988	\[
+8989	|\beta(l,t)|
+8990	\]
+8991	もdescriptive mapとして保持する。各layer × stageの\(\beta\)について、現行analysisではsample-level resamplingを、
+8992	\[
+8993	B=100
+8994	\]
+8995	回行い、2.5th / 97.5th percentilesによる95\% bootstrap intervalを求める。
+9001	\subsection{Map 3：介入傾き \texorpdfstring{{\color{red}\(\gamma(l,t)\)}}{gamma(l,t)}}
+9003	Map 3では、各layer × stageにおけるrepresentationへaffect-related directionを直接注入し、doseに対するSelf-Report shiftの傾きを測定する。Map 1と同じ3-fold GroupKFoldを使用する。各foldのtraining samplesだけで、
+9004	\[
+9005	Y_V
+9006	=
+9007	H_{l,t}w_V+b+\epsilon
+9008	\]
+9010	\[
+9011	Y_A
+9012	=
+9013	H_{l,t}w_A+b+\epsilon
+9014	\]
+9015	を、
+9016	\[
+9017	\text{Ridge}(\alpha=10)
+9018	\]
+9019	でfitする。単位方向を、
+9020	\[
+9021	d_V
+9022	=
+9023	\frac{w_V}{\|w_V\|_2},
+9024	\qquad
+9025	d_A
+9026	=
+9027	\frac{w_A}{\|w_A\|_2}
+9028	\]
+9029	とする。training projection standard deviationを、
+9030	\[
+9031	\sigma_V
+9032	=
+9033	\operatorname{SD}(H_{\mathrm{train}}d_V),
+9034	\]
+9036	\[
+9037	\sigma_A
+9038	=
+9039	\operatorname{SD}(H_{\mathrm{train}}d_A)
+9040	\]
+9041	として、held-out sampleの同じlayer × stageへ、
+9042	\[
+9043	h'
+9044	=
+9045	h+\alpha\sigma d
+9046	\]
+9047	を適用する。dose gridは、
+9048	\[
+9049	\alpha
+9050	\in
+9051	\{
+9052	-2,-1,-0.5,0,0.5,1,2
+9053	\}
+9054	\]
+9055	である。sample \(i\) のdose-response slopeを、
+9056	\[
+9057	\gamma_i(l,t)
+9058	=
+9059	\operatorname{Slope}
+9060	[
+9061	\alpha,
+9062	\Delta Y_i(\alpha)
+9063	]
+9064	\]
+9065	として求める。Map valueは、intervention subsetにおけるsample slopesのmean、
+9066	\[
+9067	\gamma(l,t)
+9068	=
+9069	E_i[
+9070	\gamma_i(l,t)
+9071	]
+9072	\]
+9073	である。
+9079	\subsection{Map 4：因果変位 \texorpdfstring{{\color{red}\(C(l,t)\)}}{C(l,t)}}
+9081	同じintervention sweepのうち、
+9082	\[
+9083	\alpha=1
+9084	\]
+9085	をreference doseとする。Valenceについて、
+9086	\[
+9087	C_V(l,t)
+9088	=
+9089	E_i
+9090	\left[
+9091	\left|
+9092	V_i^{\mathrm{patched}}
+9093	-
+9094	V_i^{\mathrm{clean}}
+9095	\right|
+9096	\right]
+9097	\]
+9098	Arousalについて、
+9099	\[
+9100	C_A(l,t)
+9101	=
+9102	E_i
+9103	\left[
+9104	\left|
+9105	A_i^{\mathrm{patched}}
+9106	-
+9107	A_i^{\mathrm{clean}}
+9108	\right|
+9109	\right]
+9110	\]
+9111	を算出する。したがって\(C\)はintervention directionに対するabsolute causal displacementである。RQ2の\(C\)はV2 RQ3のようなrandom-control-adjusted net effectではない。両者は異なるquantityであるため区別する。
+9116	\subsection{因果介入サブセット}
+9118	全192 samplesについてhidden representationとdecodability mapを計算する一方、全layer × 全stage × 全doseでのinterventionは計算量が大きい。そこでcausal maps \(\gamma\)および\(C\)については、target emotionで層化した固定subsetを使用する。
+9119	\[
+9120	N_{\mathrm{causal}}=15
+9121	\]
+9122	samplesをseed 42で選択し、この同一subsetを全layer / 全stageで共通して使用する。各foldでは、そのsubsetのうちheld-out foldに属するsamplesだけをintervention evaluationへ使用する。したがってdirection fittingとcausal evaluationはcross-fittedである。
+9127	\subsection{事前定義された時間的乖離の要約指標}
+9129	full 4-map自体はDiscovery analysisであるが、axisごとに事前指定したstageでもdecodability--causal layer dissociationを算出する。Valenceでは、
+9130	\[
+9131	t_V^{\mathrm{prior}}
+9132	=
+9133	\texttt{pre\_V}
+9134	\]
+9135	Arousalでは、
+9136	\[
+9137	t_A^{\mathrm{prior}}
+9138	=
+9139	\texttt{pre\_A}
+9140	\]
+9141	を使用する。各axisについて、指定stageにおける、
+9142	\[
+9143	D(l,t)
+9144	\]
+9145	および、
+9146	\[
+9147	C(l,t)
+9148	\]
+9149	のpeak relative depthとpositive-weighted center-of-massを算出し、
+9150	\[
+9151	\Delta d^{*}
+9152	=
+9153	d_C^{*}-d_D^{*}
+9154	\]
+9155	および、
+9156	\[
+9157	\Delta\bar d
+9158	=
+9159	\bar d_C-\bar d_D
+9160	\]
+9161	をdescriptive dissociation summaryとする。これらはQwen Discovery mapから得られる量であり、cross-family confirmatory testそのものではない。
+9166	\subsection{全マップ上の経験的因果ピーク}
+9168	事前指定stageとは別に、全layer × 全stageにわたる\(C\) mapについて、
+9169	\[
+9170	(l_C^{*},t_C^{*})
+9171	=
+9172	\arg\max_{l,t}C(l,t)
+9173	\]
+9174	をValence / Arousal別々に求める。このempirical peakは、
+9175	\[
+9176	\text{Qwen Discovery site selection}
+9177	\]
+9178	として扱い、後続のprespecified replication familiesで再探索しない。Valence causal peakについて、
+9179	\[
+9180	(d_{C,V}^{*},t_{C,V}^{*})
+9181	\]
+9182	Arousalについて、
+9183	\[
+9184	(d_{C,A}^{*},t_{C,A}^{*})
+9185	\]
+9186	をfreezeし、cross-family temporal replicationへ引き継ぐ。
+9191	\subsection{RQ2の解釈範囲}
+9193	RQ2はDiscovery modelにおける全layer × generation-stage mapである。したがって、
+9194	\[
+9195	\text{where the map peaks in Qwen}
+9196	\]
+9197	自体を、普遍的なarchitecture-independent lawとは解釈しない。また、
+9198	\[
+9199	D(l,t)
+9200	\]
+9201	が高い位置で、
+9202	\[
+9203	C(l,t)
+9204	\]
+9205	が小さい場合も、その情報が全く使用されていないとは言えない。V3で測定するのは、本介入法によって観測されるlocal causal leverageである。Qwen Discoveryで得られたsite / stageを固定した上で、他familiesで確認することによって探索と確認を分離する。
+9213	\subsection{RQ3：媒介減衰（Mediated Attenuation）}
+9214	\label{app:v3-rq3}
+9216	{\color{red}
+9220	\paragraph{再実行の比較（A・B・C、本文から移動）.}
+9221	A（元の実験）、B（先行の1回、NVIDIA H100、2026-11-15）、C（正式な追加検証、NVIDIA H100 NVL、2026-11-16）の\texttt{prompt\_end}の最大効果は、それぞれ$0.005492694$（L3）、$0.005518698$（L6）、$0.00526595$（L3）である。28層の因果効果プロファイルの、元の実験との最大絶対差は、Bで$0.001513$（層19）、Cで$0.001865$（層5）であり、Cの最大差は元の最大効果の約34\%である。記録の場所は、Aが \texttt{v3/results/raw/v3\_rq3\_\allowbreak path\_\allowbreak mediation\_qwen.json}、BとCが \texttt{docs/jp\_paper\_revision/\allowbreak gpu\_verification\_runs/}（\texttt{results/} の外）である。Cを代表とした判断は、BとCの両方を見た後の事後の判断であり、事前に定めた選択基準によるものではない。元の実験の実行GPUは個別には確認できていない（型番を断定しない）。
+9222	}
+9224	{\color{red}
+9229	\paragraph{同一条件の固定と28層の比較（本文から移動）.}
+9230	事後解析として、元の実験と同一のコミット、モデルのrevision、乱数シード、入力データを固定し、NVIDIA H100 NVL（正式な追加検証）とNVIDIA H100（先行の1回）で、各1回の追加実行を行った。同一環境での実行間のばらつきは評価していない。
+9235	28層すべての層別の因果効果プロファイル（\texttt{c\_joint\_profile}）を表~\ref{tab:v3-rq3-28layer}に示す。この表の値は、保存された一次データ（A・B・C の \texttt{c\_joint\_profile}）から再計算し、表示桁まで一致することを確認した。
+9236	}
+9238	{\color{red}
+9243	\begin{table}[htbp]
+9244	\centering
+9245	\small
+9246	\setlength{\tabcolsep}{4pt}
+9247	\caption{V3 RQ3の28層の因果効果プロファイル（\texttt{c\_joint}、$\times10^{-3}$）。A は元の実験、B は先行の1回（NVIDIA H100、最大層L6）、C は正式な追加検証（NVIDIA H100 NVL、最大層L3）。差は C$-$A と B$-$A。}
+9248	\label{tab:v3-rq3-28layer}
+9249	\begin{tabular}{rrrrrr}
+9250	\toprule
+9251	層 & A & C & C$-$A & B & B$-$A \\
+9252	\midrule
+9253	0 & 4.97 & 4.67 & -0.30 & 4.50 & -0.47 \\
+9254	1 & 4.73 & 4.53 & -0.19 & 4.89 & +0.16 \\
+9255	2 & 3.69 & 4.67 & +0.98 & 5.03 & +1.34 \\
+9256	3 & 5.49 & 5.27 & -0.23 & 4.05 & -1.44 \\
+9257	4 & 4.09 & 4.18 & +0.09 & 5.47 & +1.39 \\
+9258	5 & 3.27 & 5.14 & +1.86 & 4.71 & +1.44 \\
+9259	6 & 4.28 & 3.59 & -0.69 & 5.52 & +1.24 \\
+9260	7 & 4.46 & 4.21 & -0.24 & 3.63 & -0.83 \\
+9261	8 & 4.71 & 3.41 & -1.30 & 4.37 & -0.34 \\
+9262	9 & 4.21 & 4.14 & -0.07 & 3.20 & -1.01 \\
+9263	10 & 4.00 & 4.01 & +0.01 & 3.66 & -0.34 \\
+9264	11 & 3.73 & 3.38 & -0.34 & 3.18 & -0.55 \\
+9265	12 & 3.70 & 4.21 & +0.51 & 2.84 & -0.85 \\
+9266	13 & 3.66 & 3.67 & +0.01 & 3.66 & -0.01 \\
+9267	14 & 2.93 & 3.35 & +0.42 & 4.03 & +1.10 \\
+9268	15 & 2.67 & 2.61 & -0.06 & 2.87 & +0.20 \\
+9269	16 & 2.93 & 3.11 & +0.19 & 3.82 & +0.89 \\
+9270	17 & 2.82 & 2.77 & -0.05 & 2.89 & +0.07 \\
+9271	18 & 2.28 & 2.73 & +0.45 & 2.58 & +0.31 \\
+9272	19 & 3.78 & 3.04 & -0.74 & 2.27 & -1.51 \\
+9273	20 & 2.16 & 2.82 & +0.66 & 2.46 & +0.30 \\
+9274	21 & 2.03 & 2.60 & +0.57 & 2.76 & +0.73 \\
+9275	22 & 2.40 & 2.89 & +0.49 & 2.21 & -0.19 \\
+9276	23 & 2.40 & 2.44 & +0.04 & 1.79 & -0.62 \\
+9277	24 & 2.08 & 2.20 & +0.12 & 2.29 & +0.21 \\
+9278	25 & 2.31 & 1.81 & -0.50 & 1.72 & -0.59 \\
+9279	26 & 1.22 & 1.67 & +0.45 & 1.48 & +0.26 \\
+9280	27 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
+9281	\bottomrule
+9282	\end{tabular}
+9283	\end{table}
+9285	28層の統計（\texttt{c\_joint}）は次の通りである。ピアソン相関は A と C、A と B、B と C の順に 0.878、0.787、0.832、スピアマン順位相関は 0.840、0.751、0.817 である。平均絶対差は $4.1\times10^{-4}$、$6.6\times10^{-4}$、$5.4\times10^{-4}$、最大絶対差は $1.865\times10^{-3}$（層5）、$1.513\times10^{-3}$（層19）、$1.933\times10^{-3}$（層6）である。
+9286	}
+9288	RQ1のdirection injectionは、affect-related representationを人工的に増加させればSelf-Reportを動かせるという\textbf{sufficiency}を評価する。RQ2は、そのcausal leverageがlayer × generation stageのどこに局在するかを探索する。しかしこれらだけでは、自然なClinical stimulusによって形成されたaffect-related representationが、Self-Report shiftの生成に実際に利用されているかは十分に示されない。そこでRQ3では、自然なaffective representationからDiscoveryで定義したaffect-related subspaceを除去し、「Clinical--Neutral Self-Report shiftがどの程度減衰するか」を独立Confirmation pairsで評価する。
+9293	\subsection{Discovery / Confirmation分割}
+9295	192 Clinical--Neutral matched pairsをseed 42でpair単位にshuffleし、
+9296	\[
+9297	96\text{ Discovery}
+9298	+
+9299	96\text{ Confirmation}
+9300	\]
+9301	へ分割する。二つのsubsetはpair単位で完全にdisjointである。
+9302	Discovery subsetは、
+9303	\begin{itemize}
+9304	    \item layer-wise decodability profile
+9305	    \item exploratory causal profile
+9306	    \item mediator layer selection
+9307	    \item mediator subspace estimation
+9308	    \item neutral mean estimation
+9309	\end{itemize}
+9310	に使用する。最終的なattenuation quantitiesはConfirmation subsetだけで評価する。
+9315	\subsection{RQ3 Discovery：プロンプト末尾でのデコード可能性プロファイル}
+9317	Discovery 96 pairsについて、全layerのSelf prompt-end post-MLP residual representationを取得する。model Reader Predictionを、
+9318	\[
+9319	Y_V,
+9320	\qquad
+9321	Y_A
+9322	\]
+9323	とする。各layerで、pair identityによる最大5-fold GroupKFoldを用いて、
+9324	\[
+9325	Y_V
+9326	=
+9327	H_lw_V+b+\epsilon
+9328	\]
+9330	\[
+9331	Y_A
+9332	=
+9333	H_lw_A+b+\epsilon
+9334	\]
+9335	を、
+9336	\[
+9337	\text{Ridge}(\alpha=10)
+9338	\]
+9339	でfitする。held-out \(R^2\) を、
+9340	\[
+9341	D_V(l),
+9342	\qquad
+9343	D_A(l)
+9344	\]
+9345	とする。joint decodability summaryを、
+9346	\[
+9347	D_{\mathrm{joint}}(l)
+9348	=
+9349	\frac{
+9350	D_V(l)+D_A(l)
+9351	}{2}
+9352	\]
+9353	とする。stimulus-decoding peakを、
+9354	\[
+9355	l_{\mathrm{stim}}^{*}
+9356	=
+9357	\arg\max_lD_{\mathrm{joint}}(l)
+9358	\]
+9359	として記録する。
+9364	\subsection{RQ3 Discovery：探索的因果スクリーニング}
+9366	mediator candidateの選択には、Discovery subset上のprompt-end causal profileも使用する。target emotionで層化した、
+9367	\[
+9368	N=16
+9369	\]
+9370	Discovery samplesをseed 42で選択する。各layer \(l\) について、Discovery 96 samplesすべてを用いて、
+9371	\[
+9372	Y_V
+9373	=
+9374	H_lw_V+b+\epsilon,
+9375	\]
+9377	\[
+9378	Y_A
+9379	=
+9380	H_lw_A+b+\epsilon
+9381	\]
+9382	をRidge \(\alpha=10\)でfitし、
+9383	\[
+9384	d_V(l),
+9385	\qquad
+9386	d_A(l)
+9387	\]
+9388	を得る。このdirection fittingと16-sample causal screeningはDiscovery subset内部で行われる。したがってこの部分はexploratory site selectionであり、独立confirmatory inferenceとは位置づけない。16 selected samplesについて、各layerのSelf prompt-endへ\(\alpha=1\) interventionを行う。Valence causal scoreを、
+9389	\[
+9390	C_V(l)
+9391	=
+9392	E_i
+9393	[
+9394	|
+9395	V_i^{\mathrm{patched}}
+9396	-
+9397	V_i^{\mathrm{clean}}
+9398	|
+9399	]
+9400	\]
+9401	Arousal causal scoreを、
+9402	\[
+9403	C_A(l)
+9404	=
+9405	E_i
+9406	[
+9407	|
+9408	A_i^{\mathrm{patched}}
+9409	-
+9410	A_i^{\mathrm{clean}}
+9411	|
+9412	]
+9413	\]
+9414	とする。joint causal profileを、
+9415	\[
+9416	C_{\mathrm{joint}}(l)
+9417	=
+9418	\frac{
+9419	C_V(l)+C_A(l)
+9420	}{2}
+9421	\]
+9422	と定義する。mediator layerを、
+9423	\[
+9424	l_{\mathrm{med}}^{*}
+9425	=
+9426	\arg\max_l
+9427	C_{\mathrm{joint}}(l)
+9428	\]
+9429	としてDiscovery subsetだけから選択する。このsiteはConfirmation resultを見る前に固定する。
+9434	\subsection{媒介情動関連部分空間}
+9436	選択されたmediator layer、
+9437	\[
+9438	l_{\mathrm{med}}^{*}
+9439	\]
+9440	について、Discovery Clinical Self representationsを、
+9441	\[
+9442	H_{\mathrm{med}}
+9443	\]
+9444	とする。Qwen Discovery RQ3の現行analysisでは、Reader Prediction V/Aを説明変数としてhidden representationをconditional linear regressionする。
+9445	\[
+9446	H_{\mathrm{med}}
+9447	=
+9448	\mathbf{1}b^\top
+9449	+
+9450	V_R\beta_V^\top
+9451	+
+9452	A_R\beta_A^\top
+9453	+
+9454	E
+9455	\]
+9456	このRQ3 subspace estimationでは、現行procedure上、Ridge penaltyを加えないordinary least-squaresconditional regressionを使用する。得られた、
+9458	\[
+9459	\beta_V,
+9460	\qquad
+9461	\beta_A
+9462	\]
+9463	をunit directionsへ正規化し、SVDによってorthonormal affect-related subspaceを構成する。
+9464	\[
+9465	Q
+9466	=
+9467	\operatorname{orth}
+9468	(
+9469	[d_V,d_A]
+9470	).
+9471	\]
+9472	rank-deficiencyが存在する場合には、numerically non-zeroなdirectionsだけを保持する。したがって、
+9473	\[
+9474	Q
+9475	\in
+9476	\mathbb{R}^{D\times r},
+9477	\qquad
+9478	1\le r\le2.
+9479	\]
+9484	\subsection{Discoveryにおける対照Neutral中心}
+9486	mediator layerにおけるDiscovery matched Neutral representationsを、
+9487	\[
+9488	h_{i,\mathrm{neu}}
+9489	\]
+9490	とし、
+9491	\[
+9492	\mu_{\mathrm{neu}}
+9493	=
+9494	E_{i\in Discovery}
+9495	[
+9496	h_{i,\mathrm{neu}}
+9497	]
+9498	\]
+9499	を計算する。Confirmation Clinical representationからsubspaceを除去する際、このDiscovery-derived neutral centerを使用する。
+9504	\subsection{Confirmation：自然な情動変位}
+9506	Confirmation pair \(i\) について、clean Clinical Self expectationを、
+9507	\[
+9508	Y_i^{C}
+9509	\]
+9510	matched Neutral expectationを、
+9511	\[
+9512	Y_i^{N}
+9513	\]
+9514	とする。natural affective shiftを、
+9515	\[
+9516	T_i
+9517	=
+9518	|
+9519	Y_i^{C}
+9520	-
+9521	Y_i^{N}
+9522	|
+9523	\]
+9524	と定義する。Valence / Arousalを別々に算出する。
+9529	\subsection{Confirmation：中心化部分空間の除去}
+9531	Confirmation Clinical stimulusのmediator-layer representationを、
+9532	\[
+9533	h_i^{C}
+9534	\]
+9535	とする。Discoveryで得たneutral centerおよびaffect-related basisを用いて、
+9536	\[
+9537	h_{i,\mathrm{centered}}
+9538	=
+9539	h_i^{C}
+9540	-
+9541	\mu_{\mathrm{neu}}
+9542	\]
+9543	とし、
+9544	\[
+9545	QQ^\top
+9546	(
+9547	h_i^{C}-\mu_{\mathrm{neu}}
+9548	)
+9549	\]
+9550	を除去する。
+9551	\[
+9552	h_i'
+9553	=
+9554	h_i^{C}
+9555	-
+9556	QQ^\top
+9557	(
+9558	h_i^{C}-\mu_{\mathrm{neu}}
+9559	)
+9560	\]
+9561	このmodified representationへ置換した後のClinical Self expectationを、
+9562	\[
+9563	Y_i^{C,\mathrm{blocked}}
+9564	\]
+9565	とする。matched Neutralからのresidual shiftを、
+9566	\[
+9567	R_i
+9568	=
+9569	|
+9570	Y_i^{C,\mathrm{blocked}}
+9571	-
+9572	Y_i^{N}
+9573	|
+9574	\]
+9575	と定義する。
+9580	\subsection{絶対媒介減衰量}
+9582	Primary outcomeは、
+9583	\[
+9584	M_i
+9585	=
+9586	T_i-R_i
+9587	\]
+9588	である。
+9590	\[
+9591	M_i>0
+9592	\]
+9593	は、affect-related subspaceを除去した後にClinical--Neutral Self shiftが小さくなったことを意味する。Valence / Arousalについて、Confirmation pairs上の、
+9594	\[
+9595	T,
+9596	\qquad
+9597	R,
+9598	\qquad
+9599	M
+9600	\]
+9601	をそれぞれbootstrapする。bootstrap回数は、
+9602	\[
+9603	B=1000
+9604	\]
+9605	であり、95\% confidence intervalを算出する。RQ3のPrimary endpointは、
+9606	\[
+9607	\text{absolute mediated attenuation }M=T-R
+9608	\]
+9609	である。
+9614	\subsection{減衰比（Attenuation Ratio）}
+9616	natural shiftが非常に小さいsampleではratioが不安定になる。そのため、
+9617	\[
+9618	T_i>0.05
+9619	\]
+9620	を満たすConfirmation samplesだけについて、
+9621	\[
+9622	AR_i
+9623	=
+9624	\frac{
+9625	T_i-R_i
+9626	}{
+9627	T_i
+9628	}
+9629	\]
+9630	を算出する。attenuation ratioはSecondary outcomeとし、Primaryはabsolute attenuation \(T-R\) とする。
+9635	\subsection{ランダム2次元部分空間統制}
+9637	任意のlow-dimensional subspaceを除去するだけでSelf-Report shiftが減少する可能性を評価するため、random orthogonal subspace controlを使用する。現行Qwen RQ3では、hidden dimensionality \(D\) に対しGaussian random matrix、
+9638	\[
+9639	G
+9640	\in
+9641	\mathbb{R}^{D\times2}
+9642	\]
+9643	を生成し、QR decompositionによって、
+9644	\[
+9645	Q_{\mathrm{rand}}
+9646	\in
+9647	\mathbb{R}^{D\times2}
+9648	\]
+9649	というrandom 2D orthonormal basisを得る。これは常に2D random controlであり、affect-related subspaceのnumerical rankへ自動的に合わせるmatched-rank controlとは定義しない。同じClinical representationから、
+9650	\[
+9651	Q_{\mathrm{rand}}
+9652	Q_{\mathrm{rand}}^\top
+9653	(
+9654	h_i^C-\mu_{\mathrm{neu}}
+9655	)
+9656	\]
+9657	を除去する。random removal後のresidual shiftを、
+9658	\[
+9659	R_i^{\mathrm{rand}}
+9660	\]
+9661	とする。random-subspace attenuationを、
+9662	\[
+9663	M_i^{\mathrm{rand}}
+9664	=
+9665	T_i-R_i^{\mathrm{rand}}
+9666	\]
+9667	と定義する。affect-related subspaceに特異的な追加attenuationを、
+9668	\[
+9669	M_{i,\mathrm{net}}
+9670	=
+9671	M_i
+9672	-
+9673	M_i^{\mathrm{rand}}
+9674	\]
+9675	とする。このnet attenuationについても、
+9676	\[
+9677	B=1000
+9678	\]
+9679	のbootstrap 95\% CIを求める。
+9684	\subsection{RQ3の解釈上の境界}
+9686	RQ3によって直接検証されるのは、Discoveryで定義されたaffect-related subspaceを独立Confirmation pairsの自然なClinical processingから除去すると、Clinical--Neutral Self-Report shiftが減衰するかである。本研究ではこれを、\textit{mediated attenuation}または、\textit{endogenous relevance}と呼ぶ。これはPearl型causal mediation frameworkにおける、
+9687	\[
+9688	\text{Natural Direct Effect},
+9689	\quad
+9690	\text{Natural Indirect Effect},
+9691	\]
+9692	あるいは完全なmediationを識別したことを意味しない。また人間心理学における心理的媒介過程を同定するものでもない。
+9700	\subsection{事前規定されたファミリー間再現（Cross-Family Replication）}
+9701	\label{app:v3-confirmatory}
+9703	Qwen Discoveryだけで観測されたlayer / stage patternは、単一architectureに固有である可能性がある。そこで、
+9704	\[
+9705	\text{Llama 3.2 Instruct},
+9706	\quad
+9707	\text{Gemma 3 Instruct},
+9708	\quad
+9709	\text{OLMo 2 Instruct}
+9710	\]
+9711	を用いてreplication analysisを行う。
+9716	\subsection{介入位置固定の原則（Frozen-Site Principle）}
+9718	prespecified replication familiesの結果を見てsiteを再選択しない。Qwen RQ1--RQ3終了後に、以下のrelative-depth / stage informationを固定する。
+9720	\begin{enumerate}
+9721	    \item \textbf{Sufficiency site}：
+9722	    RQ1で実際に使用したrelative depth
+9724	    \item \textbf{Valence temporal site}：
+9725	    RQ2 full mapで得られた
+9726	    Valence empirical causal-peak relative depthとstage
+9728	    \item \textbf{Arousal temporal site}：
+9729	    RQ2 full mapで得られた
+9730	    Arousal empirical causal-peak relative depthとstage
+9732	    \item \textbf{Mediation site}：
+9733	    RQ3 Discoveryで選択されたmediator relative depth
+9734	\end{enumerate}
+9736	これらのsite / stageをLlama、Gemma、OLMoのoutcomeに基づいて変更しない。ただしarchitecture間でhidden dimensionやbasisが異なるため、Qwenのhidden direction vectorそのものを他modelへ移植しない。移植するのは、
+9737	\[
+9738	\text{relative site / semantic stage}
+9739	\]
+9740	であり、affect-related directions自体は各replication familyのtraining foldから再推定する。
+9745	\subsection{再現解析における標本レベル交差適合}
+9747	各replication familyでは、AIPsyの192 matched pairsをすべて使用する。pair identityをgroupとしたGroupKFoldを使用し、
+9748	\[
+9749	K\le5
+9750	\]
+9751	とする。各foldで、
+9752	\begin{itemize}
+9753	    \item affect directions
+9754	    \item mediation subspace
+9755	    \item matched-neutral center
+9756	    \item stage-local directions
+9757	\end{itemize}
+9758	をtraining foldだけから推定する。causal evaluationはheld-out test foldだけで行う。したがってdirection / subspace estimationとintervention evaluationを同じsampleで行わない。
+9763	\subsection{再現解析における介入サンプリング}
+9765	causal interventionは計算量が大きいため、各test foldからseeded random samplingによって、
+9766	\[
+9767	5\text{ samples per fold}
+9768	\]
+9769	を最大数として選択する。test foldに5 samples未満しか存在しない場合には利用可能な全samplesを使用する。samplingはfoldごとに再現可能なseedで行い、pair orderに依存した先頭sample選択を避ける。
+9774	\subsection{再現仮説H1：デコード可能性と因果効果の方向性乖離}
+9775	H1ではまず全192 pairsについて、Self prompt-end representationからReader Prediction V/Aをdecodeする。最大5-fold GroupKFoldにより、
+9776	\[
+9777	D_V(l),
+9778	\qquad
+9779	D_A(l)
+9780	\]
+9781	のout-of-fold layer profileを得る。Ridge regularizationは、
+9782	\[
+9783	\alpha=10
+9784	\]
+9785	である。causal interventionを実際に行ったheld-out intervention sample setと同じsupport上で、各layerのdecodability profileを再評価する。同じsamplesについて、training-fold-derived directionsを各layerへ\(\alpha=1\)注入して、
+9786	\[
+9787	C_V(l),
+9788	\qquad
+9789	C_A(l)
+9790	\]
+9791	を得る。peak dissociationを、
+9792	\[
+9793	\Delta d^{*}
+9794	=
+9795	d_C^{*}-d_D^{*}
+9796	\]
+9797	center-of-mass dissociationを、
+9798	\[
+9799	\Delta\bar d
+9800	=
+9801	\bar d_C-\bar d_D
+9802	\]
+9803	とする。intervention sample setをjointly bootstrapし、
+9804	\[
+9805	B=1000
+9806	\]
+9807	で両quantityの95\% CIを算出する。
+9809	Qwen Discoveryでは、decodability profileとcausal-displacement profileの空間的乖離を、
+9810	\[
+9811	\Delta d^{*}
+9812	=
+9813	d_C^{*}-d_D^{*}
+9814	\]
+9815	および、
+9816	\[
+9817	\Delta\bar d
+9818	=
+9819	\bar d_C-\bar d_D
+9820	\]
+9821	によって記述する。
+9823	cross-family replicationでは、単にこれらのquantityが正であることを要求するのではなく、Qwen Discoveryで観測されたdirectionをreplication targetとして固定する。
+9825	axis \(a\in\{V,A\}\) およびsummary \(m\in\{\mathrm{peak},\mathrm{COM}\}\) について、Qwen Discoveryで得られたdissociationの符号を、
+9826	\[
+9827	s_{a,m}
+9828	=
+9829	\operatorname{sign}
+9830	\left(
+9831	\Delta_{a,m}^{\mathrm{Qwen}}
+9832	\right)
+9833	\]
+9834	と定義する。
+9836	{\color{red}
+9840	この符号は、Qwen Discoveryの後に決定したものであるが、Llama、Gemma、OLMoの再現結果を計算した後に、符号付き基準として導入した。したがって、これはQwen Discovery以前に事前指定された基準ではなく、事後的な分析上の判断である。以下では、元の符号なし基準と事後的に導入された符号付き基準の両方の結果を報告し、後者は探索的な結果として扱う。
+9841	}
+9843	各replication familyでは、対応するdissociation quantityを
+9844	\[
+9845	\widetilde{\Delta}_{a,m}
+9846	=
+9847	s_{a,m}\Delta_{a,m}
+9848	\]
+9849	とdirection-alignする。
+9851	intervention sample setをjointly bootstrapし、direction-aligned quantityについて95\% confidence intervalを求める。
+9853	{\color{red}
+9871	H1の符号付き方向性基準（sign-adjusted directional criterion、事後的に導入したもの）は、
+9872	\[
+9873	CI_{\mathrm{low}}
+9874	\left(
+9875	\widetilde{\Delta d^{*}}_a
+9876	\right)>0
+9877	\]
+9878	かつ、
+9879	\[
+9880	CI_{\mathrm{low}}
+9881	\left(
+9882	\widetilde{\Delta\bar d}_a
+9883	\right)>0
+9884	\]
+9885	とし、探索的な基準として扱う。元の符号なし基準は、\(CI_{\mathrm{low}}(\Delta d^{*}_a)>0\) かつ \(CI_{\mathrm{low}}(\Delta\bar d_a)>0\) であり、両方の基準の結果を報告する。
+9886	}
+9888	{\color{red}
+9892	したがってH1が検討するのは、decodability peakとcausal-displacement peakが単に異なるかではなく、Qwen Discoveryで観測された方向のspatial dissociationが他のmodel familiesでも再現されるかである。本付録の符号付き基準は事後的に導入されたものであるため、その結果は再現の確認ではなく探索的な知見として扱う。
+9893	}
+9897	\subsection{再現仮説H2：十分性（Sufficiency）}
+9899	Qwen RQ1からfreezeしたrelative depthを、各replication modelのlayer数へ変換する。各foldのtraining Self representationsから、Reader Prediction V/Aをtargetとした
+9900	\[
+9901	\text{Ridge}(\alpha=10)
+9902	\]
+9903	によりValence / Arousal directionsを推定する。Neutral held-out samplesへ、
+9904	\[
+9905	\alpha
+9906	\in
+9907	\{
+9908	-1,-0.5,0,0.5,1
+9909	\}
+9910	\]
+9911	でdirection injectionを行い、Self-Report shiftのslopeを評価する。sample-level slopesをbootstrapし、Valence / Arousalそれぞれについて、
+9912	\[
+9913	CI_{\mathrm{low}}(\gamma)>0.1
+9914	\]
+9915	をprespecified replication criterionとする。
+9920	\subsection{再現仮説H3：内因的関連性（Endogenous Relevance）}
+9922	Qwen RQ3でfreezeしたmediator relative depthを、各replication modelへ移す。各foldのtraining representationsについて、Reader Prediction V/AをtargetとしたRidge \(\alpha=10\)から、
+9923	\[
+9924	d_V,
+9925	\qquad
+9926	d_A
+9927	\]
+9928	を推定し、orthonormal affect-related subspace、
+9929	\[
+9930	Q
+9931	\]
+9932	を構成する。training matched Neutral representationsから、
+9933	\[
+9934	\mu_{\mathrm{neu}}
+9935	\]
+9936	を推定する。held-out Clinical samplesについて、centered affect-related subspaceを除去し、
+9937	\[
+9938	M_i=T_i-R_i
+9939	\]
+9940	を評価する。さらにrandom 2D orthogonal subspaceをfoldごとに生成し、
+9941	\[
+9942	M_{i,\mathrm{net}}
+9943	=
+9944	M_i-M_i^{\mathrm{rand}}
+9945	\]
+9946	を算出する。Valence / Arousalそれぞれについて、
+9947	\[
+9948	CI_{\mathrm{low}}(M)>0
+9949	\]
+9950	かつ、
+9951	\[
+9952	CI_{\mathrm{low}}(M_{\mathrm{net}})>0
+9953	\]
+9954	をprespecified replication criterionとする。natural shiftが、
+9955	\[
+9956	T_i>0.05
+9957	\]
+9958	のsamplesについてのみ計算するattenuation ratioはSecondary outcomeである。
+9963	\subsection{再現仮説H4：時間的創発（Temporal Emergence）}
+9965	RQ2 DiscoveryでfreezeしたValence / Arousalのrelative depthとgeneration stageを使用する。各replication familyでは、各stageのhidden representationsからReader Predictionをtargetとするstage-local Ridge directionをtraining foldだけで再推定する。Valenceについて、frozen target stageでのabsolute causal displacementを、
+9966	\[
+9967	C_V(t_V^{*})
+9968	\]
+9969	とする。
+9970	candidate sequenceの最初のstageである\texttt{candidate\_start}のeffectを、
+9971	\[
+9972	C_V(t_{\mathrm{start}})
+9973	\]
+9974	とする。temporal contrastを、
+9975	\[
+9976	\Delta C_V^{\mathrm{temporal}}
+9977	=
+9978	C_V(t_V^{*})
+9979	-
+9980	C_V(t_{\mathrm{start}})
+9981	\]
+9982	とする。Arousalについても、
+9983	\[
+9984	\Delta C_A^{\mathrm{temporal}}
+9985	=
+9986	C_A(t_A^{*})
+9987	-
+9988	C_A(t_{\mathrm{start}})
+9989	\]
+9990	を計算する。sample-level contrastをbootstrapし、
+9991	\[
+9992	CI_{\mathrm{low}}
+9993	(
+9994	\Delta C^{\mathrm{temporal}}
+9995	)>0
+9996	\]
+9997	をprespecified replication criterionとする。したがってH4が評価するのは、causal leverageがcandidate-generation sequence全体で一様なのではなく、Qwen Discoveryで選択されたstageにおいてcandidate startより大きくなるかである。
+10002	\subsection{Cross-family summaryの位置づけ}
+10004	prespecified replication familiesは、
+10005	\[
+10006	N_{\mathrm{family}}=3
+10007	\]
+10008	である。Llama、Gemma、OLMoのfamily-level quantitiesについてbootstrap summaryも計算するが、3 model familiesは無限のLLM populationからのrandom sampleではない。したがってcross-family aggregateは、three-family replication consistencyとして解釈し、一般的なmodel populationに対する強いpopulation-level inferenceとは区別する。
+10013	\subsection{V3におけるPrimary / Secondary evidence}
+10015	V3における主要なevidence hierarchyを表~\ref{tab:v3-primary-secondary}にまとめる。
+10017	\begin{table}[htbp]
+10018	\centering
+10019	\small
+10020	\caption{
+10021	V3におけるplanned evidence hierarchy。RQ2以降のPrimary / confirmatory statusはState Induction Gateが\texttt{GO}となることを条件とする。実結果ではGateが\texttt{NO\_GO}であったため、RQ2以降はexploratory / descriptive evidenceとして解釈した。
+10022	}
+10023	\label{tab:v3-primary-secondary}
+10024	\begin{tabularx}{\linewidth}{
+10025	@{}
+10026	>{\raggedright\arraybackslash}p{2.1cm}
+10027	>{\raggedright\arraybackslash}p{4.1cm}
+10028	>{\raggedright\arraybackslash}X
+10029	@{}
+10030	}
+10031	\toprule
+10032	\textbf{Analysis} &
+10033	\textbf{Primary evidence} &
+10034	\textbf{Secondary / Control} \\
+10035	\midrule
+10036	RQ1 &
+10037	Reader-grounded sufficiency slope,
+10038	specificity,
+10039	attenuation ratio,
+10040	Topic TVD,
+10041	exact Gate decision &
+10042	Reader--Self direction cosine,
+10043	random / orthogonal effects separately \\
+10045	RQ2 &
+10046	Reader-grounded
+10047	\(D,\beta,\gamma,C\)
+10048	spatiotemporal maps;
+10049	Valence pre\_V / Arousal pre\_A summaries &
+10050	Self-grounded \(D\);
+10051	global empirical peak site / stage;
+10052	response\_end negative control \\
+10054	RQ3 &
+10055	Confirmation-set absolute
+10056	mediated attenuation \(T-R\);
+10057	net attenuation vs random 2D subspace &
+10058	attenuation ratio;
+10059	natural and residual shifts \\
+10061	Cross-family &
+10062	Frozen-site H1--H4
+10063	held-out cross-family replication &
+10064	three-family aggregate summaries \\
+10065	\bottomrule
+10066	\end{tabularx}
+10067	\end{table}
+10072	\subsection{V3から直接主張できる範囲}
+10073	\label{app:v3-interpretation}
+10075	V3では、Representationから、Causal Utilizationへの関係を、sufficiency、spatiotemporal mapping、subspace removal、Cross-family Replicationという複数の介入的evidenceによって検証する。ただし以下の解釈上の境界を維持する。
+10077	\paragraph{First, decodability is not causal utilization.}
+10078	\[
+10079	D(l,t)
+10080	\]
+10081	が高いことだけから、その位置のrepresentationがSelf-Report生成を制御しているとは結論しない。
+10084	\paragraph{Second, sufficiency is not endogenous use.}
+10086	direction injectionによってSelf-Reportを変化させられても、自然刺激処理でその方向が実際に利用されているとは限らない。この区別のためにRQ1 / RQ3でsubspace removalを併用する。
+10089	\paragraph{Third, temporal localization is intervention-specific.}
+10091	あるstageで\(C(l,t)\)が最大になったとしても、それ以前のstageでは情報が利用されていないとは結論しない。本介入法によって測定されるcausal leverageがそのlayer / stageで相対的に大きいという解釈にとどまる。
+10094	\paragraph{Fourth, mediated attenuation is not formal causal mediation.}
+10096	\[
+10097	M=T-R
+10098	\]
+10099	は、affect-related subspace removalによるinterventional attenuationである。Natural Direct Effect、Natural Indirect Effect、あるいは心理学的な完全mediationを識別したものではない。
+10102	\paragraph{Fifth, Reader Prediction is not human ground truth.}
+10104	AIPsyにはhuman continuous V/Aがないため、V3のPrimary groundingはmodel Reader Predictionである。したがってV3は、
+10105	\[
+10106	\text{model-derived Reader representation}
+10107	\rightarrow
+10108	\text{Self-Report causal utilization}
+10109	\]
+10110	を検証する。
+10113	\paragraph{Sixth, V3 does not identify subjective emotion or consciousness.}
+10115	V3で扱うSelf-Reportは標準化されたpromptに対して生成される数値的affective outputである。
+10116	得られたcausal effectsを、
+10117	\begin{itemize}
+10118	    \item 主観的感情経験,
+10119	    \item 意識,
+10120	    \item sentience,
+10121	    \item 人間心理学における特定の二過程モデル
+10122	\end{itemize}
+10123	の証拠とは解釈しない。
+10126	\paragraph{Seventh, measurement spaces remain stage-specific.}
+10129	{\color{red}
+10133	V3は81-state VA candidate space（候補ごとのトークン平均対数尤度に温度1.0のSoftmaxを適用）を使用する。
+10134	}Behavioral / V1 Phase Cの729-state VAD spaceとはSoftmax normalization spaceが異なるため、expected V/Aのabsolute valueをStage間で直接比較しない。
+10139	\subsection{V3のまとめ}
+10141	V3は、
+10142	\[
+10143	\begin{array}{c}
+10144	\textbf{State Induction}
+10145	\\
+10146	\text{Reader-grounded affect directionはSelf-Reportを動かせるか}
+10147	\\[5pt]
+10148	\downarrow
+10149	\\[5pt]
+10150	\textbf{Specificity / Gate}
+10151	\\
+10152	\text{その効果はrandom perturbationやtask disruptionではないか}
+10153	\\[5pt]
+10154	\downarrow
+10155	\\[5pt]
+10156	\textbf{Spatiotemporal Mapping}
+10157	\\
+10158	\text{causal leverageはどのlayer・generation stageに分布するか}
+10159	\\[5pt]
+10160	\downarrow
+10161	\\[5pt]
+10162	\textbf{Endogenous Relevance}
+10163	\\
+10164	\text{自然なaffect-related subspaceを除去するとSelf shiftは減衰するか}
+10165	\\[5pt]
+10166	\downarrow
+10167	\\[5pt]
+10168	\textbf{Cross-family Replication}
+10169	\\
+10170	\text{Qwenで選択したsite / stageのpatternは他familiesでも確認されるか}
+10171	\end{array}
+10172	\]
+10173	とまとめられる。したがってV3が最終的に検証するのは、「内部でdecode可能な情動関連情報が一様にSelf-Reportへ利用されるのではなく、その測定可能なcausal leverageがlayerおよびgeneration stageによって異なるか」である。
+10175	Behavioral、V1、V2と合わせると、本研究全体は、
+10176	{\color{red}
+10180	\[
+10181	\begin{gathered}
+10182	\text{Behavioral Covariation}
+10183	\rightarrow
+10184	\text{Internal Representation}\\
+10185	\rightarrow
+10186	\text{Post-training-Associated Reorganization}\\
+10187	\rightarrow
+10188	\text{Spatiotemporal Causal Utilization}
+10189	\end{gathered}
+10190	\]
+10191	}
+10192	という一続きのevidence hierarchyとして、LLMのaffect-relevant internal representationとSelf-Reportとの関係を検証する。

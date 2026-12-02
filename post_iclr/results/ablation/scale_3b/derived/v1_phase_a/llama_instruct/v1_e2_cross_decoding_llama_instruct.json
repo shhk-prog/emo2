@@ -1,0 +1,465 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v1",
+  "experiment_id": "v1_e2_cross_decoding",
+  "completed_at": "2026-11-29T12:10:15.134966+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "model_prefix": "llama_instruct"
+  },
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "model_prefix": "llama_instruct",
+  "results": {
+    "cross_decoding": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Valence_human",
+        "direct_transfer_score": -1.9448625506661859,
+        "direct_transfer_score_raw": -1.9448625506661859,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Arousal_human",
+        "direct_transfer_score": -2.716318113308943,
+        "direct_transfer_score_raw": -2.716318113308943,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Valence_human",
+        "direct_transfer_score": -1.7000980807713069,
+        "direct_transfer_score_raw": -1.7000980807713069,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Arousal_human",
+        "direct_transfer_score": -2.059683834192481,
+        "direct_transfer_score_raw": -2.059683834192481,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Valence_human",
+        "direct_transfer_score": -1.7811324144251903,
+        "direct_transfer_score_raw": -1.7811324144251903,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Arousal_human",
+        "direct_transfer_score": -1.6410436350141566,
+        "direct_transfer_score_raw": -1.6410436350141566,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Valence_human",
+        "direct_transfer_score": -12.726512698098905,
+        "direct_transfer_score_raw": -12.726512698098905,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Arousal_human",
+        "direct_transfer_score": -3.4070890377235328,
+        "direct_transfer_score_raw": -3.4070890377235328,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Valence_human",
+        "direct_transfer_score": -5.7233384343251075,
+        "direct_transfer_score_raw": -5.7233384343251075,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Arousal_human",
+        "direct_transfer_score": -7.742694613982656,
+        "direct_transfer_score_raw": -7.742694613982656,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Valence_human",
+        "direct_transfer_score": -14.803465025741016,
+        "direct_transfer_score_raw": -14.803465025741016,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Arousal_human",
+        "direct_transfer_score": -6.735997010018025,
+        "direct_transfer_score_raw": -6.735997010018025,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Valence_human",
+        "direct_transfer_score": -10.543505339144883,
+        "direct_transfer_score_raw": -10.543505339144883,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Arousal_human",
+        "direct_transfer_score": -10.95209529297622,
+        "direct_transfer_score_raw": -10.95209529297622,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Valence_human",
+        "direct_transfer_score": -21.086173429467006,
+        "direct_transfer_score_raw": -21.086173429467006,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Arousal_human",
+        "direct_transfer_score": -17.239572033796502,
+        "direct_transfer_score_raw": -17.239572033796502,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Valence_human",
+        "direct_transfer_score": -19.18438977707506,
+        "direct_transfer_score_raw": -19.18438977707506,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Arousal_human",
+        "direct_transfer_score": -11.549019091250807,
+        "direct_transfer_score_raw": -11.549019091250807,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Valence_human",
+        "direct_transfer_score": -16.596816368021692,
+        "direct_transfer_score_raw": -16.596816368021692,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Arousal_human",
+        "direct_transfer_score": -13.13178926318946,
+        "direct_transfer_score_raw": -13.13178926318946,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Valence_human",
+        "direct_transfer_score": -11.125248981471163,
+        "direct_transfer_score_raw": -11.125248981471163,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Arousal_human",
+        "direct_transfer_score": -9.813768694965908,
+        "direct_transfer_score_raw": -9.813768694965908,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Valence_human",
+        "direct_transfer_score": -6.71535099089512,
+        "direct_transfer_score_raw": -6.71535099089512,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Arousal_human",
+        "direct_transfer_score": -20.294403656213976,
+        "direct_transfer_score_raw": -20.294403656213976,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Valence_human",
+        "direct_transfer_score": -5.384667348390092,
+        "direct_transfer_score_raw": -5.384667348390092,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Arousal_human",
+        "direct_transfer_score": -17.859082880580452,
+        "direct_transfer_score_raw": -17.859082880580452,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Valence_human",
+        "direct_transfer_score": -8.579019312909484,
+        "direct_transfer_score_raw": -8.579019312909484,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Arousal_human",
+        "direct_transfer_score": -15.060907590823224,
+        "direct_transfer_score_raw": -15.060907590823224,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Valence_human",
+        "direct_transfer_score": -7.821049251926448,
+        "direct_transfer_score_raw": -7.821049251926448,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Arousal_human",
+        "direct_transfer_score": -7.399870262447401,
+        "direct_transfer_score_raw": -7.399870262447401,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Valence_human",
+        "direct_transfer_score": -7.317941978154786,
+        "direct_transfer_score_raw": -7.317941978154786,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Arousal_human",
+        "direct_transfer_score": -18.762172450810418,
+        "direct_transfer_score_raw": -18.762172450810418,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Valence_human",
+        "direct_transfer_score": -5.059670425895823,
+        "direct_transfer_score_raw": -5.059670425895823,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Arousal_human",
+        "direct_transfer_score": -14.827763315917789,
+        "direct_transfer_score_raw": -14.827763315917789,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Valence_human",
+        "direct_transfer_score": -6.464471536690455,
+        "direct_transfer_score_raw": -6.464471536690455,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Arousal_human",
+        "direct_transfer_score": -8.426782313432028,
+        "direct_transfer_score_raw": -8.426782313432028,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Valence_human",
+        "direct_transfer_score": -5.314279875098053,
+        "direct_transfer_score_raw": -5.314279875098053,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Arousal_human",
+        "direct_transfer_score": -10.538492396024449,
+        "direct_transfer_score_raw": -10.538492396024449,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Valence_human",
+        "direct_transfer_score": -8.093772382519994,
+        "direct_transfer_score_raw": -8.093772382519994,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Arousal_human",
+        "direct_transfer_score": -19.226947974617417,
+        "direct_transfer_score_raw": -19.226947974617417,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Valence_human",
+        "direct_transfer_score": -8.408239524024182,
+        "direct_transfer_score_raw": -8.408239524024182,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Arousal_human",
+        "direct_transfer_score": -8.642880988298609,
+        "direct_transfer_score_raw": -8.642880988298609,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Valence_human",
+        "direct_transfer_score": -9.667361109548164,
+        "direct_transfer_score_raw": -9.667361109548164,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Arousal_human",
+        "direct_transfer_score": -15.841635887562362,
+        "direct_transfer_score_raw": -15.841635887562362,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Valence_human",
+        "direct_transfer_score": -8.362889324617605,
+        "direct_transfer_score_raw": -8.362889324617605,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Arousal_human",
+        "direct_transfer_score": -14.11676326095645,
+        "direct_transfer_score_raw": -14.11676326095645,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Valence_human",
+        "direct_transfer_score": -13.525462029918971,
+        "direct_transfer_score_raw": -13.525462029918971,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Arousal_human",
+        "direct_transfer_score": -18.553629629835104,
+        "direct_transfer_score_raw": -18.553629629835104,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Valence_human",
+        "direct_transfer_score": -14.422593417252077,
+        "direct_transfer_score_raw": -14.422593417252077,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Arousal_human",
+        "direct_transfer_score": -24.91815775458416,
+        "direct_transfer_score_raw": -24.91815775458416,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Valence_human",
+        "direct_transfer_score": -22.166474312838695,
+        "direct_transfer_score_raw": -22.166474312838695,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Arousal_human",
+        "direct_transfer_score": -21.126818276814422,
+        "direct_transfer_score_raw": -21.126818276814422,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Valence_human",
+        "direct_transfer_score": -14.957313853718986,
+        "direct_transfer_score_raw": -14.957313853718986,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Arousal_human",
+        "direct_transfer_score": -48.43846202478278,
+        "direct_transfer_score_raw": -48.43846202478278,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Valence_human",
+        "direct_transfer_score": -36.489518811143526,
+        "direct_transfer_score_raw": -36.489518811143526,
+        "direct_transfer_score_clipped": 0.0
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Arousal_human",
+        "direct_transfer_score": -69.66173605659415,
+        "direct_transfer_score_raw": -69.66173605659415,
+        "direct_transfer_score_clipped": 0.0
+      }
+    ]
+  }
+}

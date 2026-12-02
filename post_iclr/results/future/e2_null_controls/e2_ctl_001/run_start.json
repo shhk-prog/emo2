@@ -1,0 +1,35 @@
+{
+  "analysis": "e2_null_controls",
+  "approval_check": {
+    "approval_record_verified": false,
+    "format_validated": false,
+    "note": "形式の検査のみ。承認の記録そのもの（決定ログ・承認の発言）との照合はしていない。GPU 実行の承認は、run_id ごとに著者が確認する"
+  },
+  "approval_ref": null,
+  "code_state": {
+    "files_sha256": {
+      "/mnt/nas/home/hiromi/src/emo2/scripts/future/e2_state_space.py": "0bea59f917e7cab24ebf444ac6e4750de5cb0d35dbb9c21f30ee7ef66b3e1d5e"
+    },
+    "git_dirty": true,
+    "git_head": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4"
+  },
+  "environment": {
+    "cuda_visible_devices": null,
+    "python": "3.12.3",
+    "run_kind": "cpu_analysis",
+    "slurm_job_id": null
+  },
+  "experiment_id": "e2",
+  "independence": null,
+  "inputs_sha256": {
+    "/mnt/nas/home/hiromi/src/emo2/future/data/e2_goemotions_null_pool.csv": "0c747cf5192ca50e9449a898197766f356ef4b7eac42e3b1f99c7974eb7c4c41"
+  },
+  "protected_file_count": 60,
+  "run_id": "e2_ctl_001",
+  "run_kind": "cpu_analysis",
+  "slurm_job_id": null,
+  "spec_hash": "26ba3f1c31dc1e5773b02706302aa430faad2d8d3e699406d686da55f7cf1f8d",
+  "started_at": "2026-11-23T15:59:07Z",
+  "stimuli_sha256": null,
+  "upstream_api_check": null
+}

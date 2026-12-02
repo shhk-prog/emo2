@@ -1,0 +1,379 @@
+{
+  "workflow_id": "2026-11-17T09:14:23Z",
+  "scope": "poc",
+  "started_at": "2026-11-17T09:14:23Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-11-17T09:14:23Z",
+      "completed_at": "2026-11-17T09:14:23Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-11-17T09:14:23Z",
+      "completed_at": "2026-11-17T09:14:23Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-11-17T09:14:23Z",
+      "completed_at": "2026-11-17T09:14:23Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "intent-capture",
+      "started_at": "2026-11-17T09:14:23Z",
+      "completed_at": "2026-11-17T09:25:34Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/ideation/intent-capture/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "claim-sources",
+          "fire_id": "082a2150",
+          "result": "passed",
+          "ts": "2026-11-17T09:21:14Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "07135217",
+          "result": "passed",
+          "ts": "2026-11-17T09:21:14Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "cb647467",
+          "result": "passed",
+          "ts": "2026-11-17T09:21:15Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "08487f5a",
+          "result": "passed",
+          "ts": "2026-11-17T09:21:15Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "048dd473",
+          "result": "passed",
+          "ts": "2026-11-17T09:21:15Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "9fa18a86",
+          "result": "passed",
+          "ts": "2026-11-17T09:24:06Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f9b28366",
+          "result": "passed",
+          "ts": "2026-11-17T09:24:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7cb04218",
+          "result": "passed",
+          "ts": "2026-11-17T09:24:07Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "62d1e5e5",
+          "result": "passed",
+          "ts": "2026-11-17T09:24:07Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "a413cb4f",
+          "result": "passed",
+          "ts": "2026-11-17T09:24:07Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "reverse-engineering",
+      "started_at": "2026-11-17T09:25:34Z",
+      "completed_at": "2026-11-17T16:04:33Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/inception/reverse-engineering/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "0bd26ffd",
+          "result": "passed",
+          "ts": "2026-11-17T10:15:08Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ff6b7b0b",
+          "result": "passed",
+          "ts": "2026-11-17T10:15:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7bb568cb",
+          "result": "passed",
+          "ts": "2026-11-17T10:15:09Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "7f2da80a",
+          "result": "passed",
+          "ts": "2026-11-17T10:15:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a7ffc39e",
+          "result": "passed",
+          "ts": "2026-11-17T10:37:58Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b61d5b8d",
+          "result": "passed",
+          "ts": "2026-11-17T10:37:58Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "02846e3e",
+          "result": "passed",
+          "ts": "2026-11-17T10:37:59Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "18a3b0aa",
+          "result": "passed",
+          "ts": "2026-11-17T10:37:59Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "0443ac58",
+          "result": "passed",
+          "ts": "2026-11-17T11:07:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "64b6a516",
+          "result": "passed",
+          "ts": "2026-11-17T11:07:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8d764408",
+          "result": "passed",
+          "ts": "2026-11-17T11:07:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "40556ff0",
+          "result": "passed",
+          "ts": "2026-11-17T11:07:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ac9c0f8a",
+          "result": "passed",
+          "ts": "2026-11-17T11:28:44Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d2e22d4a",
+          "result": "passed",
+          "ts": "2026-11-17T11:28:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "073513e7",
+          "result": "passed",
+          "ts": "2026-11-17T11:28:44Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9054eef9",
+          "result": "passed",
+          "ts": "2026-11-17T11:28:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b77f8316",
+          "result": "passed",
+          "ts": "2026-11-17T11:51:00Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "c6fd74c1",
+          "result": "passed",
+          "ts": "2026-11-17T11:51:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1da2f22f",
+          "result": "passed",
+          "ts": "2026-11-17T11:51:01Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "b02e5888",
+          "result": "passed",
+          "ts": "2026-11-17T11:51:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9d6f6ffe",
+          "result": "passed",
+          "ts": "2026-11-17T12:12:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "53aa41f3",
+          "result": "passed",
+          "ts": "2026-11-17T12:12:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5c0cd2f3",
+          "result": "passed",
+          "ts": "2026-11-17T12:12:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1df2a401",
+          "result": "passed",
+          "ts": "2026-11-17T12:12:12Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-11-17T16:04:33Z",
+      "completed_at": "2026-11-17T16:26:50Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/inception/requirements-analysis/memory.md",
+      "memory_entries": 5,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 3,
+        "tradeoffs": 0,
+        "open_questions": 2
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "a02b023a",
+          "result": "passed",
+          "ts": "2026-11-17T16:17:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5183f088",
+          "result": "passed",
+          "ts": "2026-11-17T16:17:23Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6d1d11de",
+          "result": "passed",
+          "ts": "2026-11-17T16:17:24Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "0e9919b5",
+          "result": "passed",
+          "ts": "2026-11-17T16:17:24Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d582bd56",
+          "result": "passed",
+          "ts": "2026-11-17T16:26:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "00aa57ed",
+          "result": "passed",
+          "ts": "2026-11-17T16:26:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "32d2c11c",
+          "result": "passed",
+          "ts": "2026-11-17T16:26:37Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "5f3fd3f5",
+          "result": "passed",
+          "ts": "2026-11-17T16:26:37Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "code-generation",
+      "started_at": "2026-11-17T16:26:53Z",
+      "completed_at": null,
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/construction/code-generation/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    }
+  ]
+}

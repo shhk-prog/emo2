@@ -1,0 +1,7 @@
+2026-11-20T10:18:21Z	allocate	run_id=g3_olmo_instruct_conf_001 run_kind=production experiment_id=g3
+2026-11-20T10:18:34Z	begin	manifest.start.json を作成
+2026-11-20T10:18:34Z	config	phase=confirmation run_kind=production spec_sha256=02acbe60134258ca358a843d746b37b582159090ad099f01946def3f691f654b
+2026-11-20T10:19:28Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 289, "n_checked": 288, "max_joint_length_by_task": {"self": 289, "topic": 243}}
+2026-11-20T10:19:48Z	identity_check	passed=True n_checks=16 max_abs_diff={'V': 0.0, 'A': 0.0}
+2026-11-20T12:00:49Z	evaluate	n_pairs=96 cells=4 calls=17952
+2026-11-20T12:00:52Z	finish	status=completed error=None

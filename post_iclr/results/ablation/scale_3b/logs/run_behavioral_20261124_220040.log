@@ -1,0 +1,19 @@
+2026-11-24 22:00:40,681 [INFO] Affective Empathy Evaluation Unified Runner
+2026-11-24 22:00:40,682 [INFO] Stage: behavioral | Cohort: scale_3b | Dry-run: False
+2026-11-24 22:00:40,682 [INFO] Execution log automatically saved to results/ablation/scale_3b/logs/run_behavioral_20261124_220040.log
+2026-11-24 22:00:40,682 [INFO] Wall-clock estimates are unmeasured until a Qwen-family benchmark is recorded.
+2026-11-24 22:00:40,682 [INFO] Dataset inventory (actual loaded counts; wall-clock time is unmeasured):
+2026-11-24 22:00:40,693 [INFO] EmoBank 3-way: n_rows=1000 | path=v1/data/processed/stimuli_vad_3way_test1k.csv | n_unique_stimulus_id=1000 | split_counts={'test': 1000}
+2026-11-24 22:00:40,702 [INFO] AIPsy 4-split: n_rows=480 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=480 | split_counts={'clinical': 192, 'neutral': 192, 'moderate': 48, 'complex_neutral': 48}
+2026-11-24 22:00:40,712 [INFO] V1 Phase B rule-based controls: n_rows=192 | path=v1/data/processed/v1_e5_semantic_controls.csv | n_unique_pair_id=192
+2026-11-24 22:00:40,712 [INFO] === Running Behavioral Stage (model-set: scale_3b) ===
+2026-11-24 22:00:40,718 [INFO] Running behavioral evaluation for llama_base (meta-llama/Llama-3.2-3B, revision=13afe5124825b4f3751f836b40dafda64c1ed062)...
+2026-11-24 22:00:40,718 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/primary/run_behavioral_emobank.py --model meta-llama/Llama-3.2-3B --tag llama_base --device cuda:0 --dtype bfloat16 --out-dir results/ablation/scale_3b/raw/emobank_3way --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062
+2026-11-24 23:10:23,166 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/primary/run_behavioral_aipsy.py --model meta-llama/Llama-3.2-3B --tag llama_base --device cuda:0 --out-dir results/ablation/scale_3b/raw/aipsy_4split --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062
+2026-11-25 00:27:05,931 [INFO] Running behavioral evaluation for llama_instruct (meta-llama/Llama-3.2-3B-Instruct, revision=0cb88a4f764b7a12671c53f0838cd831a0843b95)...
+2026-11-25 00:27:05,932 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/primary/run_behavioral_emobank.py --model meta-llama/Llama-3.2-3B-Instruct --tag llama_instruct --device cuda:0 --dtype bfloat16 --out-dir results/ablation/scale_3b/raw/emobank_3way --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is_instruct
+2026-11-25 02:16:59,125 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/primary/run_behavioral_aipsy.py --model meta-llama/Llama-3.2-3B-Instruct --tag llama_instruct --device cuda:0 --out-dir results/ablation/scale_3b/raw/aipsy_4split --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct
+2026-11-25 03:53:28,390 [INFO] --- Generating Behavioral Summary and Derived Tables ---
+2026-11-25 03:53:28,405 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/analysis/summarize_behavioral_emobank.py --input-dir results/ablation/scale_3b/raw/emobank_3way --out-dir results/ablation/scale_3b/derived/emobank_3way_summary
+2026-11-25 03:53:34,369 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python behavioral/analysis/summarize_behavioral_aipsy.py --input-dir results/ablation/scale_3b/raw/aipsy_4split --out-dir results/ablation/scale_3b/derived/aipsy_4split_summary
+2026-11-25 03:53:55,821 [INFO] All requested stages completed successfully!

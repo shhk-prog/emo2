@@ -1,0 +1,353 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v1",
+  "experiment_id": "v1_e2_rsa",
+  "completed_at": "2026-11-28T00:19:43.714268+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B",
+    "model_prefix": "llama_base"
+  },
+  "model_id": "meta-llama/Llama-3.2-3B",
+  "model_prefix": "llama_base",
+  "results": {
+    "rsa": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9769283770324169
+      },
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9769283770324169
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9775605641198105
+      },
+      {
+        "layer": 1,
+        "relative_depth": 0.037037037037037035,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9775605641198105
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9708611281515814
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9708611281515814
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9626051514142178
+      },
+      {
+        "layer": 3,
+        "relative_depth": 0.1111111111111111,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9626051514142178
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9557320005362453
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9557320005362453
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9504710346918485
+      },
+      {
+        "layer": 5,
+        "relative_depth": 0.18518518518518517,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9504710346918485
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9453663701459213
+      },
+      {
+        "layer": 6,
+        "relative_depth": 0.2222222222222222,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9453663701459213
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9393617542836777
+      },
+      {
+        "layer": 7,
+        "relative_depth": 0.25925925925925924,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9393617542836777
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9332641405145438
+      },
+      {
+        "layer": 8,
+        "relative_depth": 0.2962962962962963,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9332641405145438
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9265993352523918
+      },
+      {
+        "layer": 9,
+        "relative_depth": 0.3333333333333333,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9265993352523918
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9284809537903215
+      },
+      {
+        "layer": 10,
+        "relative_depth": 0.37037037037037035,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9284809537903215
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Valence_human",
+        "rsa_correlation": 0.9166756120807232
+      },
+      {
+        "layer": 11,
+        "relative_depth": 0.4074074074074074,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.9166756120807232
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8919854778165595
+      },
+      {
+        "layer": 12,
+        "relative_depth": 0.4444444444444444,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8919854778165595
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8623375142746964
+      },
+      {
+        "layer": 13,
+        "relative_depth": 0.48148148148148145,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8623375142746964
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8417559011314951
+      },
+      {
+        "layer": 14,
+        "relative_depth": 0.5185185185185185,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8417559011314951
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Valence_human",
+        "rsa_correlation": 0.820492599676753
+      },
+      {
+        "layer": 15,
+        "relative_depth": 0.5555555555555556,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.820492599676753
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Valence_human",
+        "rsa_correlation": 0.796755124679243
+      },
+      {
+        "layer": 16,
+        "relative_depth": 0.5925925925925926,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.796755124679243
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7829671787664639
+      },
+      {
+        "layer": 17,
+        "relative_depth": 0.6296296296296297,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7829671787664639
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7718323820994687
+      },
+      {
+        "layer": 18,
+        "relative_depth": 0.6666666666666666,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7718323820994687
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Valence_human",
+        "rsa_correlation": 0.781833154096037
+      },
+      {
+        "layer": 19,
+        "relative_depth": 0.7037037037037037,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.781833154096037
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Valence_human",
+        "rsa_correlation": 0.78040601264532
+      },
+      {
+        "layer": 20,
+        "relative_depth": 0.7407407407407407,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.78040601264532
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7800279614751058
+      },
+      {
+        "layer": 21,
+        "relative_depth": 0.7777777777777778,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7800279614751058
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7804524824136918
+      },
+      {
+        "layer": 22,
+        "relative_depth": 0.8148148148148148,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7804524824136918
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7917794967283139
+      },
+      {
+        "layer": 23,
+        "relative_depth": 0.8518518518518519,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7917794967283139
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Valence_human",
+        "rsa_correlation": 0.7980505558464448
+      },
+      {
+        "layer": 24,
+        "relative_depth": 0.8888888888888888,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.7980505558464448
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8090563343270064
+      },
+      {
+        "layer": 25,
+        "relative_depth": 0.9259259259259259,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8090563343270064
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8331759432797885
+      },
+      {
+        "layer": 26,
+        "relative_depth": 0.9629629629629629,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8331759432797885
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Valence_human",
+        "rsa_correlation": 0.8525821829738784
+      },
+      {
+        "layer": 27,
+        "relative_depth": 1.0,
+        "target": "Arousal_human",
+        "rsa_correlation": 0.8525821829738784
+      }
+    ]
+  }
+}

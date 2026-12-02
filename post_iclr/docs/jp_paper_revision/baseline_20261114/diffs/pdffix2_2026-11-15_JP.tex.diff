@@ -1,0 +1,158 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix2/iclr2027_conference_JP.tex	2026-11-15 02:02:20.509611429 +0900
++++ iclr2027/ICLR_2027/iclr2027_conference_JP.tex	2026-11-15 02:02:37.898610467 +0900
+@@ -359,7 +359,10 @@
+ \label{tab:main-stage-overview}
+ 
+ \begin{tabularx}{\linewidth}{@{}
+->{\raggedright\arraybackslash}p{1.25cm}
++% [LAYOUT-FIX 開始] 2026-11-15 02:21 Table 1 の第1列（1.25cm）より『Behavioral』が 3.7pt 広く、はみ出すため 1.45cm に拡大（文言は不変。改訂前から存在する不具合）
++% 修正前: >{\raggedright\arraybackslash}p{1.25cm}
++>{\raggedright\arraybackslash}p{1.45cm}
++% [LAYOUT-FIX 終了]
+ >{\raggedright\arraybackslash}p{1.75cm}
+ >{\raggedright\arraybackslash}p{2.45cm}
+ >{\raggedright\arraybackslash}X
+@@ -913,17 +916,24 @@
+ }
+ 
+ 本研究ではこの問題を、
++{\color{red}
++% 修正日時: 2026-11-15 02:21
++% 対応: PDF 表示の修正（レイアウト）。数式が 1 行に収まらず本文の余白を 40.6pt 超えるため、gathered で 2 行に分割した。数式の内容・順序は不変。査読対応の修正ではない
++% 修正前: \[ \text{Stimulus} \rightarrow \text{Affect-relevant Representation} \rightarrow \text{Task-dependent Computation} \rightarrow \text{Causal Utilization} \rightarrow \text{Report} \]
+ \[
++\begin{gathered}
+ \text{Stimulus}
+ \rightarrow
+ \text{Affect-relevant Representation}
+ \rightarrow
+-\text{Task-dependent Computation}
++\text{Task-dependent Computation}\\
+ \rightarrow
+ \text{Causal Utilization}
+ \rightarrow
+ \text{Report}
++\end{gathered}
+ \]
++}
+ という計算系列として捉え、Behavioral、V1、V2、V3の4 Stageによって検証する。
+ 
+ % ================================================================
+@@ -1753,7 +1763,10 @@
+ \label{tab:dataset_usage}
+ \begin{tabularx}{\linewidth}{
+ @{}
+->{\raggedright\arraybackslash}p{1.3cm}
++% [LAYOUT-FIX 開始] 2026-11-15 02:21 表 dataset_usage の第1列（1.3cm）より『Behavioral』が 2.3pt 広く、はみ出すため 1.5cm に拡大（文言は不変。改訂前から存在する不具合）
++% 修正前: >{\raggedright\arraybackslash}p{1.3cm}
++>{\raggedright\arraybackslash}p{1.5cm}
++% [LAYOUT-FIX 終了]
+ >{\raggedright\arraybackslash}p{2.3cm}
+ >{\raggedright\arraybackslash}p{2.3cm}
+ >{\raggedright\arraybackslash}X
+@@ -1822,9 +1835,48 @@
+ Behavioral、V1、V2ではBase / Instructの8 modelsを使用し、V3ではInstruct modelsのみを使用する。}
+ \label{tab:primary_models}
+ 
++% [LAYOUT-FIX 開始] 2026-11-15 02:21 表 primary_models のモデル ID（等幅）が列幅を超え（最大 31.9pt）、引用付き第1列も 2.2pt はみ出すため、tabcolsep を 3.5pt、第1列を 2.0cm にし、ID の『/』の後に改行可能位置を追加（文言・ID は不変。改訂前から存在する不具合）
++% 修正前: \begin{tabularx}{\linewidth}{
++% 修正前: @{}
++% 修正前: >{\raggedright\arraybackslash}p{1.8cm}
++% 修正前: >{\centering\arraybackslash}p{1.0cm}
++% 修正前: >{\raggedright\arraybackslash}X
++% 修正前: >{\raggedright\arraybackslash}X
++% 修正前: @{}
++% 修正前: }
++% 修正前: \toprule
++% 修正前: \textbf{Family} &
++% 修正前: \textbf{Scale} &
++% 修正前: \textbf{Base} &
++% 修正前: \textbf{Instruct} \\
++% 修正前: \midrule
++% 修正前: 
++% 修正前: Qwen 2.5~\citep{qwen2025qwen25technicalreport} &
++% 修正前: 1.5B &
++% 修正前: \texttt{Qwen/Qwen2.5-1.5B} &
++% 修正前: \texttt{Qwen/Qwen2.5-1.5B-Instruct} \\
++% 修正前: 
++% 修正前: Llama 3.2~\citep{grattafiori2024llama} &
++% 修正前: 1.23B &
++% 修正前: \texttt{meta-llama/Llama-3.2-1B} &
++% 修正前: \texttt{meta-llama/Llama-3.2-1B-Instruct} \\
++% 修正前: 
++% 修正前: Gemma 3~\citep{team2025gemma} &
++% 修正前: 1B &
++% 修正前: \texttt{google/gemma-3-1b-pt} &
++% 修正前: \texttt{google/gemma-3-1b-it} \\
++% 修正前: 
++% 修正前: OLMo 2~\citep{olmo20242,olmo20242olmo2furious} &
++% 修正前: 1B &
++% 修正前: \texttt{allenai/OLMo-2-0425-1B} &
++% 修正前: \texttt{allenai/OLMo-2-0425-1B-Instruct} \\
++% 修正前: 
++% 修正前: \bottomrule
++% 修正前: \end{tabularx}
++\setlength{\tabcolsep}{3.5pt}
+ \begin{tabularx}{\linewidth}{
+ @{}
+->{\raggedright\arraybackslash}p{1.8cm}
++>{\raggedright\arraybackslash}p{2.0cm}
+ >{\centering\arraybackslash}p{1.0cm}
+ >{\raggedright\arraybackslash}X
+ >{\raggedright\arraybackslash}X
+@@ -1839,26 +1891,27 @@
+ 
+ Qwen 2.5~\citep{qwen2025qwen25technicalreport} &
+ 1.5B &
+-\texttt{Qwen/Qwen2.5-1.5B} &
+-\texttt{Qwen/Qwen2.5-1.5B-Instruct} \\
++\texttt{Qwen/\allowbreak Qwen2.5-1.5B} &
++\texttt{Qwen/\allowbreak Qwen2.5-1.5B-Instruct} \\
+ 
+ Llama 3.2~\citep{grattafiori2024llama} &
+ 1.23B &
+-\texttt{meta-llama/Llama-3.2-1B} &
+-\texttt{meta-llama/Llama-3.2-1B-Instruct} \\
++\texttt{meta-llama/\allowbreak Llama-3.2-1B} &
++\texttt{meta-llama/\allowbreak Llama-3.2-1B-Instruct} \\
+ 
+ Gemma 3~\citep{team2025gemma} &
+ 1B &
+-\texttt{google/gemma-3-1b-pt} &
+-\texttt{google/gemma-3-1b-it} \\
++\texttt{google/\allowbreak gemma-3-1b-pt} &
++\texttt{google/\allowbreak gemma-3-1b-it} \\
+ 
+ OLMo 2~\citep{olmo20242,olmo20242olmo2furious} &
+ 1B &
+-\texttt{allenai/OLMo-2-0425-1B} &
+-\texttt{allenai/OLMo-2-0425-1B-Instruct} \\
++\texttt{allenai/\allowbreak OLMo-2-0425-1B} &
++\texttt{allenai/\allowbreak OLMo-2-0425-1B-Instruct} \\
+ 
+ \bottomrule
+ \end{tabularx}
++% [LAYOUT-FIX 終了]
+ \end{table}
+ 
+ である。
+@@ -10165,11 +10218,17 @@
+ }
+ 
+ このことから将来的なselective controlでは、
++{\color{red}
++% 修正日時: 2026-11-15 02:21
++% 対応: PDF 表示の修正（レイアウト）。元の『\\』が単独の \[ \] では改行にならず、2 つの \text が 1 行に並んで余白を 18.9pt 超えるため、gathered で意図どおり 2 行にした。数式の内容・順序は不変。査読対応の修正ではない
++% 修正前: \[ \text{shared affect-relevant informationを保存しつつ、} \\ \text{task-specific causal utilizationを選択的に制御する} \]
+ \[
+-\text{shared affect-relevant informationを保存しつつ、}
+-\\
++\begin{gathered}
++\text{shared affect-relevant informationを保存しつつ、}\\
+ \text{task-specific causal utilizationを選択的に制御する}
++\end{gathered}
+ \]
++}
+ という設計が重要になると考える。
+ 
+ さらにV2とV3は、そのintervention targetを全model familyへ固定的に転用することにも慎重であるべきことを示す。

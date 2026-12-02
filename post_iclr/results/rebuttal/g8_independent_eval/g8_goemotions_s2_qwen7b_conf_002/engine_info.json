@@ -1,0 +1,18 @@
+{
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "dtype": "torch.bfloat16",
+  "tokenizer_class": "Qwen2Tokenizer",
+  "tokenizer_vocab_size": 151665,
+  "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+  "attn_implementation": "sdpa",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_capture_row_spread": 0.0,
+    "n_batch_captures": 576,
+    "pre_A_row_spread": 22.75
+  },
+  "prompt_format": "chat",
+  "greedy_sdpa_backend": "MATH"
+}

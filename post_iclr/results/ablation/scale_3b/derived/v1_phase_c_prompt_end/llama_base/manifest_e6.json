@@ -1,0 +1,97 @@
+{
+  "run_type": "v1_phase_c_e6_specialization",
+  "model_name": "meta-llama/Llama-3.2-3B",
+  "config": {
+    "model_prefix": "llama_base",
+    "model_id": "meta-llama/Llama-3.2-3B",
+    "model_revision": "13afe5124825b4f3751f836b40dafda64c1ed062",
+    "reader_layer": 6,
+    "self_layer": 0,
+    "site_selection_method": "task_selectivity_contrast",
+    "ablation_type": "zero",
+    "split_eval": "confirmation",
+    "split_seed": 42,
+    "limit": 0,
+    "dataset_hash": "192b57bbb0dc27e5",
+    "e3_hash": "0f761eac6b9c36ba"
+  },
+  "metadata": {
+    "model_type": "Linear Mixed-Effects Model (LMM)",
+    "target_metric": "impact_va",
+    "formula": "impact_va ~ C(task, Treatment(reference='Reader')) * C(site_type, Treatment(reference='ReaderSite'))",
+    "p_interaction": 0.03274948336735238,
+    "coef_interaction": 0.0057633933835012675,
+    "summary_text": "                                                        Mixed Linear Model Regression Results\n=====================================================================================================================================================\nModel:                                            MixedLM                                Dependent Variable:                                impact_va\nNo. Observations:                                 384                                    Method:                                            REML     \nNo. Groups:                                       96                                     Scale:                                             0.0002   \nMin. group size:                                  4                                      Log-Likelihood:                                    1038.2352\nMax. group size:                                  4                                      Converged:                                         Yes      \nMean group size:                                  4.0                                                                                                \n-----------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                                                           Coef.  Std.Err.   z    P>|z| [0.025 0.975]\n-----------------------------------------------------------------------------------------------------------------------------------------------------\nIntercept                                                                                                   0.011    0.002  6.322 0.000  0.007  0.014\nC(task, Treatment(reference='Reader'))[T.Self]                                                             -0.001    0.002 -0.292 0.770 -0.004  0.003\nC(site_type, Treatment(reference='ReaderSite'))[T.SelfSite]                                                 0.021    0.002 11.004 0.000  0.017  0.025\nC(task, Treatment(reference='Reader'))[T.Self]:C(site_type, Treatment(reference='ReaderSite'))[T.SelfSite]  0.006    0.003  2.135 0.033  0.000  0.011\nGroup Var                                                                                                   0.000    0.002                           \n=====================================================================================================================================================\n",
+    "secondary_v": {
+      "model_type": "Linear Mixed-Effects Model (LMM)",
+      "target_metric": "impact_v",
+      "formula": "impact_v ~ C(task, Treatment(reference='Reader')) * C(site_type, Treatment(reference='ReaderSite'))",
+      "p_interaction": 0.07005956238084464,
+      "coef_interaction": 0.005029571230163417,
+      "summary_text": "                                                       Mixed Linear Model Regression Results\n====================================================================================================================================================\nModel:                                           MixedLM                                Dependent Variable:                                impact_v \nNo. Observations:                                384                                    Method:                                            REML     \nNo. Groups:                                      96                                     Scale:                                             0.0002   \nMin. group size:                                 4                                      Log-Likelihood:                                    1030.6123\nMax. group size:                                 4                                      Converged:                                         Yes      \nMean group size:                                 4.0                                                                                                \n----------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                                                           Coef. Std.Err.   z    P>|z| [0.025 0.975]\n----------------------------------------------------------------------------------------------------------------------------------------------------\nIntercept                                                                                                  0.007    0.002  4.191 0.000  0.004  0.011\nC(task, Treatment(reference='Reader'))[T.Self]                                                             0.000    0.002  0.121 0.904 -0.004  0.004\nC(site_type, Treatment(reference='ReaderSite'))[T.SelfSite]                                                0.023    0.002 11.602 0.000  0.019  0.027\nC(task, Treatment(reference='Reader'))[T.Self]:C(site_type, Treatment(reference='ReaderSite'))[T.SelfSite] 0.005    0.003  1.812 0.070 -0.000  0.010\nGroup Var                                                                                                  0.000    0.002                           \n====================================================================================================================================================\n"
+    },
+    "secondary_a": {
+      "model_type": "Linear Mixed-Effects Model (LMM)",
+      "target_metric": "impact_a",
+      "formula": "impact_a ~ C(task, Treatment(reference='Reader')) * C(site_type, Treatment(reference='ReaderSite'))",
+      "p_interaction": 0.1448394991524204,
+      "coef_interaction": 0.0012808111821284076,
+      "summary_text": "                                                        Mixed Linear Model Regression Results\n=====================================================================================================================================================\nModel:                                            MixedLM                                Dependent Variable:                                impact_a \nNo. Observations:                                 384                                    Method:                                            REML     \nNo. Groups:                                       96                                     Scale:                                             0.0000   \nMin. group size:                                  4                                      Log-Likelihood:                                    1467.8685\nMax. group size:                                  4                                      Converged:                                         Yes      \nMean group size:                                  4.0                                                                                                \n-----------------------------------------------------------------------------------------------------------------------------------------------------\n                                                                                                           Coef.  Std.Err.   z    P>|z| [0.025 0.975]\n-----------------------------------------------------------------------------------------------------------------------------------------------------\nIntercept                                                                                                   0.007    0.001 12.763 0.000  0.006  0.008\nC(task, Treatment(reference='Reader'))[T.Self]                                                             -0.001    0.001 -2.143 0.032 -0.003 -0.000\nC(site_type, Treatment(reference='ReaderSite'))[T.SelfSite]                                                 0.001    0.001  1.682 0.093 -0.000  0.002\nC(task, Treatment(reference='Reader'))[T.Self]:C(site_type, Treatment(reference='ReaderSite'))[T.SelfSite]  0.001    0.001  1.458 0.145 -0.000  0.003\nGroup Var                                                                                                   0.000    0.001                           \n=====================================================================================================================================================\n"
+    },
+    "cell_means_va": {
+      "Reader_ReaderSite": 0.010738165690030487,
+      "Self_ReaderSite": 0.010180554325643607,
+      "Reader_SelfSite": 0.0317411379445223,
+      "Self_SelfSite": 0.03694691996363658
+    },
+    "cell_means": {
+      "Reader_ReaderSite": 0.010738165690030487,
+      "Self_ReaderSite": 0.010180554325643607,
+      "Reader_SelfSite": 0.0317411379445223,
+      "Self_SelfSite": 0.03694691996363658
+    },
+    "cell_means_v": {
+      "Reader_ReaderSite": 0.0071991080577557915,
+      "Self_ReaderSite": 0.007436549247732229,
+      "Reader_SelfSite": 0.029976229624843503,
+      "Self_SelfSite": 0.03524324204498338
+    },
+    "cell_means_a": {
+      "Reader_ReaderSite": 0.006938180318573166,
+      "Self_ReaderSite": 0.005606980672638058,
+      "Reader_SelfSite": 0.007983170580262924,
+      "Self_SelfSite": 0.007932782116456214
+    },
+    "has_crossover": true,
+    "site_selection_method": "task_selectivity_contrast",
+    "selectivity_info": {
+      "max_selectivity_reader": 0.0005882271660896002,
+      "max_selectivity_self": 0.00028362185361459997,
+      "reader_selective_layer": 6,
+      "self_selective_layer": 0
+    },
+    "reader_layer": 6,
+    "self_layer": 0,
+    "split_eval": "confirmation",
+    "n_evaluation_pairs": 96
+  },
+  "timestamp_utc": "2026-11-29T12:06:26.768763+00:00",
+  "git_commit": "bb1560c",
+  "run_id": "20261129T120626768629Z_bb1560c_13d868ce_0f7042ef",
+  "config_hash": "13d868cea01dc69f",
+  "dataset_hash": "192b57bbb0dc27e5",
+  "model_revision": "13afe5124825b4f3751f836b40dafda64c1ed062",
+  "tokenizer_revision": "main",
+  "prompt_version": "1.0.0",
+  "prompt_hash": "unknown",
+  "candidate_space": "VAD_729",
+  "measurement_space": "VA_expectation_from_VAD_729",
+  "actual_dtype": "bfloat16",
+  "template_mode": "system_user",
+  "seed": 42,
+  "code_version": "2.3.0",
+  "intervention_version": "prompt_end_normalized",
+  "sequence_likelihood_normalization": "token_mean",
+  "temperature": 1.0,
+  "dry_run": false
+}

@@ -1,0 +1,71 @@
+{
+  "run_kind": "production",
+  "phase": "discovery",
+  "split": {
+    "discovery": 96,
+    "confirmation": 96
+  },
+  "ready": true,
+  "problems": [],
+  "table": [
+    {
+      "run_kind": "dry_run",
+      "key": "runtime.device",
+      "status": "set",
+      "value": "cuda:0"
+    },
+    {
+      "run_kind": "dry_run",
+      "key": "runtime.batch_size",
+      "status": "set",
+      "value": 81
+    },
+    {
+      "run_kind": "dry_run",
+      "key": "upstream.random_donor_spec",
+      "status": "set",
+      "value": {
+        "k": 5,
+        "seed": 42
+      }
+    },
+    {
+      "run_kind": "dry_run",
+      "key": "upstream.identity_tolerance",
+      "status": "set",
+      "value": 0.0
+    },
+    {
+      "run_kind": "production",
+      "key": "runtime.device",
+      "status": "set",
+      "value": "cuda:0"
+    },
+    {
+      "run_kind": "production",
+      "key": "runtime.batch_size",
+      "status": "set",
+      "value": 81
+    },
+    {
+      "run_kind": "production",
+      "key": "upstream.random_donor_spec",
+      "status": "set",
+      "value": {
+        "k": 5,
+        "seed": 42
+      }
+    },
+    {
+      "run_kind": "production",
+      "key": "upstream.identity_tolerance",
+      "status": "set",
+      "value": 0.0
+    }
+  ],
+  "pending": [],
+  "registry": {
+    "n_configs": 12,
+    "registry_sha256": "196a36a0157f6adb37301c12d4b519bb8966a09ec36bbda55031bf6a54cfe423"
+  }
+}

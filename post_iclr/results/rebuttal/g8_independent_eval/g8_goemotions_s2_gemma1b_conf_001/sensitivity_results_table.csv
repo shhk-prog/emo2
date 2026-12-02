@@ -1,0 +1,7 @@
+experiment_id,run_id,model,phase,condition,axis,statistic,effect_size,ci_lower,ci_upper,ci_level,n,axis_status,axis_success
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,V,aligned_natural,0.13152207944684682,0.038173021763802294,0.22267150683952902,0.95,,success,True
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,V,beta_matched,1.0369768681190994,0.9926132193543572,1.0800581220102266,0.95,,success,True
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,V,delta_beta,0.6522986531242764,0.5442461395020808,0.7666005655353753,0.95,,success,True
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,A,aligned_natural,0.17174148121555743,0.07902706567863119,0.26714119325249097,0.95,,not_success,False
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,A,beta_matched,-0.02909683833793536,-0.04495894784461402,-0.014808430185104188,0.95,,not_success,False
+g6,g8_goemotions_s2_gemma1b_conf_001,gemma_instruct,confirmation,single-token-pre_V,A,delta_beta,-0.016664592470814626,-0.03336168960300195,-0.002323458140313097,0.95,,not_success,False

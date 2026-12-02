@@ -1,0 +1,43 @@
+{
+  "stage": "code-generation",
+  "upstream_ids": [
+    "FR1.1",
+    "FR1.2",
+    "FR2.1",
+    "FR2.2",
+    "FR2.3",
+    "FR3.1",
+    "FR3.2",
+    "FR3.3",
+    "FR4.1",
+    "FR4.2",
+    "FR4.3",
+    "FR4.4",
+    "FR5.1",
+    "FR6.1",
+    "NFR1",
+    "NFR2",
+    "NFR3",
+    "NFR4"
+  ],
+  "coverage": [
+    { "id": "FR1.1", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR1.2", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR2.1", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR2.2", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR2.3", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR3.1", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR3.2", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR3.3", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "FR4.1", "status": "OK", "target": "iclr2027/overleaf_JP_rev_20261117/iclr2027_conference_JP_rev.tex" },
+    { "id": "FR4.2", "status": "Deferred", "target": "コマンド数の検査は tests/test_jp_paper_review_green_checks.py で確認済み。受け入れ条件のうち、ビルドが通ることと PDF 上で緑字として見えることは未確認（この環境に pdflatex と bibtex がない）。Overleaf で確認する" },
+    { "id": "FR4.3", "status": "OK", "target": "tests/test_jp_paper_review_green_checks.py" },
+    { "id": "FR4.4", "status": "OK", "target": "tests/test_jp_paper_review_green_checks.py" },
+    { "id": "FR5.1", "status": "Deferred", "target": "日本語版のビルドは未実施。この環境に pdflatex と bibtex がなく、実行できなかった。静的検査（参照切れ 0 件、重複ラベル 0 件、引用キー 49 件がすべて .bib にある）は scripts/jp_paper_review/green_checks.py と docs/paper_review_check_20261117/review_response_check.md に記録。組版の確認は Overleaf で行う" },
+    { "id": "FR6.1", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "NFR1", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "NFR2", "status": "OK", "target": "docs/paper_review_check_20261117/baseline_manifest.md" },
+    { "id": "NFR3", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" },
+    { "id": "NFR4", "status": "OK", "target": "docs/paper_review_check_20261117/review_response_check.md" }
+  ]
+}

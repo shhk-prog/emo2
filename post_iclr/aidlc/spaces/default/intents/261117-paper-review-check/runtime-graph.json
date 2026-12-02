@@ -1,0 +1,417 @@
+{
+  "workflow_id": "2026-11-17T16:10:38Z",
+  "scope": "bugfix",
+  "started_at": "2026-11-17T16:10:38Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-11-17T16:10:38Z",
+      "completed_at": "2026-11-17T16:10:38Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-11-17T16:10:38Z",
+      "completed_at": "2026-11-17T16:10:38Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-11-17T16:10:38Z",
+      "completed_at": "2026-11-17T16:10:38Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "intent-capture",
+      "started_at": "2026-11-17T16:10:38Z",
+      "completed_at": "2026-11-17T16:20:28Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/ideation/intent-capture/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [
+        {
+          "id": "claim-sources",
+          "fire_id": "b389253b",
+          "result": "passed",
+          "ts": "2026-11-17T16:16:56Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9a0cd5a6",
+          "result": "passed",
+          "ts": "2026-11-17T16:16:56Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d65bc896",
+          "result": "passed",
+          "ts": "2026-11-17T16:16:57Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "48642514",
+          "result": "passed",
+          "ts": "2026-11-17T16:16:57Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "21cf9650",
+          "result": "passed",
+          "ts": "2026-11-17T16:16:57Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "d1be9065",
+          "result": "passed",
+          "ts": "2026-11-17T16:19:12Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "43b66af8",
+          "result": "passed",
+          "ts": "2026-11-17T16:19:13Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ae73d215",
+          "result": "passed",
+          "ts": "2026-11-17T16:19:13Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "345a3bc0",
+          "result": "passed",
+          "ts": "2026-11-17T16:19:13Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "3bc03739",
+          "result": "passed",
+          "ts": "2026-11-17T16:19:13Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "reverse-engineering",
+      "started_at": "2026-11-17T16:20:28Z",
+      "completed_at": null,
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/inception/reverse-engineering/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-11-17T16:29:10Z",
+      "completed_at": "2026-11-17T16:37:08Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/inception/requirements-analysis/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "338279b6",
+          "result": "passed",
+          "ts": "2026-11-17T16:33:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b8fdaacc",
+          "result": "passed",
+          "ts": "2026-11-17T16:33:44Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "34d9c13f",
+          "result": "passed",
+          "ts": "2026-11-17T16:33:44Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "a3beb4ae",
+          "result": "passed",
+          "ts": "2026-11-17T16:33:45Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "18ed8245",
+          "result": "passed",
+          "ts": "2026-11-17T16:36:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2b676e7f",
+          "result": "passed",
+          "ts": "2026-11-17T16:36:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f3c64565",
+          "result": "passed",
+          "ts": "2026-11-17T16:36:50Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "68e0be4a",
+          "result": "passed",
+          "ts": "2026-11-17T16:36:50Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "code-generation",
+      "started_at": "2026-11-17T16:37:12Z",
+      "completed_at": "2026-11-17T17:21:45Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/construction/code-generation/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "48555d73",
+          "result": "passed",
+          "ts": "2026-11-17T16:56:36Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5f277aad",
+          "result": "passed",
+          "ts": "2026-11-17T16:56:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7bc1c30d",
+          "result": "passed",
+          "ts": "2026-11-17T16:56:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "0f630ec0",
+          "result": "passed",
+          "ts": "2026-11-17T16:56:37Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "68462ff9",
+          "result": "passed",
+          "ts": "2026-11-17T16:56:37Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7ea58d8b",
+          "result": "passed",
+          "ts": "2026-11-17T17:01:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "023a7fda",
+          "result": "passed",
+          "ts": "2026-11-17T17:01:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "43bae2ff",
+          "result": "passed",
+          "ts": "2026-11-17T17:01:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "427f6807",
+          "result": "passed",
+          "ts": "2026-11-17T17:01:47Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "c11d93dc",
+          "result": "passed",
+          "ts": "2026-11-17T17:01:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bf85ebb1",
+          "result": "passed",
+          "ts": "2026-11-17T17:18:45Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4555030a",
+          "result": "passed",
+          "ts": "2026-11-17T17:18:45Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "516ad972",
+          "result": "passed",
+          "ts": "2026-11-17T17:18:45Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4e321b17",
+          "result": "passed",
+          "ts": "2026-11-17T17:18:45Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "2f0ef577",
+          "result": "passed",
+          "ts": "2026-11-17T17:18:46Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "79de5f8e",
+          "result": "passed",
+          "ts": "2026-11-17T17:20:02Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d092620b",
+          "result": "passed",
+          "ts": "2026-11-17T17:20:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e1e34677",
+          "result": "passed",
+          "ts": "2026-11-17T17:20:03Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b49845f0",
+          "result": "passed",
+          "ts": "2026-11-17T17:20:03Z"
+        },
+        {
+          "id": "traceability",
+          "fire_id": "7c7a106c",
+          "result": "passed",
+          "ts": "2026-11-17T17:20:03Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "build-and-test",
+      "started_at": "2026-11-17T17:21:48Z",
+      "completed_at": "2026-11-17T17:27:43Z",
+      "agent": "aidlc-quality-agent",
+      "memory_path": "aidlc/spaces/default/intents/261117-paper-review-check/construction/build-and-test/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "21118f7e",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b77a5426",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b9da0bad",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:08Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "02969440",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:08Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "e7d726c2",
+          "result": "failed",
+          "ts": "2026-11-17T17:27:08Z",
+          "detail_path": "aidlc/spaces/default/intents/261117-paper-review-check/.aidlc-engine/sensors/build-and-test/upstream-coverage-e7d726c2.md"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d1f7d562",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "966e6b11",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8f7e3523",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c58734a3",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:18Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "84a649ff",
+          "result": "passed",
+          "ts": "2026-11-17T17:27:18Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    }
+  ]
+}

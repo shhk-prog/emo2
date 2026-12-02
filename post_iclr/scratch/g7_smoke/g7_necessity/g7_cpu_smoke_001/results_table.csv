@@ -1,0 +1,9 @@
+experiment_id,run_id,model,config_id,axis,axis_status,N0a_passed,N0b_passed,N0c_passed,N1_passed,N3_passed,aligned_natural,toward_neutral,toward_neutral_ci_lower,delta_vs_random,delta_vs_random_ci_lower,g7_label
+g7,g7_cpu_smoke_001,qwen_instruct,single-token-pre_A,V,success,True,True,True,True,True,0.29732875884707843,0.3416127721895169,0.12127065082033917,0.2941601417557928,0.09816418229596065,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,single-token-pre_A,A,not_evaluable,False,True,True,False,False,0.24566854997471896,0.23549676865572594,-0.08444926120507225,0.1827100196003194,-0.09459603439152724,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,single-window-pre_A,V,success,True,True,True,True,True,0.29732875884707843,0.34112144878904377,0.11920125025488201,0.2941327215350741,0.09566293913315102,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,single-window-pre_A,A,not_evaluable,False,True,True,False,False,0.24566854997471896,0.2308401145947327,-0.0870867357199269,0.1789450995021704,-0.09411321498366217,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,window-token-pre_A,V,success,True,True,True,True,True,0.29732875884707843,0.14607257011327582,0.06434091167402706,0.12495541264171803,0.05495614803486111,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,window-token-pre_A,A,not_evaluable,False,True,True,False,False,0.24566854997471896,0.10340398697822151,-0.014589884980823592,0.0814631612688903,-0.017115550781047255,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,window-window-pre_A,V,success,True,True,True,True,True,0.29732875884707843,0.14648669726940283,0.06447756683172431,0.12515485654271102,0.055114136377715506,necessity_not_established
+g7,g7_cpu_smoke_001,qwen_instruct,window-window-pre_A,A,not_evaluable,False,True,True,False,False,0.24566854997471896,0.10262482618366153,-0.014554260053732098,0.08075391884922448,-0.016259927078558445,necessity_not_established

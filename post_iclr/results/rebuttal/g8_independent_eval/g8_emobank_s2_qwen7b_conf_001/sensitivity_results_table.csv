@@ -1,0 +1,7 @@
+experiment_id,run_id,model,phase,condition,axis,statistic,effect_size,ci_lower,ci_upper,ci_level,n,axis_status,axis_success
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,V,aligned_natural,0.39394147751610614,0.30314316880350817,0.4826736679485868,0.95,,success,True
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,V,beta_matched,1.1852157968631503,1.1177356770408802,1.248825237631807,0.95,,success,True
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,V,delta_beta,0.9106601000648182,0.7743982805273494,1.0453750261592918,0.95,,success,True
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,A,aligned_natural,0.8315793985803351,0.6229510513743425,1.0288818567176032,0.95,,not_success,False
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,A,beta_matched,-0.015526860076140129,-0.03299518243749346,0.005237039580898492,0.95,,not_success,False
+g6,g8_emobank_s2_qwen7b_conf_001,qwen_instruct,confirmation,single-token-pre_V,A,delta_beta,-0.009863125321051396,-0.026725416663394723,0.01057143121179781,0.95,,not_success,False

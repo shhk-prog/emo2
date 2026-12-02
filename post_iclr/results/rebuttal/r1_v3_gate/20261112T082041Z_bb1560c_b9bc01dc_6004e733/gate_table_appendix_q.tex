@@ -1,0 +1,11 @@
+% R1 で生成。Qwen2.5-1.5B-Instruct, layer 14 (d = 0.519), prompt end, n_test = 58.
+\begin{tabular}{lllll}
+\toprule
+Criterion & Valence [95\% CI] & Arousal [95\% CI] & Rule & Pass (V / A) \\
+\midrule
+Sufficiency slope $\gamma$ & 0.00129 [0.00043, 0.00212] & 0.00017 [-0.00005, 0.00039] & CI$_{low}$ > 0.1 & $\times$ / $\times$ \\
+Specificity $S$ & -0.00147 [-0.00248, -0.00044] & -0.00011 [-0.00042, 0.00022] & CI$_{low}$ > 0.05 & $\times$ / $\times$ \\
+Endogenous relevance (AR) & -0.00747 [-0.0366, 0.0216] & 0.00821 [0.00129, 0.0162] & CI$_{low}$ > 0.05 & $\times$ / $\times$ \\
+Topic control (TVD) & 0.00364 [0.00308, 0.00430] & 0.00389 [0.00333, 0.00451] & CI$_{high}$ < 0.15 & \checkmark / \checkmark \\
+\bottomrule
+\end{tabular}

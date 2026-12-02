@@ -1,0 +1,207 @@
+{
+  "verdict_schema_version": 1,
+  "experiment_id": "g2",
+  "verdict": "inconclusive",
+  "basis": {
+    "detection": {
+      "effect_size": {
+        "V": 0.07312528656331481,
+        "A": 0.03876223526675336
+      },
+      "ci_lower": {
+        "V": -0.054694334754760814,
+        "A": -0.0033814478015548564
+      },
+      "ci_upper": {
+        "V": 0.1933056118023987,
+        "A": 0.08640843669420625
+      },
+      "expected_direction_ok": null,
+      "note": "Δβ = β(P1) − β(S1) の軸別の値。記述的で、判定には使わない。"
+    },
+    "recovery": {
+      "recovery_rate": {
+        "V": {
+          "estimate": 0.15330933157719662,
+          "ci_lower": 0.01643234941353415,
+          "ci_upper": 0.2821427620652124
+        },
+        "A": {
+          "estimate": 0.05315813004051578,
+          "ci_lower": -0.00024004592464312163,
+          "ci_upper": 0.10708578854861121
+        }
+      },
+      "criterion_pass": null
+    },
+    "sham": {
+      "passed": true
+    }
+  },
+  "source_run_id": "g2_llama_base_prod_001",
+  "source_manifest_sha256": "a1d49042e8df55a2b6ec2708b7628812b9b7426febf4dd5cb15551bd0f6fd5d8",
+  "source_results": {
+    "results_table.csv": "2eb6c8e3c68de84a2a903ddeb1688ca7970b8bf86d5c0d8b66b6e8b7bf7f06c6",
+    "summary.json": "74577f41f6e21763b45cf96429a10e91507889c90f9e5a344571aa1836f1a2d7"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g2_llama_base.yaml",
+    "sha256": "8f940d6985ede0c359eed9d23633a372f8d410d651f8c7b54ca10732bf271fb7"
+  },
+  "interpretation_constraints": [
+    "介入は 14 層・prompt_end の 1 つの活性の置換で、ほかの層・位置・方法の結論は含まない。",
+    "自然な差の符号が期待方向と一致するかを軸ごとに記録した(sign_agreement)。自然差の大半が感情によらない一方向のシフトの場合、β は n 自身の符号を使うため、期待どおりの感情方向の変化の再現とは別である。",
+    "回復量の数値基準(θ)は置かない。有意差がない、または検出できないことを、効果不存在と解釈しない。",
+    "|α| > 2 の値は探索的で、既存の結果で妥当性が確認された値ではない。",
+    "Δβ > 0 は、このペアの donor が別ペアの donor より、このペアの自然差の方向に大きく動かすことを意味する。臨床状態(感情の内容)の転移量が実質的に大きいことは保証せず、感情の内容と話題・文脈の転移を区別できない。",
+    "確認的検定を採用していない(U0 の NFR2.3、NFR2.7)。探索的 p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。",
+    "Δβ の完全転移での値(合成検証での参考値 0.4〜0.5)は合成条件の下での参考値で、一般的な理論上限として扱わない。",
+    "G2 は常に inconclusive のため、G3 の NO_GO を効果不存在の証拠にしない。"
+  ],
+  "created_at": "2026-11-20T04:31:39Z",
+  "verdict_reasons": [
+    "method_unvalidated",
+    "evaluability_gate_failed:G-N1"
+  ],
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_matches_reference",
+        "passed": true
+      },
+      "E-2": {
+        "name": "s2_identity_within_tolerance",
+        "passed": true,
+        "detail": {
+          "max_abs_diff": {
+            "V": 0.0,
+            "A": 0.0
+          },
+          "max_abs_diff_all": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval",
+        "passed": true,
+        "note": "開始記録の検証に通っている。保護の前後比較は manifest.protection に記録する。"
+      },
+      "E-4": {
+        "name": "no_missing_results",
+        "passed": true
+      }
+    },
+    "evaluability": {
+      "V": {
+        "G-N1": {
+          "passed": false,
+          "n_mean_ci": [
+            -0.004270458356782451,
+            0.0014958526980958487
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 16.26675727502463,
+            "max_leverage": 0.11698127078872864,
+            "denominator_ratio_q025": 0.6220291988863365,
+            "denominator_ratio_q500": 0.9857755415527439,
+            "denominator_ratio_q975": 1.441048131500838
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.5344827586206896
+        }
+      },
+      "A": {
+        "G-N1": {
+          "passed": true,
+          "n_mean_ci": [
+            0.0023695489236534766,
+            0.0086728237646349
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 22.582523112712405,
+            "max_leverage": 0.09028203112484844,
+            "denominator_ratio_q025": 0.6905595901285848,
+            "denominator_ratio_q500": 1.0003858016661438,
+            "denominator_ratio_q975": 1.3340028282983607
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.7413793103448276
+        }
+      }
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "p_exploratory": {
+    "V": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.13522864771352286,
+      "statistic_observed": 0.07312528656331481,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    },
+    "A": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.05567944320556795,
+      "statistic_observed": 0.03876223526675336,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    }
+  }
+}

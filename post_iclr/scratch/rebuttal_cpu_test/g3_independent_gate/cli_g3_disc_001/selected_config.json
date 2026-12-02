@@ -1,0 +1,329 @@
+{
+  "selection_protocol": {
+    "cv_folds": 3,
+    "ridge_alphas": [
+      1.0,
+      10.0
+    ],
+    "preprocessing": "none",
+    "tie_break": "lowest_layer"
+  },
+  "split_seed": 0,
+  "control_seed": 0,
+  "discovery_pair_ids_sha256": "e11a61baf7a226c853f01a57924d0c9cfdc2679778849e2ec916113e38de67b5",
+  "confirmation_pair_ids_sha256": "a36c12afea68a5b116c1f630d926ea2a2f92e992de12c9c41246444968e61715",
+  "arrays_file": "selected_arrays.npz",
+  "arrays_sha256": "89decae60397fbd747d1c6ce088559f1c1fcf5eee2a6144d035657db21317b05",
+  "sites": {
+    "prompt_end:V": {
+      "position": "prompt_end",
+      "axis": "V",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.9793307134160677,
+      "h_std_v": 3.1454493118688376,
+      "h_std_a": 2.2056071865437814,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": 0.20808948835080432,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 1,
+          "r2": 0.5019936861395544,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.9586589242160937,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.9793307134160677,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.9486373561705321,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": 0.41165040136614506,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.04277445836298721,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": -0.1585223774109472,
+          "ridge_alpha": 10.0
+        }
+      ]
+    },
+    "prompt_end:A": {
+      "position": "prompt_end",
+      "axis": "A",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.9684129796964834,
+      "h_std_v": 3.1454493118688376,
+      "h_std_a": 2.2056071865437814,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": -0.1443698635629762,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 1,
+          "r2": 0.0010180282033749322,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.8464343899198967,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.9684129796964834,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.8964886071707461,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": 0.12514921093471965,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.04310427355458857,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": 0.1131562041628793,
+          "ridge_alpha": 1.0
+        }
+      ]
+    },
+    "pre_V:V": {
+      "position": "pre_V",
+      "axis": "V",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.9870961649579351,
+      "h_std_v": 2.472084273528486,
+      "h_std_a": 1.8006282381067817,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": -0.05970941798237628,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 1,
+          "r2": 0.1384289314453775,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.9203492985253875,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.9870961649579351,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.930949691493811,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": 0.2101855740209434,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.056369478516119065,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": -0.014768908268037118,
+          "ridge_alpha": 10.0
+        }
+      ]
+    },
+    "pre_V:A": {
+      "position": "pre_V",
+      "axis": "A",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.9262917525701456,
+      "h_std_v": 2.472084273528486,
+      "h_std_a": 1.8006282381067817,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": -0.11483176899805247,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 1,
+          "r2": -0.02435452682588668,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.8012561501163342,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.9262917525701456,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.7676976649437425,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": 0.1556536594007838,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.06782519553237076,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": 0.018551610537825614,
+          "ridge_alpha": 10.0
+        }
+      ]
+    },
+    "pre_A:V": {
+      "position": "pre_A",
+      "axis": "V",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.972929189742044,
+      "h_std_v": 1.9126042315450065,
+      "h_std_a": 1.401987409730805,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": -0.024269378324151436,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 1,
+          "r2": -0.047275709123222764,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.6905495037254368,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.972929189742044,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.847157785488367,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": 0.12528869988543034,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.1497806484427422,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": -0.018458379111658596,
+          "ridge_alpha": 10.0
+        }
+      ]
+    },
+    "pre_A:A": {
+      "position": "pre_A",
+      "axis": "A",
+      "layer": 3,
+      "ridge_alpha": 1.0,
+      "cv_r2": 0.8994795096887127,
+      "h_std_v": 1.9126042315450065,
+      "h_std_a": 1.401987409730805,
+      "cv_r2_by_layer": [
+        {
+          "layer": 0,
+          "r2": -0.08566078548776157,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 1,
+          "r2": 0.018450127588203413,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 2,
+          "r2": 0.7053929298285988,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 3,
+          "r2": 0.8994795096887127,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 4,
+          "r2": 0.64975471503979,
+          "ridge_alpha": 1.0
+        },
+        {
+          "layer": 5,
+          "r2": -0.03446567551480384,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 6,
+          "r2": -0.025082284181409564,
+          "ridge_alpha": 10.0
+        },
+        {
+          "layer": 7,
+          "r2": -0.053097227364090616,
+          "ridge_alpha": 10.0
+        }
+      ]
+    }
+  },
+  "interpretation_constraints": [
+    "部位選択はデコード性能に基づく。デコード性能が高い部位が因果的に有効とは限らない。",
+    "192 ペアはすべて過去の分析に使われている。独立性は「新しい部位選択の手続き」に限り、「データが新しい」とは主張しない。pre_V、pre_A、相対深度 0.65 は RQ2 が全ペアで選んだ位置で、確認的な独立証拠ではない。"
+  ]
+}

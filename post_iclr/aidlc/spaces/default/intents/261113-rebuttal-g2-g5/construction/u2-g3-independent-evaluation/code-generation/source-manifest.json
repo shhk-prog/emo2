@@ -1,0 +1,10 @@
+{
+  "stage": "code-generation",
+  "unit": "u2-g3-independent-evaluation",
+  "version": 1,
+  "writes": [
+    { "path": "configs/rebuttal_g3.yaml" },
+    { "path": "scripts/rebuttal/g3_independent_gate.py" },
+    { "path": "tests/test_g3_independent_gate.py" }
+  ]
+}

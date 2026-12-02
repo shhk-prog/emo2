@@ -1,0 +1,76 @@
+{
+  "condition_transforms": {
+    "R": "none",
+    "O": "mu_r,mu_s",
+    "P": "q,s",
+    "OP": "qc,sc,mu_r,mu_s"
+  },
+  "fit_data": "discovery_neutral_only",
+  "fit_pair_ids_sha256": "a678d9b26397bca7f6d2a3e1c71d7b0dd0ca40a795c866d699df28ca09ba3a60",
+  "transform_sha256": "d5380f851292eb8afab9ddf5cd95b6f9eda1656ca026033e41edb690774b8d5c",
+  "fit_config": {
+    "method": "pca_procrustes",
+    "pca": {
+      "k": 8,
+      "basis_from": "both"
+    },
+    "outside_subspace": "keep",
+    "stability": {
+      "n_splits": 4,
+      "seed": 0,
+      "max_rotation_angle_deg": 90.0,
+      "max_scale_relative_range": 1.0,
+      "max_heldout_residual": 1.0
+    }
+  },
+  "fit_diagnostics": {
+    "effective_rank": 12,
+    "k": 8,
+    "n_fit": 20,
+    "residual_p": 0.9058909256609714,
+    "residual_op": 0.07511080452894547,
+    "s": 0.037235555070081534,
+    "s_c": 0.9627172594690017,
+    "q_vs_qc_rotation_angles_deg": {
+      "max": 80.12237089025878,
+      "mean": 22.169072172706624
+    },
+    "note": "P と OP は回転・スケールも異なり得る。Q と Q_c の相対回転角と s、s_c を記録する"
+  },
+  "stability": {
+    "n_splits": 4,
+    "criteria": {
+      "n_splits": 4,
+      "seed": 0,
+      "max_rotation_angle_deg": 90.0,
+      "max_scale_relative_range": 1.0,
+      "max_heldout_residual": 1.0
+    },
+    "by_condition": {
+      "P": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.17217962468345693,
+        "max_heldout_residual": 1.164195403820171,
+        "stable": false
+      },
+      "OP": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.015958804174194593,
+        "max_heldout_residual": 0.289712539692424,
+        "stable": false
+      }
+    }
+  },
+  "arrays_file": "transforms.npz",
+  "arrays_sha256": "cdec920818e52d712dec9bc8779802a8ecd9b7e1281f2d92ba35e59e60082d72",
+  "cache": {
+    "npz": "synthetic",
+    "npz_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+    "meta_sha256": "cbc40b790a26d93333cf817941e9c76b652ccfdf428fb51baf3bc65130b11046",
+    "meta": {
+      "intervention_position": "prompt_end",
+      "candidate_schema": "vad_triplets_729",
+      "synthetic": true
+    }
+  }
+}

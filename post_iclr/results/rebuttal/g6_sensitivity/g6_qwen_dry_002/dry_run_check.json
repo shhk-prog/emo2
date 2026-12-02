@@ -1,0 +1,64 @@
+{
+  "n_pairs": 4,
+  "donor_pool_pairs": 8,
+  "n_configs": 12,
+  "identity_max_gated_abs_diff": 0.0,
+  "identity_by_config": {
+    "single-token-prompt_end": 0.0,
+    "single-token-pre_V": 0.0,
+    "single-token-pre_A": 0.0,
+    "single-window-prompt_end": 0.0,
+    "single-window-pre_V": 0.0,
+    "single-window-pre_A": 0.0,
+    "window-token-prompt_end": 0.0,
+    "window-token-pre_V": 0.0,
+    "window-token-pre_A": 0.0,
+    "window-window-prompt_end": 0.0,
+    "window-window-pre_V": 0.0,
+    "window-window-pre_A": 0.0
+  },
+  "all_candidates_identity_passed": {
+    "single-token-prompt_end": true,
+    "single-token-pre_V": true,
+    "single-token-pre_A": true,
+    "single-window-prompt_end": true,
+    "single-window-pre_V": true,
+    "single-window-pre_A": true,
+    "window-token-prompt_end": true,
+    "window-token-pre_V": true,
+    "window-token-pre_A": true,
+    "window-window-prompt_end": true,
+    "window-window-pre_V": true,
+    "window-window-pre_A": true
+  },
+  "production_blocked_by_identity_check": false,
+  "span_boundaries_consistent": true,
+  "effective_span_tokens": {
+    "prompt_end": {
+      "single_token": 1,
+      "span": 8
+    },
+    "pre_V": {
+      "single_token": 1,
+      "span": 4
+    },
+    "pre_A": {
+      "single_token": 1,
+      "span": 8
+    }
+  },
+  "pre_A_state": "row_wise",
+  "pre_A_identity_scope": "all_candidates(row_wise。候補ごとの状態を置換)",
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 240,
+    "n_checked": 16,
+    "max_joint_length_by_task": {
+      "self": 240
+    }
+  },
+  "setup_seconds": 48.31055688858032,
+  "registry_sha256": "196a36a0157f6adb37301c12d4b519bb8966a09ec36bbda55031bf6a54cfe423",
+  "note": "dry_run: 恒等性・スパン境界・数値規約だけを検査する。効果は保存しない(Discovery の先頭 4 ペア。Confirmation は使わない)"
+}

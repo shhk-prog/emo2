@@ -1,0 +1,36 @@
+{
+  "frozen": true,
+  "dataset_name": "g8_emobank_192",
+  "data_source_kind": "existing_public_dataset",
+  "n_pairs": 192,
+  "n_discovery": 96,
+  "n_confirmation": 96,
+  "dataset_sha256": "f6e9ccdb103627cd45b272b9a2370f93150eaebf8d3ad7d6963157a34bd47918",
+  "split_sha256": "87304e185ccbf0f6c4a36c2321ed28cb58b05ec8ebfb747209aedd4fd34d2908",
+  "pairs_csv_sha256": "bec450edb82bb7d673819083b069fd13dc0425e200976156fb02527cda320453",
+  "provenance": {
+    "source_file": "v1/data/raw/emobank.csv",
+    "source_file_sha256": "1ade4a4a453e880c0f39d0536d2b355e8a716e0cf88236c64cdb4d438cf9605b",
+    "excluded_prior_files": [
+      "v1/data/processed/stimuli.csv",
+      "v1/data/processed/stimuli_vad_3way.csv",
+      "v1/data/processed/stimuli_vad_3way_test.csv",
+      "v1/data/processed/stimuli_vad_3way_test1k.csv"
+    ],
+    "excluded_prior_ids_count": 1296,
+    "quadrant_counts": {
+      "V+A+": 96,
+      "V-A+": 72,
+      "V-A-": 24
+    },
+    "sign_key_note": "emotion 列は AIPSY_EXPECTED_DIRECTION v1.0.0 の期待 VA 符号参照キー(V+A+->ecstasy, V-A+->rage, V-A-->grief)。真の人間アノテーション値は source_quadrant / V_human_* / A_human_* 列を参照。",
+    "pairing_method": "nearest_word_count_without_replacement",
+    "min_word_count": 10,
+    "neutral_va_band": [
+      2.85,
+      3.15
+    ]
+  },
+  "llm_assist_rows": 0,
+  "model_evaluation_done": false
+}

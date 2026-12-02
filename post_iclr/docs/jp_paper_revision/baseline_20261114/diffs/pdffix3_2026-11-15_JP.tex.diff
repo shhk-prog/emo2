@@ -1,0 +1,84 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix3/iclr2027_conference_JP.tex	2026-11-15 02:31:33.924514442 +0900
++++ iclr2027/ICLR_2027/iclr2027_conference_JP.tex	2026-11-15 02:33:42.884507309 +0900
+@@ -333,14 +333,16 @@
+ 
+ \end{tikzpicture}
+ 
+-\caption{
++% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
++% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
++\caption{\textcolor{red}{
+ 実験フレームワーク全体の概要。
+ Behavioral段階ではReader PredictionとSelf-Reportの出力レベルの関係を確立する。
+ V1では情動関連情報が内部に表現されているか、また表現の重なりが因果的な重なりに対応するかを検証する。
+ V2ではこれらの表現とモデル出力との関係がBaseからInstructへどのように変化するかを特徴づける。
+ V3では情動関連表現がSelf-Report生成に対して頑健かつ特異的な因果的影響力を持つかを検証する。
+ これら4段階により、行動的連動から内部表現、事後学習に関連する再編成、そして因果的利用へと段階的に検証を進める。
+-}
++}}
+ \label{fig:overall_framework_main}
+ 
+ \end{figure*}
+@@ -546,7 +548,9 @@
+ \centering
+ \includegraphics[width=0.96\textwidth]{figures/fig1_reader_self_coupling_valence.pdf}\\[1ex]
+ \includegraphics[width=0.96\textwidth]{figures/fig1_reader_self_coupling_arousal.pdf}
+-\caption{モデル別のReader--Self変化量の散布図（上：Valence、下：Arousal）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R=R(x^C)-R(x^N)$、縦軸はSelfの変化量$\Delta S$（いずれも1--9尺度、729候補空間の期待値）。各パネルの$r$はPearson相関で、全モデル・両軸で$0.56$--$0.93$であった。軸はパネルごとに独立である。この相関は課題非特異的な成分を大きく含み（事後解析（post hoc）でWriterの変化量を統制すると大きく低下する）、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動を示す。}
++% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
++% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
++\caption{\textcolor{red}{モデル別のReader--Self変化量の散布図（上：Valence、下：Arousal）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R=R(x^C)-R(x^N)$、縦軸はSelfの変化量$\Delta S$（いずれも1--9尺度、729候補空間の期待値）。各パネルの$r$はPearson相関で、全モデル・両軸で$0.56$--$0.93$であった。軸はパネルごとに独立である。この相関は課題非特異的な成分を大きく含み（事後解析（post hoc）でWriterの変化量を統制すると大きく低下する）、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動を示す。}}
+ \label{fig:reader_self_scatter}
+ \end{figure*}
+ }
+@@ -574,7 +578,9 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=\textwidth]{figures/fig2_v1_layer_profiles.pdf}
+-\caption{V1の層別プロファイル。各列は1モデル、横軸は相対深度、青がReader、橙がSelfである。上段と中段：held-outデコード可能性（$R^2$、Valence・Arousal）。下段：E3の層別介入によるVA出力のシフトの大きさ（$\times10^{-3}$。付録の表で示すピーク層の値と同じ量）。縦軸はパネルごとに独立である。介入によるシフトは、絶対値で$10^{-3}$のオーダーにとどまる。}
++% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
++% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
++\caption{\textcolor{red}{V1の層別プロファイル。各列は1モデル、横軸は相対深度、青がReader、橙がSelfである。上段と中段：held-outデコード可能性（$R^2$、Valence・Arousal）。下段：E3の層別介入によるVA出力のシフトの大きさ（$\times10^{-3}$。付録の表で示すピーク層の値と同じ量）。縦軸はパネルごとに独立である。介入によるシフトは、絶対値で$10^{-3}$のオーダーにとどまる。}}
+ \label{fig:v1_layer_profiles}
+ \end{figure*}
+ }
+@@ -728,7 +734,9 @@
+ \begin{figure*}[t]
+ \centering
+ \includegraphics[width=0.8\textwidth]{figures/fig3_v3_spatiotemporal_maps.pdf}
+-\caption{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的）：因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度である。State Induction Gateが不合格となった後の探索的解析であり、介入標本は15件、ランダム対照はない。結果は、固定された中立JSON系列（teacher forcing）上のものであり、自然生成での因果構造を示すものではない。破線はGateの層（L14、相対深度0.519）である。Gate自体はprompt endで評価しており、その位置はこのマップに含まれない。ピークは、ValenceがL20（相対深度0.741、pre\_V）、ArousalがL21（0.778、pre\_A）である。}
++% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
++% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
++\caption{\textcolor{red}{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的）：因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度である。State Induction Gateが不合格となった後の探索的解析であり、介入標本は15件、ランダム対照はない。結果は、固定された中立JSON系列（teacher forcing）上のものであり、自然生成での因果構造を示すものではない。破線はGateの層（L14、相対深度0.519）である。Gate自体はprompt endで評価しており、その位置はこのマップに含まれない。ピークは、ValenceがL20（相対深度0.741、pre\_V）、ArousalがL21（0.778、pre\_A）である。}}
+ \label{fig:v3_spatiotemporal_map}
+ \end{figure*}
+ }
+@@ -10174,7 +10182,10 @@
+ \\
+ \downarrow
+ \\
+-\text{ReaderとSelfの内部表現には共有可能なinformationが存在する}
++% 修正日時: 2026-11-15 02:52
++% 対応: Reviewer Vt8r W2、56jh W4・W7（review.md 修正29、付録 S.4）。判断を含む訂正のため要確認。数値を含まない。『内部表現には共有可能なinformationが存在する』を、双方から情動関連情報がデコード可能という観測に限定した（同一の情報・共有された因果的機構は主張しない）
++% 修正前: \text{ReaderとSelfの内部表現には共有可能なinformationが存在する}
++\textcolor{red}{\text{ReaderとSelfの双方の内部表現から情動関連情報がデコード可能である}}
+ \\
+ \downarrow
+ \\
+@@ -10204,7 +10215,7 @@
+ 
+ {\color{red}
+ % 修正日時: 2026-11-14 22:50
+-% 対応: Reviewer Vt8r W2、56jh W7（review.md 修正12・修正20・修正21、付録 S.7 に相当）。判断を含む訂正のため要確認。数値を含まない
++% 対応: Reviewer Vt8r W2、56jh W7（review.md 修正12・修正20・修正21、付録 S.5『心理的ガードレールへの含意』に相当。2026-11-15 02:52 訂正: 以前は『付録 S.7 に相当』と誤記していた）。判断を含む訂正のため要確認。数値を含まない
+ % 修正前: ReaderとSelfはaffect-relevant informationを部分的に共有するため、粗いinterventionはReader Predictionに必要なinformationにも影響を与える可能性がある。
+ ReaderとSelfの双方から情動関連情報がデコード可能であり、表現幾何や層ごとの因果感受性に部分的な重なりが記述的に観測された。この重なりは共有された情動特異的処理を示すものではないが、粗いinterventionがReader Predictionに必要なinformationにも影響を与える可能性は排除できない。
+ }
+@@ -10271,7 +10282,7 @@
+ 
+ {\color{red}
+ % 修正日時: 2026-11-14 22:50
+-% 対応: Reviewer Vt8r W2、56jh W4（review.md 修正10・修正12・修正23、付録 S.5 に相当）。判断を含む訂正のため要確認。数値を含まない
++% 対応: Reviewer Vt8r W2、56jh W4（review.md 修正10・修正12・修正23、付録 S.7『結論』に相当。2026-11-15 02:52 訂正: 以前は『付録 S.5 に相当』と誤記していた）。判断を含む訂正のため要確認。数値を含まない
+ % 修正前: ReaderとSelfはaffect-relevant informationを部分的に共有する一方、そのrepresentationは直接交換可能な同一coordinate systemではなく、causal organizationにもtask-dependentな差が存在し得る。
+ 双方のタスクから情動関連情報がデコード可能であり、表現幾何に部分的な重なりが記述的に観測された一方、生のcoordinate systemが直接交換可能であることは示されず、causal organizationにもtask-dependentな差が存在し得る。
+ }Base--Instruct間ではrepresentation geometryおよびtask-dependent causal profileに差異が観測され、そのpatternは単純なinformation erasureや一様なdepth relocationだけでは説明できなかった。

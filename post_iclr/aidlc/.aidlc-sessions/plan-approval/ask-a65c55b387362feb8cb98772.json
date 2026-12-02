@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "askId": "9fbf82e3738feddce468407098b12a30",
+  "intentId": "01a1e501-eb13-7bab-bc94-49f1bf96221d",
+  "targets": [
+    {
+      "unit": null,
+      "targetId": "stage:code-generation",
+      "fingerprint": "sha256:v3:9c1da60683f7cb2e576e83dd1d43db71f04c9c4451f7515ca2f4a6f6aa57f8de"
+    }
+  ],
+  "question": "Approve the code plan?",
+  "choices": [
+    "Approve Plan",
+    "Request Changes",
+    "I'll edit the files"
+  ],
+  "mode": "ask",
+  "bound": false,
+  "issuedAt": "2026-11-16T18:11:24Z",
+  "shownIn": {
+    "791e084d-92f9-495b-ae51-5a3cfd8ad707": "2026-11-16T18:11:24Z"
+  },
+  "repliesFrom": {
+    "shard": "aidlc/spaces/default/intents/261116-jp-paper-review/audit/h200-01-db6e9e0ddfa4.md",
+    "offset": 258913
+  },
+  "shownFrom": {
+    "shard": "aidlc/spaces/default/intents/261116-jp-paper-review/audit/h200-01-db6e9e0ddfa4.md",
+    "offset": 258913
+  },
+  "questionId": "2296f3d9",
+  "results": [
+    {
+      "unit": null,
+      "choice": "approve",
+      "fingerprint": "sha256:v3:9c1da60683f7cb2e576e83dd1d43db71f04c9c4451f7515ca2f4a6f6aa57f8de",
+      "read": true,
+      "turns": 30
+    }
+  ]
+}

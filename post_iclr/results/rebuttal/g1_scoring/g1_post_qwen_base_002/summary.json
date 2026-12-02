@@ -1,0 +1,174 @@
+{
+  "kind": "g1a_behavioral_postprocess",
+  "model_tag": "qwen_base",
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "separation_environment_vs_scoring": {
+    "environment_effect": {
+      "definition": "G1 保存 CSV（iag-02）− 主解析 CSV。同じ mean-softmax、環境のみ違う",
+      "max_abs_diff_r_RS": 0.0015642801412436569,
+      "max_abs_diff_partial_RS_given_W": 0.02797734223366896,
+      "max_abs_diff_ci_bound": 0.003104908842676224
+    },
+    "scoring_effect": {
+      "definition": "各スコア変換 − 再計算 mean_softmax。同じ summed LL、変換のみ差",
+      "r_RS_diff_by_variant_and_axis": {
+        "sum_softmax": {
+          "V": 0.07274887989786194,
+          "A": 0.04529663004098694,
+          "D": 0.003798309346761508
+        },
+        "mode": {
+          "V": -0.3663241114127943,
+          "A": -0.423590084288604,
+          "D": -0.5135347434912204
+        },
+        "sum_softmax_T0.5": {
+          "V": 0.10505362167052756,
+          "A": 0.05679259279189208,
+          "D": -0.01740942790736677
+        },
+        "sum_softmax_T2": {
+          "V": 0.03743898322144146,
+          "A": 0.02308854274507144,
+          "D": 0.002185033628380295
+        },
+        "sum_softmax_T4": {
+          "V": 0.016864084884774422,
+          "A": 0.010371111218580809,
+          "D": 0.0009252816625403559
+        },
+        "sum_softmax_T8": {
+          "V": 0.005920003627888137,
+          "A": 0.0036471959246467955,
+          "D": 0.0003136159230971991
+        },
+        "sum_softmax_T15": {
+          "V": 0.0007049831924444971,
+          "A": 0.0004350878022688631,
+          "D": 3.6777225224327026e-05
+        },
+        "sum_softmax_T17": {
+          "V": -1.1102230246251565e-15,
+          "A": -1.4432899320127035e-15,
+          "D": 1.1102230246251565e-16
+        },
+        "sum_softmax_T32": {
+          "V": -0.0024840328650596044,
+          "A": -0.0015351537873375953,
+          "D": -0.00012846892480988803
+        }
+      },
+      "max_abs_diff_r_RS_excluding_argmax": 0.10505362167052756,
+      "max_abs_diff_r_RS_argmax": 0.5135347434912204
+    }
+  },
+  "identity": {
+    "all_same_length": true,
+    "m": 17,
+    "max_abs_diff": 8.673617379884035e-19,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "method": {
+    "status": "事後的な感度分析（主解析を置き換えない）",
+    "inputs": {
+      "raw_scores": "results/rebuttal/g1_scoring/g1_beh_qwen_base_001/behavioral/qwen_base/raw_scores.npz",
+      "g1_csv": "results/rebuttal/g1_scoring/g1_beh_qwen_base_001/behavioral/qwen_base/behavioral_aipsy_qwen_base_4split.csv",
+      "primary_raw_csv": "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_base_4split.csv",
+      "published_coupling": "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv"
+    },
+    "variants": [
+      {
+        "name": "mean_softmax",
+        "base": "mean",
+        "temperature": 1.0,
+        "mode": false,
+        "role": "primary_reproduction"
+      },
+      {
+        "name": "sum_softmax",
+        "base": "sum",
+        "temperature": 1.0,
+        "mode": false,
+        "role": "sensitivity"
+      },
+      {
+        "name": "mode",
+        "base": "sum",
+        "temperature": 1.0,
+        "mode": true,
+        "role": "sensitivity"
+      },
+      {
+        "name": "sum_softmax_T0.5",
+        "base": "sum",
+        "temperature": 0.5,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T2",
+        "base": "sum",
+        "temperature": 2.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T4",
+        "base": "sum",
+        "temperature": 4.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T8",
+        "base": "sum",
+        "temperature": 8.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T15",
+        "base": "sum",
+        "temperature": 15.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T17",
+        "base": "sum",
+        "temperature": 17.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T32",
+        "base": "sum",
+        "temperature": 32.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      }
+    ],
+    "pairing": "pair_clinical_neutral（pair_id で 1:1、192 ペア。R2 と同じ関数）",
+    "delta": "ΔX = X(clinical) − X(neutral)、方向揃えなし",
+    "bootstrap": {
+      "seed": 42,
+      "n": 1000,
+      "ci_level": 0.95,
+      "delta_coupling": "R2 と同じ compute_correlation_bootstrap_ci",
+      "partial": "bootstrap_corr_ci + stable_rng(seed, 'g1_post', 軸, キー)",
+      "partial_emotion": "target_emotion 層別の再抽出",
+      "partial_writer": "ΔW（切片込み）を再抽出ごとに引き直す"
+    },
+    "mode_basis": "mode は g 列（最頻値）、それ以外は E 列（期待値）で結合を計算",
+    "ties": "argmax の同点は先頭（np.argmax）",
+    "code": [
+      "scripts/rebuttal/g1_postprocess_behavioral.py",
+      "scripts/rebuttal/g1_common.py",
+      "scripts/rebuttal/r2_behavioral_coupling.py（ペア定義・乱数）",
+      "src/affective_empathy_eval/scoring_variants.py",
+      "src/affective_empathy_eval/reanalysis.py"
+    ]
+  }
+}

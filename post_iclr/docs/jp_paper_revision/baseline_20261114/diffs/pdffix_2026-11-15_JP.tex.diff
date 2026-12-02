@@ -1,0 +1,132 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix/iclr2027_conference_JP.tex	2026-11-15 01:55:21.314634616 +0900
++++ iclr2027/ICLR_2027/iclr2027_conference_JP.tex	2026-11-15 01:57:30.469627472 +0900
+@@ -463,9 +463,11 @@
+ \textcolor{red}{双方のタスクから情動関連情報をデコード可能であったが、タスク間の転移は安定して検出されなかった。同一タスク内の陽性対照効果（事後解析）が弱いため、機構的解釈は制限される。} \\
+ 
+ Instructモデルで情動関連情報は失われるか？ &
++% 再修正日時: 2026-11-15 02:20（PDF 表示の修正。『知見』列が 1.35cm と狭く、赤字セルが隣の列にはみ出して文字が重なったため、改行位置を指定し footnotesize にした。文言は不変）
++% 旧文（20:17 版）: \textcolor{red}{概ねNo（Qwen Valenceを除く）}
+ % 修正日時: 2026-11-14 20:17
+ % 修正前: No
+-\textcolor{red}{概ねNo（Qwen Valenceを除く）} &
++\textcolor{red}{\footnotesize 概ねNo\newline（Qwen\newline Valence\newline を除く）} &
+ % 修正日時: 2026-11-14 20:17
+ % 修正前: Instructモデルでも情動関連情報はデコード可能であった一方、表現幾何および因果プロファイルの側面はBaseとInstructの間で異なっていた。
+ \textcolor{red}{検討したInstructモデルの多くでも情動関連情報はデコード可能であった（Qwen Valenceでは低下）一方、表現幾何および因果プロファイルの側面はBaseとInstructの間で異なっていた。} \\
+@@ -7568,7 +7570,10 @@
+         line width=0.7pt,
+         shorten >=1pt
+     },
+-    join/.style={
++% [LAYOUT-FIX 開始] 2026-11-15 02:20 TikZ の既存キー /tikz/join と同名のスタイルが衝突し、8 件のコンパイルエラーになるため、スタイル名を join→joinline に変更（図の見た目は変えない。改訂前から存在する不具合）
++% 修正前:     join/.style={
++    joinline/.style={
++% [LAYOUT-FIX 終了]
+         line width=0.7pt
+     }
+ ]
+@@ -7618,8 +7623,12 @@
+ \coordinate (rq1left) at (2,-3.05);
+ \coordinate (rq1right) at (10,-3.05);
+ 
+-\draw[join] (rq1question.south) -- (rq1split);
+-\draw[join] (rq1left) -- (rq1right);
++% [LAYOUT-FIX 開始] 2026-11-15 02:20 TikZ の既存キー /tikz/join と同名のスタイルが衝突し、8 件のコンパイルエラーになるため、スタイル名を join→joinline に変更（図の見た目は変えない。改訂前から存在する不具合）
++% 修正前: \draw[join] (rq1question.south) -- (rq1split);
++% 修正前: \draw[join] (rq1left) -- (rq1right);
++\draw[joinline] (rq1question.south) -- (rq1split);
++\draw[joinline] (rq1left) -- (rq1right);
++% [LAYOUT-FIX 終了]
+ 
+ \draw[flow] (rq1left) -- (inject.north);
+ \draw[flow] (rq1split) -- (remove.north);
+@@ -7640,11 +7649,19 @@
+ \coordinate (testjoincenter) at (6,-6.55);
+ \coordinate (testjoinright) at (10,-6.55);
+ 
+-\draw[join] (inject.south) -- (testjoinleft);
+-\draw[join] (remove.south) -- (testjoincenter);
+-\draw[join] (controls.south) -- (testjoinright);
+-
+-\draw[join] (testjoinleft) -- (testjoinright);
++% [LAYOUT-FIX 開始] 2026-11-15 02:20 TikZ の既存キー /tikz/join と同名のスタイルが衝突し、8 件のコンパイルエラーになるため、スタイル名を join→joinline に変更（図の見た目は変えない。改訂前から存在する不具合）
++% 修正前: \draw[join] (inject.south) -- (testjoinleft);
++% 修正前: \draw[join] (remove.south) -- (testjoincenter);
++% 修正前: \draw[join] (controls.south) -- (testjoinright);
++\draw[joinline] (inject.south) -- (testjoinleft);
++\draw[joinline] (remove.south) -- (testjoincenter);
++\draw[joinline] (controls.south) -- (testjoinright);
++% [LAYOUT-FIX 終了]
++
++% [LAYOUT-FIX 開始] 2026-11-15 02:20 TikZ の既存キー /tikz/join と同名のスタイルが衝突し、8 件のコンパイルエラーになるため、スタイル名を join→joinline に変更（図の見た目は変えない。改訂前から存在する不具合）
++% 修正前: \draw[join] (testjoinleft) -- (testjoinright);
++\draw[joinline] (testjoinleft) -- (testjoinright);
++% [LAYOUT-FIX 終了]
+ 
+ \draw[flow]
+     (testjoincenter)
+@@ -7676,8 +7693,12 @@
+ \coordinate (gateleft) at (3,-12.25);
+ \coordinate (gateright) at (9,-12.25);
+ 
+-\draw[join] (gate.south) -- (gatesplit);
+-\draw[join] (gateleft) -- (gateright);
++% [LAYOUT-FIX 開始] 2026-11-15 02:20 TikZ の既存キー /tikz/join と同名のスタイルが衝突し、8 件のコンパイルエラーになるため、スタイル名を join→joinline に変更（図の見た目は変えない。改訂前から存在する不具合）
++% 修正前: \draw[join] (gate.south) -- (gatesplit);
++% 修正前: \draw[join] (gateleft) -- (gateright);
++\draw[joinline] (gate.south) -- (gatesplit);
++\draw[joinline] (gateleft) -- (gateright);
++% [LAYOUT-FIX 終了]
+ 
+ \draw[flow] (gateleft) -- (nogo.north);
+ \draw[flow] (gateright) -- (go.north);
+@@ -9741,15 +9762,22 @@
+ とまとめられる。したがってV3が最終的に検証するのは、「内部でdecode可能な情動関連情報が一様にSelf-Reportへ利用されるのではなく、その測定可能なcausal leverageがlayerおよびgeneration stageによって異なるか」である。
+ 
+ Behavioral、V1、V2と合わせると、本研究全体は、
++{\color{red}
++% 修正日時: 2026-11-15 02:20
++% 対応: PDF 表示の修正（レイアウト）。数式が 1 行に収まらずページ右端で切れる（134pt 超過）ため、gathered で 3 行に分割した。数式の内容・順序は不変。査読対応の修正ではない
++% 修正前: \[ \text{Behavioral Covariation} \rightarrow \text{Internal Representation} \rightarrow \text{Post-training-Associated Reorganization} \rightarrow \text{Spatiotemporal Causal Utilization} \]
+ \[
++\begin{gathered}
+ \text{Behavioral Covariation}
+ \rightarrow
+-\text{Internal Representation}
++\text{Internal Representation}\\
+ \rightarrow
+-\text{Post-training-Associated Reorganization}
++\text{Post-training-Associated Reorganization}\\
+ \rightarrow
+ \text{Spatiotemporal Causal Utilization}
++\end{gathered}
+ \]
++}
+ という一続きのevidence hierarchyとして、LLMのaffect-relevant internal representationとSelf-Reportとの関係を検証する。
+ 
+ 
+@@ -9923,15 +9951,22 @@
+ \label{sec:general-discussion}
+ 
+ 本研究では、LLMにおけるaffect-relevant internal representationとSelf-Reportの関係を、
++{\color{red}
++% 修正日時: 2026-11-15 02:20
++% 対応: PDF 表示の修正（レイアウト）。数式が 1 行に収まらずページ右端で切れる（134pt 超過）ため、gathered で 3 行に分割した。数式の内容・順序は不変。査読対応の修正ではない
++% 修正前: \[ \text{Behavioral Covariation} \rightarrow \text{Internal Representation} \rightarrow \text{Post-training-Associated Reorganization} \rightarrow \text{Spatiotemporal Causal Utilization} \]
+ \[
++\begin{gathered}
+ \text{Behavioral Covariation}
+ \rightarrow
+-\text{Internal Representation}
++\text{Internal Representation}\\
+ \rightarrow
+-\text{Post-training-Associated Reorganization}
++\text{Post-training-Associated Reorganization}\\
+ \rightarrow
+ \text{Spatiotemporal Causal Utilization}
++\end{gathered}
+ \]
++}
+ という4段階のevidence hierarchyとして検証した。
+ 
+ 中心的な問いは、LLMの情動関連内部表現がSelf-Reportとどのように結びつき、その関係がtask、post-training-associated difference、およびgeneration processを通じてどのように変化するかであった。

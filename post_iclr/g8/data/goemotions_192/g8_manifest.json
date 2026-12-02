@@ -1,0 +1,31 @@
+{
+  "frozen": true,
+  "dataset_name": "g8_goemotions_192",
+  "data_source_kind": "existing_public_dataset",
+  "n_pairs": 192,
+  "n_discovery": 96,
+  "n_confirmation": 96,
+  "dataset_sha256": "1fcbbf2ba1745ff46ae7624664d520a773339dbbb29b36cf40e44baa2472e950",
+  "split_sha256": "d7342010c69bc194bc5dcfa17dc44e188e1fd99b202ddfb2c59b3dd4492e2dbf",
+  "pairs_csv_sha256": "3309a5036977c093d4341fad825d81911b35c47f1bc6f9cd52cc56fa5b6a5a37",
+  "provenance": {
+    "source_dataset": "google-research-datasets/go_emotions",
+    "subset": "simplified",
+    "seed": 20261123,
+    "label_mapping": {
+      "admiration": "admiration",
+      "surprise": "amazement",
+      "excitement": "ecstasy",
+      "sadness": "grief",
+      "disgust": "loathing",
+      "anger": "rage",
+      "fear": "terror",
+      "curiosity": "vigilance"
+    },
+    "per_emotion_n": 24,
+    "filters": "single_label_only, 10<=wc<=80, no [NAME]/http/reddit_refs, neutral_no_lex",
+    "pairing_method": "nearest_word_count_without_replacement"
+  },
+  "llm_assist_rows": 0,
+  "model_evaluation_done": false
+}

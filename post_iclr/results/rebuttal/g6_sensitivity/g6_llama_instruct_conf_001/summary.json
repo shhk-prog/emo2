@@ -1,0 +1,303 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g6",
+  "run_id": "g6_llama_instruct_conf_001",
+  "phase": "confirmation",
+  "model": "llama_instruct",
+  "scientific_verdict": "inconclusive",
+  "verdict_reasons": [
+    "calibration_experiment_not_hypothesis_test"
+  ],
+  "negative_result": false,
+  "interpretation_constraints": [
+    "G6 は測定系の感度の較正で、タスク間転移・必要性・情動の因果表現についての仮説の判定ではない。sensitivity_calibrated は『この構成が、同一タスク内で Clinical の状態に運ばれる自然な差を、事前の基準で検出できた』ことだけを意味する。",
+    "陽性対照の成立は、情動の因果表現が特定されたことを意味しない(自然な差 n_i は、それ自体では既知の因果効果を保証しない)。sensitivity_not_established も、効果・情動表現の不存在を意味しない。",
+    "既存の 192 ペアの内側の分割(V1 の discovery 96 / confirmation 96)での感度校正で、独立な科学的再現性の確認ではない。Confirmation の 96 ペアは既存 E4 と G5 で使用済み。独立な再現は G8 に委ねる。",
+    "層 L20、窓 L18〜L22 は G3 の探索マップ(n=15、ランダム対照なし)に基づく事前選択。スパンは「終点整列窓(位置を終点とする直前 8 トークン)」で、刺激全体への介入ではない。",
+    "12 構成の同時評価(Discovery)はスクリーニングで、多重性の補正をしない。確認的な主張は Confirmation の1 構成だけに限る。p 値・Holm は使わない。",
+    "pre_A の位置は V の値の後ろで、候補ごとに活性が異なる。v2.1 以降は候補ごとの状態を保存・置換する(row-wise。候補 r の行に、同じ候補 r の状態)ので、恒等性(P-0b)は全 81 候補で判定する。ただし row-wise 置換は、各候補の継続が同じ候補の Clinical の状態を受け取るという、pre_A 固有の推定対象で、prompt_end・pre_V とは意味が異なる。",
+    "全層置換の β は参考値で、理論的な上限ではない(複数層への介入効果に単調性は保証されない)。判定に使わない。",
+    "VA-81 の測定空間。G5(VAD-729)・G2・G3 の値と絶対値を直接比較しない。Qwen2.5-1.5B-Instruct のSelf 課題のみ。"
+  ],
+  "preregistration": {
+    "plan": "docs/rebuttal_g6_recalibration/implementation_plan_v2.md",
+    "criteria": {
+      "P0a_natural_difference": {
+        "statistic": "aligned_natural",
+        "ci_lower_gt": 0.0
+      },
+      "P0b_identity": {
+        "abs_diff": 0.0,
+        "pre_A_basis": "all_candidates"
+      },
+      "P0c_nondegenerate": {
+        "sum_n_squared_gt": 0.0
+      },
+      "P1_detection": {
+        "statistic": "beta_matched",
+        "ci_lower_gt": 0.0
+      },
+      "P3_specificity": {
+        "statistic": "delta_beta",
+        "ci_lower_gt": 0.0
+      },
+      "overall": "both_axes_required",
+      "theta_pos": null
+    },
+    "selection": {
+      "priority": {
+        "layer_condition": [
+          "single",
+          "window"
+        ],
+        "span_condition": [
+          "token",
+          "window"
+        ],
+        "position": [
+          "prompt_end",
+          "pre_V",
+          "pre_A"
+        ]
+      },
+      "registered_config_ids": [
+        "single-token-prompt_end",
+        "single-token-pre_V",
+        "single-token-pre_A",
+        "single-window-prompt_end",
+        "single-window-pre_V",
+        "single-window-pre_A",
+        "window-token-prompt_end",
+        "window-token-pre_V",
+        "window-token-pre_A",
+        "window-window-prompt_end",
+        "window-window-pre_V",
+        "window-window-pre_A"
+      ],
+      "rule": "first_config_with_all_axes_success",
+      "on_none": "no_confirmation"
+    },
+    "registry_sha256": "54906dda1716c10e9838387a6d9ebddbd17b421daef3b447d7d3ea6243d9ae38",
+    "sign_table": {
+      "source": "affective_empathy_eval.affect_directions.AIPSY_EXPECTED_DIRECTION",
+      "version": "1.0.0",
+      "hash": "af53da940c835a9b",
+      "emotion_column": "target_emotion_aff"
+    }
+  },
+  "config_results": {
+    "single-window-pre_A": {
+      "config": {
+        "config_id": "single-window-pre_A",
+        "layer_condition": "single",
+        "span_condition": "window",
+        "position": "pre_A",
+        "layers": [
+          11
+        ],
+        "span_len": 8
+      },
+      "axes": {
+        "V": {
+          "P0b_identity": {
+            "passed": true
+          },
+          "P0c_nondegenerate": {
+            "passed": true,
+            "sum_n_squared": 0.2289984793009275
+          },
+          "P0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.010805518460383273,
+              "ci_lower": 0.0016517552580722155,
+              "ci_upper": 0.0197167131081278,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P1_detection": {
+            "passed": true,
+            "status": "ok",
+            "beta_matched": {
+              "estimate": 1.0659088050648664,
+              "ci_lower": 1.0357887886370138,
+              "ci_upper": 1.097676117386711,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_beta": {
+              "estimate": 0.3503010954118928,
+              "ci_lower": 0.18998219742859054,
+              "ci_upper": 0.5263461205463051,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.7156077096529737,
+              "ci_lower": 0.5442296908638151,
+              "ci_upper": 0.8799181121995688,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "axis_status": "success",
+          "axis_success": true
+        },
+        "A": {
+          "P0b_identity": {
+            "passed": true
+          },
+          "P0c_nondegenerate": {
+            "passed": true,
+            "sum_n_squared": 0.11067191025360959
+          },
+          "P0a_natural_difference": {
+            "passed": true,
+            "status": "ok",
+            "aligned_natural": {
+              "estimate": 0.011898804811115854,
+              "ci_lower": 0.006110095299305637,
+              "ci_upper": 0.018215803793534747,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P1_detection": {
+            "passed": true,
+            "status": "ok",
+            "beta_matched": {
+              "estimate": 1.007351767703727,
+              "ci_lower": 0.9917962017068106,
+              "ci_upper": 1.024197967671157,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "P3_specificity": {
+            "passed": true,
+            "status": "ok",
+            "delta_beta": {
+              "estimate": 0.7225343736011386,
+              "ci_lower": 0.5368611375032186,
+              "ci_upper": 0.9226045650392456,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.28481739410258833,
+              "ci_lower": 0.07925024373085367,
+              "ci_upper": 0.4730030183043553,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "axis_status": "success",
+          "axis_success": true
+        }
+      },
+      "all_axes_success": true,
+      "axis_limited_success": [
+        "V",
+        "A"
+      ],
+      "not_evaluable_axes": []
+    }
+  },
+  "reference_all_layers": {
+    "pre_A": {
+      "V": {
+        "estimate": -0.018850769000309676,
+        "ci_lower": -0.06144553107568178,
+        "ci_upper": 0.02399604047069542,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "A": {
+        "estimate": 1.021869055691586,
+        "ci_lower": 1.0146869300311898,
+        "ci_upper": 1.030011968061328,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    },
+    "note": "参考値(reference)。理論的な上限ではない(複数層への介入に単調性は保証されない)。判定に使わない"
+  },
+  "identity": {
+    "n_checks": 96,
+    "max_gated_abs_diff": 0.0,
+    "tolerance": 0.0
+  },
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 313,
+    "n_checked": 192,
+    "max_joint_length_by_task": {
+      "self": 313
+    }
+  },
+  "data_usage_record": {
+    "split": "V1 の既存 discovery 96 / confirmation 96(既存データ内の分割。独立な再現ではない)",
+    "n_discovery": 96,
+    "n_confirmation": 96,
+    "prior_use": "Confirmation の 96 ペアは既存 E4 と G5 で使用済み。独立な再現は G8"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g6_llama_instruct.yaml",
+    "sha256": "68afd7e094fb6d957066172918fad3d30557750545efd8623a9ca229cd309d9b"
+  },
+  "g6_final": {
+    "g6_calibration": "sensitivity_calibrated",
+    "config_id": "single-window-pre_A",
+    "axis_results": {
+      "V": "success",
+      "A": "success"
+    },
+    "axis_limited_success": [
+      "V",
+      "A"
+    ],
+    "not_evaluable_axes": [],
+    "note": "全体判定は両軸の成功が必要。軸別の結果(not_evaluable を含む)と片軸だけの成功は別に保存する"
+  },
+  "selected_from": {
+    "discovery_run_id": "g6_llama_instruct_disc_001",
+    "selection_sha256": "fc71c3ca2df99209f2aa6cd4179a2879418f7ad885db2680ed539ebcc8ab722e"
+  }
+}

@@ -1,0 +1,112 @@
+# G5 多モデル本実験設定: olmo_base (primary_small / olmo / base)
+# 基準設定 configs/rebuttal_g5.yaml からモデル固有パラメータのみ事前固定規則に基づき展開。
+# 環境固定: iag-03 / NVIDIA H100 NVL。結果を見て spec を変更しないこと。
+experiment_id: g5
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: olmo
+    variant: base
+    prompt_format: plain
+  site:
+    layer: 4
+    position: prompt_end
+    hook_point: POST_MLP_RESID
+  space: vad729
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  data:
+    stimuli_path: v1/data/processed/aipsy_4split_all.csv
+    cache_dir: v1/results/cache/olmo_base
+    cache_hidden_file: hidden_states_n192.npz
+    cache_hidden_meta_file: hidden_states_n192_meta.json
+    cache_expected:
+      intervention_position: prompt_end
+      candidate_schema: vad_triplets_729
+    v1_pair_level_csv: v1/results/derived/v1_phase_c_prompt_end/olmo_base/e3_causal_map_pair_level.csv
+    expected_n_discovery: 96
+    expected_n_confirmation: 96
+  conditions:
+  - R
+  - O
+  - P
+  - OP
+  axes:
+  - V
+  - A
+  positive_controls:
+  - self_to_self_primary
+  - reader_to_reader_auxiliary
+  shams:
+  - random_donor
+  - identity
+  stats:
+    bootstrap:
+      unit: pair_id
+      n_boot: 1000
+      seed: 42
+      level: 0.95
+    holm: display_only
+    min_b_perm: 100000
+  sign_convention:
+    primary: own_natural_difference_sign
+    secondary: expected_direction
+  expected_direction:
+    version: 1.0.0
+    hash: af53da940c835a9b
+    emotion_column: target_emotion
+  verdict:
+    allowed:
+    - inconclusive
+    - not_applicable
+    primary_reason: method_unvalidated
+experiment:
+  analysis: g5_e4_redesign
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  dry_run_n_pairs: 4
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  identity_check_n_pairs:
+    dry_run: 4
+    production: 2
+upstream:
+  fit_config:
+    method: pca_procrustes
+    pca:
+      k: 32
+      basis_from: both
+    outside_subspace: keep
+    stability:
+      n_splits: 20
+      seed: 20261117
+      max_rotation_angle_deg: 30
+      max_scale_relative_range: 0.2
+      max_heldout_residual: 0.5
+  random_donor_spec:
+    k: 5
+    seed: 42
+  p_exploratory_design: null
+  identity_tolerance: 0.0
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+required:
+  dry_run:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.fit_config
+  - upstream.random_donor_spec
+  production:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.fit_config
+  - upstream.random_donor_spec
+  - upstream.identity_tolerance

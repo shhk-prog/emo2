@@ -1,0 +1,38 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261116_d/rebuttal_draft.md.before_d	2026-11-15 19:54:09.911833329 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-16 15:49:55.693643899 +0900
+@@ -321,7 +321,7 @@
+ | L21 (d=.778), pre_A | – | – | 0.0570 | 0.0559 |
+ 
+ - prompt_end に近い candidate_start では、全層で C_V ≤ 0.0086、C_A ≤ 0.0024。大きな効果は**採点される数字の直前のトークン（pre_V / pre_A）**と L16–24 の組み合わせに限られる。
+-- RQ3 の Discovery 半分（Confirmation と分離した 96 ペア）で decoding 方向（Ridge、α=10）を推定し、同じ Discovery から層化抽出した 16 件の刺激に prompt_end の全層で注入した効果は最大 0.0055 にとどまる（Qwen2.5-1.5B-Instruct、Self タスク、α=1.0）。16 件は方向推定に使った 96 ペアの内側にあるため、方向推定と評価は独立ではない（in-sample）。他の 3 family（Llama 3.2・Gemma 3・OLMo 2 の Instruct）の H2（decoding 方向、prompt_end、各 25 件）の Sufficiency の傾き（用量 α に対するシフトの OLS 傾き）は、6 条件（3 family×Valence・Arousal）で絶対値が 4.3×10⁻⁵〜3.2×10⁻³（中央値は約 1.0×10⁻³）。95% CI が 0 を含まないのは Llama の 2 条件（Valence 0.0032、Arousal 0.0018）だけで、残り 4 条件は 0 を含む。傾きは用量あたりの値で、Qwen の 0.0055（α=1.0 の全層の最大シフト）とは量が異なるため、直接は比較しない。
++- RQ3 の Discovery 半分（Confirmation と分離した 96 ペア）で decoding 方向（Ridge、α=10）を推定し、同じ Discovery から層化抽出した 16 件の刺激に prompt_end の全層で注入した効果は最大 0.0055 にとどまる（Qwen2.5-1.5B-Instruct、Self タスク、α=1.0）。追加検証（同一 commit・モデル revision・seed・データ。H100 系 GPU 2 回。元の実験の実行 GPU は個別未確認）: NVIDIA H100 NVL（正式採用、2026-11-16）は最大 0.0053・最大層 L3（28 層の最大絶対差 約 0.0019）、NVIDIA H100（先行の 1 回、2026-11-15）は最大 0.0055・最大層 L6（最大絶対差 約 0.0015）。完全再現は未達で、原因は未特定。代表の選択は 2 回の結果を見た後で、事前基準ではない。16 件は方向推定に使った 96 ペアの内側にあるため、方向推定と評価は独立ではない（in-sample）。他の 3 family（Llama 3.2・Gemma 3・OLMo 2 の Instruct）の H2（decoding 方向、prompt_end、各 25 件）の Sufficiency の傾き（用量 α に対するシフトの OLS 傾き）は、6 条件（3 family×Valence・Arousal）で絶対値が 4.3×10⁻⁵〜3.2×10⁻³（中央値は約 1.0×10⁻³）。95% CI が 0 を含まないのは Llama の 2 条件（Valence 0.0032、Arousal 0.0018）だけで、残り 4 条件は 0 を含む。傾きは用量あたりの値で、Qwen の 0.0055（α=1.0 の全層の最大シフト）とは量が異なるため、直接は比較しない。
+ - → prompt_end では、方向の推定法を問わず効果は微小。律速しているのは層よりも**位置**と考えられる（推論）。
+ - ピーク部位でも点推定は 0.033 / 0.056 で 0.1 に届かない。ただし n=15・random 対照なし・選択と評価が同じデータである。**「0.74–0.78 なら通る」とも「通らない」とも言えない**。
+ 
+@@ -548,7 +548,7 @@
+   - Gate の部位（L14、d=0.519、prompt_end）は RQ2 のマップより前にコードの既定値として固定したもので、外部登録ではありません。
+   - RQ1 は encoding 方向（Reader スコア → 隠れ表現）、RQ2 は decoding 方向（隠れ表現 → Reader スコア）で、両者の一致は検証していません（方向ベクトルは保存していません）。
+   - 既存の結果からは、次の範囲までは言えます。
+-    - prompt_end の部位では、方向の推定法を問わず効果は微小です。RQ3 の Discovery 半分（Confirmation とは分離した 96 ペア）で decoding 方向を推定し、Discovery から層化抽出した 16 件に全層で注入した場合も、最大 0.0055 でした。
++    - prompt_end の部位では、方向の推定法を問わず効果は微小です。RQ3 の Discovery 半分（Confirmation とは分離した 96 ペア）で decoding 方向を推定し、Discovery から層化抽出した 16 件に全層で注入した場合も、最大 0.0055 でした。（追加検証 H100 系 GPU 2 回: NVIDIA H100 NVL［正式採用］は最大 0.0053・最大層は同じ L3、NVIDIA H100［先行の 1 回］は最大 0.0055・最大層 L6。28 層の値には差が残り、原因は未特定。元の実験の実行 GPU は個別未確認。代表の選択は 2 回の結果を見た後で、事前基準ではない）
+     - 大きな効果が出たのは、採点される数字トークンの直前（pre_V/pre_A）で d≈0.74–0.78 の部位でした。ただしそこは探索に使ったデータそのもので、n=15、random 対照もありません。
+   - したがって、Gate の失敗から「その後の表現に頑健な因果的影響がない」と結論することはできない、というご指摘に同意します。
+ - 必要な追加検証:
+@@ -1011,7 +1011,7 @@
+ [Reviewer 56jh | W5 - gate site and direction estimation]
+ Both facts are as you say. The gate site (layer 14, relative depth 0.519, prompt end) was fixed as a code default before the RQ2 maps were computed; it was not externally registered. RQ1 uses an encoding direction (Reader score to hidden state) and RQ2 a decoding direction (hidden state to Reader score), and we have not verified that they agree (the direction vectors were not saved).
+ 
+-What the existing results support: at the prompt-end site the effect is tiny whatever the direction estimator (estimating the decoding direction on the 96 Discovery pairs, which are disjoint from the Confirmation half, and injecting it at all layers into a stratified subset of 16 Discovery stimuli gave at most 0.0055). Large effects appeared immediately before the scored digit tokens (pre_V, pre_A) at relative depth about 0.74-0.78 (causal displacement 0.0327 for V and 0.0570 for A). But these are the data used to find them, with n=15 and no random control, and even there the point estimates stay below the threshold of 0.1. We therefore cannot say that this site would pass, nor that it would not. We agree that the gate failure does not imply that there is no robust causal influence on later representations, and we will restrict the conclusion to "failure at one pre-specified site, one method and the prompt-end position".
++What the existing results support: at the prompt-end site the effect is tiny whatever the direction estimator (estimating the decoding direction on the 96 Discovery pairs, which are disjoint from the Confirmation half, and injecting it at all layers into a stratified subset of 16 Discovery stimuli gave at most 0.0055). As additional post-hoc checks, we re-ran this analysis twice (same commit, model revision, seed and input data) on H100-class GPUs; we have not individually confirmed which GPU the original run used. On an NVIDIA H100 NVL (the run we adopt as the additional check) the maximum effect was 0.0053 (original: 0.0055) at layer 3, the same layer as in the original run. In an earlier run on an NVIDIA H100 it was 0.0055 at layer 6. The 28-layer profiles differ from the original (maximum absolute difference about 0.0019 and 0.0015). We chose the adopted run after seeing both results, not by a pre-specified criterion, and have not identified the cause of the differences. Large effects appeared immediately before the scored digit tokens (pre_V, pre_A) at relative depth about 0.74-0.78 (causal displacement 0.0327 for V and 0.0570 for A). But these are the data used to find them, with n=15 and no random control, and even there the point estimates stay below the threshold of 0.1. We therefore cannot say that this site would pass, nor that it would not. We agree that the gate failure does not imply that there is no robust causal influence on later representations, and we will restrict the conclusion to "failure at one pre-specified site, one method and the prompt-end position".
+ 
+ Not done: a re-evaluation with the site chosen on independent data, one direction estimator used throughout, random controls and the pre_V/pre_A positions.
+ ```
+@@ -1191,7 +1191,7 @@
+ 
+ また、RQ1はReader評定から隠れ表現を予測するencoding方向、RQ2は隠れ表現からReader評定を予測するdecoding方向を用いており、両者の一致は確認していません。
+ 
+-Confirmationとは分離したDiscoveryデータ（96ペア）でdecoding方向を推定し、その中から層化抽出した16件の刺激に全層で注入したところ、prompt_endでの最大効果は0.0055でした。一方、より大きな効果が観察されたのは、評定トークン直前のpre_V/pre_A、相対深さ約0.74–0.78でした。ただし、後者は探索に使用したデータ上の結果であり、サンプル数15、ランダム対照なしという制約があります。
++Confirmationとは分離したDiscoveryデータ（96ペア）でdecoding方向を推定し、その中から層化抽出した16件の刺激に全層で注入したところ、prompt_endでの最大効果は0.0055でした。なお、同一のコミット、モデルのrevision、乱数シード、入力データでこの解析を再実行する追加検証を、H100系GPUで2回行いました（元の実験の実行GPUは個別には確認できていません）。正式な追加検証として採用したNVIDIA H100 NVLでは、prompt_endでの最大効果は0.0053で、最大を与える層は元の実験と同じ第3層（L3）でした。先行して行ったNVIDIA H100での1回では、最大効果は0.0055、最大を与える層は第6層（L6）でした。いずれも28層の層別の値には差が残り（元の実験との最大絶対差は、H100 NVLで約0.0019、H100で約0.0015）、完全には再現していません。どちらを代表結果とするかは2回の結果を見た後に決めており、事前に定めた基準によるものではありません。差の原因は特定できていません。一方、より大きな効果が観察されたのは、評定トークン直前のpre_V/pre_A、相対深さ約0.74–0.78でした。ただし、後者は探索に使用したデータ上の結果であり、サンプル数15、ランダム対照なしという制約があります。
+ 
+ したがって、Gateの失敗から、他の介入位置や方向推定法でも頑健な因果効果が存在しないとは結論できません。
+ 

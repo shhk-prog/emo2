@@ -1,0 +1,95 @@
+--- docs/jp_paper_revision/baseline_20261115/backup_pdffix/static_check.py	2026-11-15 01:55:21.318634616 +0900
++++ aidlc/spaces/default/intents/261114-jp-paper-revision/construction/code-generation/static_check.py	2026-11-15 02:34:24.000505035 +0900
+@@ -42,6 +42,28 @@
+ XCOLOR_LINE = "\\usepackage{xcolor}"
+ V3_START = "% <<V3新設小節:開始>>"
+ V3_END = "% <<V3新設小節:終了>>"
++
++# 2026-11-15 追加（PDF 表示の修正）: 赤字にできないレイアウト修正（TikZ のキー名など、見える文章のない変更）用のブロック。
++#   % [LAYOUT-FIX 開始] YYYY-MM-DD HH:MM 理由
++#   % 修正前: 元のコード（1 行ごとに 1 行。複数行可）
++#   修正後のコード
++#   % [LAYOUT-FIX 終了]
++# T10 が、日時・修正前の存在・修正前が原稿に存在することを検査し、T4 は修正前のコードに戻して照合する。
++LAYOUT_RE = re.compile(
++    r"^% \[LAYOUT-FIX 開始\][^\n]*\n((?:%[^\n]*\n)+)(.*?)^% \[LAYOUT-FIX 終了\][^\n]*\n",
++    re.S | re.M,
++)
++LAYOUT_TS = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}")
++
++
++def layout_old(comment_block):
++    """レイアウト修正ブロックの『% 修正前:』行をつなげた、元のコード。"""
++    olds = []
++    for ln in comment_block.split("\n"):
++        m = re.match(r"%\s*修正前:(.*)$", ln)
++        if m:
++            olds.append(m.group(1))
++    return "\n".join(olds)
+ NEW_INSERT = "（新規挿入）"
+ CITATION = "% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）"
+ DATE_RE = re.compile(r"^\s*%\s*修正日時:\s*\d{4}-\d{2}-\d{2} \d{2}:\d{2}\s*$")
+@@ -213,6 +235,14 @@
+         blocks.append({"kind": "cell", "s": i, "e": e, "hs": header_start(text, i),
+                        "inner": text[open_idx + 1:e]})
+     blocks.sort(key=lambda b: b["s"])
++    # 2026-11-15 追加: 別の赤字ブロックの中に完全に含まれる赤字（例: 赤字ブロック内の図の \caption を
++    # \textcolor{red} で囲んだもの）は、外側のブロックが検査と T4 の復元を担うため、独立には数えない。
++    outer = []
++    for b in blocks:
++        if any(o["s"] < b["s"] and b["e"] < o["e"] for o in blocks if o is not b):
++            continue
++        outer.append(b)
++    blocks = outer
+     return blocks, errors
+ 
+ 
+@@ -331,9 +361,12 @@
+     n_color = len(re.findall(re.escape("\\color{red}"), code))
+     if n_color != n_brace:
+         t1.append(f"\\color{{red}} の出現 {n_color} 件と段落中の赤字ブロック {n_brace} 件が一致しない")
+-    n_tc = len(re.findall(re.escape(RED_CELL_OPEN), code))
+-    if n_tc != n_cell:
+-        t1.append(f"\\textcolor{{red}} の出現 {n_tc} 件と表セルの赤字 {n_cell} 件が一致しない")
++    tc_pos = [m.start() for m in re.finditer(re.escape(RED_CELL_OPEN), code)]
++    n_tc = len(tc_pos)
++    # 2026-11-15 追加: 別の赤字ブロックの中に含まれる \textcolor{red}（図の \caption など）は入れ子として数える
++    n_nested = sum(1 for q in tc_pos if any(o["s"] < q < o["e"] for o in blocks))
++    if n_tc != n_cell + n_nested:
++        t1.append(f"\\textcolor{{red}} の出現 {n_tc} 件と表セルの赤字 {n_cell} 件＋入れ子 {n_nested} 件が一致しない")
+     events = []
+     for m in re.finditer(r"\\(begin|end)\{([^}]+)\}", code):
+         events.append((m.start(), 0, m.group(1), m.group(2)))
+@@ -400,6 +433,7 @@
+         del rlines[rlines.index(XCOLOR_LINE)]
+         rev = "\n".join(rlines)
+     rev = re.sub(re.escape(V3_START) + r".*?" + re.escape(V3_END) + r"\n?", "", rev, flags=re.S)
++    rev = LAYOUT_RE.sub(lambda m: layout_old(m.group(1)) + "\n", rev)
+     rev_ws = ws(rev)
+     t4 = []
+     k = first_mismatch(rev_ws, before_ws)
+@@ -481,6 +515,24 @@
+             t9.append(f"行 {lines_after.of(m.start())}: 赤字ブロックの外に残る語句 「{m.group(0)}」")
+     report("T9", not t9, t9 or ["整合性の語句は赤字ブロックの外に残っていない"])
+ 
++    # ---- T10: レイアウト修正ブロック（赤字にできない修正）----
++    t10 = []
++    n_layout = 0
++    for m in LAYOUT_RE.finditer(after):
++        n_layout += 1
++        ln = lines_after.of(m.start())
++        head = after[m.start():after.index("\n", m.start())]
++        if not LAYOUT_TS.search(head):
++            t10.append(f"行 {ln}: レイアウト修正ブロックに日時（YYYY-MM-DD HH:MM）がない")
++        old = layout_old(m.group(1))
++        if not ws(old):
++            t10.append(f"行 {ln}: 修正前のコードがない")
++        elif ws(old) not in before_ws:
++            t10.append(f"行 {ln}: 修正前のコードが修正前の原稿に見つからない（先頭: {old[:40]}）")
++        if not ws(m.group(2)):
++            t10.append(f"行 {ln}: 修正後のコードがない")
++    report("T10", not t10, t10 or [f"レイアウト修正ブロック {n_layout} 件: 日時・修正前のコードがあり、修正前の原稿に存在する"])
++
+     # ---- 出力 ----
+     print(f"対象: {args.after}")
+     print(f"基準: {args.before}")

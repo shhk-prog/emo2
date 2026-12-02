@@ -1,0 +1,13 @@
+# G6 タスク(2026-11-17)
+- [x] 計画書(案)の作成: implementation_plan.md
+- [ ] 計画・判定基準の承認(あなた)
+- [ ] config(事前固定)・CPU テスト・ruff・preflight
+- [ ] dry-run / Discovery / Confirmation の GPU 実行(各々個別承認)
+- [ ] 検証・記録(walkthrough.md)
+- [x] v2 計画書(5 項目の決定と 4 点の修正を反映): implementation_plan_v2.md(2026-11-18。確認待ちの案あり)
+- [x] v2 計画書の承認(2 点修正を反映、2026-11-18)
+- [ ] 基準の config 転記・コード・GPU(いずれも別途承認)
+- [x] config 転記・12 構成の実装・合成 LM テスト・実モデル CPU 検証・ruff・preflight(2026-11-18。implementation_record.md)
+- [x] `g6_qwen_dry_001` 完了(技術検証。2026-11-18)
+- [x] 案 A(pre_A の row-wise)の実装・事前登録の改訂(v2.1)・CPU 検証
+- [ ] `g6_qwen_dry_002`(未承認)/ Discovery / Confirmation(未承認)

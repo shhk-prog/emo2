@@ -1,0 +1,6 @@
+2026-11-19T13:09:50Z	allocate	run_id=g4_llama_instruct_prod_001 run_kind=production experiment_id=g4
+2026-11-19T13:09:54Z	begin	manifest.start.json を作成
+2026-11-19T13:10:18Z	inputs	n_inputs=384 model=meta-llama/Llama-3.2-1B-Instruct
+2026-11-19T13:10:29Z	repro_check	all_identical=False n=8
+2026-11-19T13:10:32Z	exception	ReproCheckError: repro_check_failed: greedy 生成の raw_text が 2 回で一致しない(7/8 件が一致)
+2026-11-19T13:10:32Z	finish	status=failed error=ReproCheckError: repro_check_failed: greedy 生成の raw_text が 2 回で一致しない(7/8 件が一致)

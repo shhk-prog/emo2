@@ -1,0 +1,208 @@
+{
+  "verdict_schema_version": 1,
+  "experiment_id": "g2",
+  "verdict": "inconclusive",
+  "basis": {
+    "detection": {
+      "effect_size": {
+        "V": 0.026883370225969736,
+        "A": -0.0032690750309518697
+      },
+      "ci_lower": {
+        "V": -0.04461614417054922,
+        "A": -0.02233241870706312
+      },
+      "ci_upper": {
+        "V": 0.10449224959044626,
+        "A": 0.013614913402383348
+      },
+      "expected_direction_ok": null,
+      "note": "Δβ = β(P1) − β(S1) の軸別の値。記述的で、判定には使わない。"
+    },
+    "recovery": {
+      "recovery_rate": {
+        "V": {
+          "estimate": 0.11097745178717328,
+          "ci_lower": 0.02670873479938941,
+          "ci_upper": 0.19031672208342254
+        },
+        "A": {
+          "estimate": 0.016809024994201588,
+          "ci_lower": -0.005078040762999485,
+          "ci_upper": 0.03336289628965213
+        }
+      },
+      "criterion_pass": null
+    },
+    "sham": {
+      "passed": true
+    }
+  },
+  "source_run_id": "g2_gemma_base_prod_001",
+  "source_manifest_sha256": "5a020fe15cbd601857791b4ee254e636becf295bc586c4767ac6a5552d9903c0",
+  "source_results": {
+    "results_table.csv": "025527394496f67f2cb9879a879b3244c2ce1af4c5ef667314a26e6c832b4519",
+    "summary.json": "8d7ece0ca43c3aa13380cb984c64dbb3f63a02d09a50955a9551a2fd4294571a"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g2_gemma_base.yaml",
+    "sha256": "c587bbc68b02fcbe26736ff06f08ea95d18b9dc19a530ab3b377e303e8cd7f73"
+  },
+  "interpretation_constraints": [
+    "介入は 14 層・prompt_end の 1 つの活性の置換で、ほかの層・位置・方法の結論は含まない。",
+    "自然な差の符号が期待方向と一致するかを軸ごとに記録した(sign_agreement)。自然差の大半が感情によらない一方向のシフトの場合、β は n 自身の符号を使うため、期待どおりの感情方向の変化の再現とは別である。",
+    "回復量の数値基準(θ)は置かない。有意差がない、または検出できないことを、効果不存在と解釈しない。",
+    "|α| > 2 の値は探索的で、既存の結果で妥当性が確認された値ではない。",
+    "Δβ > 0 は、このペアの donor が別ペアの donor より、このペアの自然差の方向に大きく動かすことを意味する。臨床状態(感情の内容)の転移量が実質的に大きいことは保証せず、感情の内容と話題・文脈の転移を区別できない。",
+    "確認的検定を採用していない(U0 の NFR2.3、NFR2.7)。探索的 p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。",
+    "Δβ の完全転移での値(合成検証での参考値 0.4〜0.5)は合成条件の下での参考値で、一般的な理論上限として扱わない。",
+    "G2 は常に inconclusive のため、G3 の NO_GO を効果不存在の証拠にしない。"
+  ],
+  "created_at": "2026-11-19T18:42:31Z",
+  "verdict_reasons": [
+    "method_unvalidated",
+    "evaluability_gate_failed:G-N1",
+    "evaluability_gate_failed:G-N2"
+  ],
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_matches_reference",
+        "passed": true
+      },
+      "E-2": {
+        "name": "s2_identity_within_tolerance",
+        "passed": true,
+        "detail": {
+          "max_abs_diff": {
+            "V": 0.0,
+            "A": 0.0
+          },
+          "max_abs_diff_all": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval",
+        "passed": true,
+        "note": "開始記録の検証に通っている。保護の前後比較は manifest.protection に記録する。"
+      },
+      "E-4": {
+        "name": "no_missing_results",
+        "passed": true
+      }
+    },
+    "evaluability": {
+      "V": {
+        "G-N1": {
+          "passed": true,
+          "n_mean_ci": [
+            0.001306813514876897,
+            0.010975372952832123
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 27.059894408969587,
+            "max_leverage": 0.07594454122312781,
+            "denominator_ratio_q025": 0.7313829090608932,
+            "denominator_ratio_q500": 1.0010196578630515,
+            "denominator_ratio_q975": 1.2777798999474312
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.5344827586206896
+        }
+      },
+      "A": {
+        "G-N1": {
+          "passed": false,
+          "n_mean_ci": [
+            -0.006666394115030082,
+            0.007431163062874426
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": false,
+          "checks": {
+            "n_eff": false,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 10.862773648877017,
+            "max_leverage": 0.19438660659642001,
+            "denominator_ratio_q025": 0.546294587796462,
+            "denominator_ratio_q500": 0.9758632494257754,
+            "denominator_ratio_q975": 1.5987042621969478
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.5344827586206896
+        }
+      }
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "p_exploratory": {
+    "V": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.2584974150258497,
+      "statistic_observed": 0.026883370225969736,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    },
+    "A": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.6383636163638363,
+      "statistic_observed": -0.0032690750309518697,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    }
+  }
+}

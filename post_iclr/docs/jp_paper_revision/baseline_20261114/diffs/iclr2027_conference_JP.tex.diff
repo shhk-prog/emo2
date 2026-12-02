@@ -1,0 +1,263 @@
+--- docs/jp_paper_revision/baseline_20261114/backup/iclr2027_conference_JP.tex	2026-11-14 20:19:51.337748068 +0900
++++ iclr2027/ICLR_2027/iclr2027_conference_JP.tex	2026-11-14 23:57:04.487027164 +0900
+@@ -497,8 +497,11 @@
+ すなわち、Reader Predictionにより大きな変化を誘発した刺激はSelf-Reportにもより大きな変化を誘発する傾向があるというReader--Selfの行動的連動{\color{red}
+ % 修正日時: 2026-11-14 20:15
+ % 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
++% 再修正日時: 2026-11-14 22:30（Reviewer 56jh W3。U-2・U-3 の照合で、入れ替え対照の記述が数値より強いと判明）
++% 旧文（20:15 版の一部）: Clinical--Neutralの対応関係をランダムに入れ替えても相関はほとんど変化しなかった。
++% 根拠: results/rebuttal/r2_behavioral_coupling の r2_long.csv（shuffle_null_mean 0.598–0.942、matched−shuffle −0.169〜+0.028、正は 16 条件中 4）。差の定義は、対応ありの Δ 相関 − 入れ替え後の相関の平均（r2_behavioral_coupling.py の matched_minus_shuffle_null_mean）で、正は入れ替えで相関が低下した条件。範囲は −0.169〜+0.028 で、2 つの記述（−0.17〜+0.03、最大差 0.03）は同じ量の下限と上限。生ログからの再計算は未実施
+ % 修正前: が、モデルファミリーおよびBase/Instructの別を超えて一貫して観測された。
+-が、主要なモデル条件において観測された。しかし、事後解析（post hoc）として行った追加の統制は、その解釈を大きく限定した。感情カテゴリーを統制した後も相関は正のまま残り（偏相関0.543--0.927）、感情カテゴリーとドメインの48セルを統制した場合も偏相関は0.483--0.940であった。一方、Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した。また、Neutral刺激のみでもReaderとSelfの評定は高く相関し、Clinical--Neutralの対応関係をランダムに入れ替えても相関はほとんど変化しなかった。これらの結果は、観測された結合が課題非特異的な応答成分を大きく含むことを示しており、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである。
++が、主要なモデル条件において観測された。しかし、事後解析（post hoc）として行った追加の統制は、その解釈を大きく限定した。感情カテゴリーを統制した後も相関は正のまま残り（偏相関0.543--0.927）、感情カテゴリーとドメインの48セルを統制した場合も偏相関は0.483--0.940であった。一方、Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した。また、Neutral刺激のみでもReaderとSelfの評定は高く相関した。Clinical--Neutralの対応関係をランダムに入れ替えた後の相関は0.60--0.94であり、対応ありの相関より低くなったのは、8モデルのValence・Arousal 16条件のうち4条件にとどまり、差（対応あり−入れ替え後の平均）は$-0.17$〜$+0.03$であった。したがって、入れ替えで相関が低下する条件はあったが、相関は一様には消失しなかった。これらの結果は、観測された結合が課題非特異的な応答成分を大きく含むことを示しており、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである。
+ }
+ 
+ {\color{red}
+@@ -518,7 +521,11 @@
+ \text{Reader--Self Coupling}
+ $\neq$
+ \text{Human-Affect Correspondence}.
+-ということである。強い出力レベルの共変だけでは、共有された内部機構を確立するには不十分である。完全な結果はAppendix~\ref{sec:behavioral-results}に示す。
++ということである。{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3（review.md 修正08）。数値を含まない
++% 修正前: 強い出力レベルの共変だけでは、
++出力レベルの共変だけでは、}共有された内部機構を確立するには不十分である。完全な結果はAppendix~\ref{sec:behavioral-results}に示す。
+ 
+ 
+ {\color{red}
+@@ -556,12 +563,15 @@
+ {\color{red}
+ % 修正日時: 2026-11-14 20:05
+ % 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
++% 再修正日時: 2026-11-14 22:30（Reviewer Vt8r W2・56jh W4。「10^-3 程度」の一律の表現を、中央値とモデル間の違いが分かる表現に訂正）
++% 旧文（20:05 版の一部）: 同一タスク内のSelf→Self陽性対照介入（事後解析）でも効果は$10^{-3}$程度にとどまり、
++% 根拠: results/rebuttal/r6_corrections の table22_e4_primary.csv の self_to_self（16 条件、|効果| 6e-5〜2.7e-3、中央値 5.4e-4（5.37e-4。8 番目 5.27e-4 と 9 番目 5.48e-4 の平均。初稿の 5.5e-4 は 9 番目の値を中央値と誤ったもので、訂正））。生ログからの再計算は未実施
+ % 修正前: したがって、
+ % \text{Shared / Alignable Information}
+ % $\not\Rightarrow$
+ % \text{Causally Interchangeable Code}.
+ % である。
+-試験したReader→Self差分ベクトル介入は、ランダム転移統制に対して頑健な特異性を示さなかった。さらに、同一タスク内のSelf→Self陽性対照介入（事後解析）でも効果は$10^{-3}$程度にとどまり、本介入法と測定手順の感度が限られていることを示す。したがって、これらの結果は、情動関連表現がタスク間で因果的に交換可能であるかどうかを確立するものではない。
++試験したReader→Self差分ベクトル介入は、ランダム転移統制に対して頑健な特異性を示さなかった。さらに、同一タスク内のSelf→Self陽性対照介入（事後解析）でも効果は小さく、絶対値の中央値は$5.4\times10^{-4}$、16条件（8モデル×Valence・Arousal）の範囲は$6\times10^{-5}$〜$2.7\times10^{-3}$であり、モデル間で異なった（Qwen Baseでは$10^{-4}$以下）。この結果は、本介入法と測定手順の感度が限られていることを示す。したがって、これらの結果は、情動関連表現がタスク間で因果的に交換可能であるかどうかを確立するものではない。
+ }
+ 
+ 一部のモデルではTask \(\times\) SiteTypeの交互作用も観測されたが、このパターンは全モデルファミリーには一般化しなかった。したがって、ReaderとSelfが二つの完全に独立した回路で実装されているとは結論しない。{\color{red}
+@@ -695,7 +705,12 @@
+ \section{考察}
+ \label{sec:main-discussion}
+ 
+-本研究の結果は、行動的対応、表現の共有、および因果的利用の間の段階的な乖離（progressive dissociation）を明らかにしている。Reader PredictionとSelf-Reportは行動的に強く連動し、情動関連情報は双方のタスクからデコード可能であった。しかし、表現上の共通性は部分的であり、タスク間の因果的交換可能性は頑健には確立されなかった。したがって、行動的連動やデコード可能な情動関連情報の存在だけでは、二つのタスクが同一の内部機構に依存していることを意味しない。
++本研究の結果は、行動的対応、表現の共有、および因果的利用の間の段階的な乖離（progressive dissociation）を明らかにしている。{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3、Vt8r W1、ncUV Q1（review.md 修正08・修正20・修正23）。数値を含まない
++% 修正前: Reader PredictionとSelf-Reportは行動的に強く連動し、情動関連情報は双方のタスクからデコード可能であった。
++Reader PredictionとSelf-Reportの変化は正に共変し、情動関連情報は双方のタスクからデコード可能であった。ただし、この行動的共変動は課題非特異的な成分を大きく含み、共有された情動特異的処理の直接的な証拠ではない。
++}しかし、表現上の共通性は部分的であり、タスク間の因果的交換可能性は頑健には確立されなかった。したがって、行動的連動やデコード可能な情動関連情報の存在だけでは、二つのタスクが同一の内部機構に依存していることを意味しない。
+ 
+ Base--Instruct間および生成段階にわたる解析は、情動関連情報の存在と、その情報がどのように編成・利用されるかとの区別をさらに強化する。{\color{red}
+ % 修正日時: 2026-11-14 20:17
+@@ -748,7 +763,11 @@
+ \section{結論}
+ \label{sec:conclusion}
+ 
+-Reader PredictionとSelf-Reportは強い行動的連動を示し、双方のタスクから情動関連情報をデコード可能であったが、共有された表現およびタスク間の因果的利用に関する証拠はより限定的であった。さらにBase--Instruct間および生成段階にわたる解析から、デコード可能性は不変の表現編成や頑健な内因的因果制御を意味しないことが示された。{\color{red}
++{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3・W7、Vt8r W1（review.md 修正08・修正23）。数値を含まない
++% 修正前: Reader PredictionとSelf-Reportは強い行動的連動を示し、
++Reader PredictionとSelf-Reportは、課題非特異的な成分を大きく含む記述的な行動的共変動を示し、}双方のタスクから情動関連情報をデコード可能であったが、共有された表現およびタスク間の因果的利用に関する証拠はより限定的であった。さらにBase--Instruct間および生成段階にわたる解析から、デコード可能性は不変の表現編成や頑健な内因的因果制御を意味しないことが示された。{\color{red}
+ % 修正日時: 2026-11-14 20:11
+ % 修正前: 総じてこれらの知見は、Reader PredictionとSelf-Reportが一部の情動関連情報を共有しつつも、必ずしもその情報を同じ方法で表現・利用しているわけではないという中間的な説明を支持する。この区別は、人間の情動反応の予測に関わる能力を維持しながら、自己言及的な情動表現のために情動関連情報がどのように利用されるかを制御する選択的介入の動機づけを与える。
+ これらの結果は、行動的対応、情動関連情報のデコード可能性、および因果的利用を別個に評価すべき理由を示している。観察された相関と表現上の類似性は、情動に特異的な共有機構を確立するものではなく、試みた介入はタスク間の因果的交換可能性を判定するには不十分であった。したがって本研究は、確定的な因果的構造や実証された選択的介入を特定するものではなく、これら異なる種類の証拠を評価するための枠組みを提供するものである。
+@@ -3511,6 +3530,14 @@
+ 
+ \input{tables/behavioral_emobank_3way_vad.tex}
+ \input{tables/behavioral_aipsy_summary.tex}
++{\color{red}
++% 修正日時: 2026-11-15 00:15
++% 対応: Reviewer 56jh W3（review.md 修正08、表14相当への補足）
++% 出典: results/rebuttal/r2_behavioral_coupling の r2_long.csv（保存済みの解析結果。生ログからの再計算は未実施）。表は scripts/rebuttal/r8_appendix_supplement_tables.py で生成
++% 修正前: （新規挿入）
++事後解析（post hoc）として、感情カテゴリー、感情$\times$ドメイン、およびWriterの変化量を統制した偏相関を、表\ref{tab:behavioral_aipsy_coupling_controls}に示す。
++\input{tables/behavioral_aipsy_coupling_controls.tex}
++}
+ 
+ 
+ % ================================================================
+@@ -3520,8 +3547,11 @@
+ {\color{red}
+ % 修正日時: 2026-11-14 20:16
+ % 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
++% 再修正日時: 2026-11-14 22:30（Reviewer 56jh W3。入れ替え対照の項目 (v) の表現を、数値に合わせて訂正）
++% 旧文（項目 (v)）: Clinical--Neutralの対応関係をランダムに入れ替えても相関はほとんど変化しなかった。
++% 根拠: r2_long.csv（shuffle_null_mean 0.598–0.942、matched−shuffle −0.169〜+0.028、正は 16 条件中 4）。差の定義は、対応ありの Δ 相関 − 入れ替え後の相関の平均（r2_behavioral_coupling.py の matched_minus_shuffle_null_mean）で、正は入れ替えで相関が低下した条件。範囲は −0.169〜+0.028 で、2 つの記述（−0.17〜+0.03、最大差 0.03）は同じ量の下限と上限。生ログからの再計算は未実施
+ % 修正前: （新規挿入）
+-事後解析（post hoc）として、Reader--Self変化量相関を追加の統制条件で再計算した。(i) 感情カテゴリーを統制した偏相関は0.543--0.927であった。(ii) 感情カテゴリーとドメインの48セルを統制した偏相関は0.483--0.940であった。(i)と(ii)のいずれも、95\%信頼区間の下限は0を超えた。(iii) Writerの変化量を統制した偏相関は−0.153〜0.432に低下した。(iv) Neutral刺激のみの解析では、ReaderとSelfの評定は高く相関した。(v) Clinical--Neutralの対応関係をランダムに入れ替えても相関はほとんど変化しなかった。(vi) 語数差を調整した解析では相関の変化は小さく、主な低下はWriter統制に由来した。ただし、刺激の長さや意味内容に由来する交絡を完全に排除したわけではない。
++事後解析（post hoc）として、Reader--Self変化量相関を追加の統制条件で再計算した。(i) 感情カテゴリーを統制した偏相関は0.543--0.927であった。(ii) 感情カテゴリーとドメインの48セルを統制した偏相関は0.483--0.940であった。(i)と(ii)のいずれも、95\%信頼区間の下限は0を超えた。(iii) Writerの変化量を統制した偏相関は−0.153〜0.432に低下した。(iv) Neutral刺激のみの解析では、ReaderとSelfの評定は高く相関した。(v) Clinical--Neutralの対応関係をランダムに入れ替えた後の相関は0.60--0.94であり、対応ありの相関より低くなったのは16条件中4条件にとどまり、差（対応あり−入れ替え後の平均）は$-0.17$〜$+0.03$であった。入れ替えで相関が低下する条件はあったが、相関は一様には消失しなかった。(vi) 語数差を調整した解析では相関の変化は小さく、主な低下はWriter統制に由来した。ただし、刺激の長さや意味内容に由来する交絡を完全に排除したわけではない。
+ }
+ 
+ \section{Behavioral考察}
+@@ -3553,7 +3583,11 @@
+ の相関を用いているものの、後述の事後解析（post hoc）が示すように、この共変動は刺激に固有の情動特異的処理の共有だけでは説明できず、課題非特異的な成分を大きく含む。
+ }
+ 
+-一方で、この強いReader--Self couplingを、human-like affective responseやaffective empathyの証拠と解釈することはできない。
++{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3（review.md 修正08）。数値を含まない
++% 修正前: 一方で、この強いReader--Self couplingを、
++一方で、このReader--Self couplingを、}human-like affective responseやaffective empathyの証拠と解釈することはできない。
+ 
+ 第一に、EmoBankにおけるhuman VADとのcorrespondenceはmodel family、task、axisによって大きく異なった。QwenではReader / Selfとも比較的明瞭なcorrespondenceが得られた一方、Gemma BaseやOLMo Baseでは多くのaxisで相関が小さかった。またInstruct variantsでcorrespondenceが高い条件は多かったものの、その改善はすべてのfamily / axisで一様ではなかった。したがって、
+ \[
+@@ -3588,7 +3622,11 @@
+ \section{BehavioralからV1への接続}
+ \label{sec:behavioral-to-v1}
+ 
+-Behavioral Stageでは、controlled affective manipulationに対してReader PredictionとSelf-Reportが強く共変動することが示された。
++Behavioral Stageでは、controlled affective manipulationに対して{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3（review.md 修正08）。数値を含まない
++% 修正前: Reader PredictionとSelf-Reportが強く共変動することが示された。
++Reader PredictionとSelf-Reportの変化が、課題非特異的な成分を含む記述的な意味で共変動することが示された。}
+ しかし、このbehavioral couplingだけから、両taskが同一の内部representationを共有しているとは言えない。少なくとも三つのmechanistic explanationが残る。
+ 
+ 第一に、ReaderとSelfが共通のaffect-relevant representationを利用している可能性がある。
+@@ -5092,8 +5130,11 @@
+ {\color{red}
+ % 修正日時: 2026-11-14 20:16
+ % 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
++% 再修正日時: 2026-11-14 22:30（Reviewer Vt8r W2・56jh W4。「約 10^-3」の一律の表現を、中央値とモデル間の違いが分かる表現に訂正）
++% 旧文（20:16 版の一部）: 第二に、同一タスク内のSelf→Self注入を陽性対照として評価したところ、効果は約$10^{-3}$にとどまった。この値は、
++% 根拠: r6 table22_e4_primary.csv の self_to_self（16 条件、|効果| 6e-5〜2.7e-3、中央値 5.4e-4（5.37e-4。8 番目 5.27e-4 と 9 番目 5.48e-4 の平均。初稿の 5.5e-4 は 9 番目の値を中央値と誤ったもので、訂正））。生ログからの再計算は未実施
+ % 修正前: （新規挿入）
+-事後解析（post hoc）として、E4の陽性対照と診断を追加して評価した。第一に、Reader由来の注入差分とSelf自身の差分のcosine similarityは、8モデルについて、対応する刺激では0.571--0.957、ランダム刺激では0.069--0.143であった。第二に、同一タスク内のSelf→Self注入を陽性対照として評価したところ、効果は約$10^{-3}$にとどまった。この値は、現在の介入位置と測定方法がタスク間の因果転移を検出する感度を十分に持たなかった可能性を示す。第三に、Mahalanobis距離を用いた簡易診断では、実在するSelf状態の95パーセンタイルを超える割合が、Qwen Baseで34\%、Gemma Instructで67\%であり、ランダム対照では69--92\%であった。ただし、この診断は共分散の縮小推定に依存する。したがって、E4の否定的結果は共有機構の不存在の証拠ではなく、判定不能な結果として扱う。整列後の絶対状態置換とその陽性対照による検証は、本研究では実施しておらず、今後の検証課題である。
++事後解析（post hoc）として、E4の陽性対照と診断を追加して評価した。第一に、Reader由来の注入差分とSelf自身の差分のcosine similarityは、8モデルについて、対応する刺激では0.571--0.957、ランダム刺激では0.069--0.143であった。第二に、同一タスク内のSelf→Self注入を陽性対照として評価したところ、効果は小さく、絶対値の中央値は$5.4\times10^{-4}$、16条件（8モデル×Valence・Arousal）の範囲は$6\times10^{-5}$〜$2.7\times10^{-3}$であり、モデル間で異なった（Qwen Baseでは$10^{-4}$以下）。この結果は、現在の介入位置と測定方法がタスク間の因果転移を検出する感度を十分に持たなかった可能性を示す。第三に、Mahalanobis距離を用いた簡易診断では、実在するSelf状態の95パーセンタイルを超える割合が、Qwen Baseで34\%、Gemma Instructで67\%であり、ランダム対照では69--92\%であった。ただし、この診断は共分散の縮小推定に依存する。したがって、E4の否定的結果は共有機構の不存在の証拠ではなく、判定不能な結果として扱う。整列後の絶対状態置換とその陽性対照による検証は、本研究では実施しておらず、今後の検証課題である。
+ }
+ 
+ \subsection{E4の解釈上の境界}
+@@ -5400,6 +5441,14 @@
+ \label{sec:v1-results}
+ 
+ \input{tables/v1_internal_sharing_summary.tex}
++{\color{red}
++% 修正日時: 2026-11-15 00:15
++% 対応: Reviewer 56jh W4、Vt8r W2・Q3（review.md 修正10、表19相当への補足）
++% 出典: results/rebuttal/r5_v1_alignment の e2_decomposition.csv（保存済みの解析結果。生ログからの再計算は未実施）。表は scripts/rebuttal/r8_appendix_supplement_tables.py で生成
++% 修正前: （新規挿入）
++事後解析（post hoc）として、直接クロスデコードの決定係数$R^2$を、タスクごとの標準化後の値、およびReaderのデコード最良層での値とともに、表\ref{tab:v1_e2_standardized_supplement}に示す。
++\input{tables/v1_e2_standardized_supplement.tex}
++}
+ 
+ 
+ % ================================================================
+@@ -8002,7 +8051,12 @@
+ (\alpha-\bar{\alpha})^2
+ }
+ \]
+-を求める。Valence / Arousalについてsample-level slopesをbootstrapし、mean slopeと95\% confidence intervalを算出する。
++を求める。Valence / Arousalについてsample-level slopesをbootstrapし、mean slopeと95\% confidence intervalを算出する。{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: F-3（γ・S・β₁の照合。Reviewer Vt8r W1・Q2、56jh W5 に隣接）。根拠はコード（interventions.py、run_rq1_state_induction.py、run_confirmatory_replication.py）。数値を含まない
++% 修正前: （新規挿入）
++doseの正規化と方向の推定法を明記する。第一に、注入は$h'=h+\alpha\,\sigma_h\,\hat{d}$で行う。$\hat{d}$は単位ノルムの方向、$\alpha$は無次元のdose、$\sigma_h$は訓練データの隠れ状態を方向$\hat{d}$へ射影した値の標準偏差である。したがって$\gamma$は、1標準偏差に相当する注入あたりのSelf-Report shiftの変化として読む。第二に、$\gamma$の推定式、従属変数（符号付きのshift）、判定基準は、State Induction GateとH2の再現解析で同一である。一方、方向の推定法は異なる。Gateでは、隠れ表現を（ValenceとArousalを同時に説明変数とする）Ridge回帰（正則化係数1.0）の目的変数として求めたencoding方向を用いる。H2の再現解析では、Reader Predictionの評定を目的変数とするRidge回帰（正則化係数10）で求めたdecoding方向を用いる。両者は一般に同一の方向を与えないため、Gateと再現解析の$\gamma$の大きさを直接比較してはならない。
++}
+ 
+ 
+ % ----------------------------------------------------------------
+@@ -9666,6 +9720,9 @@
+ % 根拠: scripts/summarize_v3_causal_utilization.py（sufficiency_slope の列を β₁ と表記）、本文 Criterion 1・2（Sufficiency は γ、Specificity は S）、信頼区間下限の値の一致。ただし β₁ と γ・S が同一の量であることを定義した記述は原稿内にない（最終提出前に確認）
+ % 修正前: （新規挿入）
+ 表\ref{tab:v3_gate_decision}の見出しの$\beta_1$は、表を生成するスクリプトの記号である。本文の記号との対応は次の通りである。Sufficiency列は本文のCriterion 1の介入傾き$\gamma$の信頼区間下限（閾値0.10）、Specificity列は本文のCriterion 2の特異性スコア$S$の信頼区間下限（閾値0.05）に当たる。本文で偏関連を表す$\beta(l,t)$とは別の量である。表の記号と本文の記号は、変更せずそのまま残している。
++% 追記日時: 2026-11-14 21 JST（F-3 の照合結果。Reviewer Vt8r Q4 の隣接事項、docs/jp_paper_revision/table_revision_log.md §F-3）
++% 追記前の状態: （上の段落のみ。コード上の照合は未実施だった）
++上の対応は、定義と生成コードの照合で確認した。Sufficiency列と、表\ref{tab:v3_confirmatory_details}のH2の推定値は、いずれも同一の推定関数（doseに対する符号付きSelf-Report shiftの最小二乗の傾き）による$\gamma$である。一方、Specificity列は傾きではなく$S$であり、見出しの$\beta_1$はスクリプトの記号の誤用である。表\ref{tab:v3_gate_decision}の見出しは変更していない。
+ }
+ {\color{red}
+ % 修正日時: 2026-11-14 20:18
+@@ -9688,15 +9745,20 @@
+ {\color{red}
+ % 修正日時: 2026-11-14 20:36
+ % 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
++% 再修正日時: 2026-11-14 22:30（Reviewer Vt8r W1・Q1。U-2 の照合で再集計値に合わせて 0.329 を 0.328 に訂正）
++% 旧文（20:36 版の一部）: V1の介入効果は、自然なClinical--Neutral変化量に対する比の中央値で0.039--0.329であった。
++% 根拠: results/rebuttal/r4_v1_natural_shift の e3_relative_to_natural.csv（split=all、16 行）の median_pairwise_ratio は 0.03948〜0.32822。小数第 3 位に丸めて 0.039--0.328。review.md の回答は 0.329 で、0.329 は再現できなかった（最終提出前に査読回答側の訂正要否を確認）。生ログからの再計算は未実施
+ % 修正前: （新規挿入）
+-事後の感度分析（post hoc）として、介入効果を自然なClinical--Neutral変化量と比較した。V1の介入効果は、自然なClinical--Neutral変化量に対する比の中央値で0.039--0.329であった。一方、Gate（Sufficiency）の点推定は、自然変位の1.8\%（Valence）および0.2\%（Arousal）に相当した。ただし、V1は729候補空間、V3は81候補空間を用いるため、両者の絶対値は直接比較できない。また、本結果は、測定系がすべての有効な因果介入を検出できることを保証するものではない。より強い介入による較正や、完全な状態置換による較正は実施していない。したがって、NO\_GOは指定した条件での判定であり、一般的な因果制御の不存在を意味しない。
++事後の感度分析（post hoc）として、介入効果を自然なClinical--Neutral変化量と比較した。V1の介入効果は、自然なClinical--Neutral変化量に対する比の中央値で0.039--0.328であった。一方、Gate（Sufficiency）の点推定は、自然変位の1.8\%（Valence）および0.2\%（Arousal）に相当した。ただし、V1は729候補空間、V3は81候補空間を用いるため、両者の絶対値は直接比較できない。また、本結果は、測定系がすべての有効な因果介入を検出できることを保証するものではない。より強い介入による較正や、完全な状態置換による較正は実施していない。したがって、NO\_GOは指定した条件での判定であり、一般的な因果制御の不存在を意味しない。
+ }
+ \input{tables/v3_confirmatory_details.tex}
+ {\color{red}
+ % 修正日時: 2026-11-14 20:44
+ % 根拠: review.md 修正17・18・28。docs/decision_log.md（11行目）と commit cfc091a（2026-09-25 14:43 JST）は、符号付き基準がreplicationの算出後に導入されたことを記録している
++% 再修正日時: 2026-11-14 21 JST（Reviewer Vt8r Q4 / 修正17・18）。表の再生成に伴い、20:44 の注記を差し替えた
++% 旧注記（20:44 版）: 上の表のキャプションと注記にある「H1の方向は、Llama、Gemma、OLMoの結果を評価する前に固定した」という記述は、旧い記述であり、符号付き基準が結果の算出後に導入されたという本文の訂正を反映していない。また、表中のH1のValenceにおける「再現された（PASS）」は、事後に導入した符号付き基準（探索的）での判定である。元の符号なし基準ではLlama 3.2もOLMo 2も基準を満たしておらず、Qwenの空間的乖離が他のモデル系列で再現されたとは主張しない。この表は\texttt{tables/}のファイルをそのまま読み込んでおり、表自体は変更していない。表側の記述の訂正は、最終提出前の作業として残している。
+ % 修正前: （新規挿入）
+-上の表のキャプションと注記にある「H1の方向は、Llama、Gemma、OLMoの結果を評価する前に固定した」という記述は、旧い記述であり、符号付き基準が結果の算出後に導入されたという本文の訂正を反映していない。また、表中のH1のValenceにおける「再現された（PASS）」は、事後に導入した符号付き基準（探索的）での判定である。元の符号なし基準ではLlama 3.2もOLMo 2も基準を満たしておらず、Qwenの空間的乖離が他のモデル系列で再現されたとは主張しない。この表は\texttt{tables/}のファイルをそのまま読み込んでおり、表自体は変更していない。表側の記述の訂正は、最終提出前の作業として残している。
++上の表のキャプションと注記は、生成スクリプトを修正して再生成し、「H1の符号付き方向基準は、他のファミリーの再現結果を算出した後に導入した事後的な基準である」という本文の訂正に合わせた。表中の数値と判定は変更していない。表中のH1のValenceにおける「PASS」は、事後に導入した符号付き基準（探索的）での判定である。元の符号なし基準ではLlama 3.2もOLMo 2も基準を満たしておらず、Qwenの空間的乖離が他のモデル系列で再現されたとは主張しない。
+ }
+ % <<V3新設小節:終了>>
+ 
+@@ -9832,9 +9894,18 @@
+ 
+ 
+ 
+-\subsection{強いbehavioral couplingはmechanistic identityを意味しない}
++{\color{red}
++% 修正日時: 2026-11-14 22:50
++% 対応: Reviewer 56jh W3（review.md 修正08、付録 S.1 に相当）。数値を含まない
++% 修正前: \subsection{強いbehavioral couplingはmechanistic identityを意味しない}
++\subsection{Behavioral couplingはmechanistic identityを意味しない}
++}
+ 
+-Behavioral Stageでは、controlled Clinical--Neutral manipulationに対するReader changeとSelf changeの間に、全Primary model conditionsで強い正のcouplingが観測された。
++Behavioral Stageでは、controlled Clinical--Neutral manipulationに対するReader changeとSelf changeの間に、{\color{red}
++% 修正日時: 2026-11-14 22:50
++% 対応: Reviewer 56jh W3（review.md 修正08、付録 S.1 に相当）。数値を含まない
++% 修正前: 全Primary model conditionsで強い正のcouplingが観測された。
++全Primary model conditionsで正のcouplingが観測された。ただし、事後解析（post hoc）では、このcouplingは課題非特異的な成分を大きく含み、記述的な共変動にとどまることが示された。}
+ 
+ 一方、human VAD correspondence、Sensitivity、Dose-response、Specificityはmodel / task / axisによって大きく異なった。
+ 
+@@ -9856,7 +9927,11 @@
+ \]
+ である。
+ 
+-Behavioral outputだけを見るとReaderとSelfは非常に強くcoupleしているにもかかわらず、{\color{red}
++{\color{red}
++% 修正日時: 2026-11-14 22:00
++% 対応: Reviewer 56jh W3、Vt8r W1（review.md 修正08・修正12）。数値を含まない
++% 修正前: Behavioral outputだけを見るとReaderとSelfは非常に強くcoupleしているにもかかわらず、
++Behavioral outputの水準ではReaderとSelfの変化は正に共変している（ただし課題非特異的な成分を大きく含む）にもかかわらず、}{\color{red}
+ % 修正日時: 2026-11-14 20:11
+ % 修正前: 内部mechanismへ進むにつれて両taskは完全に同一ではないことが明らかになる。
+ 内部mechanismの水準では、両taskが同一のmechanismを共有することを示す証拠は得られていない。
+@@ -9983,7 +10058,12 @@
+ 心理的ガードレールという観点から見ると、本研究の結果は、単一の``emotion representation''や単一の``Self-Report layer''を抑制すれば、
+ 他者理解能力を維持しながらself-directed affective responseだけを普遍的に制御できるという単純な設計を支持しない。
+ 
+-ReaderとSelfはaffect-relevant informationを部分的に共有するため、粗いinterventionはReader Predictionに必要なinformationにも影響を与える可能性がある。
++{\color{red}
++% 修正日時: 2026-11-14 22:50
++% 対応: Reviewer Vt8r W2、56jh W7（review.md 修正12・修正20・修正21、付録 S.7 に相当）。判断を含む訂正のため要確認。数値を含まない
++% 修正前: ReaderとSelfはaffect-relevant informationを部分的に共有するため、粗いinterventionはReader Predictionに必要なinformationにも影響を与える可能性がある。
++ReaderとSelfの双方から情動関連情報がデコード可能であり、表現幾何や層ごとの因果感受性に部分的な重なりが記述的に観測された。この重なりは共有された情動特異的処理を示すものではないが、粗いinterventionがReader Predictionに必要なinformationにも影響を与える可能性は排除できない。
++}
+ 
+ 一方、V1では完全なcausal interchangeabilityが支持されず、一部modelsではtask-specific specializationが観測された。
+ 
+@@ -10039,7 +10119,12 @@
+ 
+ 以上から本研究は、Reader PredictionとSelf-Reportの関係を、behavioral covariation、internal representation、causal intervention、post-training-associated comparison、generation-stage analysisへと段階的に分解して評価した。
+ 
+-ReaderとSelfはaffect-relevant informationを部分的に共有する一方、そのrepresentationは直接交換可能な同一coordinate systemではなく、causal organizationにもtask-dependentな差が存在し得る。Base--Instruct間ではrepresentation geometryおよびtask-dependent causal profileに差異が観測され、そのpatternは単純なinformation erasureや一様なdepth relocationだけでは説明できなかった。
++{\color{red}
++% 修正日時: 2026-11-14 22:50
++% 対応: Reviewer Vt8r W2、56jh W4（review.md 修正10・修正12・修正23、付録 S.5 に相当）。判断を含む訂正のため要確認。数値を含まない
++% 修正前: ReaderとSelfはaffect-relevant informationを部分的に共有する一方、そのrepresentationは直接交換可能な同一coordinate systemではなく、causal organizationにもtask-dependentな差が存在し得る。
++双方のタスクから情動関連情報がデコード可能であり、表現幾何に部分的な重なりが記述的に観測された一方、生のcoordinate systemが直接交換可能であることは示されず、causal organizationにもtask-dependentな差が存在し得る。
++}Base--Instruct間ではrepresentation geometryおよびtask-dependent causal profileに差異が観測され、そのpatternは単純なinformation erasureや一様なdepth relocationだけでは説明できなかった。
+ 
+ さらにV3では、decodabilityからrobustなcausal controlを直接推論できないことが示され、Gate failure後のexploratory analysisではgeneration-stage-dependentなinterventional sensitivityが観測された。ただし、robustでfamily-generalな単一のSelf-Report causal mechanismは確認されなかった。
+ 

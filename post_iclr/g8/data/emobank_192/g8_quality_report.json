@@ -1,0 +1,61 @@
+{
+  "dataset_name": "g8_emobank_192",
+  "n_pairs": 192,
+  "exact_duplicates_count": 0,
+  "neutral_emotion_lexicon_count": 0,
+  "word_count_summary": {
+    "clinical": {
+      "min": 10,
+      "mean": 20.380208333333332,
+      "max": 68
+    },
+    "neutral": {
+      "min": 10,
+      "mean": 20.375,
+      "max": 68
+    },
+    "diff_clinical_minus_neutral": {
+      "min": 0,
+      "mean": 0.005208333333333333,
+      "max": 1,
+      "max_abs": 1
+    }
+  },
+  "per_emotion_split": {
+    "ecstasy": {
+      "confirmation": 48,
+      "discovery": 48
+    },
+    "grief": {
+      "confirmation": 12,
+      "discovery": 12
+    },
+    "rage": {
+      "confirmation": 36,
+      "discovery": 36
+    }
+  },
+  "provenance": {
+    "source_file": "v1/data/raw/emobank.csv",
+    "source_file_sha256": "1ade4a4a453e880c0f39d0536d2b355e8a716e0cf88236c64cdb4d438cf9605b",
+    "excluded_prior_files": [
+      "v1/data/processed/stimuli.csv",
+      "v1/data/processed/stimuli_vad_3way.csv",
+      "v1/data/processed/stimuli_vad_3way_test.csv",
+      "v1/data/processed/stimuli_vad_3way_test1k.csv"
+    ],
+    "excluded_prior_ids_count": 1296,
+    "quadrant_counts": {
+      "V+A+": 96,
+      "V-A+": 72,
+      "V-A-": 24
+    },
+    "sign_key_note": "emotion 列は AIPSY_EXPECTED_DIRECTION v1.0.0 の期待 VA 符号参照キー(V+A+->ecstasy, V-A+->rage, V-A-->grief)。真の人間アノテーション値は source_quadrant / V_human_* / A_human_* 列を参照。",
+    "pairing_method": "nearest_word_count_without_replacement",
+    "min_word_count": 10,
+    "neutral_va_band": [
+      2.85,
+      3.15
+    ]
+  }
+}

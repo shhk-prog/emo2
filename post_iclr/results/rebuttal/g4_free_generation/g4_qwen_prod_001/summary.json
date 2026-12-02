@@ -1,0 +1,641 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g4",
+  "run_id": "g4_qwen_prod_001",
+  "model": "qwen_instruct",
+  "scientific_verdict": "inconclusive",
+  "verdict_reasons": [
+    "method_unvalidated"
+  ],
+  "verdict_basis": [
+    {
+      "criterion_id": "descriptive_only",
+      "pass": null,
+      "detail": "成功閾値は置かない。記述的に報告する"
+    }
+  ],
+  "negative_result": false,
+  "interpretation_constraints": [
+    "Qwen2.5-1.5B-Instruct、Self 課題、clean 条件のみの結果で、ほかのモデル・課題・介入条件には一般化しない。",
+    "固定候補の期待値はほぼ平坦な分布の期待値で、条件間の差が小さい。自由生成は 1〜9 の整数で、粒度が大きく異なる。一致率や相関の大きさは、この粒度の違いに強く影響される。",
+    "探索的な記述で、確認的な判定ではない。数値の基準に基づく「一致した / しなかった」の宣言はしない。",
+    "パース失敗を除外せず、4 つの報告(失敗率、成功例、感度分析、保守的評価)を併記する。",
+    "介入効果が自由生成にも現れるかは検証していない(一般化は主張しない)。",
+    "固定候補の既存の保存結果は参考値で、比較には使わない(環境差のため)。",
+    "argmax の同点は any_match(同点のどれかと一致すれば一致)で数える。同点の入力数は argmax_ties に記録した。同点があるとき、完全一致率・±1 一致率は、その分だけ(最大でも、記録した件数を全件数で割った値)緩い。",
+    "代入シナリオ(worst_low、worst_high、midpoint、mirror_fixed)は、すべての結果を併記する。どれも主結果ではなく、都合のよいシナリオだけを選ばない。数学的な上下限ではない。"
+  ],
+  "parse_summary": {
+    "n_total": 384,
+    "n_parsed": 379,
+    "failure_rate": 0.013020833333333334,
+    "failure_by_reason": {
+      "no_json": 5,
+      "invalid_json": 0,
+      "missing_key": 0,
+      "non_integer": 0,
+      "bool_value": 0,
+      "out_of_range": 0
+    },
+    "failure_by_condition": {
+      "neutral": 3,
+      "clinical": 2
+    },
+    "n_pairs_with_failure": 5,
+    "evaluated_on_parsed": "parsed_only",
+    "sensitivity_exclude": "bound/imputed",
+    "sensitivity_worst_case": "conservative"
+  },
+  "metrics": {
+    "V": {
+      "spearman|parsed_only": {
+        "estimate": 0.20698899814965863,
+        "ci_lower": 0.08884240195899012,
+        "ci_upper": 0.3099647614475414,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_low": {
+        "estimate": 0.19113854517321718,
+        "ci_lower": 0.07611521268342711,
+        "ci_upper": 0.28943433879168123,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_high": {
+        "estimate": 0.19340527086309334,
+        "ci_lower": 0.08147933777518833,
+        "ci_upper": 0.28909906033285376,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:midpoint": {
+        "estimate": 0.19282153492985424,
+        "ci_lower": 0.07686542597228048,
+        "ci_upper": 0.2900451498382135,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:mirror_fixed": {
+        "estimate": 0.19282153492985424,
+        "ci_lower": 0.07686542597228048,
+        "ci_upper": 0.2900451498382135,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|parsed_only": {
+        "estimate": 0.005277044854881266,
+        "ci_lower": 0.0,
+        "ci_upper": 0.013262599469496022,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|conservative": {
+        "estimate": 0.005208333333333333,
+        "ci_lower": 0.0,
+        "ci_upper": 0.013020833333333334,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|bound_upper": {
+        "estimate": 0.018229166666666668,
+        "ci_lower": 0.005208333333333333,
+        "ci_upper": 0.036458333333333336,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|parsed_only": {
+        "estimate": 0.021108179419525065,
+        "ci_lower": 0.005235602094240838,
+        "ci_upper": 0.03978779840848806,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|conservative": {
+        "estimate": 0.020833333333333332,
+        "ci_lower": 0.005208333333333333,
+        "ci_upper": 0.0390625,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|bound_upper": {
+        "estimate": 0.033854166666666664,
+        "ci_lower": 0.013020833333333334,
+        "ci_upper": 0.057291666666666664,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|parsed_only": {
+        "estimate": 0.09090909090909091,
+        "ci_lower": 0.05262468999724442,
+        "ci_upper": 0.13446943972835307,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|conservative": {
+        "estimate": 0.08854166666666667,
+        "ci_lower": 0.052083333333333336,
+        "ci_upper": 0.13020833333333334,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|bound_upper": {
+        "estimate": 0.11458333333333333,
+        "ci_lower": 0.06770833333333333,
+        "ci_upper": 0.16145833333333334,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|parsed_only": {
+        "estimate": 0.3111710734096107,
+        "ci_lower": 0.07043063582417446,
+        "ci_upper": 0.45621538851497445,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_low": {
+        "estimate": 0.23238653462056444,
+        "ci_lower": 0.0643281291943396,
+        "ci_upper": 0.3787751820140051,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_high": {
+        "estimate": 0.2520443009971277,
+        "ci_lower": 0.019776598005274537,
+        "ci_upper": 0.4094805445228332,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:midpoint": {
+        "estimate": 0.30273933447233015,
+        "ci_lower": 0.07991061252974252,
+        "ci_upper": 0.44959411454541764,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:mirror_fixed": {
+        "estimate": 0.30273933447233015,
+        "ci_lower": 0.07991061252974252,
+        "ci_upper": 0.44959411454541764,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|parsed_only": {
+        "estimate": 0.15399791902891694,
+        "ci_lower": -0.02678838469640838,
+        "ci_upper": 0.31346398477117965,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_low": {
+        "estimate": 0.16410674177752174,
+        "ci_lower": -0.007098329151683848,
+        "ci_upper": 0.3149375150832922,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_high": {
+        "estimate": 0.11529513718759464,
+        "ci_lower": -0.05309085319703915,
+        "ci_upper": 0.2703574691521085,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:midpoint": {
+        "estimate": 0.16070331462424592,
+        "ci_lower": -0.01647420949787458,
+        "ci_upper": 0.3161460559854366,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:mirror_fixed": {
+        "estimate": 0.16070331462424592,
+        "ci_lower": -0.01647420949787458,
+        "ci_upper": 0.3161460559854366,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    },
+    "A": {
+      "spearman|parsed_only": {
+        "estimate": 0.3721246722432786,
+        "ci_lower": 0.274470816795632,
+        "ci_upper": 0.4649244509722921,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_low": {
+        "estimate": 0.3524451114366238,
+        "ci_lower": 0.2502298292216123,
+        "ci_upper": 0.4454232108103418,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_high": {
+        "estimate": 0.3656641269201908,
+        "ci_lower": 0.26682152265654685,
+        "ci_upper": 0.45632035216985206,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:midpoint": {
+        "estimate": 0.3685670641949478,
+        "ci_lower": 0.2734620522273393,
+        "ci_upper": 0.4601191238991157,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:mirror_fixed": {
+        "estimate": 0.3685670641949478,
+        "ci_lower": 0.2734620522273393,
+        "ci_upper": 0.4601191238991157,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|parsed_only": {
+        "estimate": 0.10817941952506596,
+        "ci_lower": 0.07349081364829396,
+        "ci_upper": 0.14402796833773082,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|conservative": {
+        "estimate": 0.10677083333333333,
+        "ci_lower": 0.07291666666666667,
+        "ci_upper": 0.1406901041666666,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|bound_upper": {
+        "estimate": 0.11979166666666667,
+        "ci_lower": 0.08333333333333333,
+        "ci_upper": 0.15885416666666666,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|parsed_only": {
+        "estimate": 0.7097625329815304,
+        "ci_lower": 0.6623028015306193,
+        "ci_upper": 0.7519788918205804,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|conservative": {
+        "estimate": 0.7005208333333334,
+        "ci_lower": 0.6536458333333334,
+        "ci_upper": 0.7421875,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|bound_upper": {
+        "estimate": 0.7135416666666666,
+        "ci_lower": 0.6666666666666666,
+        "ci_upper": 0.7552083333333334,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|parsed_only": {
+        "estimate": 0.25668449197860965,
+        "ci_lower": 0.19680851063829788,
+        "ci_upper": 0.3174967824967824,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|conservative": {
+        "estimate": 0.25,
+        "ci_lower": 0.19270833333333334,
+        "ci_upper": 0.3125,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|bound_upper": {
+        "estimate": 0.2760416666666667,
+        "ci_lower": 0.21861979166666679,
+        "ci_upper": 0.3385416666666667,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|parsed_only": {
+        "estimate": 0.502755400353764,
+        "ci_lower": 0.37809312376751686,
+        "ci_upper": 0.6020153865797055,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_low": {
+        "estimate": 0.3802606195914969,
+        "ci_lower": 0.2383726204194224,
+        "ci_upper": 0.5135234259638023,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_high": {
+        "estimate": 0.47719769170177856,
+        "ci_lower": 0.3629055704785679,
+        "ci_upper": 0.579111079337145,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:midpoint": {
+        "estimate": 0.487941732110566,
+        "ci_lower": 0.3672984341799327,
+        "ci_upper": 0.5880651584715464,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:mirror_fixed": {
+        "estimate": 0.487941732110566,
+        "ci_lower": 0.3672984341799327,
+        "ci_upper": 0.5880651584715464,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|parsed_only": {
+        "estimate": 0.49725575521170123,
+        "ci_lower": 0.38189300798575176,
+        "ci_upper": 0.5870745065055971,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_low": {
+        "estimate": 0.4449029750992958,
+        "ci_lower": 0.31992100084713176,
+        "ci_upper": 0.5446034936615841,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_high": {
+        "estimate": 0.49342409824661587,
+        "ci_lower": 0.3794912565632041,
+        "ci_upper": 0.5785615048413408,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:midpoint": {
+        "estimate": 0.47898578281453325,
+        "ci_lower": 0.35733628917291355,
+        "ci_upper": 0.5766098275300336,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:mirror_fixed": {
+        "estimate": 0.47898578281453325,
+        "ci_lower": 0.35733628917291355,
+        "ci_upper": 0.5766098275300336,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    }
+  },
+  "n_total_expected": 384,
+  "success_threshold": null,
+  "holm": "not_applied",
+  "extraction_spec_sha256": "7138c1f04f6efe863c1f9118483a328111c697ce0bd970cbdfebd8958c305079",
+  "model_info": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "dtype": "torch.bfloat16",
+    "tokenizer_class": "Qwen2Tokenizer",
+    "tokenizer_vocab_size": 151665,
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "attn_implementation": "sdpa",
+    "numerics": {
+      "capture_mode": "legacy_single",
+      "pad_to": null,
+      "max_capture_row_spread": 0.0,
+      "n_batch_captures": 0
+    }
+  },
+  "imputation_scenarios": [
+    {
+      "name": "worst_low",
+      "rule": "min_value"
+    },
+    {
+      "name": "worst_high",
+      "rule": "max_value"
+    },
+    {
+      "name": "midpoint",
+      "rule": "midpoint"
+    },
+    {
+      "name": "mirror_fixed",
+      "rule": "fixed_mirror"
+    }
+  ],
+  "imputation_definitions": {
+    "min_value": "失敗した生成の軸の値を 1 で置き換える(worst_low)",
+    "max_value": "失敗した生成の軸の値を 9 で置き換える(worst_high)",
+    "midpoint": "失敗した生成の軸の値を 5 で置き換える(midpoint)",
+    "fixed_mirror": "失敗した生成の軸の値を、同じ入力の固定候補の期待値の鏡像で置き換える(mirror_fixed)。 値 = 10 − clip(round(E_軸), 1, 9)。E_軸 は、同じ入力・同じ軸の固定候補の期待値(E_V か E_A)。 round は numpy の round(.5 は偶数へ)。固定候補と逆向きに置き換える、一致に最も不利な代入。 差(Clinical − Neutral)の相関では、Neutral 側と Clinical 側の失敗を、それぞれ自分の入力の 固定候補の期待値で置き換える。"
+  },
+  "reporting_policy": {
+    "all_imputation_scenarios_reported": true,
+    "primary_scenario": null,
+    "scenarios": [
+      "worst_low",
+      "worst_high",
+      "midpoint",
+      "mirror_fixed"
+    ],
+    "note": "どの代入シナリオも主結果ではない。すべてを併記する(comparison_table.csv の imputed:<name>)。失敗した生成・抽出は除外せず、件数と失敗率を parse_summary に保存する。"
+  },
+  "argmax_tie_rule": {
+    "definition": "marginal",
+    "ties": "any_match"
+  },
+  "argmax_ties": {
+    "rule": {
+      "definition": "marginal",
+      "ties": "any_match"
+    },
+    "by_axis": {
+      "V": {
+        "n_inputs": 384,
+        "n_tied_marginal": 0,
+        "n_tied_joint": 0,
+        "n_tied_under_rule": 0,
+        "n_tied_under_rule_by_condition": {
+          "neutral": 0,
+          "clinical": 0
+        },
+        "n_matches_gained_by_any_match": 0,
+        "max_effect_on_exact_agreement_rate": 0.0
+      },
+      "A": {
+        "n_inputs": 384,
+        "n_tied_marginal": 0,
+        "n_tied_joint": 3,
+        "n_tied_under_rule": 0,
+        "n_tied_under_rule_by_condition": {
+          "neutral": 0,
+          "clinical": 0
+        },
+        "n_matches_gained_by_any_match": 0,
+        "max_effect_on_exact_agreement_rate": 0.0
+      }
+    },
+    "note": "同点の入力数と、any_match が first に比べて増やした一致の件数。同点が 0 なら、同点規則は結果に影響しない。一致率の解釈では、この件数を全件数で割った値までの緩みがある。"
+  },
+  "numerics": {
+    "capture_mode": "legacy_single",
+    "pad_to": null,
+    "applies": "none"
+  },
+  "gates": {
+    "execution_quality": {
+      "n_total_matches_inputs": true
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_g4.yaml",
+    "sha256": "ff8e0c101181b46f63cfa0db120365b14ebf0b403479f3ca52c18dfb5d236a89"
+  }
+}

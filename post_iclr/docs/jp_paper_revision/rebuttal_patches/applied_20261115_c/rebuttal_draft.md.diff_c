@@ -1,0 +1,11 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261115_c/rebuttal_draft.md.before_c	2026-11-15 11:48:38.072444701 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-15 19:54:09.911833329 +0900
+@@ -321,7 +321,7 @@
+ | L21 (d=.778), pre_A | – | – | 0.0570 | 0.0559 |
+ 
+ - prompt_end に近い candidate_start では、全層で C_V ≤ 0.0086、C_A ≤ 0.0024。大きな効果は**採点される数字の直前のトークン（pre_V / pre_A）**と L16–24 の組み合わせに限られる。
+-- RQ3 の Discovery 半分（Confirmation と分離した 96 ペア）で decoding 方向（Ridge、α=10）を推定し、同じ Discovery から層化抽出した 16 件の刺激に prompt_end の全層で注入した効果は最大 0.0055 にとどまる（Qwen2.5-1.5B-Instruct、Self タスク、α=1.0）。16 件は方向推定に使った 96 ペアの内側にあるため、方向推定と評価は独立ではない（in-sample）。他の 3 family の H2（decoding 方向、prompt_end）も 1e-3 程度。
++- RQ3 の Discovery 半分（Confirmation と分離した 96 ペア）で decoding 方向（Ridge、α=10）を推定し、同じ Discovery から層化抽出した 16 件の刺激に prompt_end の全層で注入した効果は最大 0.0055 にとどまる（Qwen2.5-1.5B-Instruct、Self タスク、α=1.0）。16 件は方向推定に使った 96 ペアの内側にあるため、方向推定と評価は独立ではない（in-sample）。他の 3 family（Llama 3.2・Gemma 3・OLMo 2 の Instruct）の H2（decoding 方向、prompt_end、各 25 件）の Sufficiency の傾き（用量 α に対するシフトの OLS 傾き）は、6 条件（3 family×Valence・Arousal）で絶対値が 4.3×10⁻⁵〜3.2×10⁻³（中央値は約 1.0×10⁻³）。95% CI が 0 を含まないのは Llama の 2 条件（Valence 0.0032、Arousal 0.0018）だけで、残り 4 条件は 0 を含む。傾きは用量あたりの値で、Qwen の 0.0055（α=1.0 の全層の最大シフト）とは量が異なるため、直接は比較しない。
+ - → prompt_end では、方向の推定法を問わず効果は微小。律速しているのは層よりも**位置**と考えられる（推論）。
+ - ピーク部位でも点推定は 0.033 / 0.056 で 0.1 に届かない。ただし n=15・random 対照なし・選択と評価が同じデータである。**「0.74–0.78 なら通る」とも「通らない」とも言えない**。
+ 

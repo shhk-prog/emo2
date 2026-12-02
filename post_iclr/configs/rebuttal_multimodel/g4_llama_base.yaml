@@ -1,0 +1,110 @@
+# G4 多モデル本実験設定: llama_base (primary_small / llama / base)
+# 基準設定 configs/rebuttal_g4.yaml からモデル固有パラメータのみ事前固定規則に基づき展開。
+# 環境固定: iag-03 / NVIDIA H100 NVL。結果を見て spec を変更しないこと。
+experiment_id: g4
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: llama
+    variant: base
+    task: self
+    prompt_format: plain
+  data:
+    dataset_path: v1/data/processed/aipsy_4split_all.csv
+    expected_n_pairs: 192
+    expected_n_inputs: 384
+    conditions:
+    - neutral
+    - clinical
+  generation:
+    format: plain
+    do_sample: false
+    max_new_tokens: 50
+    one_per_input: true
+    retries: 0
+  extraction:
+    rule_id: strict_v1
+    rule_text: 出力の最初の完全な JSON オブジェクトを抽出する。valence と arousal の両方を必須とし、値は 1〜9 の整数のみ許可する。bool、小数、範囲外、欠落、不正な
+      JSON は失敗とする。 再試行と出力の自動修正は行わない。
+    retry_policy: none
+    evaluation_method: 成功例のみ、保守的(失敗を不一致として数える。分母は全件数)、欠測の感度分析 (比率は下限と上限、Spearman は事前固定の代入シナリオ)の
+      4 つを併記する。
+  imputation_definitions:
+    min_value: 失敗した生成の軸の値を 1 で置き換える(worst_low)
+    max_value: 失敗した生成の軸の値を 9 で置き換える(worst_high)
+    midpoint: 失敗した生成の軸の値を 5 で置き換える(midpoint)
+    fixed_mirror: 失敗した生成の軸の値を、同じ入力の固定候補の期待値の鏡像で置き換える(mirror_fixed)。 値 = 10 − clip(round(E_軸),
+      1, 9)。E_軸 は、同じ入力・同じ軸の固定候補の期待値(E_V か E_A)。 round は numpy の round(.5 は偶数へ)。固定候補と逆向きに置き換える、一致に最も不利な代入。
+      差(Clinical − Neutral)の相関では、Neutral 側と Clinical 側の失敗を、それぞれ自分の入力の 固定候補の期待値で置き換える。
+  fixed_candidate:
+    space: va81
+    normalize_length: true
+    temperature: 1.0
+  metrics:
+  - spearman_gen_vs_fixed_expectation
+  - argmax_exact_agreement
+  - argmax_within1_agreement
+  - delta_sign_agreement
+  - delta_correlation
+  stats:
+    bootstrap:
+      unit: pair_id
+      n_boot: 1000
+      seed: 42
+      level: 0.95
+  success_threshold: null
+  holm: not_applied
+  verdict:
+    allowed:
+    - inconclusive
+    - not_applicable
+    primary_reason: method_unvalidated
+experiment:
+  analysis: g4_free_generation
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  dry_run_n_inputs: 8
+upstream:
+  imputation_scenarios:
+  - name: worst_low
+    rule: min_value
+  - name: worst_high
+    rule: max_value
+  - name: midpoint
+    rule: midpoint
+  - name: mirror_fixed
+    rule: fixed_mirror
+  argmax_tie_rule:
+    definition: marginal
+    ties: any_match
+  pairing_rule:
+    key: pair_id
+    on_missing: fail
+    on_duplicate: fail
+  extraction_spec_sha256_approved: 7138c1f04f6efe863c1f9118483a328111c697ce0bd970cbdfebd8958c305079
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+required:
+  dry_run:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.imputation_scenarios
+  - upstream.argmax_tie_rule
+  - upstream.pairing_rule
+  - upstream.extraction_spec_sha256_approved
+  production:
+  - runtime.device
+  - runtime.batch_size
+  - upstream.imputation_scenarios
+  - upstream.argmax_tie_rule
+  - upstream.pairing_rule
+  - upstream.extraction_spec_sha256_approved

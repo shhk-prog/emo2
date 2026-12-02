@@ -1,0 +1,106 @@
+# E1（陽性対照の再設計と Gate 閾値 `min_sufficiency_slope` の較正）の設定。
+# 計画: aidlc/.../construction/code-generation/code-generation-plan.md（§4.1）。
+# 位置づけ（U12・U9）: **探索的な較正**。自然差の向き u_i は、学習済みの Gate の方向とは別なので、
+# 得られた閾値を既存の Gate にそのまま適用しない。Gate の較正が完了したとも、Gate 全体の GO を確立した
+# とも主張しない。出力のラベルは十分性の 1 項目の判定にとどまる。
+# 4 セクション: spec / experiment / upstream / runtime。spec のハッシュは run の manifest に記録する。
+# **この spec の値は、評価データを見る前に確定し、結果を見て変更しない。**
+experiment_id: e1
+
+spec:
+  status: exploratory_calibration
+  allow_confirmatory_labels: false     # U12: 探索的な較正。確証的ラベルは出さない
+  gate_scope: min_sufficiency_slope    # U9: これだけを較正する
+  gate_claim: none                     # Gate 全体の GO は主張しない
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variants: [base, instruct]         # Q2: Qwen の Base と Instruct のみ
+    task: self
+  space: va81
+  # 読み取り専用で import する上流コード（G6 が並行して変更中）の固定（R-01）。
+  # ファイルの SHA-256 と、使う関数の引数名を固定し、一致しなければ全 run 種別（cpu_test を含む）で停止する。
+  # 固定値の更新は著者が行う（G6 の変更内容を確認してから）。u0_synthetic.py は現在の E1・E2 が
+  # 実行時には参照しないが、計画 §1.2 の依存として SHA-256 だけ固定する。
+  upstream_api:
+    files:
+      scripts/rebuttal/u0_model.py:
+        sha256: 9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e
+        symbols:
+          load_pinned_model: [model_id, device, models_config]
+          HFEngine.__init__: [self, bundle, layer, space, batch_size, recorder, numerics]
+          HFEngine.prepare: [self, text, task, stage]
+          HFEngine.expected_site: [self, prep, layers, positions, patch, tag]
+          HFEngine.capture_site: [self, prep, layers, positions]
+          HFEngine.n_layers: [self]
+          Numerics.from_spec: [cls, spec]
+      scripts/rebuttal/u0_synthetic.py:
+        sha256: 34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8
+  site:
+    layer: 14                       # Gate の部位（28 層で相対深度 0.519）
+    position: prompt_end
+    hook_point: POST_MLP_RESID
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320                        # G6 の実測（最大結合長 221）に余裕。実行時に validate_numerics で検査
+  # 較正用と評価用で共通。1 つのブロックとしてハッシュを両 manifest に記録し、不一致なら拒否する（U8）
+  slope_spec:
+    alpha_grid: [-1.0, -0.5, 0.0, 0.5, 1.0]   # configs/v3_experiments.yaml:28 と一致（テストで検査）
+    alpha_grid_source: configs/v3_experiments.yaml
+    per_pair_slope: interventions.estimate_interventional_slope   # Cov(α, shift)/Var(α)
+    shift: expected_after_injection_minus_clean_neutral
+    direction: pair_natural_difference      # u_i = unit(h_aff − h_neu)（U12 の案）
+    sigma: std_of_calibration_projection    # Gate の np.std(H_train @ d) に対応。較正データで推定して凍結
+    # γ = 固定の符号表 σ_{e,a} × OLS の傾き。正 = 注入（自然差の向き）が、事前固定の期待方向へ E_a を動かす。
+    # 観測の符号では反転しない（符号表にない感情は拒否）
+    sign: aligned_by_fixed_sign_table
+    aggregate: mean_of_per_pair_slopes
+    unit: pair_id
+    axes: [V, A]
+    bootstrap: {n_boot: 1000, seed: 42, level: 0.95}
+    identity_alpha0_abs_diff: 0.0
+  threshold:
+    primary_rule: B
+    B_factor: 0.5
+    estimator: bootstrap_median          # U8: 事前固定した推定量。元データの点推定値も併記する
+    report_point_estimate: true
+    rule_C_c: 0.5                        # 感度分析のみ（単位が違うため）
+    sign_table: affective_empathy_eval.affect_directions.AIPSY_EXPECTED_DIRECTION
+    undefined_policy: not_evaluable      # m ≤ 0 または較正の区間下限 ≤ 0 は未定義。絶対値・符号反転・床値は使わない
+    comparison: strict_greater           # 区間下限 > θ（Gate と同じ）
+  power:
+    target: 0.80
+    z_alpha: 1.959964
+    z_power: 0.841621
+  strong_control:
+    kind: all_layer_donor_replacement    # 案: G6 の全層置換（参考値）に合わせる。強い対照は手続きの欠陥の検出用
+    statistic: beta_matched
+  stimuli:
+    calibration_ids: null                # 実行前に著者が確定（U4）。確定前は GPU run を拒否
+    evaluation_ids: null
+    existing_pairs_path: v1/data/processed/aipsy_4split_all.csv
+    near_duplicate: {shingle_n: 5, jaccard_ge: 0.5}   # 暫定値
+    provenance_required: [creator, created_on, method, derived_from_existing, text_sha256]
+  labels:
+    met: sufficiency_slope_met
+    not_met: sufficiency_slope_not_met
+    not_evaluable: not_evaluable
+    exploratory_prefix: exploratory_
+
+experiment:
+  analysis: e1_positive_control
+  output_root: results/future
+  cpu_test_output_root: scratch/future_cpu_test
+  dry_run_output_root: scratch/future_dry_run   # GPU の dry_run も results/ に書かない（R-03）
+  decision_log: docs/decision_log.md
+  protect_roots: [results, data/raw, v1/data/processed]
+  dry_run_n_pairs: 4
+
+upstream:
+  v3_config: configs/v3_experiments.yaml
+
+runtime:
+  gpu_run_kinds: [dry_run, production]
+  approval_required: true
+  slurm_job_id_required: true

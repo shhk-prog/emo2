@@ -1,0 +1,32 @@
+numerics: Numerics(capture_mode='batch_aligned', pad_to=320) 層: {'prompt_end': 20, 'pre_V': 21, 'pre_A': 26}
+(A) Confirmation 96 ペア: {'capture_mode': 'batch_aligned', 'pad_to': 320, 'max_joint_length': 311, 'n_checked': 288, 'max_joint_length_by_task': {'self': 311, 'topic': 267}}
+(A) 全 192 ペア: {'capture_mode': 'batch_aligned', 'pad_to': 320, 'max_joint_length': 313, 'n_checked': 768, 'max_joint_length_by_task': {'self': 311, 'reader': 313, 'topic': 267}}
+(B) pre_V clean: 従来の経路との log-lik 最大差 0.000e+00
+(B) pre_V patch: 従来の経路との log-lik 最大差 0.000e+00
+(B) pre_V inject: 従来の経路との log-lik 最大差 0.000e+00
+(B) pre_A clean: 従来の経路との log-lik 最大差 0.000e+00
+(B) pre_A patch: 従来の経路との log-lik 最大差 0.000e+00
+(B) pre_A inject: 従来の経路との log-lik 最大差 0.000e+00
+(B) 最大差: 0.0
+
+(C) 自己活性の置換 = clean(バッチ内 capture vs 従来の単独 capture)
+P_admiration-d1-v3 aff prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 2.567e-02(E[V] 5.47e-03、E[A] 2.81e-05)
+P_admiration-d1-v3 aff pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d1-v3 aff pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 3.565e-01、E[V] 8.20e-02、E[A] 8.94e-03) | legacy: 判定対象の差 0.000e+00(E[V] 7.88e-02、E[A] 4.80e-03)
+P_admiration-d1-v3 neu prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 1.534e-02(E[V] 4.03e-03、E[A] 6.02e-04)
+P_admiration-d1-v3 neu pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d1-v3 neu pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 5.328e-01、E[V] 5.12e-02、E[A] 2.31e-02) | legacy: 判定対象の差 0.000e+00(E[V] 4.81e-02、E[A] 2.36e-02)
+P_admiration-d2-v3 aff prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 1.799e-02(E[V] 1.16e-03、E[A] 2.16e-03)
+P_admiration-d2-v3 aff pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d2-v3 aff pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 4.151e-01、E[V] 3.08e-02、E[A] 3.32e-02) | legacy: 判定対象の差 0.000e+00(E[V] 2.84e-02、E[A] 3.55e-02)
+P_admiration-d2-v3 neu prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 2.860e-02(E[V] 1.67e-03、E[A] 1.14e-03)
+P_admiration-d2-v3 neu pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d2-v3 neu pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 6.032e-01、E[V] 2.55e-02、E[A] 1.26e-02) | legacy: 判定対象の差 0.000e+00(E[V] 2.68e-02、E[A] 8.39e-03)
+P_admiration-d2-v4 aff prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 2.895e-02(E[V] 5.10e-03、E[A] 1.41e-03)
+P_admiration-d2-v4 aff pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d2-v4 aff pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 4.271e-01、E[V] 4.00e-02、E[A] 1.55e-02) | legacy: 判定対象の差 0.000e+00(E[V] 4.49e-02、E[A] 1.32e-02)
+P_admiration-d2-v4 neu prompt_end 層20 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 2.054e-02(E[V] 5.11e-03、E[A] 8.95e-05)
+P_admiration-d2-v4 neu pre_V      層21 [全候補] aligned: 判定対象の差 0.000e+00(全候補 0.000e+00、E[V] 0.00e+00、E[A] 0.00e+00) | legacy: 判定対象の差 0.000e+00(E[V] 0.00e+00、E[A] 0.00e+00)
+P_admiration-d2-v4 neu pre_A      層26 [テンプレート行] aligned: 判定対象の差 0.000e+00(全候補 6.005e-01、E[V] 5.34e-02、E[A] 2.96e-02) | legacy: 判定対象の差 0.000e+00(E[V] 5.43e-02、E[A] 3.48e-02)
+(E) pre_A: |バッチ内(テンプレート行) − 従来の単独 capture| max = 1.000e+00(活性のスケール 160.0)
+(D) capture の行間の差: {'max_capture_row_spread': 0.0, 'n_batch_captures': 19, 'pre_A_row_spread': 9.0}

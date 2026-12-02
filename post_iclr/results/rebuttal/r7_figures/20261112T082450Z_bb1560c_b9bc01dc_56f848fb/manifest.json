@@ -1,0 +1,60 @@
+{
+  "analysis": "r7_figures",
+  "run_id": "20261112T082450Z_bb1560c_b9bc01dc_56f848fb",
+  "status": "completed",
+  "error": null,
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-12T08:24:50.768931+00:00",
+  "finished_at": "2026-11-12T08:24:55.010897+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/r7_figures.py"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? \"iclr2027/ICLR 2027_JP/\"",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py",
+    "?? tests/test_reanalysis.py"
+  ],
+  "config_path": "configs/rebuttal_reanalysis.yaml",
+  "config_sha256": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "configs/rebuttal_reanalysis.yaml": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_base_4split.csv": "22e72302e2ee1c4fe815ab23af8071587841a8588d77a14bf6873d370e770f7f",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_instruct_4split.csv": "c84f2bd5f4701dd46d3521dfc9dddb6fa095542be8f37795180a04b428de7ecb",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_llama_base_4split.csv": "a1f53dc97634aeaf9ada0ee52cf79eddb4d1b3110092b2e0d376c475cdc5a96a",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_llama_instruct_4split.csv": "054bc421793345ed87acffceb0f80383746020aadbcd6779d46cdaa8d3543155",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_gemma_base_4split.csv": "adc2763322d7768b29b1d2a29a0c90882217ff44986b5215e2b51ed67ab43847",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_gemma_instruct_4split.csv": "0b911255417abe3798cc7c060f1ea820f7e86c4e9c03fbde16d861fca5709f74",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_olmo_base_4split.csv": "401598ae907f151cdeb6ea3d52ecf0f70f9fd7527e2ff5e3aeee9aaec018c96e",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_olmo_instruct_4split.csv": "86089caf59a0d559f2f40832fa9c839bbea809d6f5fd813098ab6f383ad7cb71",
+    "results/derived/paper_summary/figure_data/figure_v1_1_decodability.csv": "b559a6ccfa7d41e74d600463a54109d4a7c7eb04d0a281c818dda3e0defb6b41",
+    "results/derived/paper_summary/figure_data/figure_v1_3_causal_map.csv": "eb3859d70ff8a78ccc831adf09061a29c5a0a58aab607aded69418c58c3cb0c0",
+    "v3/results/raw/v3_discovery_spatiotemporal_maps_qwen.json": "541630a53deecf2aeb020885d4004e3511847ab072ca50c2ab2cc93407599da8"
+  },
+  "outputs_sha256": {
+    "fig1_reader_self_coupling_valence.pdf": "da1a8ee8f1f89962d301a26246531511f3b15bf9a248f453f1cca519b4944b50",
+    "fig1_reader_self_coupling_valence.png": "6fd0333610cf64dc2af0157710b1fb800f5b6f597d9d38e7560f749e133cccff",
+    "fig1_reader_self_coupling_arousal.pdf": "255754bce3346e5d33d3a7b8077b4638acf90f5fb8d52045beabaa6b3161b4fb",
+    "fig1_reader_self_coupling_arousal.png": "2c39c6262bd9e9f5f2b60475e56783100643be2c8fa7408457d6a5bb29d627c3",
+    "fig1_values.csv": "852485b43da589931f2207954601ebd0a622b3b0bc0a06678cdde7f4315f0e76",
+    "fig2_v1_layer_profiles.pdf": "1a4bc900d99186852b308be9d69dfc000efe187498f1a435a0b9ce905e9c96e9",
+    "fig2_v1_layer_profiles.png": "6def7202a4e9c75b964852a5bb1fb4eb673119275808b3f2b4b3d010ce70d769",
+    "fig3_v3_spatiotemporal_maps.pdf": "5e682ea7af67c48c2c21cda67b89a7baf7636fe195686ec256aec9d97209df7c",
+    "fig3_v3_spatiotemporal_maps.png": "585a407f16b730068f89c3cd443501579ed8efe3501a385ba830050296aba3ee",
+    "summary.json": "6e168ebd011b33e05108ec1354bd256064d4dddd87c670595fba56537c9c4b6f"
+  },
+  "notes": []
+}

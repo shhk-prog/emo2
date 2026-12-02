@@ -1,0 +1,86 @@
+{
+  "condition_transforms": {
+    "R": "none",
+    "O": "mu_r,mu_s",
+    "P": "q,s",
+    "OP": "qc,sc,mu_r,mu_s"
+  },
+  "fit_data": "discovery_neutral_only",
+  "fit_pair_ids_sha256": "7edde224af4857900fe2d096dc3cd20d7c68aff2c4895b0825dd20139784f9a8",
+  "transform_sha256": "8c15c322354b0324e50d0ae4b121d37c15ee7a282dea882aeff5c5d5ba86324f",
+  "fit_config": {
+    "method": "pca_procrustes",
+    "pca": {
+      "k": 32,
+      "basis_from": "both"
+    },
+    "outside_subspace": "keep",
+    "stability": {
+      "n_splits": 20,
+      "seed": 20261117,
+      "max_rotation_angle_deg": 30,
+      "max_scale_relative_range": 0.2,
+      "max_heldout_residual": 0.5
+    }
+  },
+  "fit_diagnostics": {
+    "effective_rank": 190,
+    "k": 32,
+    "n_fit": 96,
+    "residual_p": 0.00014092518082458114,
+    "residual_op": 0.3370813575335723,
+    "s": 0.9815025427842687,
+    "s_c": 0.9903114101575393,
+    "q_vs_qc_rotation_angles_deg": {
+      "max": 43.83564538124414,
+      "mean": 4.047228358971831
+    },
+    "note": "P と OP は回転・スケールも異なり得る。Q と Q_c の相対回転角と s、s_c を記録する"
+  },
+  "stability": {
+    "n_splits": 20,
+    "criteria": {
+      "n_splits": 20,
+      "seed": 20261117,
+      "max_rotation_angle_deg": 30,
+      "max_scale_relative_range": 0.2,
+      "max_heldout_residual": 0.5
+    },
+    "by_condition": {
+      "P": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.0037255226370393204,
+        "max_heldout_residual": 0.00020523997654330053,
+        "stable": false
+      },
+      "OP": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.14097950164196993,
+        "max_heldout_residual": 0.501656724013685,
+        "stable": false
+      }
+    }
+  },
+  "arrays_file": "transforms.npz",
+  "arrays_sha256": "e280aa987ef33e76657a17468325d8cbea46b72de0c7b3827ad01ad34d32f1ae",
+  "cache": {
+    "npz": "v1/results/cache/gemma_instruct/hidden_states_n192.npz",
+    "npz_sha256": "45644e382606602bd7b39dc1acd4ebc34f28534d2de9ce699bfdc83ba98d5193",
+    "meta_sha256": "daf8ebfb63f7e54ce44433c2ed211a909c4713af4268ac25721175e268a3d290",
+    "meta": {
+      "model_id": "google/gemma-3-1b-it",
+      "model_revision": "dcc83ea841ab6100d6b47a070329e1ba4cf78752",
+      "tokenizer_revision": "google/gemma-3-1b-it",
+      "dtype": "torch.bfloat16",
+      "torch_version": "2.14.0+cu130",
+      "transformers_version": "5.17.0",
+      "git_commit": "cc8e76b",
+      "dataset_hash": "3d4075170eee5945",
+      "prompt_hash": "ccbf21211acbc769",
+      "candidate_schema": "vad_triplets_729",
+      "intervention_position": "prompt_end",
+      "tokenizer": "GemmaTokenizer_v262144",
+      "code_version": "2.3.0"
+    }
+  }
+}

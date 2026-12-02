@@ -1,0 +1,21 @@
+         model   task   n  median_ratio_recomputed  median_ratio_stored  ratio_of_means_recomputed  ratio_of_means_stored
+     qwen_base reader 192                  0.15986              0.15986                    0.15800                0.15800
+     qwen_base   self 192                  0.18513              0.18513                    0.19307                0.19307
+ qwen_instruct reader 192                  0.03948              0.03948                    0.04220                0.04220
+ qwen_instruct   self 192                  0.05355              0.05355                    0.05552                0.05552
+    llama_base reader 192                  0.32822              0.32822                    0.33305                0.33305
+    llama_base   self 192                  0.27484              0.27484                    0.29303                0.29303
+llama_instruct reader 192                  0.07397              0.07397                    0.07231                0.07231
+llama_instruct   self 192                  0.11998              0.11998                    0.11794                0.11794
+    gemma_base reader 192                  0.14422              0.14422                    0.17333                0.17333
+    gemma_base   self 192                  0.12132              0.12132                    0.17304                0.17304
+gemma_instruct reader 192                  0.07184              0.07184                    0.07195                0.07195
+gemma_instruct   self 192                  0.08679              0.08679                    0.09010                0.09010
+     olmo_base reader 192                  0.27257              0.27257                    0.29230                0.29230
+     olmo_base   self 192                  0.23573              0.23573                    0.23541                0.23541
+ olmo_instruct reader 192                  0.05534              0.05534                    0.05616                0.05616
+ olmo_instruct   self 192                  0.05248              0.05248                    0.05336                0.05336
+n の範囲 192 192
+中央値の比 再計算: 0.03948 0.32822 保存値との最大差 7.66053886991358e-15
+平均の比 再計算: 0.0422 0.33305 保存値との最大差 3.0531133177191805e-15
+3桁: 四捨五入 0.039–0.328 / 下限切り捨て・上限切り上げ(外側丸め) 0.039–0.329

@@ -1,0 +1,108 @@
+{
+  "phase": "discovery",
+  "run_id": "g6_cpu_disc_a",
+  "registry_sha256": "196a36a0157f6adb37301c12d4b519bb8966a09ec36bbda55031bf6a54cfe423",
+  "selected": "single-token-prompt_end",
+  "reason": "first_config_with_all_axes_success",
+  "priority_order": [
+    "single-token-prompt_end",
+    "single-token-pre_V",
+    "single-token-pre_A",
+    "single-window-prompt_end",
+    "single-window-pre_V",
+    "single-window-pre_A",
+    "window-token-prompt_end",
+    "window-token-pre_V",
+    "window-token-pre_A",
+    "window-window-prompt_end",
+    "window-window-pre_V",
+    "window-window-pre_A"
+  ],
+  "per_config": {
+    "single-token-prompt_end": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "single-token-pre_V": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "single-token-pre_A": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "single-window-prompt_end": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "single-window-pre_V": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "single-window-pre_A": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-token-prompt_end": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-token-pre_V": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-token-pre_A": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-window-prompt_end": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-window-pre_V": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    },
+    "window-window-pre_A": {
+      "all_axes_success": true,
+      "axis_status": {
+        "V": "success",
+        "A": "success"
+      }
+    }
+  },
+  "note": "Discovery のスクリーニング(補正なし)。Confirmation はこの 1 構成だけを評価する。選び直さない"
+}

@@ -1,0 +1,27 @@
+check,value,tolerance,passed,note,informational
+all_candidates_same_length,0.0,0.0,True,m=17..17,False
+n_scored_equals_n_candidate_tokens,0.0,0.0,True,,False
+mean_softmax_T1_equals_sum_softmax_T_m,1.0842021724855044e-18,1e-12,True,"max abs diff of probabilities, m=17",False
+sum_softmax_T17_equals_mean_softmax_expectations,3.552713678800501e-15,1e-12,True,格子にある,False
+argmax_mean_equals_argmax_sum,0.0,0.0,True,"number of differing (stimulus, task)",False
+mean_softmax_expectations_equal_g1_stored,1.403004468158997e-08,1e-06,True,G1 保存 CSV の E 列との最大差（summed LL は float32 保存）,False
+mean_softmax_p555_equal_g1_stored,1.6535358087106655e-10,1e-06,True,,False
+mean_softmax_modes_equal_g1_stored,0.0,0.0,True,元の不一致 0 件（float32 同点で説明可能 0 / 説明不能 0）。同点は丸めによる説明と整合的という分類で、保存前の真の順位の証明ではない,False
+delta_coupling_r_equals_g1_stored,1.730388732301691e-08,1e-06,True,,False
+delta_coupling_ci_equals_g1_stored,6.555973031119322e-08,1e-05,True,,False
+writer_control_equals_g1_stored,5.3464738289377145e-08,1e-06,True,,False
+primary_raw_csv_delta_coupling_equals_published_r,4.440892098500626e-16,1e-06,True,,False
+primary_raw_csv_delta_coupling_equals_published_ci,5.551115123125783e-17,1e-05,True,,False
+mode_mismatch_unexplained,0.0,0.0,True,G1 保存 mode と再構成 mode の不一致のうち float32 同点で説明できない数,False
+mode_mismatch_explained_by_float32_tie,0.0,,True,丸めによる説明と整合的な同点セル数（保存前の真の順位の証明ではない。元の不一致数は mean_softmax_modes_equal_g1_stored の value）,True
+primary_manifest_model_id_matches,0.0,0.0,True,,False
+primary_manifest_model_revision_matches,0.0,0.0,True,,False
+primary_manifest_candidate_hash_matches,0.0,0.0,True,,False
+primary_manifest_dataset_hash_matches,0.0,0.0,True,,False
+primary_manifest_is_instruct_matches,0.0,0.0,True,,False
+actual_dtype_equals_primary,0.0,0.0,True,G1=bfloat16 primary=bfloat16,False
+candidate_tokens_measured_during_scoring,0.0,0.0,True,measured_during_scoring,False
+stored_mean_softmax_reconstruction_E,1.403004468158997e-08,1e-06,True,G1 本番が保存値から mean-softmax を組み直した誤差,False
+runtime_environment_recorded,0.0,0.0,True,ホスト・GPU・torch 等（環境差を切り分けるための記録）,False
+vs_primary_max_abs_diff_E,0.014171669049336,,True,主解析 raw CSV との期待値の最大差（実行環境の違いを含む。合否にしない）,True
+vs_primary_mode_entries_differing,6.0,,True,"最頻値の (刺激,課題,軸) のうち主解析と異なる数（全 4320 件中）",True

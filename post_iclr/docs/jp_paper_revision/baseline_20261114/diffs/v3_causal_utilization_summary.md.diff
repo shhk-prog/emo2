@@ -1,0 +1,12 @@
+--- docs/jp_paper_revision/baseline_20261114/backup/v3_causal_utilization_summary.md.before	2026-11-13 06:26:22.000000000 +0900
++++ iclr2027/ICLR_2027/tables/v3_causal_utilization_summary.md	2026-11-14 21:48:51.623452680 +0900
+@@ -18,7 +18,8 @@
+ 
+ ## 3. Confirmatory Replication Matrix across Independent Families
+ 
+-| Family | H1 (Directional Dissoc.) | H2 (Sufficiency $\beta_1 > 0.10$) | H3 (Mediation $M > 0$) | H4 (Temporal Contrast $\Delta C > 0$) | All Confirmed? |
++<!-- 修正前の見出し: H2 (Sufficiency $\beta_1 > 0.10$)。γ は本文 Criterion 1 の介入傾き -->
++| Family | H1 (Directional Dissoc.) | H2 (Sufficiency $\gamma > 0.10$) | H3 (Mediation $M > 0$) | H4 (Temporal Contrast $\Delta C > 0$) | All Confirmed? |
+ | :--- | :---: | :---: | :---: | :---: | :---: |
+ | Llama 3.2 | FAIL | FAIL | FAIL | PASS | **False** |
+ | Gemma 3 | FAIL | FAIL | FAIL | PASS | **False** |

@@ -1,0 +1,21 @@
+maps のキー ['D_V', 'D_A', 'beta_V', 'beta_A', 'beta_V_ci', 'beta_A_ci', 'abs_beta_V', 'abs_beta_A', 'gamma_V', 'gamma_A', 'C_V', 'C_A']
+stages ['candidate_start', 'pre_V', 'V_value', 'pre_A', 'A_value', 'response_end']
+D_V shape (28, 6) max 0.83377 層 23 相対深度 0.852 段階 pre_V
+D_A shape (28, 6) max 0.96066 層 23 相対深度 0.852 段階 pre_A
+beta_V shape (28, 6) max 1.36664 層 16 相対深度 0.593 段階 response_end
+beta_A shape (28, 6) max 1.41836 層 16 相対深度 0.593 段階 response_end
+beta_V_ci shape (28, 6, 2) max 2.37594 層 0 相対深度 0.0 段階 A_value
+beta_A_ci shape (28, 6, 2) max 2.76484 層 0 相対深度 0.0 段階 response_end
+abs_beta_V shape (28, 6) max 1.58442 層 0 相対深度 0.0 段階 response_end
+abs_beta_A shape (28, 6) max 1.41836 層 16 相対深度 0.593 段階 response_end
+gamma_V shape (28, 6) max 0.03329 層 20 相対深度 0.741 段階 pre_V
+gamma_A shape (28, 6) max 0.05589 層 21 相対深度 0.778 段階 pre_A
+C_V shape (28, 6) max 0.03266 層 20 相対深度 0.741 段階 pre_V
+C_A shape (28, 6) max 0.05703 層 21 相対深度 0.778 段階 pre_A
+c_joint_profile 最大 0.005493 層 3 (0.0055 の根拠)
+llama valence 層数 16 デコード側プロファイルの argmax 深さ 1.0 保存 d_peak_D 0.8667
+llama arousal 層数 16 デコード側プロファイルの argmax 深さ 1.0 保存 d_peak_D 0.4667
+gemma valence 層数 26 デコード側プロファイルの argmax 深さ 0.52 保存 d_peak_D 0.0
+gemma arousal 層数 26 デコード側プロファイルの argmax 深さ 0.36 保存 d_peak_D 0.28
+olmo valence 層数 16 デコード側プロファイルの argmax 深さ 1.0 保存 d_peak_D 0.6667
+olmo arousal 層数 16 デコード側プロファイルの argmax 深さ 1.0 保存 d_peak_D 1.0

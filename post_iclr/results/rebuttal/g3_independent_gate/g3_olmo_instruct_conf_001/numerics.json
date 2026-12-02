@@ -1,0 +1,26 @@
+{
+  "confirmation": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 289,
+    "n_checked": 288,
+    "max_joint_length_by_task": {
+      "self": 289,
+      "topic": 243
+    }
+  },
+  "discovery_run": {
+    "run_id": "g3_olmo_instruct_disc_001",
+    "numerics": {
+      "capture_mode": "legacy_single",
+      "pad_to": null
+    },
+    "note": "Discovery の方向・対照・mu_neu は従来の数値規約(単独 capture の隠れ状態)から推定した。再計算・再選択しない。Confirmation は batch_aligned(混在を記録する)"
+  },
+  "mixed_numerics": true,
+  "spec_sha256": {
+    "discovery_run": "02acbe60134258ca358a843d746b37b582159090ad099f01946def3f691f654b",
+    "confirmation": "02acbe60134258ca358a843d746b37b582159090ad099f01946def3f691f654b",
+    "changed_by_spec_numerics": false
+  }
+}

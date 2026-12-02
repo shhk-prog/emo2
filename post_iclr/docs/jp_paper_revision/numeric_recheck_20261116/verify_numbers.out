@@ -1,0 +1,201 @@
+U-2・U-3 数値照合（読み取り専用）
+水準: 保存済みの再集計結果との照合（GPU の再推論・生ログからの完全再計算は未実施）
+
+[一致] B1 | Qwen Instruct Self の (5,5,5) 割合
+    原稿: 41.4%
+    再計算/保存値: 41.4%
+    出典: behavioral_emobank_neutral_rates.csv
+[一致] B1 | OLMo Instruct Self の (5,5,5) 割合
+    原稿: 76.9%
+    再計算/保存値: 76.9%
+    出典: 同上
+[一致] B1 | Base 4 モデルの Self の (5,5,5) 割合は約 0–1.5%
+    原稿: 0–1.5%
+    再計算/保存値: 0.0–1.5%
+    出典: 同上
+[一致] B1 | Llama Instruct・Gemma Instruct は 0%
+    原稿: 0%
+    再計算/保存値: 0.0% / 0.0%
+    出典: 同上
+[一致] B2/B8 | 候補長（729 空間 15・17、81 空間 10・12。各モデル・空間内で全候補が同長）
+    原稿: 10, 12, 15, 17
+    再計算/保存値: 10, 12, 15, 17
+    出典: r3_candidate_token_lengths.csv
+[一致(丸め)] B2/B8 | Qwen Base 729 空間の平均エントロピー（mean-softmax）
+    原稿: 6.590 nat
+    再計算/保存値: 6.5903, 6.5902, 6.5903
+    出典: g1_post_qwen_base_004/variant_summary.csv
+[一致(丸め)] B2/B8 | 一様分布のエントロピー ln729
+    原稿: 6.592 nat
+    再計算/保存値: 6.5917
+    出典: 同上（ln729）
+[一致] B3/B9 | Δ 相関（主解析）（8 モデル × V/A）
+    原稿: 0.56–0.93
+    再計算/保存値: 0.559–0.931（CI 下限の最小 0.444）
+    出典: r2_long.csv
+[一致] B3/B9 | 感情カテゴリー統制後の偏相関（8 モデル × V/A）
+    原稿: 0.543–0.927
+    再計算/保存値: 0.543–0.927（CI 下限の最小 0.416）
+    出典: r2_long.csv
+[一致] B3/B9 | 感情×ドメイン 48 セル統制後の偏相関（8 モデル × V/A）
+    原稿: 0.483–0.94
+    再計算/保存値: 0.483–0.940（CI 下限の最小 0.306）
+    出典: r2_long.csv
+[一致] B3/B9 | Writer 統制後の偏相関（8 モデル × V/A）
+    原稿: -0.153–0.432
+    再計算/保存値: -0.153–0.432（CI 下限の最小 -0.316）
+    出典: r2_long.csv
+[一致] B3/B9 | partial_emotion の 95%CI 下限はすべて 0 超
+    原稿: > 0
+    再計算/保存値: 最小 0.416
+    出典: r2_long.csv
+[一致] B3/B9 | partial_emotion_x_domain_cells の 95%CI 下限はすべて 0 超
+    原稿: > 0
+    再計算/保存値: 最小 0.306
+    出典: r2_long.csv
+[一致] B4 | Qwen Base の Reader–Self Δ 相関（primary_raw_csv）
+    原稿: 0.809/0.866
+    再計算/保存値: 0.809/0.866（CI 下限の最小 0.755）
+    出典: g1_post_qwen_base_004/coupling.csv
+[一致] B4 | Qwen Base の Reader–Self Δ 相関（sum_softmax）
+    原稿: 0.88/0.911
+    再計算/保存値: 0.880/0.911（CI 下限の最小 0.845）
+    出典: g1_post_qwen_base_004/coupling.csv
+[一致] B4 | Qwen Base の Reader–Self Δ 相関（mode）
+    原稿: 0.441/0.442
+    再計算/保存値: 0.441/0.442（CI 下限の最小 0.303）
+    出典: g1_post_qwen_base_004/coupling.csv
+[一致] B4 | 4 モデルの Writer 統制後の偏相関（mean/sum、V/A/D）
+    原稿: 0.09–0.47
+    再計算/保存値: 0.092–0.474
+    出典: 4 つの g1 後処理 run の coupling.csv
+[一致] B4 | 一部の条件で CI が 0 を含む
+    原稿: あり
+    再計算/保存値: 5 条件
+    出典: 同上
+[一致(丸め)] B5/B10 | Qwen Base Valence、Reader→Self の R²、Table 19 の層（L15）: 直接 → タスク別標準化後
+    原稿: -52.9 → -4.7
+    再計算/保存値: -52.9 → -4.7
+    出典: r5 e2_decomposition.csv
+[一致(丸め)] B5/B10 | Qwen Base Valence、Reader→Self の R²、Reader のデコード最良の層（L22）: 直接 → タスク別標準化後
+    原稿: -9.6 → -2.8
+    再計算/保存値: -9.6 → -2.8
+    出典: r5 e2_decomposition.csv
+[一致] B11 | cosine（対応刺激、8 モデルの平均値の範囲）
+    原稿: 0.571–0.957
+    再計算/保存値: 0.571–0.957
+    出典: e4_injection_vector_diagnostics.csv
+[一致] B11 | cosine（ランダム刺激）
+    原稿: 0.069–0.143
+    再計算/保存値: 0.069–0.143
+    出典: 同上
+[一致(丸め)] B11 | Mahalanobis 95 パーセンタイル超過率（対応、α=1）Qwen Base / Gemma Instruct
+    原稿: 34% / 67%
+    再計算/保存値: 34.4% / 66.7%
+    出典: e4_injection_mahalanobis.csv
+[一致(丸め)] B11 | ランダム対照の超過率（α=1）
+    原稿: 69–92%
+    再計算/保存値: 69.3–91.9%
+    出典: 同上
+[一致(丸め)] B6/B11 | Self→Self 陽性対照の効果は約 10^-3 にとどまる
+    原稿: 約 10^-3
+    再計算/保存値: |効果| 最小 6.0e-05、中央値 5.5e-04、最大 2.7e-03
+    出典: r6 table22_e4_primary.csv（最大が 10^-3 の桁、中央値は 5×10^-4）。Qwen Base は 10^-4 以下
+[一致] B12(17件目) | 事前規定の閾値（Suff 0.10、Spec 0.05、Endog 0.05、TVD 上限 0.15）
+    原稿: 0.10/0.05/0.05/0.15
+    再計算/保存値: 0.1/0.05/0.05/0.15
+    出典: r1 summary.json
+[一致(丸め)] B13 | Gate sufficiency_slope（valence）点推定・CI
+    原稿: (0.00129, 0.00043, 0.00212)
+    再計算/保存値: (0.00129, 0.00043, 0.00212)
+    出典: gate_criteria_all_runs.csv（primary）
+[一致(丸め)] B13 | Gate sufficiency_slope（arousal）点推定・CI
+    原稿: (0.00017, -5e-05, 0.00039)
+    再計算/保存値: (0.00017, -0.00005, 0.00039)
+    出典: gate_criteria_all_runs.csv（primary）
+[一致(丸め)] B13 | Gate specificity（valence）点推定・CI
+    原稿: (-0.00147, -0.00248, -0.00044)
+    再計算/保存値: (-0.00147, -0.00248, -0.00044)
+    出典: gate_criteria_all_runs.csv（primary）
+[一致(丸め)] B13 | Gate specificity（arousal）点推定・CI
+    原稿: (-0.00011, -0.00042, 0.00022)
+    再計算/保存値: (-0.00011, -0.00042, 0.00022)
+    出典: gate_criteria_all_runs.csv（primary）
+[一致(丸め)] B13 | Gate endogenous_attenuation_ratio（valence）点推定・CI
+    原稿: (-0.0075, -0.0366, 0.0216)
+    再計算/保存値: (-0.0075, -0.0366, 0.0216)
+    出典: 同上
+[一致(丸め)] B13 | Gate endogenous_attenuation_ratio（arousal）点推定・CI
+    原稿: (0.0082, 0.0013, 0.0162)
+    再計算/保存値: (0.0082, 0.0013, 0.0162)
+    出典: 同上
+[一致(丸め)] B13 | Gate topic_tvd（valence）点推定・CI
+    原稿: (0.0036, 0.0031, 0.0043)
+    再計算/保存値: (0.0036, 0.0031, 0.0043)
+    出典: 同上
+[一致(丸め)] B13 | Gate topic_tvd（arousal）点推定・CI
+    原稿: (0.0039, 0.0033, 0.0045)
+    再計算/保存値: (0.0039, 0.0033, 0.0045)
+    出典: 同上
+[一致(丸め)] B14 | 自然なClinical–Neutral変位 V/A
+    原稿: 0.072/0.085
+    再計算/保存値: 0.0722/0.0851
+    出典: r1 summary.json
+[一致] B14 | 閾値設定 96 種類で GO となる設定
+    原稿: 0 件
+    再計算/保存値: 96 設定中 GO 0
+    出典: r1 summary.json
+[一致] B14 | 12 種類の代替スコア方式の Gate 判定
+    原稿: 全て NO_GO（V・A）
+    再計算/保存値: 12 方式、NO_GO/NO_GO 12 方式
+    出典: g1b_post_qwen_001/gate_decisions.csv
+[一致(丸め)] B15 | Gate Sufficiency 点推定 / 自然変位 V・A
+    原稿: 1.8% / 0.2%
+    再計算/保存値: 1.78% / 0.20%
+    出典: r1 summary.json
+[不一致] B15 | V1 の相対効果の範囲: review.md の回答・rebuttal_draft の値（原稿は 2026-11-14 22:30 に 0.328 へ訂正済み）
+    原稿: 0.039–0.329
+    再計算/保存値: 0.0395–0.3282（3 桁の丸めで 0.039–0.328）
+    出典: r4 e3_relative_to_natural.csv（split=all, 16 行）。最大値 0.32822 は 0.328 に丸まる。0.329 は再現できない。査読回答側の訂正要否は最終提出前に確認
+[一致(丸め)] B15 | V1 の相対効果の範囲: 訂正後の原稿の値
+    原稿: 0.039–0.328
+    再計算/保存値: 0.0395–0.3282
+    出典: 同上
+[一致(丸め)] B3/B9 | 入れ替え後の相関 0.60–0.94、対応ありより低くなったのは 16 条件中 4 条件（最大差 0.03）
+    原稿: 0.60–0.94、4/16、0.03
+    再計算/保存値: 0.598–0.942、4/16、最大 0.028
+    出典: r2_long.csv（shuffle_null_mean、matched_minus_shuffle_null_mean）
+[一致(丸め)] B6/B11 | Self→Self の |効果| の中央値 5.4×10^-4、範囲 6×10^-5〜2.7×10^-3、16 条件
+    原稿: 5.4e-4、6e-5〜2.7e-3
+    再計算/保存値: 5.4e-04、6.0e-05〜2.7e-03、16 条件
+    出典: r6 table22_e4_primary.csv
+[一致(丸め)] B7 | Gate の介入層 L14・相対深さ 0.519
+    原稿: L14, 0.519
+    再計算/保存値: L14, 0.519
+    出典: r1 summary.json、27 = 層数 28 − 1
+[一致(丸め)] B7 | RQ3 Discovery の全層注入の最大効果
+    原稿: 0.0055
+    再計算/保存値: 0.00549（層 3）
+    出典: v3_path_mediation_qwen.json の discovery.c_joint_profile の最大。条件（prompt_end・decoding 方向・Discovery 96 ペア）の記述は rebuttal_draft に依存し、このファイルの値からは確認していない
+[一致(丸め)] B7 | 探索的な最大因果効果の相対深さ（Valence・Arousal）と標本数
+    原稿: 約 0.74–0.78、n=15
+    再計算/保存値: 0.741（pre_V）、0.778（pre_A）、n=15
+    出典: v3_discovery_spatiotemporal_maps_qwen.json
+[一致] H1 | 元の符号なし基準（付録 P.49）は 3 系列 × 2 軸とも不合格
+    原稿: 全て不合格
+    再計算/保存値: 合格 0 / 6
+    出典: r6 h1_replication_two_criteria.csv
+[一致] H1 | 符号付き基準（事後導入）で合格: Llama 3.2・OLMo 2 の Valence のみ
+    原稿: Llama V, OLMo V
+    再計算/保存値: Llama 3.2 valence, OLMo 2 valence
+    出典: 同上
+[一致] H1 | Llama・OLMo の Valence の合格は因果ピークが第 0 層による
+    原稿: 第 0 層
+    再計算/保存値: Llama V True、OLMo V True
+    出典: 同上
+[一致] V2 | Post-training × Task（Valence、Primary）β=1.63×10^-4、FDR q=0.044
+    原稿: 1.63e-4, 0.044
+    再計算/保存値: 表に 0.000163 と 0.044 あり
+    出典: tables/v2_h3_causal_lmm.tex（論文の表。一次の実行結果ではない）
+
+集計: {'一致': 25, '一致(丸め)': 23, '不一致': 1}

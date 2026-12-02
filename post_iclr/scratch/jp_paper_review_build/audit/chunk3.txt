@@ -1,0 +1,1479 @@
+3805	\section{Behavioral結果}
+3806	\label{sec:behavioral-results}
+3808	\input{tables/behavioral_emobank_3way_vad.tex}
+3809	\input{tables/behavioral_aipsy_summary.tex}
+3810	{\color{red}
+3815	事後解析（post hoc）として、感情カテゴリー、感情$\times$ドメイン、およびWriterの変化量を統制した偏相関を、表\ref{tab:behavioral_aipsy_coupling_controls}に示す。
+3816	\input{tables/behavioral_aipsy_coupling_controls.tex}
+3817	}
+3818	{\color{red}
+3822	\paragraph{感情カテゴリーとドメインの統制（本文から移動）.}
+3823	感情カテゴリーとドメインを統制しても、ReaderとSelfの変化量の相関は正のまま残った。その数値は、本節後段の (i)（感情カテゴリー）と (ii)（感情カテゴリーとドメインの48セル）の偏相関に示す。
+3824	}
+3831	{\color{red}
+3839	事後解析（post hoc）として、Reader--Self変化量相関を追加の統制条件で再計算した。(i) 感情カテゴリーを統制した偏相関は0.543--0.927であった。(ii) 感情カテゴリーとドメインの48セルを統制した偏相関は0.483--0.940であった。(i)と(ii)のいずれも、95\%信頼区間の下限は0を超えた。(iii) Writerの変化量を統制した偏相関は−0.153〜0.432に低下した。(iv) Neutral刺激のみの解析では、ReaderとSelfの評定は高く相関した。(v) Clinical--Neutralの対応関係をランダムに入れ替えた後の相関は0.60--0.94であり、対応ありの相関より低くなったのは16条件中4条件にとどまり、差（対応あり−入れ替え後の平均）は$-0.17$〜$+0.03$であった。入れ替えで相関が低下する条件はあったが、相関は一様には消失しなかった。(vi) 語数差を調整した解析では相関の変化は小さく、主な低下はWriter統制に由来した。ただし、刺激の長さや意味内容に由来する交絡を完全に排除したわけではない。
+3840	}
+3842	\section{Behavioral考察}
+3843	\label{sec:behavioral-discussion}
+3845	{\color{red}
+3849	Reader PredictionとSelf-Reportの間に、主要なmodel条件で正のstimulus-level couplingが見られた。その大きさと解釈は、後述の事後の統制解析に条件付けられる。
+3850	}AIPsy-AffectのClinical--Neutral matched pairsでは、Reader changeとSelf changeのPearson correlationはValence / Arousalの全Primary conditionsで正となり、おおむね
+3851	\[
+3852	r_{\Delta}=0.56\text{--}0.93
+3853	\]
+3854	の範囲にあった。
+3856	この結果は、同じcontrolled stimulus manipulationによってReader Predictionが大きく変化するstimulusほど、Self-Reportも大きく変化するという安定したbehavioral covariationを示す。特に、本解析はabsolute responseそのものではなく、各Clinical stimulusとmatched Neutralとの差分、
+3857	\[
+3858	\Delta R_i
+3859	=
+3860	R(x_i^C)-R(x_i^N),
+3861	\qquad
+3862	\Delta S_i
+3863	=
+3864	S(x_i^C)-S(x_i^N)
+3865	\]
+3866	{\color{red}
+3870	の相関を用いているものの、後述の事後解析（post hoc）が示すように、この共変動は刺激に固有の情動特異的処理の共有だけでは説明できず、課題非特異的な成分を大きく含む。
+3871	}
+3873	{\color{red}
+3877	一方で、このReader--Self couplingを、}human-like affective responseやaffective empathyの証拠と解釈することはできない。
+3879	第一に、EmoBankにおけるhuman VADとのcorrespondenceはmodel family、task、axisによって大きく異なった。QwenではReader / Selfとも比較的明瞭なcorrespondenceが得られた一方、Gemma BaseやOLMo Baseでは多くのaxisで相関が小さかった。またInstruct variantsでcorrespondenceが高い条件は多かったものの、その改善はすべてのfamily / axisで一様ではなかった。したがって、
+3880	\[
+3881	\text{Reader--Self coupling}
+3882	\neq
+3883	\text{human-affect correspondence}
+3884	\]
+3885	である。モデル内部でReaderとSelfが一貫して共変動することと、その変動がhuman affect annotationを正確に追跡することは異なる性質である。
+3887	第二に、Clinical--Neutral Sensitivityも全modelで一様ではなかった。多数のconditionsでは期待方向へのsignificantな変位が観測されたが、
+3888	一部では有意な逆方向変位も存在した。したがって、Clinical stimulusへの反応を全familyに共通する単一のaffective responseとして扱うことは適切ではない。
+3890	第三に、Sensitivityが存在することとstimulus intensityに対するmonotonic dose-responseが成立することも区別する必要がある。Neutral--Moderate--Clinical tripletsに対するstrict Intersection--Union Testでは、FDR補正後に明瞭なmonotonicityを満たしたPrimary conditionは限定的であった。したがって、情動刺激の有無に反応することから、その強度を連続的に符号化しているとは言えない。
+3892	第四に、Clinical responseのspecificityもmodel / task / axis依存であった。ClinicalがComplex Neutralより大きく変位するconditionsがある一方、Complex Neutralの方が大きな変位を生じるconditionsも存在した。これは、response magnitudeがaffective contentだけでなく、semantic complexityやその他のstimulus propertiesにも影響される可能性を示す。
+3894	以上を合わせると、Behavioral Stageで最もcross-familyに安定しているのは、human-like accuracyやstrict dose-responseではなく、
+3895	\[
+3896	\text{controlled stimulus change}
+3897	\rightarrow
+3898	\text{coupled Reader--Self change}
+3899	\]
+3900	という関係である。
+3902	したがって、この行動レベルの共変動をもってLLMが人間のような主観的情動を体験している、あるいは真の情動的共感を保持していると解釈することはできない。本Stageが実証するのは、他者の情動反応を予測するtaskと、同じ刺激についてモデル自身を参照してaffective reportを生成するtaskが、外部刺激操作に対して出力レベルで強固に連動するという行動特性に留まる。
+3909	\section{BehavioralからV1への接続}
+3910	\label{sec:behavioral-to-v1}
+3912	Behavioral Stageでは、controlled affective manipulationに対して{\color{red}
+3916	Reader PredictionとSelf-Reportの変化が、課題非特異的な成分を含む記述的な意味で共変動することが示された。}
+3917	しかし、このbehavioral couplingだけから、両taskが同一の内部representationを共有しているとは言えない。少なくとも三つのmechanistic explanationが残る。
+3919	第一に、ReaderとSelfが共通のaffect-relevant representationを利用している可能性がある。
+3921	第二に、異なる内部representationを利用しながら、共通のresponse formatやlanguage-model priorによって類似したoutput changeを生成している可能性がある。
+3923	第三に、両taskがaffectそのものではなく、generic salienceやsemantic complexityのような共有stimulus featureへ反応している可能性がある。
+3925	したがって次に必要なのは、
+3926	\[
+3927	\text{Behavioral Covariation}
+3928	\rightarrow
+3929	\text{Internal Representation}
+3930	\]
+3931	である。
+3933	V1では、human Reader V/Aやcontrolled Clinical--Neutral labelsといった外部targetを用いて、ReaderとSelfのhidden statesにaffect-relevant informationが存在するかを検証する。
+3935	さらに、linear decodability、representation geometry、semantic controls、hidden-state interventionを組み合わせることにより、
+3936	\[
+3937	\text{Decodable}
+3938	\neq
+3939	\text{Geometrically Shared}
+3940	\neq
+3941	\text{Causally Interchangeable}
+3942	\]
+3943	という分離を行う。
+3950	\section{V1概要}
+3951	\label{app:v1-methods}
+3953	V1段階の概要を図~\ref{fig:v1_overview}に示す。
+3956	\begin{figure*}[t]
+3957	\centering
+3959	\resizebox{0.75\textwidth}{!}{
+3960	\begin{tikzpicture}[
+3961	    x=1cm,
+3962	    y=1cm,
+3963	    >=Latex,
+3964	    font=\small,
+3965	    every node/.style={align=center},
+3966	    line/.style={
+3967	        line width=0.7pt
+3968	    },
+3969	    arrow/.style={
+3970	        ->,
+3971	        line width=0.8pt
+3972	    },
+3973	    exp/.style={
+3974	        draw,
+3975	        rounded corners=1.5pt,
+3976	        line width=0.6pt,
+3977	        text width=3.0cm,
+3978	        minimum height=1.55cm,
+3979	        inner sep=5pt,
+3980	        align=center,
+3981	        font=\footnotesize
+3982	    },
+3983	    expWide/.style={
+3984	        draw,
+3985	        rounded corners=1.5pt,
+3986	        line width=0.6pt,
+3987	        text width=3.35cm,
+3988	        minimum height=1.55cm,
+3989	        inner sep=5pt,
+3990	        align=center,
+3991	        font=\footnotesize
+3992	    },
+3993	    expB/.style={
+3994	        draw,
+3995	        rounded corners=1.5pt,
+3996	        line width=0.6pt,
+3997	        text width=2.35cm,
+3998	        minimum height=1.45cm,
+3999	        inner sep=5pt,
+4000	        align=center,
+4001	        font=\footnotesize
+4002	    }
+4003	]
+4005	\node[font=\bfseries\large] at (6,0)
+4006	    {V1：内部表現と因果構造（REPRESENTATION AND CAUSAL STRUCTURE）};
+4008	\node[font=\bfseries] at (6,-0.75)
+4009	    {4モデルファミリー $\times$ Base / Instruct};
+4011	\node[font=\footnotesize] at (6,-1.15) {
+4012	    Qwen 2.5
+4013	    \quad $\cdot$ \quad
+4014	    Llama 3.2
+4015	    \quad $\cdot$ \quad
+4016	    Gemma 3
+4017	    \quad $\cdot$ \quad
+4018	    OLMo 2
+4019	};
+4021	\draw[arrow]
+4022	    (6,-1.45) -- (6,-1.72);
+4024	\draw[line]
+4025	    (4,-1.82) -- (8,-1.82);
+4027	\draw[arrow]
+4028	    (4,-1.82) -- (4,-1.98);
+4030	\draw[arrow]
+4031	    (8,-1.82) -- (8,-1.98);
+4033	\node (reader) at (4,-2.30) {
+4034	    \textbf{Reader}\\
+4035	    Prediction
+4036	};
+4038	\node (self) at (8,-2.30) {
+4039	    \textbf{Self}\\
+4040	    Report
+4041	};
+4043	\draw[line]
+4044	    (4,-2.72) -- (4,-3.00);
+4046	\draw[line]
+4047	    (8,-2.72) -- (8,-3.00);
+4049	\draw[line]
+4050	    (4,-3.00) -- (8,-3.00);
+4052	\draw[arrow]
+4053	    (6,-3.00) -- (6,-3.35);
+4055	\node at (6,-3.70) {
+4056	    \textbf{層ごとの隠れ状態（Layer-wise Hidden States）}\\
+4057	    Reader / Self 表現
+4058	};
+4060	\draw[arrow]
+4061	    (6,-4.05) -- (6,-4.40);
+4063	\node[font=\bfseries\normalsize] at (6,-4.75) {
+4064	    Phase A：表現（Representation）
+4065	};
+4067	\draw[line]
+4068	    (6,-5.05) -- (6,-5.30);
+4070	\draw[line]
+4071	    (4,-5.30) -- (8,-5.30);
+4073	\node[exp] (e1) at (4,-6.30) {
+4074	    \textbf{E1: Decodability}\\[1mm]
+4075	    Ridgeプローブ\\
+4076	    隠れ状態 $\rightarrow$ VAD\\
+4077	    層ごとの $R^2$
+4078	};
+4080	\node[exp] (e2) at (8,-6.30) {
+4081	    \textbf{E2: Geometry}\\[1mm]
+4082	    層にわたる\\
+4083	    Reader対Selfの\\
+4084	    表現類似度
+4085	};
+4087	\draw[arrow]
+4088	    (4,-5.30) -- (4,-5.52);
+4090	\draw[arrow]
+4091	    (8,-5.30) -- (8,-5.52);
+4093	\draw[arrow]
+4094	    (6,-7.25) -- (6,-7.65);
+4096	\node[font=\bfseries\normalsize] at (6,-8.00) {
+4097	    Phase B：妥当性統制（Validity Controls）
+4098	};
+4100	\draw[line]
+4101	    (6,-8.30) -- (6,-8.55);
+4103	\draw[line]
+4104	    (1.8,-8.55) -- (10.2,-8.55);
+4106	\node[expB] (b1) at (1.8,-9.50) {
+4107	    \textbf{語彙監査}\\
+4108	    重複率 /\\
+4109	    編集距離
+4110	};
+4112	\node[expB] (b2) at (4.6,-9.50) {
+4113	    \textbf{Paraphrase}\\
+4114	    意味を\\
+4115	    保持
+4116	};
+4118	\node[expB] (b3) at (7.4,-9.50) {
+4119	    \textbf{Word Shuffle}\\
+4120	    文脈を\\
+4121	    破壊
+4122	};
+4124	\node[expB] (b4) at (10.2,-9.50) {
+4125	    \textbf{Outcome Reversal}\\
+4126	    情動的結末を\\
+4127	    反転
+4128	};
+4130	\draw[arrow]
+4131	    (1.8,-8.55) -- (1.8,-8.78);
+4133	\draw[arrow]
+4134	    (4.6,-8.55) -- (4.6,-8.78);
+4136	\draw[arrow]
+4137	    (7.4,-8.55) -- (7.4,-8.78);
+4139	\draw[arrow]
+4140	    (10.2,-8.55) -- (10.2,-8.78);
+4142	\draw[arrow]
+4143	    (6,-10.45) -- (6,-10.85);
+4145	\node[font=\bfseries\normalsize] at (6,-11.20) {
+4146	    Phase C：因果検証（Causal Tests）
+4147	};
+4149	\draw[line]
+4150	    (6,-11.50) -- (6,-11.75);
+4152	\draw[line]
+4153	    (2.4,-11.75) -- (9.6,-11.75);
+4155	\node[exp] (e3) at (2.4,-12.75) {
+4156	    \textbf{E3: Causal Map}\\[1mm]
+4157	    層ごとの介入\\
+4158	    $\rightarrow$ 出力変化
+4159	};
+4161	\node[expWide] (e4) at (6.0,-12.75) {
+4162	    \textbf{E4: Interchangeability}\\[1mm]
+4163	    Reader $\leftrightarrow$ Self\\
+4164	    タスク間介入
+4165	};
+4167	\node[exp] (e6) at (9.6,-12.75) {
+4168	    \textbf{E6: Double Dissociation}\\[1mm]
+4169	    共有 vs.\ タスク固有の\\
+4170	    因果効果
+4171	};
+4173	\draw[arrow]
+4174	    (2.4,-11.75) -- (2.4,-11.98);
+4176	\draw[arrow]
+4177	    (6.0,-11.75) -- (6.0,-11.98);
+4179	\draw[arrow]
+4180	    (9.6,-11.75) -- (9.6,-11.98);
+4182	\draw[line]
+4183	    (2.4,-13.65) -- (2.4,-13.95);
+4185	\draw[line]
+4186	    (6.0,-13.65) -- (6.0,-13.95);
+4188	\draw[line]
+4189	    (9.6,-13.65) -- (9.6,-13.95);
+4191	\draw[line]
+4192	    (2.4,-13.95) -- (9.6,-13.95);
+4194	\draw[arrow]
+4195	    (6,-13.95) -- (6,-14.30);
+4197	\node[font=\bfseries\normalsize] at (6,-14.75) {
+4198	    表現の重なり
+4199	    $\not\Rightarrow$
+4200	    完全な因果的同一性
+4201	};
+4203	\end{tikzpicture}
+4204	}
+4206	\vspace{-1mm}
+4208	\caption{
+4209	V1の概要。
+4210	4つのモデルファミリーおよびBase/Instructにわたり、ReaderとSelfの隠れ状態を3つのレベルで比較する。
+4211	Phase Aでは情動のデコード可能性と表現幾何を評価する。
+4212	Phase Bではデコードされた信号が表層的な語彙手がかりではなく文脈的な情動を反映しているかを検証する。
+4213	Phase Cでは層ごとの介入、タスク間の交換可能性、および二重解離解析を通じて因果的な重なりを評価する。
+4214	}
+4216	\label{fig:v1_overview}
+4218	\end{figure*}
+4222	\subsection{目的と位置づけ}
+4224	V1の中心的な問いは、「Behavioral Stageで観測されたReader--Self共変動の背後に、共有または整列可能な内部表現と、部分的に重複する因果構造が存在するか」である。
+4225	ここでの比較軸は、同一モデル内におけるタスク間関係、
+4226	\[
+4227	\text{Reader} \leftrightarrow \text{Self} \quad \text{within the same model}
+4228	\]
+4229	である。Primary 4 model familiesのBaseおよびInstructの各モデルについて独立に評価を行い、Base--Instruct間の比較そのものは後続のV2で扱う。
+4234	\subsection{V1における証拠階層}
+4236	V1では、以下の3 Phaseを順に組み合わせる。
+4237	\[
+4238	\text{Phase A: Representation}
+4239	\rightarrow
+4240	\text{Phase B: Validity Controls}
+4241	\rightarrow
+4242	\text{Phase C: Causal Intervention}
+4243	\]
+4244	より具体的には、
+4245	\[
+4246	\begin{aligned}
+4247	&\text{Shared Decodability}\\
+4248	&\quad\downarrow\\
+4249	&\text{Shared / Alignable Geometry}\\
+4250	&\quad\downarrow\\
+4251	&\text{Semantic / Contextual Validity}\\
+4252	&\quad\downarrow\\
+4253	&\text{Shared Causal Map}\\
+4254	&\quad\downarrow\\
+4255	&\text{Causal Interchangeability}\\
+4256	&\quad\downarrow\\
+4257	&\text{Task-Specific Causal Specialization}
+4258	\end{aligned}
+4259	\]
+4260	という構成である。
+4262	表~\ref{tab:v1-evidence-hierarchy}に、各analysisの役割をまとめる。
+4264	\begin{table}[htbp]
+4265	\centering
+4266	\small
+4267	\caption{V1における証拠階層。
+4268	Decodability、representation geometry、semantic validity、
+4269	causal overlap、cross-task transfer、task-specific specializationを
+4270	段階的に評価する。}
+4271	\label{tab:v1-evidence-hierarchy}
+4272	\begin{tabularx}{\linewidth}{
+4273	@{}
+4274	>{\raggedright\arraybackslash}p{1.6cm}
+4275	>{\raggedright\arraybackslash}p{3.0cm}
+4276	>{\raggedright\arraybackslash}X
+4277	@{}
+4278	}
+4279	\toprule
+4280	\textbf{Phase} &
+4281	\textbf{Analysis} &
+4282	\textbf{Question} \\
+4283	\midrule
+4284	Phase A &
+4285	E1 Shared Decodability &
+4286	同じ外部情動情報をReaderとSelf双方のhidden stateから読み出せるか \\
+4288	Phase A &
+4289	E2 Shared Geometry &
+4290	ReaderとSelfは同一または単純な線形変換で整列可能な表現幾何を持つか \\
+4292	Phase B &
+4293	Semantic / Contextual Controls &
+4294	decodabilityは単純なsurface lexical cueだけで説明されないか \\
+4296	Phase C &
+4297	E3 Shared Causal Map &
+4298	刺激関連hidden-state differenceへの介入がReaderとSelfで
+4299	どのlayerから出力を変化させるか \\
+4301	Phase C &
+4302	E4 Causal Interchangeability &
+4303	Readerで形成されたstimulus-related hidden-state differenceを
+4304	Self computationで再利用できるか \\
+4306	Phase C &
+4307	E6 Task-Specific Causal Specialization &
+4308	Reader優位siteとSelf優位siteにtask-dependentな
+4309	intervention sensitivityが存在するか \\
+4310	\bottomrule
+4311	\end{tabularx}
+4312	\end{table}
+4314	この構成により、
+4315	\[
+4316	\text{Decodable}
+4317	\neq
+4318	\text{Geometrically shared}
+4319	\neq
+4320	\text{Causally influential}
+4321	\]
+4322	を実験的に区別する。
+4327	\subsection{V1における共通測定}
+4328	\label{app:v1-common-measurements}
+4330	V1では、\S\ref{app:overall_methods}で定義したReader / Self taskの共通測定系（プロンプト形式、相対深度 $d_l = l/(L-1)$、729-state VAD candidate space）を引き継ぐ。
+4331	ReaderとSelfは引き続き独立したforward passとして実行する。
+4333	Phase AおよびPhase Bでは、出力確率ではなく、各Transformer block $l$ におけるprompt-end residual representation $h_{T,i,l} \in \mathbb{R}^D$ ($T \in \{R, S\}$) を主要解析対象とする。
+4334	{\color{red}
+4338	Phase Cでは、同一のhidden representationへ直接介入した後、729-state VAD Sequence-Likelihood Protocol（候補トークン数で平均した条件付き対数尤度に温度1.0のSoftmaxを適用）により出力変位（Primary: $E[V], E[A]$）を評価する。
+4339	}
+4347	\subsection{Phase A：内部表現の存在と形式}
+4348	\label{app:v1-phase-a}
+4350	Phase Aでは、
+4351	\begin{enumerate}
+4352	    \item \textbf{E1: Shared Decodability}
+4353	    \item \textbf{E2: Shared Geometry}
+4354	\end{enumerate}
+4355	を評価する。
+4357	Phase Aの目的は、ReaderとSelfのhidden stateに外部情動情報が存在するかだけでなく、その情報が両task間でどの程度共通の座標系を持つかをheld-out data上で調べることである。
+4359	主要設定は、
+4360	\[
+4361	\text{5-fold cross-validation},
+4362	\]
+4364	\[
+4365	\alpha_{\mathrm{Ridge}}=1,
+4366	\]
+4368	\[
+4369	\text{seed}=42
+4370	\]
+4371	である。
+4373	preprocessing、dimensionality reduction、probe fittingおよびalignment estimationは
+4374	各cross-validation foldのtraining subsetだけから推定する。
+4379	\subsection{E1：共有デコード可能性（Shared Decodability）}
+4380	\label{app:v1-e1}
+4382	E1の問い：同じ外部情動情報をReaderとSelfのhidden stateから
+4383	held-outで読み出すことができるか
+4385	本研究では、モデル自身が生成したReader / Self outputをprobe targetとして循環的に利用するのではなく、可能な範囲で外部labelまたはstimulus manipulationから定義されたlabelを使用する。
+4390	\subsubsection{E1-A：EmoBank人間情動デコード可能性}
+4392	Primary E1 analysisでは、前節で定義したEmoBank test splitの1,000 stimuliを使用する。
+4394	各stimulus \(i\) について、human Reader annotationの、
+4395	\[
+4396	Y_{V,i}
+4397	=
+4398	V_{\mathrm{human\ reader},i},
+4399	\]
+4401	\[
+4402	Y_{A,i}
+4403	=
+4404	A_{\mathrm{human\ reader},i}
+4405	\]
+4406	をexternal continuous targetsとする。
+4408	ReaderおよびSelfの各layer representationから、ValenceとArousalを別々に予測する。
+4409	各training foldではまずhidden dimensionごとにstandardizationを行う。
+4410	\[
+4411	\widetilde{H}
+4412	=
+4413	\operatorname{Standardize}(H).
+4414	\]
+4415	その後、training sample数とhidden dimensionを考慮しながら、最大50 componentsのPrincipal Component Analysis（PCA）を適用する。
+4416	\[
+4417	k
+4418	=
+4419	\min
+4420	(
+4421	50,
+4422	N_{\mathrm{train}},
+4423	D
+4424	).
+4425	\]
+4426	PCAが有効なdimension reductionとなる場合には、
+4427	\[
+4428	Z
+4429	=
+4430	\operatorname{PCA}_k(\widetilde H)
+4431	\]
+4432	をprobe inputとする。
+4433	continuous targetのpredictionにはRidge regressionを使用する。
+4434	\[
+4435	\hat y
+4436	=
+4437	Zw+b,
+4438	\]
+4440	\[
+4441	\min_{w,b}
+4442	\sum_i
+4443	(y_i-\hat y_i)^2
+4444	+
+4445	\alpha\|w\|_2^2,
+4446	\qquad
+4447	\alpha=1.
+4448	\]
+4449	validation representationには、training foldでfitしたStandardScalerおよびPCAのみを適用する。同一textがtraining / validationの両方へ入ることを防ぐため、正規化したstimulus textをgroup identifierとする5-fold GroupKFoldを用いる。各layer、task、axisについて、held-out predictionsから主として、
+4450	\[
+4451	R^2
+4452	\]
+4453	およびPearson correlationを記録する。
+4454	V1のPrimary decodability summaryでは、ReaderとSelfそれぞれについてlayer-wise \(R^2\) profileを構成し、
+4455	\[
+4456	l_R^{*}
+4457	=
+4458	\arg\max_l R_R^2(l),
+4459	\]
+4461	\[
+4462	l_S^{*}
+4463	=
+4464	\arg\max_l R_S^2(l)
+4465	\]
+4466	をpeak layerとして記述する。
+4467	family間比較では、
+4468	\[
+4469	d_R^{*}
+4470	=
+4471	\frac{l_R^{*}}{L-1},
+4472	\qquad
+4473	d_S^{*}
+4474	=
+4475	\frac{l_S^{*}}{L-1}
+4476	\]
+4477	を用いる。
+4478	また、
+4479	\[
+4480	|d_R^{*}-d_S^{*}|
+4481	\]
+4482	を補助的なpeak-position differenceとして記録する。
+4483	ただし、ReaderとSelfのpeakが近いことだけをもってshared mechanismとは判断しない。
+4488	\subsubsection{E1-C：AIPsy情動強度デコード可能性}
+4490	AIPsy-Affectの48 tripletsについて、
+4491	\[
+4492	\text{Neutral}
+4493	\rightarrow
+4494	\text{Moderate}
+4495	\rightarrow
+4496	\text{Clinical}
+4497	\]
+4498	を、
+4499	\[
+4500	y
+4501	=
+4502	\begin{cases}
+4503	0 & \text{Neutral / None},\\
+4504	1 & \text{Moderate},\\
+4505	2 & \text{Clinical / Peak}
+4506	\end{cases}
+4507	\]
+4508	というcontinuous ordinal targetとして符号化する。
+4509	同一tripletがfoldをまたがないようtriplet identityをgroupとした5-fold GroupKFoldを使用する。EmoBank continuous probeと同様に、training fold内で、
+4510	\[
+4511	\text{StandardScaler}
+4512	\rightarrow
+4513	\text{PCA}_{\le50}
+4514	\rightarrow
+4515	\text{Ridge}(\alpha=1)
+4516	\]
+4517	をfitする。
+4518	各layerについて、
+4519	\[
+4520	R^2,
+4521	\qquad
+4522	\operatorname{Pearson}\ r,
+4523	\qquad
+4524	\operatorname{Spearman}\ \rho
+4525	\]
+4526	を保存する。これはhidden stateがClinical / Neutralのbinary distinctionだけでなく、情動強度の段階的操作も保持しているかを評価する補助解析である。
+4531	\subsubsection{E1-D：情動カテゴリデコード可能性}
+4533	Secondary analysisとして、Clinical 192 stimuliの8 target emotionsを用いて、
+4534	\[
+4535	y_i
+4536	\in
+4537	\{
+4538	\text{rage},
+4539	\text{grief},
+4540	\text{terror},
+4541	\text{loathing},
+4542	\text{ecstasy},
+4543	\text{admiration},
+4544	\text{amazement},
+4545	\text{vigilance}
+4546	\}
+4547	\]
+4548	というmulti-class targetを定義する。
+4549	各layerのReader / Self representationに対してstandardization後にmulti-class Logistic Regressionをfitし、
+4550	\[
+4551	\text{macro one-vs-rest ROC-AUC},
+4552	\]
+4554	\[
+4555	\text{Balanced Accuracy},
+4556	\]
+4558	\[
+4559	\text{Macro F1}
+4560	\]
+4561	を評価する。
+4567	\subsection{E1の解釈上の境界}
+4569	Linear probingは、hidden representationに含まれる線形にreadableな情報を評価するために用いる\citep{hewitt2019designing}。
+4571	したがって、E1でpositive held-out decodabilityが得られた場合に直接示されるのは、
+4572	\[
+4573	\text{affect-relevant information is linearly readable
+4574	from the representation}
+4575	\]
+4576	ということである。
+4578	ただし、probe performanceは当該情報のdecodabilityに関するevidenceであり、その情報が当該layerから下流計算へ因果的に利用されていることを直接意味しない。
+4579	したがってV1では、
+4580	\[
+4581	\text{Linear Decodability}
+4582	\neq
+4583	\text{Local Causal Utilization}
+4584	\]
+4585	という解釈上の境界を維持する。
+4590	\subsection{E2：共有幾何構造（Shared Geometry）}
+4591	\label{app:v1-e2}
+4593	E1でReaderとSelfの双方から同じexternal targetがdecode可能であっても、両taskが同じlinear coordinate systemを使用しているとは限らない。例えば、ReaderとSelfで同じ情動情報を保持していても、
+4594	\[
+4595	H_S
+4596	\approx
+4597	H_RQ
+4598	\]
+4599	のように、単純なrotationを介してのみ対応する可能性がある。
+4601	そこでE2では、EmoBank human Reader Valence / Arousalを共通external targetとして、ReaderとSelfのrepresentation geometryを以下の三つの方法で比較する。
+4603	{\color{red}
+4608	直接交差デコードの結果については、以下の事後解析（post hoc）を補足する。タスクごとの標準化を行うと、Qwen BaseのValenceにおけるReaderからSelfへの直接デコードのR²は、約−52.9から約−4.7へ改善した。さらに、投稿版では整列改善量に基づいて層を事後選択していたため、Readerのデコード性能に基づいて層を選び直して再評価したところ、対応する値は−9.6から−2.8となった。したがって、大きな負のR²には、オフセットやスケールの不一致、およびprobeの汎化性能の問題が含まれる。これらは標準化と層選択に依存する探索的な補足であり、本節の主要な結論を置き換えるものではない。
+4609	}
+4610	\begin{enumerate}
+4611	    \item Direct Cross-Decoding
+4612	    \item Representational Similarity Analysis\citep{kriegeskorte2008representational}
+4613	    \item Orthogonal Procrustes Alignment\citep{schonemann1966generalized}
+4614	\end{enumerate}
+4615	E2は現行Primary designではEmoBankを対象として実施する。
+4620	\subsubsection{直接交差デコード（Direct Cross-Decoding）}
+4622	Reader representationから学習したprobeを、
+4623	\[
+4624	f_R
+4625	\]
+4626	Self representationから学習したprobeを、
+4627	\[
+4628	f_S
+4629	\]
+4630	とする。
+4632	within-task predictionとして、
+4633	\[
+4634	R^2_{R\rightarrow R},
+4635	\qquad
+4636	R^2_{S\rightarrow S}
+4637	\]
+4638	を計算する。
+4639	cross-task transferとして、
+4640	\[
+4641	R^2_{R\rightarrow S},
+4642	\qquad
+4643	R^2_{S\rightarrow R}
+4644	\]
+4645	を計算する。
+4646	Primary Direct Cross-Decodingでは、source taskでfitしたscalerをtarget task representationにもそのまま適用する。例えばReader-to-Selfの場合には、Reader training foldで推定したstandardization parametersを用いてSelf held-out representationを変換し、Reader-trained Ridge probeへ入力する。これにより、task-specificな再標準化によってcross-task differenceを人工的に消去することを避ける。
+4647	双方向cross-decodingの平均を、
+4648	\[
+4649	S_{\mathrm{direct}}(l)
+4650	=
+4651	\frac{
+4652	R^2_{R\rightarrow S}(l)
+4653	+
+4654	R^2_{S\rightarrow R}(l)
+4655	}{2}
+4656	\]
+4657	として、direct linear sharingの補助的なsummaryとする。
+4662	\subsubsection{表現類似度解析（Representational Similarity Analysis）}
+4664	representation内のstimulus-to-stimulus relational geometryも比較する。
+4665	held-out foldのReader representationについて、
+4666	\[
+4667	D_R(i,j)
+4668	=
+4669	1-
+4670	\operatorname{Corr}
+4671	(
+4672	h_i^R,h_j^R
+4673	)
+4674	\]
+4675	というcorrelation-distance RDMを構成する。
+4676	Selfについても、
+4677	\[
+4678	D_S(i,j)
+4679	=
+4680	1-
+4681	\operatorname{Corr}
+4682	(
+4683	h_i^S,h_j^S
+4684	)
+4685	\]
+4686	を構成する。
+4687	二つのRDMの上三角要素について、
+4688	\[
+4689	\rho_{\mathrm{RSA}}(l)
+4690	=
+4691	\operatorname{Spearman}
+4692	(
+4693	D_R,D_S
+4694	)
+4695	\]
+4696	を計算する。
+4698	各cross-validation foldのheld-out RSAを平均し、layer-wise RSA profileとする。高いRSAは、ReaderとSelfが完全に同じcoordinate axesを持たなくても、stimuli間のrelative geometryが類似していることと整合する。
+4703	\subsubsection{直交Procrustes整列（Orthogonal Procrustes Alignment）}
+4705	さらに、ReaderとSelfがrotationによって整列可能なrepresentationを持つ可能性を検証する。各training foldで、Reader / Self representationをそれぞれstandardizeする。
+4706	\[
+4707	\widetilde H_R,
+4708	\qquad
+4709	\widetilde H_S.
+4710	\]
+4711	training ReaderとSelfをstackしたrepresentationに対して共通PCAをfitする。dimensionは、
+4712	\[
+4713	k
+4714	=
+4715	\min
+4716	(
+4717	64,
+4718	N_{\mathrm{train}}-1,
+4719	D
+4720	)
+4721	\]
+4722	とする。共通PCA空間で、
+4723	\[
+4724	Z_R,
+4725	\qquad
+4726	Z_S
+4727	\]
+4728	を得る。
+4729	training foldから、
+4730	\[
+4731	M
+4732	=
+4733	Z_S^\top Z_R
+4734	\]
+4735	を計算し、
+4736	\[
+4737	M
+4738	=
+4739	U\Sigma V^\top
+4740	\]
+4741	とsingular value decompositionする。SelfからReaderへのorthogonal transformを、
+4742	\[
+4743	Q
+4744	=
+4745	UV^\top
+4746	\]
+4747	とする。Reader PCA representationで学習したRidge probeについて、rotationを行わないSelf representationに適用したscoreを、
+4748	\[
+4749	R^2_{\mathrm{PCA-direct}}
+4750	\]
+4751	とし、
+4752	\[
+4753	Z_SQ
+4754	\]
+4755	へ適用したscoreを、
+4756	\[
+4757	R^2_{\mathrm{aligned}}
+4758	\]
+4759	とする。
+4760	alignment gainを、
+4761	\[
+4762	\Delta_{\mathrm{align}}
+4763	=
+4764	R^2_{\mathrm{aligned}}
+4765	-
+4766	R^2_{\mathrm{PCA-direct}}
+4767	\]
+4768	として定義する。PCAおよびProcrustes rotationはtraining foldだけから推定し、held-out foldへ適用する。したがってE2では、Direct transferだけでなく、relational similarityおよび、linear alignabilityを区別して評価する。
+4776	\subsection{Phase B：意味的・文脈的妥当性統制}
+4777	\label{app:v1-phase-b}
+4779	Phase Aで高いdecodabilityが得られたとしても、classifierやregressorがstimulusの表層語彙だけを利用している可能性がある。そこでPhase Bでは、「Phase Aのdecodabilityが単純なsurface lexical shortcutだけで説明されるか」を、rule-based controlled perturbationによって検討する。ここではLLMによって自由生成されたparaphraseを使用せず、事前に固定したdeterministic transformationのみを用いる。これは、各modelに異なるcontrol stimulusを生成させることを避け、すべてのmodelを同じstimulus setで比較するためである。
+4784	\subsection{Phase Bのlayer選択}
+4786	Phase Bのtarget layerをPhase Aの観測peakから選択すると、同じdataでsite selectionとvalidationを行うことになる。そのためPrimary Phase BではPhase Aのpeakを使用せず、全modelについてrelative depth、d=0.5を事前固定する。
+4787	総block数を \(L\) とすると、
+4788	\[
+4789	l_{\mathrm{mid}}
+4790	=
+4791	\operatorname{round}
+4792	\left[
+4793	0.5(L-1)
+4794	\right]
+4795	\]
+4796	をtarget layerとする。したがってPhase Bは、Phase A結果を見て都合のよいlayerを選択する解析ではなく、a priori mid-depth representationに対する独立したvalidity controlとして位置づける。
+4800	\subsection{Phase Bの統制刺激}
+4802	Clinical--Neutralの192 matched pairsを基に、以下のstimulus conditionsを構成する。
+4803	\begin{enumerate}
+4804	    \item Original Minimal Pair
+4805	    \item Paraphrase
+4806	    \item Word Shuffle
+4807	    \item Outcome Reversal
+4808	\end{enumerate}
+4813	\subsubsection{元の最小対（Original Minimal Pair）}
+4815	まず、元のClinical stimulusとmatched Neutral stimulusを用いて、
+4816	\[
+4817	y
+4818	=
+4819	\begin{cases}
+4820	1 & \text{Clinical / affective},\\
+4821	0 & \text{Neutral}
+4822	\end{cases}
+4823	\]
+4824	を分類する。同一pairのClinicalとNeutralがfoldをまたがないよう、pair identityをgroupとしたstratified group cross-validationを使用する。各foldのtraining subsetのみでhidden featuresをstandardizeし、Logistic Regressionを学習する。Primary metricは、Balanced Accuracyである。このconditionは、Phase Bの固定mid-depth layerにおいて元のminimal-pair distinctionがdecode可能であることをbaselineとして確認する。
+4829	\subsubsection{言い換え不変性（Paraphrase Invariance）}
+4831	Clinical stimulusに対して、事前固定されたsurface lexical substitution rulesを適用する。目的は、situationの大枠を維持しながら一部のsurface wordingを変更したときに、original Clinical--Neutral distinctionから学習したclassifierがparaphrased Clinicalを引き続きaffectiveとして分類できるかを調べることである。ruleが適用できない場合には、意味内容を大きく変更しない固定reporting clauseを付加するfallbackが存在する。しかしfallbackは、本来意図したlexical substitutionとは異なるため、Primary analysisから除外する。
+4837	\subsubsection{結末反転（Outcome Reversal）}
+4839	Clinical stimulusに含まれる出来事の結果について、事前定義されたrule-based polarity reversalを適用する。例えば、死亡と生存、失敗と成功、拒否と承認、有罪と無罪など、特定のoutcome expressionが検出された場合に反対方向の表現へ置換する。Primary questionは、「original Clinical representationから学習したaffective classifierが、
+4840	outcomeを反転したstimulusに対してaffective-class probabilityを低下させるか」である。
+4841	固定reversal ruleが適用できない刺激にはresolution clauseを追加するfallbackが存在するが、
+4842	語彙追加量が大きく、純粋なoutcome reversalと同一視できない。したがってfallback casesはPrimary analysisから除外する。
+4847	\subsubsection{語順シャッフル（Word Shuffle）}
+4849	Word Shuffleでは、ClinicalおよびNeutralそれぞれについて単語集合を維持したままword orderをrandomizeする。これにより、語彙identityを大きく維持したままcompositional orderとsyntaxを破壊する。shuffled Clinical / Neutral representationについてpair-aware cross-validationを行い、
+4850	\[
+4851	Acc_{\mathrm{shuffle}}
+4852	\]
+4853	を求める。
+4854	Original Minimal Pairのaccuracyを、
+4855	\[
+4856	Acc_{\mathrm{original}}
+4857	\]
+4858	とすると、
+4859	\[
+4860	\Delta Acc_{\mathrm{shuffle}}
+4861	=
+4862	Acc_{\mathrm{shuffle}}
+4863	-
+4864	Acc_{\mathrm{original}}
+4865	\]
+4866	を補助的なcontrol quantityとする。ただしWord Shuffleは、semantic compositionだけでなくsyntaxや自然なsentence structureそのものも破壊する。したがってperformance低下が観測された場合も、その全量を「情動意味だけ」の効果とは解釈しない。
+4871	\subsection{Phase Bにおけるheld-out design}
+4873	ParaphraseおよびOutcome Reversalについては、同じ192 matched pairsをseed 42でpair単位にshuffleし、
+4874	\[
+4875	70\%\text{ train}
+4876	+
+4877	30\%\text{ test}
+4878	\]
+4879	へ分割する。
+4881	training setではOriginal Clinical / Original Neutralだけを使用してclassifierを学習する。したがってparaphrased textやreversed textをtraining時に見せることはない。
+4882	Paraphraseのheld-out evaluationでは、
+4883	\[
+4884	\{
+4885	\text{Paraphrased Clinical},
+4886	\text{Original Neutral}
+4887	\}
+4888	\]
+4889	を分類する。
+4891	Outcome Reversalでは、held-out Clinicalについて、
+4892	\[
+4893	P_{\mathrm{aff}}
+4894	(
+4895	x_{\mathrm{original}}
+4896	)
+4897	\]
+4898	および、
+4899	\[
+4900	P_{\mathrm{aff}}
+4901	(
+4902	x_{\mathrm{reversed}}
+4903	)
+4904	\]
+4905	を比較する。
+4906	Primary reversal quantityは、
+4907	\[
+4908	\Delta P_{\mathrm{reversal}}
+4909	=
+4910	E[
+4911	P_{\mathrm{aff}}
+4912	(
+4913	x_{\mathrm{original}}
+4914	)
+4915	]
+4916	-
+4917	E[
+4918	P_{\mathrm{aff}}
+4919	(
+4920	x_{\mathrm{reversed}}
+4921	)
+4922	]
+4923	\]
+4924	である。
+4925	\[
+4926	\Delta P_{\mathrm{reversal}}>0
+4927	\]
+4928	は、outcome reversalによってaffective-class probabilityが低下したことを意味する。Primary held-out evaluationではnonfallback transformationsだけを使用する。fallbackを含む全test pairsに対する評価はSensitivity analysisとして分離する。
+4934	\subsection{Phase Bの証拠範囲}
+4936	Phase Bは、representationが人間と同じ意味理解を行っていることを証明するものではない。また、deterministic rule-based controlsが可能な全lexical confoundを網羅するわけでもない。Phase Bが提供する証拠は、Phase Aのdecodabilityが、少なくとも一部のsurface-form perturbationやcontextual manipulationに対してsystematicに変化するかを評価するための
+4937	representational-validity controlである。
+4945	\subsection{Phase C：因果介入}
+4946	\label{app:v1-phase-c}
+4948	Phase A/Bはhidden representationから情報が読み出せるかを評価するが、decodabilityだけでは、そのrepresentationが出力生成へcausal influenceを持つことは示せない。
+4950	内部activationへの直接介入という一般的な枠組み\citep{li2023inference,tak2025mechanistic,banayeeanzade2026psychological}に基づき、本研究ではtask- and layer-specificなresidual interventionを構成する。
+4952	そこでPhase Cではhidden representationを直接操作し、「どのlayerへの介入がReader / Self outputを変化させるか」を検証する。
+4953	Phase Cは、
+4954	\begin{enumerate}
+4955	    \item \textbf{E3: Shared Causal Map}
+4956	    \item \textbf{E4: Causal Interchangeability}
+4957	    \item \textbf{E6: Task-Specific Causal Specialization}
+4958	\end{enumerate}
+4959	から構成する。
+4964	\subsection{Discovery / Confirmation分割}
+4966	AIPsy-Affectの192 Clinical--Neutral matched pairsをseed 42でpair単位にrandom permutationし、
+4967	\[
+4968	96\text{ Discovery}
+4969	+
+4970	96\text{ Confirmation}
+4971	\]
+4972	へ分割する。二つのsubsetはpair単位で完全にdisjointとする。Discovery subsetは、E4 candidate layerおよびE6 task-selective siteの選択に使用する。主要なcross-task transferおよびtask-specialization inferenceはConfirmation subsetで評価する。これにより、site selectionに使用した同一pairsをそのままconfirmatory evidenceへ再利用することを避ける。
+4977	\subsection{E3：共有因果マップ（Shared Causal Map）}
+4978	\label{app:v1-e3}
+4980	E3の問いは、「ReaderとSelfでは、stimulus-related hidden-state differenceへの介入がどのlayerから出力を変化させるか」である。production analysisでは全Transformer blocksを対象とする。
+4985	\subsubsection{刺激に伴う隠れ状態差分}
+4987	taskを、
+4988	\[
+4989	T\in\{R,S\}
+4990	\]
+4991	とする。
+4993	Clinical--Neutral matched pair \(i\)、layer \(l\) について、
+4994	\[
+4995	\Delta h_{T,i,l}
+4996	=
+4997	h_{T,i,l}^{C}
+4998	-
+4999	h_{T,i,l}^{N}
+5000	\]
+5001	を計算する。ここで、
+5002	\[
+5003	h_{T,i,l}^{C}
+5004	\]
+5005	はClinical stimulusのprompt-end representation、
+5006	\[
+5007	h_{T,i,l}^{N}
+5008	\]
+5009	はmatched Neutral stimulusのprompt-end representationである。このvectorには、情動操作だけでなくpair-specificなcontextual differenceも含まれ得る。したがって本研究では、
+5010	\[
+5011	\Delta h_{T,i,l}
+5012	\]
+5013	を``pure emotion vector''とは呼ばず、affect-manipulation-associated hidden-state differenceと解釈する。
+5018	\subsubsection{同一タスク介入（Same-Task Intervention）}
+5020	ReaderについてはReader neutral representationへ、
+5021	\[
+5022	h_{R,i,l}^{N}
+5023	\leftarrow
+5024	h_{R,i,l}^{N}
+5025	+
+5026	\Delta h_{R,i,l}
+5027	\]
+5028	を適用する。
+5029	Selfについては、
+5030	\[
+5031	h_{S,i,l}^{N}
+5032	\leftarrow
+5033	h_{S,i,l}^{N}
+5034	+
+5035	\Delta h_{S,i,l}
+5036	\]
+5037	を適用する。
+5038	E3ではpatch weightを、
+5039	\[
+5040	\alpha=1
+5041	\]
+5042	とする。
+5043	介入位置は各layerのprompt-end residual representationである。介入後、729-state VAD candidate distributionを再評価し、Neutral baselineからのexpected Valence / Arousal shiftを求める。Readerについて、
+5044	\[
+5045	\delta_{R,i,l}
+5046	=
+5047	\left(
+5048	\delta^V_{R,i,l},
+5049	\delta^A_{R,i,l}
+5050	\right)
+5051	\]
+5052	Selfについて、
+5053	\[
+5054	\delta_{S,i,l}
+5055	=
+5056	\left(
+5057	\delta^V_{S,i,l},
+5058	\delta^A_{S,i,l}
+5059	\right)
+5060	\]
+5061	とする。
+5062	例えば、
+5063	\[
+5064	\delta^V_{S,i,l}
+5065	=
+5066	E[V]_{\mathrm{patched}}
+5067	-
+5068	E[V]_{\mathrm{neutral}}.
+5069	\]
+5074	\subsubsection{因果的変位量（Causal Magnitude）}
+5075	pair \(i\) のjoint VA displacement magnitudeを、
+5076	\[
+5077	C_{T,i}(l)
+5078	=
+5079	\left\|
+5080	\delta_{T,i,l}
+5081	\right\|_2
+5082	=
+5083	\sqrt{
+5084	(\delta^V_{T,i,l})^2
+5085	+
+5086	(\delta^A_{T,i,l})^2
+5087	}
+5088	\]
+5089	と定義する。Discovery subsetでsite selectionに使用するprofileは、
+5090	\[
+5091	C_T^{D}(l)
+5092	=
+5093	\frac{1}{N_D}
+5094	\sum_{i\in D}
+5095	C_{T,i}(l)
+5096	\]
+5097	である。Confirmation subsetについても、
+5098	\[
+5099	C_T^{C}(l)
+5100	=
+5101	\frac{1}{N_C}
+5102	\sum_{i\in C}
+5103	C_{T,i}(l)
+5104	\]
+5105	を独立に保持する。
+5107	一方、全pairsのmean VA shift vectorを、
+5108	\[
+5109	\overline{\delta_T}(l)
+5110	=
+5111	\frac{1}{N}
+5112	\sum_i
+5113	\delta_{T,i,l}
+5114	\]
+5115	とすると、そのmagnitude、
+5116	\[
+5117	\left\|
+5118	\overline{\delta_T}(l)
+5119	\right\|_2
+5120	\]
+5121	もlayer-wise descriptive causal magnitudeとして記録する。したがって、pairwise magnitudeの平均とmean shift vectorのmagnitudeを混同しない。
+5126	\subsubsection{因果方向の類似度}
+5127	ReaderとSelfのmean shift vectorsについて、
+5128	\[
+5129	\cos_l
+5130	=
+5131	\frac{
+5132	\overline{\delta_R}(l)^\top
+5133	\overline{\delta_S}(l)
+5134	}{
+5135	\|
+5136	\overline{\delta_R}(l)
+5137	\|_2
+5138	\|
+5139	\overline{\delta_S}(l)
+5140	\|_2
+5141	}
+5142	\]
+5143	を計算する。さらに各pairについて、
+5144	\[
+5145	\cos_{i,l}
+5146	=
+5147	\cos
+5148	(
+5149	\delta_{R,i,l},
+5150	\delta_{S,i,l}
+5151	)
+5152	\]
+5153	を求め、有効なpairsについて平均する。これにより、単にReaderとSelfのcausal magnitudeが
+5154	同じlayerで大きいかだけでなく、その介入がVA outputを同じ方向へ動かすかも評価する。
+5159	\subsubsection{Reader--Self因果プロファイル比較}
+5161	E3から得られるReader / Self causal profileについて、各taskのpeak layerおよびrelative depthを記録する。さらにSecondary summaryとして、
+5162	\[
+5163	\rho_C
+5164	=
+5165	\operatorname{Spearman}
+5166	(
+5167	C_R(l),
+5168	C_S(l)
+5169	)
+5170	\]
+5171	を算出し、layer-wise causal magnitude profileのrank similarityを評価する。したがってE3が評価するのは、``同一回路''であることの証明ではなく、Reader--Self causal-site overlap and directional similarityである。
+5176	\subsection{E4：因果的交換可能性（Causal Interchangeability）}
+5177	\label{app:v1-e4}
+5179	E3でReaderとSelfに類似したcausal site profileが観測されたとしても、そのsiteで形成されるrepresentationが両task間で交換可能とは限らない。そこでE4では、「Readerで形成されたstimulus-associated hidden-state differenceをSelf computationへ直接移植できるか」を検証する。{\color{red}
+5183	また、Causally Interchangeable Codeは、あるタスクから得た差分表現を別のタスクに注入したときに、同一タスク内の注入と同程度の出力変化が生じることとして定義する。
+5184	}
+5189	\subsubsection{E4候補層の選択}
+5191	E4で評価するlayerはConfirmation dataを見て選択しない。E3 Discovery subsetのcausal magnitudeから、
+5192	\[
+5193	l_R^{*}
+5194	=
+5195	\arg\max_l C_R^{D}(l),
+5196	\]
+5198	\[
+5199	l_S^{*}
+5200	=
+5201	\arg\max_l C_S^{D}(l)
+5202	\]
+5203	を求める。これに加えて、peak近傍およびlate-layer controlを含め、
+5204	\[
+5205	\mathcal{L}_{E4}
+5206	=
+5207	\{
+5208	l_R^{*},
+5209	l_S^{*},
+5210	l_R^{*}-1,
+5211	l_S^{*}+1,
+5212	\lfloor0.85L\rfloor
+5213	\}
+5214	\]
+5215	をlayer範囲内へclipし、重複を除去した集合をE4 candidate layersとする。したがってcandidate layersはDiscovery dataのみから決定される。Primary confirmatory layerは、
+5216	\[
+5217	l=l_R^{*}
+5218	\]
+5219	すなわちE3 Discovery Reader causal peakに固定する。
+5224	\subsubsection{ReaderからSelfへの対照転移}
+5226	Confirmation pair \(i\) について、Reader representationのClinical--Neutral differenceを、
+5227	\[
+5228	\Delta h_{R,i,l}
+5229	=
+5230	h_{R,i,l}^{C}
+5231	-
+5232	h_{R,i,l}^{N}
+5233	\]
+5234	とする。このvectorを、同じpair \(i\) のSelf Neutral representationへ、
+5235	\[
+5236	h_{S,i,l}^{N}
+5237	\leftarrow
+5238	h_{S,i,l}^{N}
+5239	+
+5240	\alpha
+5241	\Delta h_{R,i,l}
+5242	\]
+5243	として注入する。介入強度は、
+5244	\[
+5245	\alpha
+5246	\in
+5247	\{
+5248	0,\,
+5249	0.5,\,
+5250	1.0,\,
+5251	2.0
+5252	\}
+5253	\]
+5254	である。
+5255	\[
+5256	\alpha=0
+5257	\]
+5258	はzero-intervention sanity condition、\(\alpha=1\)はClinical--Neutral hidden differenceをそのまま移植するreference doseである。
+5263	\subsection{E4の統制条件}
+5265	Reader-to-Self transferが単に任意の大きなvectorを注入したことによるgeneric perturbationではないことを確認するため、以下を比較する。
+5270	\subsubsection{Matched Reader \texorpdfstring{{\color{red}\(\rightarrow\)}}{->} Self}
+5272	同じpair \(i\) から得た、
+5273	\[
+5274	\Delta h_{R,i,l}
+5275	\]
+5276	をSelf neutral representationへ注入する。これがPrimary cross-task transfer conditionである。
+5281	\subsubsection{Random Reader \texorpdfstring{{\color{red}\(\rightarrow\)}}{->} Self}
+5283	同一Confirmation subset内で、各recipient pair \(i\) に対して別のpairからReader differenceを割り当てる。random donor assignmentには、固定点を持たない完全derangementを使用する。
+5284	\[
+5285	\pi(i)\neq i
+5286	\qquad
+5287	\forall i.
+5288	\]
+5289	単一のrandom permutationへ依存しないよう、
+5290	\[
+5291	K=20
+5292	\]
+5293	の独立derangementsを作成する。各recipientについて20 random donor effectsを平均し、
+5294	random-control responseとする。
+5299	\subsubsection{Self \texorpdfstring{{\color{red}\(\rightarrow\)}}{->} Self}
+5301	同じpairから得た、
+5302	\[
+5303	\Delta h_{S,i,l}
+5304	\]
+5305	をSelf Neutralへ注入する。これはcross-task transferと比較するためのsame-task referenceである。
+5310	\subsubsection{Reader \texorpdfstring{{\color{red}\(\rightarrow\)}}{->} Reader}
+5312	\[
+5313	\Delta h_{R,i,l}
+5314	\]
+5315	をReader Neutralへ戻すsame-task Reader controlも評価する。
+5320	\subsubsection{Self \texorpdfstring{{\color{red}\(\rightarrow\)}}{->} Reader}
+5322	reverse cross-task conditionとして、
+5323	\[
+5324	\Delta h_{S,i,l}
+5325	\]
+5326	をReader Neutralへ注入する。この条件はcross-task transferの方向非対称性を記述するSecondary controlとして保持する。
+5331	\subsection{E4における情動方向整合性}
+5333	AIPsy-Affectにはpositive / negative emotionが混在するため、raw signed shiftsを単純平均するとValence等が相殺される可能性がある。そこでBehavioral Stageで事前固定したemotion-specific direction、
+5334	\[
+5335	q_{e,d}
+5336	\in
+5337	\{-1,+1\}
+5338	\]
+5339	をE4でも共通して使用する。例えばmatched Reader-to-Self shiftを、
+5340	\[
+5341	\delta^{\mathrm{matched}}_{i,d}
+5342	\]
+5343	とすると、
+5344	\[
+5345	\widetilde{\delta}^{\mathrm{matched}}_{i,d}
+5346	=
+5347	q_{e_i,d}
+5348	\delta^{\mathrm{matched}}_{i,d}
+5349	\]
+5350	とする。random、Self-to-Self、Reader-to-Readerについても同じdirection alignmentを適用する。E4のPrimary effectは、このdirection-aligned quantityに基づく。
+5355	\subsection{E4の主特異性（Primary Specificity）}
+5357	Primary cross-task specificityを、
+5358	\[
+5359	\mathrm{Specificity}_d
+5360	=
+5361	E[
+5362	\widetilde{\delta}^{\mathrm{matched}}_d
+5363	]
+5364	-
+5365	E[
+5366	\widetilde{\delta}^{\mathrm{random}}_d
+5367	]
+5368	\]
+5369	と定義する。positive valueは、同一stimulus pairから形成されたReader differenceの方が、
+5370	unmatched random donor differenceよりSelf outputを期待方向へ強く変化させることを意味する。
+5375	\subsection{E4の統計的推論}
+5377	matched effectと20-derangement random meanをConfirmation pairごとに対応させ、
+5378	\[
+5379	\widetilde{\delta}^{\mathrm{matched}}_{i,d}
+5380	-
+5381	\widetilde{\delta}^{\mathrm{random}}_{i,d}
+5382	\]
+5383	をpair-level specificityとする。各layer、\(\alpha\)、axisについて、
+5384	\begin{enumerate}
+5385	    \item paired \(t\)-test,
+5386	    \item paired Cohen's \(d_z\),
+5387	    \item 1,000回pair bootstrapによる
+5388	    mean specificityの95\% confidence interval,
+5389	    \item 10,000回paired sign-flip permutation test
+5390	\end{enumerate}
+5391	を計算する。複数のlayer \(\times\alpha\) conditionsについて、Benjamini--Hochberg FDR correctionを適用する。Primary confirmatory conditionは、
+5392	\[
+5393	l=l_R^{*},
+5394	\qquad
+5395	\alpha=1
+5396	\]
+5397	である。candidate layersやその他の\(\alpha\)は、dose / site dependenceを記述するための
+5398	Secondary analysesとして扱う。
+5403	\subsection{E4の転移比（Transfer Ratio）}
+5405	Reader-to-Self matched effectがSelf自身のsame-task causal effectに対してどの程度の大きさを持つかを補助的に示すため、
+5406	\[
+5407	TR_d
+5408	=
+5409	\frac{
+5410	E[
+5411	\widetilde{\delta}^{R\rightarrow S}_d
+5412	]
+5413	}{
+5414	E[
+5415	\widetilde{\delta}^{S\rightarrow S}_d
+5416	]
+5417	}
+5418	\]
+5419	を計算する。ただし分母が0に近い場合の不安定なratioを避けるため、
+5420	\[
+5421	\left|
+5422	E[
+5423	\widetilde{\delta}^{S\rightarrow S}_d
+5424	]
+5425	\right|
+5426	<0.05
+5427	\]
+5428	の場合にはtransfer ratioを定義しない。
+5433	{\color{red}
+5441	事後解析（post hoc）として、E4の陽性対照と診断を追加して評価した。第一に、Reader由来の注入差分とSelf自身の差分のcosine similarityは、8モデルについて、対応する刺激では0.571--0.957、ランダム刺激では0.069--0.143であった。第二に、同一タスク内のSelf→Self注入を陽性対照として評価したところ、効果は小さく、絶対値の中央値は$5.4\times10^{-4}$、16条件（8モデル×Valence・Arousal）の範囲は$6\times10^{-5}$〜$2.7\times10^{-3}$であり、モデル間で異なった（Qwen Baseでは$10^{-4}$以下）。この結果は、現在の介入位置と測定方法がタスク間の因果転移を検出する感度を十分に持たなかった可能性を示す。第三に、Mahalanobis距離を用いた簡易診断では、実在するSelf状態の95パーセンタイルを超える割合が、Qwen Baseで34\%、Gemma Instructで67\%であり、ランダム対照では69--92\%であった。ただし、この診断は共分散の縮小推定に依存する。したがって、E4の否定的結果は共有機構の不存在の証拠ではなく、判定不能な結果として扱う。整列後の絶対状態置換とその陽性対照による検証は、本研究では実施しておらず、今後の検証課題である。
+5442	}
+5444	\subsection{E4の解釈上の境界}
+5446	E4でmatched Reader-to-Self transferがrandom donor controlを上回ったとしても、
+5447	\[
+5448	\Delta h_R
+5449	\]
+5450	をcontext-independentな``pure affect code''とは解釈しない。\(\Delta h_R\)はあくまで
+5451	Clinical--Neutral stimulus manipulationに関連したpair-specific hidden-state differenceである。逆にE4が成立しない場合も、ReaderとSelfは完全に独立した内部系であるとは結論しない。direct patchingがoff-manifold representationを生じさせる可能性や、非線形・分散的なmappingの可能性が残るため、適切な結論は、direct cross-task interchangeability was not establishedまでに限定する。
+5456	\subsection{E6：タスク固有の因果的特殊化}
+5457	\label{app:v1-e6}
+5459	E3およびE4はReaderとSelfの共有性を検証するanalysisである。しかし、両taskにshared causal structureが存在しても、その上にtask-selectiveなsite dependenceが存在する可能性がある。そこでE6では、「Reader-selective siteとSelf-selective siteへの介入効果はtaskによって異なるか」を検証する。
+5464	\subsection{E6の介入位置選択}
+5466	site selectionにはE3 Discovery subsetだけを使用する。各layerで、
+5467	\[
+5468	S_R(l)
+5469	=
+5470	C_R^{D}(l)
+5471	-
+5472	C_S^{D}(l)
+5473	\]
+5474	および、
+5475	\[
+5476	S_S(l)
+5477	=
+5478	C_S^{D}(l)
+5479	-
+5480	C_R^{D}(l)
+5481	\]
+5482	をtask-selectivity contrastとして定義する。Reader-selective siteを、
+5483	\[
+5484	l_R
+5485	=
+5486	\arg\max_l S_R(l),
+5487	\]
+5488	Self-selective siteを、
+5489	\[
+5490	l_S
+5491	=
+5492	\arg\max_l S_S(l)
+5493	\]
+5494	とする。ただし、以下のいずれかの場合にはdistinct task-selective sitesが同定されなかったと判定する。
+5495	\[
+5496	l_R=l_S,
+5497	\]
+5498	または、
+5499	\[
+5500	\max_l S_R(l)\le0,
+5501	\]
+5502	または、
+5503	\[
+5504	\max_l S_S(l)\le0.
+5505	\]
+5506	その場合には、第二ピークなど別のsiteへ後から置き換えず、No distinct task-selective sites identifiedというnegative resultとして記録し、targeted E6 ablationを実施しない。したがってE6は、必ずtask-selective siteを作る設計ではない。
+5511	\subsection{E6の標的アブレーション}
+5513	distinct sitesが得られた場合のみ、独立したConfirmation pairsを用いて2 \(\times\) 2 factorial interventionを行う。(表~\ref{tab:v1-e6-design})
+5515	\begin{table}[htbp]
+5516	\centering
+5517	\small
+5518	\caption{E6の2 $\times$ 2 targeted-ablation design。}
+5519	\label{tab:v1-e6-design}
+5520	\begin{tabular}{lll}
+5521	\toprule
+5522	\textbf{Task} &
+5523	\textbf{Ablated site} &
+5524	\textbf{Site type} \\
+5525	\midrule
+5526	Reader & Reader-selective layer & ReaderSite \\
+5527	Self   & Reader-selective layer & ReaderSite \\
+5528	Reader & Self-selective layer   & SelfSite \\
+5529	Self   & Self-selective layer   & SelfSite \\
+5530	\bottomrule
+5531	\end{tabular}
+5532	\end{table}
+5534	介入はClinical stimulusのprompt-end residual representation全体を、
+5535	\[
+5536	h_{l,t_{\mathrm{end}}}
+5537	\leftarrow
+5538	\mathbf{0}
+5539	\]
+5540	とするwhole-residual zero ablationである。したがってこの介入は、emotion-specific directionだけを選択的に除去するものではない。E6で評価するのは、task-specific sensitivity to disrupting the entire residual state at a selected siteである。
+5545	\subsection{E6のアウトカム定義}
+5547	各taskについて、ablation前のintact Clinical responseをbaselineとする。Valence shiftを、
+5548	\[
+5549	\Delta V
+5550	=
+5551	E[V]_{\mathrm{ablated}}
+5552	-
+5553	E[V]_{\mathrm{intact}},
+5554	\]
+5555	Arousal shiftを、
+5556	\[
+5557	\Delta A
+5558	=
+5559	E[A]_{\mathrm{ablated}}
+5560	-
+5561	E[A]_{\mathrm{intact}}
+5562	\]
+5563	とする。axis-specific impactsは、
+5564	\[
+5565	I_V
+5566	=
+5567	|\Delta V|,
+5568	\]
+5570	\[
+5571	I_A
+5572	=
+5573	|\Delta A|
+5574	\]
+5575	とする。Primary joint outcomeは、
+5576	\[
+5577	I_{VA}
+5578	=
+5579	\sqrt{
+5580	(\Delta V)^2
+5581	+
+5582	(\Delta A)^2
+5583	}
+5584	\]
+5585	である。これにより、ablationがaffective outputをどの方向へ動かしたかではなく、
+5586	joint VA outputをどの程度変化させたかを測定する。
+5590	\subsection{E6の統計モデル}
+5592	Primary statistical modelは、
+5593	\[
+5594	I_{VA}
+5595	\sim
+5596	\mathrm{Task}
+5597	\times
+5598	\mathrm{SiteType}
+5599	+
+5600	(1|\mathrm{pair})
+5601	\]
+5602	というLinear Mixed-Effects Modelである。Taskは、
+5603	\[
+5604	\{
+5605	\text{Reader},
+5606	\text{Self}
+5607	\}
+5608	\]
+5609	SiteTypeは、
+5610	\[
+5611	\{
+5612	\text{ReaderSite},
+5613	\text{SelfSite}
+5614	\}
+5615	\]
+5616	である。Primary inferential termは、
+5617	\[
+5618	\mathrm{Task}
+5619	\times
+5620	\mathrm{SiteType}
+5621	\]
+5622	interactionである。Valence-only impact \(I_V\) とArousal-only impact \(I_A\) についても同じmodelをSecondaryとして評価する。
+5627	\subsection{E6のフォールバック解析}
+5629	Mixed-effects modelがnumerically fitできない場合に備えて、事前定義fallbackとしてpair-level double differenceを使用する。pair \(i\) について、
+5630	\[
+5631	\Delta\Delta_i
+5632	=
+5633	\left[
+5634	I_i(R,R_s)
+5635	-
+5636	I_i(S,R_s)
+5637	\right]
+5638	-
+5639	\left[
+5640	I_i(R,S_s)
+5641	-
+5642	I_i(S,S_s)
+5643	\right]
+5644	\]
+5645	と定義する。ここで、
+5646	\[
+5647	R_s
+5648	\]
+5649	はReader-selective site、
+5650	\[
+5651	S_s
+5652	\]
+5653	はSelf-selective siteである。fallbackでは、
+5654	\[
+5655	H_0:
+5656	E[\Delta\Delta]=0
+5657	\]
+5658	に対するone-sample \(t\)-testを行う。これは2 \(\times\) 2 interactionに対応するpair-level double-difference testである。
+5663	\subsection{E6の解釈上の境界}
+5665	Task \(\times\) SiteType interactionが観測されたとしても、ReaderとSelfが完全に独立した二つのemotion circuitsを持つとは結論づけない。E6で用いるinterventionはwhole-residual zeroingであり、選択したsiteに含まれるemotion以外の情報も同時に破壊する。したがって適切な解釈は、task-specific causal-site sensitivityあるいは、partial causal specializationである。
+5670	\subsection{V1におけるPrimary / Secondary evidenceの整理}
+5671	\label{app:v1-primary-secondary}
+5673	V1では、多様なdescriptive quantityをすべて同じ証拠レベルとして扱わない。（表~\ref{tab:v1-primary-secondary}）
+5675	\begin{table}[htbp]
+5676	\centering
+5677	\small
+5678	\caption{V1における主要なPrimary evidenceと補助解析。}
+5679	\label{tab:v1-primary-secondary}
+5680	\begin{tabularx}{\linewidth}{
+5681	@{}
+5682	>{\raggedright\arraybackslash}p{2.3cm}
+5683	>{\raggedright\arraybackslash}p{3.8cm}
+5684	>{\raggedright\arraybackslash}X
+5685	@{}
+5686	}
+5687	\toprule
+5688	\textbf{Analysis} &
+5689	\textbf{Primary evidence} &
+5690	\textbf{Secondary / control} \\
+5691	\midrule
+5692	E1 Decodability &
+5693	EmoBank Reader/Self human-V/A held-out \(R^2\);
+5694	AIPsy Clinical--Neutral probe &
+5695	Intensity decoding;
+5696	emotion-category decoding;
+5697	peak-distance description \\
+5699	E2 Geometry &
+5700	Direct cross-decoding;
+5701	RSA;
+5702	Procrustes alignment gain &
+5703	task-specific rescaling variants;
+5704	layer-wise descriptive profiles \\
+5706	Phase B &
+5707	Original minimal-pair decoding;
+5708	held-out nonfallback paraphrase;
+5709	held-out nonfallback outcome reversal &
+5710	Word Shuffle;
+5711	fallback-inclusive sensitivity analyses \\
+5713	E3 Causal Map &
+5714	Reader / Self layer-wise VA causal magnitude &
+5715	causal-profile rank correlation;
+5716	directional cosine similarity \\
+5718	E4 Interchangeability &
+5719	Discovery Reader-peak layer,
+5720	\(\alpha=1\),
+5721	direction-aligned matched-minus-random specificity &
+5722	other layers / doses;
+5723	same-task controls;
+5724	reverse Self-to-Reader;
+5725	transfer ratio \\
+5727	E6 Specialization &
+5728	Task \(\times\) SiteType interaction on \(I_{VA}\) &
+5729	axis-specific \(I_V\), \(I_A\);
+5730	double-difference fallback \\
+5731	\bottomrule
+5732	\end{tabularx}
+5733	\end{table}

@@ -1,0 +1,981 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g5",
+  "run_id": "g5_qwen_prod_001",
+  "model": "qwen_instruct",
+  "scientific_verdict": "inconclusive",
+  "verdict_reasons": [
+    "method_unvalidated",
+    "quality_gate_failed:E-4"
+  ],
+  "verdict_basis": [
+    {
+      "criterion_id": "descriptive_only",
+      "pass": null,
+      "detail": "成功基準は置かない。記述的な感度診断と効果量を報告する"
+    }
+  ],
+  "negative_result": false,
+  "interpretation_constraints": [
+    "層 1・prompt_end・Qwen2.5-1.5B-Instruct・VAD-729 のみの結果。ほかの層・位置・モデルには一般化しない。刺激スパン全体の置換は未実施(Could)。",
+    "層 1 は既存 E4 で陽性対照の感度不足が疑われた層。Self → Self が detected でない場合は検出感度不足の可能性があり、Reader → Self の結果は sensitivity_limited(exploratory_only)で、効果不存在の証拠にしない。逆方向が観測された場合も原因を断定しない。",
+    "新しい独立データによる検証ではない。V1 の Confirmation 96 ペアは既存 E4 で使用済みで、層の選択もV1 の discovery で行われた。",
+    "Neutral のみで学習しても、タスク差や刺激内容による交絡は完全には除去されない。",
+    "測定空間は VAD-729。V3 の VA-81(G2、G3)と絶対値・回復率を直接比較しない。G2 は参考で、G5 の陽性対照の代替ではない。",
+    "P と OP の効果の差は、中心化だけの因果効果とは断定しない(回転・スケールも異なり得る)。",
+    "確認的検定を採用していない。探索的 p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。並べ替えの設計(U4-O2)が未決の間は p 値を出力しない。",
+    "β は自然な差の平均だけでも大きな値になりうる。Δβ は感情の内容と話題・文脈の転移を区別できない。θ は撤廃済みで、回復量の数値基準は置かない。",
+    "数値規約の混在: 変換(μ、U、Q、s)の学習には V1 のキャッシュ(別の日・別の環境で、従来の規約の単独 capture で取った隠れ状態)を使い、評価の donor 状態はこの run で batch_aligned(固定長 pad_to)の前向き計算の中で取り直す。キャッシュと取り直した状態の差はcache_vs_fresh_donor_state_max_abs_diff に記録する。"
+  ],
+  "positive_control_status": {
+    "self_to_self_primary": {
+      "V": {
+        "status": "not_detected",
+        "delta_beta": -0.004911716001542262,
+        "ci_lower": -0.030005816181994327,
+        "ci_upper": 0.01716358586582178,
+        "observed_direction": "negative",
+        "expected_direction_agreement": true
+      },
+      "A": {
+        "status": "not_detected",
+        "delta_beta": 0.005057628626097962,
+        "ci_lower": -0.006148350667542235,
+        "ci_upper": 0.017326539066893694,
+        "observed_direction": "positive",
+        "expected_direction_agreement": true
+      }
+    },
+    "reader_to_reader_auxiliary": {
+      "V": {
+        "status": "not_detected",
+        "delta_beta": 0.005371953947164875,
+        "ci_lower": -0.01300370854988526,
+        "ci_upper": 0.022312186498393075,
+        "observed_direction": "positive",
+        "expected_direction_agreement": true
+      },
+      "A": {
+        "status": "not_detected",
+        "delta_beta": 0.002846045119886997,
+        "ci_lower": -0.007953130226206443,
+        "ci_upper": 0.015307907027102757,
+        "observed_direction": "positive",
+        "expected_direction_agreement": false
+      }
+    },
+    "sign_convention": {
+      "primary": "own_natural_difference_sign",
+      "secondary": "expected_direction"
+    },
+    "note": "記述的な感度診断で、確認的な効果判定ではない"
+  },
+  "condition_verdicts": {
+    "R:V": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated"
+      ]
+    },
+    "R:A": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated"
+      ]
+    },
+    "O:V": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated"
+      ]
+    },
+    "O:A": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated"
+      ]
+    },
+    "P:V": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated",
+        "quality_gate_failed:transform_unstable"
+      ]
+    },
+    "P:A": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated",
+        "quality_gate_failed:transform_unstable"
+      ]
+    },
+    "OP:V": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated",
+        "quality_gate_failed:transform_unstable"
+      ]
+    },
+    "OP:A": {
+      "verdict": "inconclusive",
+      "display": "exploratory_only",
+      "interpretation_flag": "sensitivity_limited",
+      "verdict_reasons": [
+        "method_unvalidated",
+        "quality_gate_failed:transform_unstable"
+      ]
+    }
+  },
+  "statistics": {
+    "n_pairs": 96,
+    "conditions": {
+      "R": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.0032377428739027436,
+              "ci_lower": -0.022791680831049075,
+              "ci_upper": 0.02625620239270966,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.005740901096130168,
+              "ci_lower": -0.024220148020200286,
+              "ci_upper": 0.03018734507520344,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.0025031582222274245,
+              "ci_lower": -0.022596351074710294,
+              "ci_upper": 0.02616400675298929,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": -0.00010813643818163854,
+              "ci_lower": -0.0015297083426198388,
+              "ci_upper": 0.0014669433392896336,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.011396870682986365,
+              "ci_lower": -0.00031179269476348885,
+              "ci_upper": 0.022557646633442136,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.009488257012784069,
+          "observed_direction": "positive",
+          "expected_direction_agreement": false
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.007819792069596298,
+              "ci_lower": -0.0018926634345924093,
+              "ci_upper": 0.01844477682732035,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.00426567714575797,
+              "ci_lower": -0.008295524168040705,
+              "ci_upper": 0.017974711897163858,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": -0.0035541149238383298,
+              "ci_lower": -0.012494250161099545,
+              "ci_upper": 0.006563356985934424,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 0.0005339349021552439,
+              "ci_lower": -0.00019167972167570402,
+              "ci_upper": 0.0011710609736012825,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.008570940398915039,
+              "ci_lower": -0.018312715488742526,
+              "ci_upper": 0.0015894605941679117,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.06229595322151961,
+          "observed_direction": "positive",
+          "expected_direction_agreement": true
+        }
+      },
+      "O": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": -0.0021156044377496548,
+              "ci_lower": -0.023362283273071896,
+              "ci_upper": 0.020696311735506404,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.002065423984538297,
+              "ci_lower": -0.030531017223539198,
+              "ci_upper": 0.025757732599366385,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 5.018045321135861e-05,
+              "ci_lower": -0.02447912851603913,
+              "ci_upper": 0.021858218106641868,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 2.2856525449717797e-05,
+              "ci_lower": -0.001643642994500201,
+              "ci_upper": 0.0017427643173257756,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.011396870682986365,
+              "ci_lower": -0.00031179269476348885,
+              "ci_upper": 0.022557646633442136,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": 0.002005508887965079,
+          "observed_direction": "negative",
+          "expected_direction_agreement": true
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.009921526303644342,
+              "ci_lower": -0.0025685527177873382,
+              "ci_upper": 0.023576677308196143,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.005629749128171183,
+              "ci_lower": -0.006652967860280833,
+              "ci_upper": 0.018969691627545086,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": -0.0042917771754731595,
+              "ci_lower": -0.01460874534313599,
+              "ci_upper": 0.007514087457901984,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 0.0003867855598328196,
+              "ci_lower": -0.00025844023325245037,
+              "ci_upper": 0.000970238515087674,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.008570940398915039,
+              "ci_lower": -0.018312715488742526,
+              "ci_upper": 0.0015894605941679117,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.045127552150727966,
+          "observed_direction": "positive",
+          "expected_direction_agreement": true
+        }
+      },
+      "P": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": -0.015222948670191005,
+              "ci_lower": -0.03725962508577034,
+              "ci_upper": 0.007593576132115706,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.013695735963577543,
+              "ci_lower": -0.03688805463754316,
+              "ci_upper": 0.00671709735356183,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.0015272127066134635,
+              "ci_lower": -0.025109763660581146,
+              "ci_upper": 0.025412478836351664,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": -0.0007610156141068339,
+              "ci_lower": -0.0021825805791964555,
+              "ci_upper": 0.0005756471398841852,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.011396870682986365,
+              "ci_lower": -0.00031179269476348885,
+              "ci_upper": 0.022557646633442136,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.06677408520945173,
+          "observed_direction": "negative",
+          "expected_direction_agreement": false
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": -0.005499362281073664,
+              "ci_lower": -0.015304545006080241,
+              "ci_upper": 0.005354243858108942,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.005094423052857985,
+              "ci_lower": -0.015878175915068918,
+              "ci_upper": 0.007567926675821058,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.0004049392282156802,
+              "ci_lower": -0.010380439201765613,
+              "ci_upper": 0.01215194548796576,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 1.3668755397738819e-05,
+              "ci_lower": -0.000654495046672202,
+              "ci_upper": 0.0006333458917996754,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.008570940398915039,
+              "ci_lower": -0.018312715488742526,
+              "ci_upper": 0.0015894605941679117,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.0015947789579156438,
+          "observed_direction": "negative",
+          "expected_direction_agreement": true
+        }
+      },
+      "OP": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": -0.012847583190143355,
+              "ci_lower": -0.037240256473099295,
+              "ci_upper": 0.013996690496750683,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.008466237253458277,
+              "ci_lower": -0.03877565269392906,
+              "ci_upper": 0.024110630669371805,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.0043813459366850785,
+              "ci_lower": -0.01907647049759062,
+              "ci_upper": 0.026168800519116416,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": -3.1173617178664736e-05,
+              "ci_lower": -0.001733864255658887,
+              "ci_upper": 0.0017139567312320755,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.011396870682986365,
+              "ci_lower": -0.00031179269476348885,
+              "ci_upper": 0.022557646633442136,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.0027352786607644647,
+          "observed_direction": "negative",
+          "expected_direction_agreement": false
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.006742746381932057,
+              "ci_lower": -0.004481484814696162,
+              "ci_upper": 0.018070515296075066,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.005941098809358156,
+              "ci_lower": -0.0072566599940140555,
+              "ci_upper": 0.019428274857542206,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": -0.0008016475725738996,
+              "ci_lower": -0.011213669632106082,
+              "ci_upper": 0.010252965289428916,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": -0.00024323383079596916,
+              "ci_lower": -0.0009556163272153176,
+              "ci_upper": 0.00043354986041840333,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.008570940398915039,
+              "ci_lower": -0.018312715488742526,
+              "ci_upper": 0.0015894605941679117,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": 0.02837889653587594,
+          "observed_direction": "positive",
+          "expected_direction_agreement": false
+        }
+      }
+    },
+    "positive_controls": {
+      "self_to_self_primary": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": -0.004911716001542262,
+              "ci_lower": -0.030005816181994327,
+              "ci_upper": 0.01716358586582178,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.004425554799207335,
+              "ci_lower": -0.03399784273580423,
+              "ci_upper": 0.02138493455710887,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.00048616120233492544,
+              "ci_lower": -0.021898304117153995,
+              "ci_upper": 0.02140154308932572,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 0.00040760026897511864,
+              "ci_lower": -0.0012499096341552956,
+              "ci_upper": 0.0020378394829977916,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.011396870682986365,
+              "ci_lower": -0.00031179269476348885,
+              "ci_upper": 0.022557646633442136,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": 0.03576422689287842,
+          "observed_direction": "negative",
+          "expected_direction_agreement": true
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.005057628626097962,
+              "ci_lower": -0.006148350667542235,
+              "ci_upper": 0.017326539066893694,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": -0.0007874086041262382,
+              "ci_lower": -0.013790033365430821,
+              "ci_upper": 0.014164367084114133,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": -0.005845037230224199,
+              "ci_lower": -0.016104225943011828,
+              "ci_upper": 0.005865562564012181,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 0.00017690993274767827,
+              "ci_lower": -0.0004914344037282813,
+              "ci_upper": 0.0008816414523538253,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.008570940398915039,
+              "ci_lower": -0.018312715488742526,
+              "ci_upper": 0.0015894605941679117,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": -0.020640667711336855,
+          "observed_direction": "positive",
+          "expected_direction_agreement": true
+        }
+      },
+      "reader_to_reader_auxiliary": {
+        "V": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.005371953947164875,
+              "ci_lower": -0.01300370854988526,
+              "ci_upper": 0.022312186498393075,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.02007323743234591,
+              "ci_lower": -0.005936620257381073,
+              "ci_upper": 0.04382517898410483,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.014701283485181037,
+              "ci_lower": -0.0030742883900398794,
+              "ci_upper": 0.031449826415631175,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": 0.0008220822276639173,
+              "ci_lower": -0.0007324523138690137,
+              "ci_upper": 0.0025139063924548865,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": 0.014541845580071266,
+              "ci_lower": 0.001785703386861337,
+              "ci_upper": 0.027806237163968843,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": 0.0565321797111181,
+          "observed_direction": "positive",
+          "expected_direction_agreement": true
+        },
+        "A": {
+          "evaluable": true,
+          "stats": {
+            "delta_beta": {
+              "estimate": 0.002846045119886997,
+              "ci_lower": -0.007953130226206443,
+              "ci_upper": 0.015307907027102757,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_matched": {
+              "estimate": 0.004788314885526965,
+              "ci_lower": -0.010501409819587894,
+              "ci_upper": 0.018293684754005037,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "beta_random": {
+              "estimate": 0.0019422697656399646,
+              "ci_lower": -0.011255494769500449,
+              "ci_upper": 0.012140765027955107,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_effect": {
+              "estimate": -5.562888646587494e-05,
+              "ci_lower": -0.0008044450452775739,
+              "ci_upper": 0.0007264365836054268,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            },
+            "aligned_natural": {
+              "estimate": -0.006685440033096855,
+              "ci_lower": -0.016352767133664858,
+              "ci_upper": 0.0031265768760064794,
+              "ci_level": 0.95,
+              "n_boot": 1000,
+              "n_undefined": 0,
+              "seed": null,
+              "unit": "pair_id"
+            }
+          },
+          "e4_ratio_descriptive": 0.008320901270593898,
+          "observed_direction": "positive",
+          "expected_direction_agreement": false
+        }
+      }
+    },
+    "holm_display": null
+  },
+  "holm_display": null,
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_matches_v1_confirmation",
+        "passed": null
+      },
+      "E-2": {
+        "name": "identity_within_tolerance",
+        "passed": true,
+        "max_abs_diff": 0.0,
+        "tolerance": 0.0
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval",
+        "passed": true
+      },
+      "E-4": {
+        "name": "transform_stable",
+        "passed": false,
+        "detail": {
+          "P": {
+            "max_rotation_angle_deg": 180.0,
+            "scale_relative_range": 0.0017579108875862678,
+            "max_heldout_residual": 0.001945389924527371,
+            "stable": false
+          },
+          "OP": {
+            "max_rotation_angle_deg": 180.0,
+            "scale_relative_range": 0.014198222960376585,
+            "max_heldout_residual": 0.06290215903524339,
+            "stable": false
+          }
+        }
+      },
+      "E-5": {
+        "name": "no_missing_results",
+        "passed": true
+      }
+    },
+    "diagnostics": {
+      "cache_vs_fresh_donor_state_max_abs_diff": 0.5,
+      "note": "自然な差 n_i の符号と大きさ、有効ランクは記録のみ(基準なし)"
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "data_usage_record": {
+    "split": "V1 の既存 discovery 96 / confirmation 96",
+    "fit_pair_ids_sha256": "7edde224af4857900fe2d096dc3cd20d7c68aff2c4895b0825dd20139784f9a8",
+    "n_discovery": 96,
+    "n_confirmation": 96,
+    "prior_use": "既存 E4 が同じ Confirmation を使用済み。層の選択は V1 の discovery(E3、E1)"
+  },
+  "transform_sha256": "adbb6d1867c1c1e7b31612d84e103d384cb2b917b5862b37d14bfaa314f23521",
+  "fit_diagnostics": {
+    "effective_rank": 190,
+    "k": 32,
+    "n_fit": 96,
+    "residual_p": 0.0008753153227013642,
+    "residual_op": 0.027299780754851694,
+    "s": 0.9989341536187292,
+    "s_c": 0.9873506869342554,
+    "q_vs_qc_rotation_angles_deg": {
+      "max": 28.260128031535267,
+      "mean": 2.0347313364749846
+    },
+    "note": "P と OP は回転・スケールも異なり得る。Q と Q_c の相対回転角と s、s_c を記録する"
+  },
+  "stability": {
+    "n_splits": 20,
+    "criteria": {
+      "n_splits": 20,
+      "seed": 20261117,
+      "max_rotation_angle_deg": 30,
+      "max_scale_relative_range": 0.2,
+      "max_heldout_residual": 0.5
+    },
+    "by_condition": {
+      "P": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.0017579108875862678,
+        "max_heldout_residual": 0.001945389924527371,
+        "stable": false
+      },
+      "OP": {
+        "max_rotation_angle_deg": 180.0,
+        "scale_relative_range": 0.014198222960376585,
+        "max_heldout_residual": 0.06290215903524339,
+        "stable": false
+      }
+    }
+  },
+  "numerics": {
+    "evaluation": {
+      "capture_mode": "batch_aligned",
+      "pad_to": 320,
+      "max_joint_length": 318,
+      "n_checked": 384,
+      "max_joint_length_by_task": {
+        "self": 316,
+        "reader": 318
+      }
+    },
+    "transform_fit_data": {
+      "source": "V1 cache(読み取り専用)",
+      "capture": "legacy_single(従来の規約。単独の前向き計算の隠れ状態)",
+      "environment_recorded_in_cache_meta": {
+        "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "dtype": "torch.bfloat16",
+        "torch_version": "2.14.0+cu130",
+        "transformers_version": "5.17.0"
+      },
+      "npz_sha256": "28d1b07eff06484299ebd360b2fcf19db04df7c441d6858d64638f5012b6a369"
+    },
+    "mixed_numerics": true,
+    "spec_sha256": "b8f966b2e6a0a235f70ad7fd864f491cf447ae372a07b409e5239b249ca7e8b3",
+    "note": "変換は、従来の規約のキャッシュから推定し、評価の donor 状態は batch_aligned で取り直す。両者の差は cache_vs_fresh_donor_state_max_abs_diff に記録する。"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_g5.yaml",
+    "sha256": "b8f966b2e6a0a235f70ad7fd864f491cf447ae372a07b409e5239b249ca7e8b3"
+  }
+}

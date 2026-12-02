@@ -1,0 +1,124 @@
+{
+  "analysis": "e1_positive_control",
+  "approval_check": {
+    "approval_record_verified": false,
+    "format_validated": false,
+    "note": "形式の検査のみ。承認の記録そのもの（決定ログ・承認の発言）との照合はしていない。GPU 実行の承認は、run_id ごとに著者が確認する"
+  },
+  "approval_ref": null,
+  "code_state": {
+    "files_sha256": {
+      "/mnt/nas/home/hiromi/src/emo2/post_iclr/scripts/future/e1_gate_calibration.py": "1cc3694b80132256c3895ce48cf576073682383d287c49852c854a1f7f7e9530"
+    },
+    "git_dirty": true,
+    "git_head": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4"
+  },
+  "environment": {
+    "cuda_visible_devices": "0",
+    "python": "3.12.3",
+    "run_kind": "cpu_analysis",
+    "slurm_job_id": null
+  },
+  "experiment_id": "e1",
+  "independence": {
+    "at_least_one_side_independent_of_existing": true,
+    "calibration_evaluation_pair_overlap": [],
+    "calibration_evaluation_text_overlap": {
+      "exact": 0,
+      "jaccard_ge": 0.5,
+      "near_duplicate": 0,
+      "shingle_n": 5
+    },
+    "calibration_vs_existing": {
+      "exact_text": 0,
+      "near_duplicate": 0,
+      "pair_id_overlap": 0
+    },
+    "evaluation_vs_existing": {
+      "exact_text": 0,
+      "near_duplicate": 0,
+      "pair_id_overlap": 0
+    },
+    "independent": true,
+    "provenance_missing": [],
+    "separated": true,
+    "verification_failures": [],
+    "verified": true,
+    "verified_from": "inputs_recomputed"
+  },
+  "inputs_sha256": {
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/future/data/e1_goemotions_192.csv": "9cb2aed85795eadabbcf0b268ceeffb6fc4a93bc6c7773fe10fd190ad79e459c",
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/future/data/e1_goemotions_192_provenance.json": "92d544fcb492f3b8ed6dfce441d6da3c8d5160a08b10bd8bd37e0c4a37984da1",
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/results/future/e1_positive_control/e1_calbase_002/records.csv": "fb43b1ebe5236dc1bc123fbc375f85e49617e3fd8d6522cc7992b48f1634efac",
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/results/future/e1_positive_control/e1_evalbase_001/records.csv": "9f42c22e97eedb7d1f971236fb2acc3cf2240c0161d02b89f978061280e31f17",
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/results/future/e1_stimulus_split/e1_split_001/ids.csv": "940a6b53484c6b915d613f8e6988b94a3959fb6531c50673bae2910bfdcc1626",
+    "/mnt/nas/home/hiromi/src/emo2/post_iclr/results/future/e1_stimulus_split/e1_split_001/independence.json": "7810aa7e9a053d426b2e2a11d106843e98dda57e29b56f34254796394e20878c"
+  },
+  "protected_file_count": 103,
+  "run_id": "e1_judgebase_001",
+  "run_kind": "cpu_analysis",
+  "slurm_job_id": null,
+  "spec_hash": "da0f9f50785eaea4f324da448255eef0e6a96dd3b0d9a75f0bf6b9d6e11b3e4f",
+  "started_at": "2026-11-24T11:34:35Z",
+  "stimuli_sha256": null,
+  "upstream_api_check": {
+    "files": {
+      "scripts/rebuttal/u0_model.py": {
+        "exists": true,
+        "pinned_sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "signatures": {
+          "HFEngine.__init__": [
+            "self",
+            "bundle",
+            "layer",
+            "space",
+            "batch_size",
+            "recorder",
+            "numerics"
+          ],
+          "HFEngine.capture_site": [
+            "self",
+            "prep",
+            "layers",
+            "positions"
+          ],
+          "HFEngine.expected_site": [
+            "self",
+            "prep",
+            "layers",
+            "positions",
+            "patch",
+            "tag"
+          ],
+          "HFEngine.n_layers": [
+            "self"
+          ],
+          "HFEngine.prepare": [
+            "self",
+            "text",
+            "task",
+            "stage"
+          ],
+          "Numerics.from_spec": [
+            "cls",
+            "spec"
+          ],
+          "load_pinned_model": [
+            "model_id",
+            "device",
+            "models_config"
+          ]
+        }
+      },
+      "scripts/rebuttal/u0_synthetic.py": {
+        "exists": true,
+        "pinned_sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "signatures": {}
+      }
+    },
+    "matches": true,
+    "mismatches": []
+  }
+}

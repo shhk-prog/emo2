@@ -1,0 +1,13 @@
+{
+  "stage": "nfr-requirements",
+  "unit": "u1-g2-positive-control",
+  "upstream_ids": ["NFR1", "NFR2", "NFR3", "NFR4", "NFR5", "NFR6"],
+  "coverage": [
+    { "id": "NFR1", "status": "OK", "target": "NFR1.11" },
+    { "id": "NFR2", "status": "OK", "target": "NFR2.11, NFR2.12, NFR2.13" },
+    { "id": "NFR3", "status": "OK", "target": "NFR3.11, NFR3.12" },
+    { "id": "NFR4", "status": "OK", "target": "NFR4.11, NFR4.12" },
+    { "id": "NFR5", "status": "OK", "target": "NFR5.11" },
+    { "id": "NFR6", "status": "N/A", "target": "U1 固有の追加なし。U0 の NFR6.1、NFR6.2 を継承" }
+  ]
+}

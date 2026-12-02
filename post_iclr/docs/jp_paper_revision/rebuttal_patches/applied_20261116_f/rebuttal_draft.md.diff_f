@@ -1,0 +1,65 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261116_f/rebuttal_draft.md.before_f	2026-11-16 15:49:55.693643899 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-16 16:19:09.870546870 +0900
+@@ -132,7 +132,7 @@
+   Writer との Δ 相関自体が高い（mean で r(ΔW,ΔR) = 0.843 / 0.892 / 0.974、r(ΔW,ΔS) = 0.810 / 0.899 / 0.968）。**Writer 統制後の偏相関は 0.14–0.42 に縮み、sum T=0.5 の A は CI が 0 を含む。どのスコアでも、結合の大部分は Writer と共有される変動であり、課題特異的な結合とは言えない。**
+ - **感情カテゴリー統制後の偏相関（V / A）**: 主解析 0.787 / 0.837、mean 0.784 / 0.836、sum T=1 0.857 / 0.889、argmax 0.374 / 0.375。
+ - **環境差とスコア方式の切り分け**（`summary.json` の `separation_environment_vs_scoring`）:
+-  - 環境差（G1 保存 CSV［iag-02］と主解析 raw CSV。同じ mean-softmax で、実行環境だけが違う）: r(ΔR,ΔS) の差は最大 0.0016、CI 端の差は最大 0.0031、Writer 統制偏相関の差は最大 0.028。
++  - 環境差（G1 保存 CSV［iag-02］と主解析 raw CSV。同じ mean-softmax。主解析の実行環境の記録がなく、実行環境が違った可能性がある）: r(ΔR,ΔS) の差は最大 0.0016、CI 端の差は最大 0.0031、Writer 統制偏相関の差は最大 0.028。
+   - スコア方式（同じ summed LL を別の変換にした差、再計算 mean に対して）: argmax を除いて最大 0.105（sum T=0.5 の V）、sum T=1 で V +0.073 / A +0.045 / D +0.004、argmax で −0.37〜−0.51。
+   - 環境差は期待値・最頻値の個別の値には出る（Qwen Base の 40 刺激の環境差検証は decision_log 2026-11-13 の O2a。事後選定の探索的検証で、原因は未特定）が、**r(ΔR,ΔS) への影響（最大 0.0016）は、sum T=1 によるスコア方式の差（V で 0.073）の 1/40 以下**。ただし Writer 統制偏相関への環境差は最大 0.028 で、スコア方式の差（再計算 mean に対し sum T=1 で −0.04〜−0.09、T=0.5 で最大 −0.19）と同じ桁に近く、この量は環境差と切り離して強い主張に使わない。
+   - 参考: 主解析データに対する R3 の argmax 結合は qwen_base V 0.441 [0.317, 0.558]、A 0.441（`r3_mode_flatness/…/r3_mode_coupling.csv`）で、G1 の argmax（V 0.441、A 0.442）とほぼ一致する。最頻値ベースの結合は、この環境差ではほとんど動かない。
+@@ -231,7 +231,7 @@
+ - **Table 22 は Primary 層を報告していない**（重大な訂正事項）。`v1/scripts/build_paper_summary.py` L681 が `df_a1.iloc[0]`（α=1 の先頭行＝最小層）を採っている。
+   - 例: Qwen Base の表の値は L11 のもので、Primary（`is_confirmatory=True`）は L12（本資料作成者が CSV で確認済み）。
+   - 結論（非有意）は Primary 行でも変わらない。
+-- **陽性対照が機能していない**: Self→Self（α=1）の効果も ±2.7×10⁻³ 程度で、Transfer Ratio は全行で計算不能（|E[S→S]|<0.05、paper.txt 4740–4745）。
++- **陽性対照が機能していない**: Self→Self（α=1）の効果も小さく（|効果| の中央値 5.4×10⁻⁴、16 条件の範囲 6×10⁻⁵〜2.7×10⁻³）、Transfer Ratio は全行で計算不能（|E[S→S]|<0.05、paper.txt 4740–4745）。
+ - clean な Clinical−Neutral の Self 出力差自体が 10⁻² 程度で、移すべき信号の上限が小さい。
+ - → **E4 の null は、交換可能性の否定ではなく「判定不能」として扱うべき**である。
+ 
+@@ -303,7 +303,7 @@
+   - 「NO_GO が 12 方式で維持された」は、Qwen2.5-1.5B-Instruct の Gate、固定した方向、この 1 部位・1 手法・prompt_end の条件での結果である。方向を推定し直す G3、他モデル、他の部位には一般化しない。
+ - **検証**: 後処理の hard check は全項目合格（`verification.csv`、`summary.json` の `all_checks_passed=true`、`failed_checks=[]`）。確率和 1、VA 候補長一定、T=m の同値性、構造（VA 2182・Topic 174・train 134 行・test 58 行）、V3 設定との閾値一致、bfloat16、コード SHA-256 の記録。
+   - **同じ run の `rq1_results.json` との再構成誤差は 2.16e-15**（許容 1e-6）。判定・チェックリストの真偽も完全一致。これは、**CPU 後処理が、同じ GPU run が自分で出した Gate 量を保存済みの対数尤度から正しく組み直せること**の検証である。**主解析の再現を意味しない**。
+-  - **主解析 `v3_rq1_results.json` との比較は参考値**（別 GPU・別時刻・別コミット）: 判定は NO_GO で一致、数値の最大絶対差は 0.0082909646（`summary.json` の `max_abs_diff_vs_primary_v3_rq1_results`）。**この最大値は Necessity（`attenuation_ratio_v_ci`、Valence 軸）の CI 上限**で、主解析 0.021596 に対し G1-b の run `g1b_qwen_001`（mean_softmax）は 0.029887（`g1b_qwen_001/v3_gate/qwen/reproducibility_vs_primary.csv` で確認）。Gate の 8 量すべてで差があり、点推定の差は最大でも 0.0063（同量）。一致の許容は設けていない。原因（GPU・環境・非決定性）は未特定で、保存結果から断定できない。Sufficiency V の CI 下限は主解析 +0.00043、G1-b 再計算 −0.00015 で 0 をまたぐ位置が違う（どちらも閾値 0.1 には遠い。D-2 の「Sufficiency 単独なら V は閾値 0 で通る」は主解析の値に基づく）。
++  - **主解析 `v3_rq1_results.json` との比較は参考値**（別時刻・別コミット。主解析の GPU・ノードの記録がなく、G1-b と同一かは不明）: 判定は NO_GO で一致、数値の最大絶対差は 0.0082909646（`summary.json` の `max_abs_diff_vs_primary_v3_rq1_results`）。**この最大値は Necessity（`attenuation_ratio_v_ci`、Valence 軸）の CI 上限**で、主解析 0.021596 に対し G1-b の run `g1b_qwen_001`（mean_softmax）は 0.029887（`g1b_qwen_001/v3_gate/qwen/reproducibility_vs_primary.csv` で確認）。Gate の 8 量すべてで差があり、点推定の差は最大でも 0.0063（同量）。一致の許容は設けていない。原因（GPU・環境・非決定性）は未特定で、保存結果から断定できない。Sufficiency V の CI 下限は主解析 +0.00043、G1-b 再計算 −0.00015 で 0 をまたぐ位置が違う（どちらも閾値 0.1 には遠い。D-2 の「Sufficiency 単独なら V は閾値 0 で通る」は主解析の値に基づく）。
+   - **自然変位の 0.0851（R1）と 0.0858（G1-b）は同じ量ではない**: R1 の値は RQ3 の媒介解析 `v3_path_mediation_qwen.json` の `confirmation.total_affective_shift.mean`（Confirmation 96 ペア全体の平均）。G1-b の `natural_shift_mean_a` は、RQ1 のテスト 58 行での |clean_aff − clean_neu| の平均（コード読み取り: `g1_postprocess_v3_gate.py` L318・L746）。標本も run も別なので、差 0.0007 に環境差を持ち出す必要はなく、**環境差が原因とは言えない**。V の 0.07218（R1）と 0.07217（G1-b）がほぼ一致したのは、この違いからは説明できず、偶然の近さとして扱う。
+   - Reader 側の確認: 12 方式のうち mean_softmax ≡ sum_softmax_T12 と mode ≡ mode_mean が同値なのは **VA 空間の Gate 量（slope・specificity・attenuation）だけ**（差 ≤ 1e-14）。Topic TVD は Topic 候補長が 6〜7 で違うため同値でなく、値が異なる（mean_softmax と T12 で V 0.0037 対 0.0021、mode と mode_mean で A 0.0 対 0.017）。判定には影響しない。
+ - **`summary.json` の `not_verified` について**: 第 1 項目（「実データでの再現性…GPU 本番 run の rq1_results.json との一致で初めて検証される」）は、スクリプトに固定で書かれた文言で、本番 run の後も出力される。実際にはその検証は成功している（同じ run との一致 2.16e-15、`reproducibility_verified_against_same_run_rq1_results=true`）。この項目は「未検証が残っている」ではなく**「古い注意書きが残っている」**と読む。一方、第 2・第 3 項目（方向の推定し直し、Topic の長さ違いの扱いの一般性）は今も未検証である。詳細は §6.4。
+@@ -325,7 +325,7 @@
+ - → prompt_end では、方向の推定法を問わず効果は微小。律速しているのは層よりも**位置**と考えられる（推論）。
+ - ピーク部位でも点推定は 0.033 / 0.056 で 0.1 に届かない。ただし n=15・random 対照なし・選択と評価が同じデータである。**「0.74–0.78 なら通る」とも「通らない」とも言えない**。
+ 
+-**D-4. Mediated attenuation [既存]**（Qwen、mediator L3、Confirmation n=96）
++**D-4. Mediated attenuation [既存]**（Qwen、mediator L3、Confirmation n=96。追加検証 2 回の mediator 層は、H100 NVL で L3、先行の H100 で L6。mediator 層は argmax による探索的な選択で、数値の小さな差で変わりうる。M の 95% CI は、元の実験・追加検証のいずれでも 0 を含む）
+ - V: M = 0.00090 [−0.00105, 0.00295]、AR = 0.0087 [−0.0177, 0.0342]
+ - A: M = 0.00027 [−0.00015, 0.00066]、AR = 0.0058 [0.0001, 0.0113]
+ - 3 family の H3 はいずれも条件を満たさない。Llama は AR の有効 n が 4 と極めて少ない。
+@@ -388,7 +388,7 @@
+ | 2 | **H1 の方向基準は結果を見た後に導入**、P.49 は修正前のまま、decision_log に記録なし | E-5 | 両方の基準の結果を併記し、経緯を開示する |
+ | 3 | **Appendix Q が空、「Table ??」** | D-2 | 表を復元し、ラベルの誤りも直す |
+ | 4 | **行動結合は課題非特異的な共通変動で説明できる** | B-3 | 共有感情処理の証拠としての位置づけを撤回・限定する |
+-| 5 | **E4 の陽性対照が 10⁻³ で感度がない** | C-2 | E4 を「判定不能」に格下げする |
++| 5 | **E4 の陽性対照（Self→Self）の効果が小さく（中央値 5.4×10⁻⁴、範囲 6×10⁻⁵〜2.7×10⁻³）、感度がない** | C-2 | E4 を「判定不能」に格下げする |
+ | 6 | Table 19 の層を最大 gain で事後選択、Direct と Aligned の比較が交絡 | C-1 | 列を分解し、E1 ピーク層（alignment gain を見ずに決めるが、同じ EmoBank で選ぶ層）での版と全層の要約を出す |
+ | 7 | C.8.1 の正規化の根拠説明が誤り。実効温度が family 間で異なる | A-3 | 説明を書き換える |
+ | 8 | V2 l.7118 の「線形座標の不一致では説明できない」は論理的に強すぎる | C-5 | 主張を撤回する |
+@@ -798,7 +798,7 @@
+ | G1-b: 12 方式すべて NO_GO（V・A とも）、Dose-response・Specificity・Endogenous は全方式不合格、Topic は全方式合格、個別合否の変化 0 | `g1_scoring/g1b_post_qwen_001/gate_decisions.csv`（`decision`、`*_pass`、`all_criteria_flags_match_mean_softmax`）、`summary.json` の `decisions` | Qwen2.5-1.5B-Instruct のみ。方向は固定。VA 空間で独立な方式は 10（`verification.csv` の `va_sum_softmax_T_m_equals_mean_softmax`、`va_mode_equals_mode_mean`） |
+ | G1-b の各方式の点推定・CI・閾値 | 同 `gate_quantities.csv`、`variant_effects.csv`（自然変位・介入移動・減衰標本数）、`recalibration_descriptive.csv`（記述的。Gate 判定ではない） | mode の V は自然変位 0、減衰標本 0 |
+ | G1-b の同じ run との再構成誤差 2.16e-15、判定・チェックリスト一致 | 同 `verification.csv`（`mean_softmax_vs_same_run_rq1_results/*`）、`reconstruction_vs_rq1_results.csv`（`abs_diff` の最大）、`summary.json` の `reproducibility_verified_against_same_run_rq1_results` | 後処理の組み直しの正しさの検証。主解析の再現ではない |
+-| G1-b と主解析の差（最大 0.00829、判定一致） | `summary.json` の `max_abs_diff_vs_primary_v3_rq1_results`、`primary_reproduction`、`verification.csv`（`mean_softmax_decision_equals_primary_v3_rq1_results`） | 参考値（別 GPU・別時刻・別コミット）。許容は設けていない |
++| G1-b と主解析の差（最大 0.00829、判定一致） | `summary.json` の `max_abs_diff_vs_primary_v3_rq1_results`、`primary_reproduction`、`verification.csv`（`mean_softmax_decision_equals_primary_v3_rq1_results`） | 参考値（別時刻・別コミット。主解析の GPU・ノードの記録がなく、同一かは不明）。許容は設けていない |
+ | G1-b の固定した制約・未検証 | 同 `summary.json` の `fixed_constraints`、`not_verified` | `not_verified` 第 1 項目は古い注意書き（§6.4） |
+ | G1-b の実行環境・dtype・構造チェック | `g1_scoring/g1b_qwen_001/manifest.json`、`v3_gate/qwen/model_info.json`（bfloat16、sdpa）、`g1b_post_qwen_001/verification.csv`（`structure/*`） | |
+ | G1-a 4 モデル: mean/sum（T=1）で V/A/D すべて r>0・CI 下限>0（最小 r 0.590、CI 下限最小 0.454） | `g1_scoring/g1_post_qwen_base_004/coupling.csv`、`g1a_post_qwen_instruct_003/coupling.csv`、`g1a_post_gemma_base_002/coupling.csv`、`g1a_post_olmo_instruct_002/coupling.csv`（`variant`=`mean_softmax`/`sum_softmax`、`r_RS`、`r_RS_ci_low`） | 検証済みは 4/8 モデル。Llama Instruct は含めない |
+@@ -955,7 +955,7 @@
+ [Reviewer 56jh | W2 - scoring | 2/5]
+ Qwen Base, continued. After controlling for the Writer-task change the partial correlation shrinks: primary V/A 0.420/0.327; summed (T=1) 0.355/0.233; T=0.5 0.262/0.135 (for A the 95% CI, -0.016 to 0.278, includes zero); mode 0.244/0.247. Under every score most of the coupling is shared with the Writer task and cannot be called task-specific (see 56jh-W3). The mode is coarse: 69-89% of its values are (1,1,1) and it takes only 5-6 distinct values. Its lower coupling is compatible with this coarseness, which we did not test, so we do not read it as a weaker association.
+ 
+-Run-to-run numerical differences are a separate issue from the scoring rule. The original run and our re-run differ by up to 0.0141 in expected values, and in the mode for 22-24 of 1,440 cells. A small exploratory check on another machine (selected post hoc) also gave non-identical summed log-likelihoods (34 of 120). This is consistent with a compute-environment difference whose cause (GPU, driver, kernels) we have not identified. It changed r(dR,dS) by at most 0.0016, whereas changing the scoring rule changed it by up to 0.105 (0.37-0.51 lower for the mode).
++Run-to-run numerical differences are a separate issue from the scoring rule. The original run and our re-run differ by up to 0.0141 in expected values, and in the mode for 22-24 of 1,440 cells. A small exploratory check on another machine (selected post hoc) also gave non-identical summed log-likelihoods (34 of 120). This is consistent with a possible compute-environment difference (the GPU and software of the original run were not recorded). It changed r(dR,dS) by at most 0.0016, whereas changing the scoring rule changed it by up to 0.105 (0.37-0.51 lower for the mode).
+ ```
+ 
+ **56jh-W2-3**（W2、1390 文字）

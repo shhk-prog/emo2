@@ -1,0 +1,92 @@
+# G7(必要性の再設計: 行ごとの射影除去。案 A)の設定。事前登録は docs/rebuttal_g7_g8_design/g7_spec.md。
+# **この spec セクションの値は、結果を見て変更しない。** G7 は探索的解析で、G6 の判定を置き換えない別実験。
+# 4 つのセクション: spec / experiment / upstream / runtime(G2〜G6 と同じ形式)。
+experiment_id: g7
+
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variant: instruct
+    task: self
+  space: va81
+  hook_point: POST_MLP_RESID
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  data:
+    stimuli_path: v1/data/processed/aipsy_4split_all.csv
+    v1_pair_level_csv: v1/results/derived/v1_phase_c_prompt_end/qwen_instruct/e3_causal_map_pair_level.csv
+    expected_n_discovery: 96
+    expected_n_confirmation: 96
+  # 主対象は pre_A の 4 構成(層条件 2 × スパン条件 2)。位置は pre_A に固定。層・スパンは G6 と同じ。
+  sites:
+    n_layers: 28
+    layers:
+      single: [20]
+      window: [18, 19, 20, 21, 22]
+    span_len: 8
+    positions: [pre_A]
+  configs:
+    registered_config_ids:
+      - single-token-pre_A
+      - single-window-pre_A
+      - window-token-pre_A
+      - window-window-pre_A
+  # 推定データと評価データを分ける(情報漏洩の禁止)。Discovery 96 ペアだけを使い、Confirmation は使わない。
+  # 分割は決定的: 感情ごとに pair_id を辞書順に並べ、交互に fit・eval に割り当てる(fit から始める)。
+  # 結果は fit 51 / eval 45(Discovery の感情別の件数が奇数のカテゴリが 6 つあり、各カテゴリで fit が 1 件多い。
+  # 訂正: 当初は 48 / 48 と記載。アルゴリズムは変更していない)。
+  split:
+    source: discovery_only
+    rule: alternate_within_emotion_sorted_by_pair_id
+    first: fit
+  # 部分空間 Q(d_V、d_A の直交基底)と μ_neu は fit 側だけで推定する。層ごとに 1 つ(終点トークンの
+  # テンプレート行の状態から)。窓の全トークンに同じ Q・μ を適用する。ラベルは各テキストの clean の
+  # 期待値 E[V]、E[A](pre_A、Self 課題)。ridge の alpha は固定(選択しない)。
+  necessity:
+    ridge_alpha: 1.0
+    subspace_dim: 2
+    rates: {identity: 0.0, main: 1.0}          # 除去率 λ。λ=0 は全 81 候補で厳密に恒等
+    random_control: {k: 5, seed: 42, same_dim: true}   # 同次元のランダム部分空間(同じ μ)
+  # 判定基準(必要性専用。計画書 g7_spec.md §4)。軸ごと。区間はペア単位のブートストラップ。
+  criteria:
+    N0a_natural_difference: {statistic: aligned_natural, ci_lower_gt: 0.0}
+    N0b_identity: {rate: 0.0, abs_diff: 0.0, basis: all_candidates}
+    N0c_nondegenerate: {sum_removal_squared_gt: 0.0}
+    N1_necessity: {statistic: toward_neutral, ci_lower_gt: 0.0}
+    N3_specificity: {statistic: delta_toward_neutral_vs_random, ci_lower_gt: 0.0}
+    overall: both_axes_required
+  # 符号 σ は G6 と同じ表(変更しない。G6 で A 軸の自然な差が逆だったことを理由に変更しない)
+  sign_table: {source: affective_empathy_eval.affect_directions.AIPSY_EXPECTED_DIRECTION, version: "1.0.0", hash: af53da940c835a9b, emotion_column: target_emotion_aff}
+  axes: [V, A]
+  stats:
+    bootstrap: {unit: pair_id, n_boot: 1000, seed: 42, level: 0.95}
+  verdict:
+    manifest: inconclusive
+    labels: [necessity_supported_exploratory, necessity_not_established, necessity_not_evaluable]
+
+experiment:
+  analysis: g7_necessity
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  dry_run_n_pairs: 12                          # dry-run は Discovery の先頭 12 ペア(fit 7 / eval 5。感情別の交互割当の結果。訂正: 当初は 6 / 6 と記載)
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+
+upstream:
+  identity_tolerance: 0.0                      # N-0b(厳密。緩めない)
+
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+
+required:
+  dry_run: [runtime.device, runtime.batch_size, upstream.identity_tolerance]
+  production: [runtime.device, runtime.batch_size, upstream.identity_tolerance]

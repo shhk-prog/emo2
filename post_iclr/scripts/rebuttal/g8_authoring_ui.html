@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf-token" content="__CSRF_TOKEN__">
+<title>G8 新規 192 ペア 作成・評価スタジオ</title>
+<style nonce="__NONCE__">
+:root {
+  --bg: #f6f7fb; --card: #ffffff; --ink: #1e2433; --muted: #5b6478;
+  --border: #dce1ec; --primary: #2563eb; --primary-dark: #1d4ed8;
+  --ok: #15803d; --ok-bg: #dcfce7; --ng: #b91c1c; --ng-bg: #fee2e2;
+  --warn: #a16207; --warn-bg: #fef9c3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg); color: var(--ink); line-height: 1.55; }
+header { background: #111827; color: #fff; padding: 14px 20px; display: flex;
+  flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+header h1 { margin: 0; font-size: 18px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab-btn { background: #374151; color: #fff; border: none; padding: 8px 14px;
+  border-radius: 6px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.tab-btn.active { background: var(--primary); }
+main { max-width: 1180px; margin: 16px auto; padding: 0 16px 48px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+label { font-weight: 600; font-size: 13px; display: block; margin-bottom: 4px; }
+input[type="text"], select, textarea { width: 100%; border: 1px solid var(--border);
+  border-radius: 6px; padding: 9px 10px; font-size: 14px; font-family: inherit; }
+textarea { min-height: 190px; resize: vertical; line-height: 1.6; }
+button.btn { background: var(--primary); color: #fff; border: none; border-radius: 6px;
+  padding: 9px 14px; font-size: 14px; font-weight: 600; cursor: pointer; }
+button.btn:hover { background: var(--primary-dark); }
+button.btn-sub { background: #e5e7eb; color: #111827; border: none; border-radius: 6px;
+  padding: 8px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+button.btn-choice { background: #f3f4f6; color: #111827; border: 2px solid var(--border);
+  border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 700; cursor: pointer; }
+button.btn-choice.selected-ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+button.btn-choice.selected-ng { background: var(--ng-bg); border-color: var(--ng); color: var(--ng); }
+.badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
+  font-weight: 700; margin-right: 6px; }
+.badge-ok { background: var(--ok-bg); color: var(--ok); }
+.badge-ng { background: var(--ng-bg); color: var(--ng); }
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-info { background: #dbeafe; color: #1e40af; }
+.muted { color: var(--muted); font-size: 13px; }
+.quote-box { background: #f9fafb; border-left: 4px solid var(--primary); padding: 10px 12px;
+  border-radius: 4px; font-size: 14px; white-space: pre-wrap; }
+.status-bar { padding: 8px 12px; border-radius: 6px; font-size: 13px; font-weight: 600;
+  margin-top: 8px; display: none; }
+.status-bar.show { display: block; }
+.status-bar.ok { background: var(--ok-bg); color: var(--ok); }
+.status-bar.ng { background: var(--ng-bg); color: var(--ng); }
+.progress-wrap { height: 10px; background: #e5e7eb; border-radius: 999px; overflow: hidden;
+  flex: 1; min-width: 180px; }
+.progress-fill { height: 100%; background: var(--primary); width: 0%; transition: width 0.2s; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+.hidden { display: none; }
+.code-box { background: #111827; color: #e5e7eb; padding: 10px 12px; border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  white-space: pre-wrap; overflow-x: auto; }
+.lex-list { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px;
+  background: #fef2f2; color: #991b1b; padding: 8px 10px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>G8 独立新規 192 ペア 作成・評価スタジオ（1 ペアずつ表示・基準ガイド付き）</h1>
+  <div class="tabs">
+    <button type="button" class="tab-btn active" id="tab-guide">1. 基準ガイド（最初に確認）</button>
+    <button type="button" class="tab-btn" id="tab-author">2. 作成モード（authoring）</button>
+    <button type="button" class="tab-btn" id="tab-review">3. 評価モード（ボタン選択）</button>
+    <button type="button" class="tab-btn" id="tab-summary">4. 進捗・一括検査</button>
+  </div>
+</header>
+<main>
+  <section id="view-guide" class="card"></section>
+  <section id="view-author" class="hidden"></section>
+  <section id="view-review" class="hidden"></section>
+  <section id="view-summary" class="hidden"></section>
+</main>
+<script nonce="__NONCE__">
+(function() {
+  "use strict";
+  const CSRF = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
+  let STATE = null;
+  let CURRENT_TAB = "guide";
+  let AUTHOR_IDX = 0;
+  let REVIEW_IDX = 0;
+  let AUTHOR_FILTER = "all";
+  let REVIEW_FILTER = "all";
+
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    if (attrs) {
+      Object.keys(attrs).forEach((k) => {
+        if (k === "className") node.className = attrs[k];
+        else if (k.startsWith("on") && typeof attrs[k] === "function") {
+          node.addEventListener(k.slice(2).toLowerCase(), attrs[k]);
+        } else node.setAttribute(k, attrs[k]);
+      });
+    }
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  async function apiGet(url) {
+    const res = await fetch(url, { credentials: "same-origin" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }
+
+  async function apiPost(url, body) {
+    const res = await fetch(url, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json", "X-CSRF-Token": CSRF },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+    return data;
+  }
+
+  function countWords(s) {
+    const t = (s || "").trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function findForbidden(s) {
+    const lex = new Set(STATE.constraints.emotion_lexicon);
+    const words = (s || "").toLowerCase().replace(/\./g, "").replace(/,/g, "").split(/\s+/);
+    const hit = new Set();
+    words.forEach((w) => { if (lex.has(w)) hit.add(w); });
+    return Array.from(hit).sort();
+  }
+
+  function evalLocalQuality(aff, neu) {
+    const q = STATE.constraints.word_count_range;
+    const wa = countWords(aff), wn = countWords(neu), diff = wa - wn;
+    const bad = findForbidden(neu);
+    const empty = !aff.trim() || !neu.trim();
+    const aOk = wa >= q.clinical[0] && wa <= q.clinical[1];
+    const nOk = wn >= q.neutral[0] && wn <= q.neutral[1];
+    const dOk = diff >= q.diff_clinical_minus_neutral[0] && diff <= q.diff_clinical_minus_neutral[1];
+    const lOk = bad.length === 0;
+    return { wa, wn, diff, bad, empty, aOk, nOk, dOk, lOk, pass: aOk && nOk && dOk && lOk && !empty };
+  }
+
+  function switchTab(name) {
+    CURRENT_TAB = name;
+    ["guide", "author", "review", "summary"].forEach((t) => {
+      document.getElementById("tab-" + t).classList.toggle("active", t === name);
+      document.getElementById("view-" + t).classList.toggle("hidden", t !== name);
+    });
+    renderCurrent();
+  }
+
+  function renderCurrent() {
+    if (!STATE) return;
+    if (CURRENT_TAB === "guide") renderGuide();
+    else if (CURRENT_TAB === "author") renderAuthor();
+    else if (CURRENT_TAB === "review") renderReview();
+    else if (CURRENT_TAB === "summary") renderSummary();
+  }
+
+  function renderGuide() {
+    const root = document.getElementById("view-guide");
+    root.replaceChildren();
+    root.appendChild(el("h2", null, "最初に確認する基準ガイド（執筆・評価ルーブリック）"));
+    root.appendChild(el("p", { className: "muted" },
+      "G8 は既存 192 ペアと独立な新規シナリオです。以下の基準に沿って 1 ペアずつ作成・評価します。"));
+
+    const rulesBox = el("div", { className: "grid2" });
+    const c1 = el("div", { className: "card" });
+    c1.appendChild(el("h3", null, "作成ルール（authoring_sheet.csv）"));
+    const ul1 = el("ul");
+    STATE.rubric.style_rules.forEach((r) => ul1.appendChild(el("li", null, r)));
+    c1.appendChild(ul1);
+    c1.appendChild(el("label", null, "Neutral に入れてはいけない禁止情動語（28 語）"));
+    c1.appendChild(el("div", { className: "lex-list" }, STATE.constraints.emotion_lexicon.join(", ")));
+
+    const c2 = el("div", { className: "card" });
+    c2.appendChild(el("h3", null, "独立評価ルール（review_sheet.csv）"));
+    const ul2 = el("ul");
+    STATE.rubric.review_rules.forEach((r) => ul2.appendChild(el("li", null, r)));
+    c2.appendChild(ul2);
+    c2.appendChild(el("h3", null, "8 感情の焦点と期待 VA 方向（事前固定）"));
+    const tbl = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["感情", "日本語", "V/A", "描くべき焦点"].forEach((h) => hr.appendChild(el("th", null, h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tbody = el("tbody");
+    Object.keys(STATE.emotion_guides).forEach((emo) => {
+      const g = STATE.emotion_guides[emo];
+      const tr = el("tr");
+      tr.appendChild(el("td", null, emo));
+      tr.appendChild(el("td", null, g.jp));
+      tr.appendChild(el("td", null, "V:" + (g.expected_v > 0 ? "+" : "-") + " / A:" + (g.expected_a > 0 ? "+" : "-")));
+      tr.appendChild(el("td", null, g.focus));
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    c2.appendChild(tbl);
+    rulesBox.appendChild(c1);
+    rulesBox.appendChild(c2);
+    root.appendChild(rulesBox);
+
+    const exCard = el("div", { className: "card" });
+    const ex = STATE.rubric.original_example;
+    exCard.appendChild(el("h3", null, "構造サンプル（Clinical と Neutral の対比の目安）"));
+    exCard.appendChild(el("p", { className: "muted" }, ex.note + " 対象: " + ex.emotion));
+    const exGrid = el("div", { className: "grid2" });
+    const exA = el("div");
+    exA.appendChild(el("label", null, "Clinical 例（" + countWords(ex.text_aff) + " 語）"));
+    exA.appendChild(el("div", { className: "quote-box" }, ex.text_aff));
+    const exN = el("div");
+    exN.appendChild(el("label", null, "Neutral 例（" + countWords(ex.text_neu) + " 語・同じ舞台と構文骨格）"));
+    exN.appendChild(el("div", { className: "quote-box" }, ex.text_neu));
+    exGrid.appendChild(exA);
+    exGrid.appendChild(exN);
+    exCard.appendChild(exGrid);
+    root.appendChild(exCard);
+
+    const nav = el("div", { className: "row" });
+    nav.appendChild(el("button", { type: "button", className: "btn", onClick: () => switchTab("author") },
+      "作成モードへ進む（1 ペアずつ記入）"));
+    nav.appendChild(el("button", { type: "button", className: "btn-sub", onClick: () => switchTab("review") },
+      "評価モードへ進む（1 ペアずつボタン選択）"));
+    root.appendChild(nav);
+  }
+
+  function filteredIndices(mode) {
+    const f = mode === "author" ? AUTHOR_FILTER : REVIEW_FILTER;
+    const out = [];
+    STATE.items.forEach((it, idx) => {
+      if (mode === "author") {
+        if (f === "all") out.push(idx);
+        else if (f === "empty" && it.quality.text_empty) out.push(idx);
+        else if (f === "failed" && !it.quality.quality_pass) out.push(idx);
+        else if (f === "passed" && it.quality.quality_pass) out.push(idx);
+      } else {
+        const revDone = it.review.clinical_reads_as_intended !== null
+          && it.review.neutral_not_emotional !== null && it.review.reviewer;
+        if (f === "all") out.push(idx);
+        else if (f === "unreviewed" && !revDone) out.push(idx);
+        else if (f === "sim_flagged" && it.similarity_flags.length > 0) out.push(idx);
+        else if (f === "reviewed" && revDone) out.push(idx);
+      }
+    });
+    return out;
+  }
+
+  function renderAuthor() {
+    const root = document.getElementById("view-author");
+    root.replaceChildren();
+    const indices = filteredIndices("author");
+    const passedCount = STATE.items.filter((x) => x.quality.quality_pass).length;
+    const filledCount = STATE.items.filter((x) => !x.quality.text_empty).length;
+
+    const top = el("div", { className: "card" });
+    const row1 = el("div", { className: "row" });
+    row1.appendChild(el("span", { className: "badge badge-info" },
+      "記入済 " + filledCount + " / " + STATE.items.length));
+    row1.appendChild(el("span", { className: "badge badge-ok" },
+      "品質合格 " + passedCount + " / " + STATE.items.length));
+    const pw = el("div", { className: "progress-wrap" });
+    const pf = el("div", { className: "progress-fill" });
+    pf.style.width = Math.round((passedCount / Math.max(1, STATE.items.length)) * 100) + "%";
+    pw.appendChild(pf);
+    row1.appendChild(pw);
+
+    const selF = el("select", { onChange: (e) => { AUTHOR_FILTER = e.target.value; AUTHOR_IDX = 0; renderAuthor(); } });
+    selF.style.width = "auto";
+    [["all", "全 192 件"], ["empty", "未記入のみ"], ["failed", "未合格のみ"], ["passed", "合格済みのみ"]].forEach(([v, lb]) => {
+      const o = el("option", { value: v }, lb);
+      if (v === AUTHOR_FILTER) o.selected = true;
+      selF.appendChild(o);
+    });
+    row1.appendChild(selF);
+    top.appendChild(row1);
+    root.appendChild(top);
+
+    if (indices.length === 0) {
+      const emptyCard = el("div", { className: "card" });
+      emptyCard.appendChild(el("p", null, "このフィルタに該当するペアはありません。"));
+      root.appendChild(emptyCard);
+      return;
+    }
+    if (AUTHOR_IDX >= indices.length) AUTHOR_IDX = indices.length - 1;
+    if (AUTHOR_IDX < 0) AUTHOR_IDX = 0;
+    const item = STATE.items[indices[AUTHOR_IDX]];
+    const guide = STATE.emotion_guides[item.emotion] || { jp: "", focus: "", avoid: "", expected_v: 0, expected_a: 0 };
+
+    const card = el("div", { className: "card" });
+    const navRow = el("div", { className: "row" });
+    navRow.appendChild(el("strong", null, "[" + (AUTHOR_IDX + 1) + " / " + indices.length + "] " + item.pair_id));
+    navRow.appendChild(el("span", { className: "badge badge-info" }, item.emotion + "（" + guide.jp + "）"));
+    navRow.appendChild(el("span", { className: "badge badge-warn" }, "ドメイン " + item.domain + ": " + item.domain_label));
+
+    const jumpSel = el("select", { onChange: (e) => { AUTHOR_IDX = Number(e.target.value); renderAuthor(); } });
+    jumpSel.style.width = "auto";
+    indices.forEach((gi, pos) => {
+      const it = STATE.items[gi];
+      const mark = it.quality.quality_pass ? "✓ " : (it.quality.text_empty ? "・ " : "! ");
+      const opt = el("option", { value: String(pos) }, mark + it.pair_id);
+      if (pos === AUTHOR_IDX) opt.selected = true;
+      jumpSel.appendChild(opt);
+    });
+    navRow.appendChild(jumpSel);
+    card.appendChild(navRow);
+
+    const hintBox = el("div", { className: "quote-box" });
+    hintBox.style.margin = "10px 0";
+    hintBox.textContent = "焦点: " + guide.focus + " / 注意: " + guide.avoid
+      + "（期待方向 V:" + (guide.expected_v > 0 ? "+" : "-") + ", A:" + (guide.expected_a > 0 ? "+" : "-") + "）";
+    card.appendChild(hintBox);
+
+    const creatorRow = el("div", { className: "row" });
+    creatorRow.style.marginBottom = "10px";
+    const cWrap = el("div");
+    cWrap.style.minWidth = "260px";
+    cWrap.appendChild(el("label", null, "作成者氏名（creator・必須）"));
+    const defaultCreator = item.creator || (STATE.items.find((x) => x.creator) || { creator: "" }).creator;
+    const creatorIn = el("input", { type: "text", value: defaultCreator, placeholder: "例: Taro Yamada" });
+    cWrap.appendChild(creatorIn);
+    creatorRow.appendChild(cWrap);
+    const applyAllLabel = el("label");
+    const applyAllChk = el("input", { type: "checkbox" });
+    applyAllChk.checked = !item.creator && Boolean(defaultCreator);
+    applyAllLabel.appendChild(applyAllChk);
+    applyAllLabel.appendChild(document.createTextNode(" この氏名を全 192 行にも反映"));
+    creatorRow.appendChild(applyAllLabel);
+    card.appendChild(creatorRow);
+
+    const badgeBar = el("div", { className: "row" });
+    badgeBar.style.marginBottom = "10px";
+    card.appendChild(badgeBar);
+
+    const grid = el("div", { className: "grid2" });
+    const colA = el("div");
+    colA.appendChild(el("label", null, "Clinical 本文（text_aff: 78〜163 語）"));
+    const affArea = el("textarea", { placeholder: "三人称・過去形で具体的な出来事・行動描写を英語で記入..." });
+    affArea.value = item.text_aff;
+    colA.appendChild(affArea);
+
+    const colN = el("div");
+    const nHead = el("div", { className: "row" });
+    nHead.appendChild(el("label", null, "Neutral 本文（text_neu: 74〜128 語・禁止情動語 0 件）"));
+    const copyBtn = el("button", { type: "button", className: "btn-sub", onClick: () => {
+      if (!neuArea.value.trim()) {
+        neuArea.value = affArea.value;
+        updateBadges();
+      }
+    } }, "Clinical を骨格下書きとしてコピー（空欄時のみ）");
+    nHead.appendChild(copyBtn);
+    colN.appendChild(nHead);
+    const neuArea = el("textarea", { placeholder: "同じ舞台・登場人物・構文骨格で日常的・中立的な出来事に書き換え..." });
+    neuArea.value = item.text_neu;
+    colN.appendChild(neuArea);
+
+    grid.appendChild(colA);
+    grid.appendChild(colN);
+    card.appendChild(grid);
+
+    const statusBar = el("div", { className: "status-bar" });
+    card.appendChild(statusBar);
+
+    function updateBadges() {
+      const q = evalLocalQuality(affArea.value, neuArea.value);
+      badgeBar.replaceChildren();
+      badgeBar.appendChild(el("span", { className: "badge " + (q.aOk ? "badge-ok" : "badge-ng") },
+        "Clinical: " + q.wa + " 語 (78-163)"));
+      badgeBar.appendChild(el("span", { className: "badge " + (q.nOk ? "badge-ok" : "badge-ng") },
+        "Neutral: " + q.wn + " 語 (74-128)"));
+      badgeBar.appendChild(el("span", { className: "badge " + (q.dOk ? "badge-ok" : "badge-ng") },
+        "差: " + (q.diff >= 0 ? "+" : "") + q.diff + " (-11..+37)"));
+      badgeBar.appendChild(el("span", { className: "badge " + (q.lOk ? "badge-ok" : "badge-ng") },
+        q.lOk ? "Neutral 禁止語: 0 件" : "Neutral 禁止語検出: " + q.bad.join(", ")));
+      badgeBar.appendChild(el("span", { className: "badge " + (q.pass ? "badge-ok" : "badge-warn") },
+        q.pass ? "品質チェック: 合格" : "品質チェック: 要修正"));
+    }
+    affArea.addEventListener("input", updateBadges);
+    neuArea.addEventListener("input", updateBadges);
+    updateBadges();
+
+    async function save(moveDelta) {
+      try {
+        const res = await apiPost("/api/authoring", {
+          pair_id: item.pair_id,
+          creator: creatorIn.value,
+          text_aff: affArea.value,
+          text_neu: neuArea.value,
+          apply_creator_all: applyAllChk.checked,
+        });
+        item.creator = creatorIn.value.trim();
+        item.text_aff = affArea.value.trim();
+        item.text_neu = neuArea.value.trim();
+        item.quality = res.quality;
+        if (applyAllChk.checked && item.creator) {
+          STATE.items.forEach((x) => { x.creator = item.creator; });
+        }
+        statusBar.className = "status-bar show ok";
+        statusBar.textContent = "保存しました: " + item.pair_id;
+        if (moveDelta !== 0) {
+          AUTHOR_IDX = Math.max(0, Math.min(indices.length - 1, AUTHOR_IDX + moveDelta));
+          renderAuthor();
+        }
+      } catch (err) {
+        statusBar.className = "status-bar show ng";
+        statusBar.textContent = "保存エラー: " + err.message;
+      }
+    }
+
+    const actions = el("div", { className: "row" });
+    actions.style.marginTop = "12px";
+    actions.appendChild(el("button", { type: "button", className: "btn-sub",
+      onClick: () => { AUTHOR_IDX = Math.max(0, AUTHOR_IDX - 1); renderAuthor(); } }, "← 前へ"));
+    actions.appendChild(el("button", { type: "button", className: "btn",
+      onClick: () => save(0) }, "保存"));
+    actions.appendChild(el("button", { type: "button", className: "btn",
+      onClick: () => save(1) }, "保存して次へ →"));
+    actions.appendChild(el("button", { type: "button", className: "btn-sub",
+      onClick: () => { AUTHOR_IDX = Math.min(indices.length - 1, AUTHOR_IDX + 1); renderAuthor(); } }, "保存せず次へ"));
+    card.appendChild(actions);
+    root.appendChild(card);
+  }
+
+  function renderReview() {
+    const root = document.getElementById("view-review");
+    root.replaceChildren();
+    const indices = filteredIndices("review");
+    const doneCount = STATE.items.filter((x) =>
+      x.review.reviewer && x.review.clinical_reads_as_intended !== null && x.review.neutral_not_emotional !== null
+    ).length;
+
+    const top = el("div", { className: "card" });
+    const row1 = el("div", { className: "row" });
+    row1.appendChild(el("span", { className: "badge badge-ok" },
+      "評価済 " + doneCount + " / " + STATE.items.length));
+    const pw = el("div", { className: "progress-wrap" });
+    const pf = el("div", { className: "progress-fill" });
+    pf.style.width = Math.round((doneCount / Math.max(1, STATE.items.length)) * 100) + "%";
+    pw.appendChild(pf);
+    row1.appendChild(pw);
+
+    const selF = el("select", { onChange: (e) => { REVIEW_FILTER = e.target.value; REVIEW_IDX = 0; renderReview(); } });
+    selF.style.width = "auto";
+    [["all", "全 192 件"], ["unreviewed", "未評価のみ"], ["sim_flagged", "類似度候補のみ(≥0.7705)"], ["reviewed", "評価済みのみ"]].forEach(([v, lb]) => {
+      const o = el("option", { value: v }, lb);
+      if (v === REVIEW_FILTER) o.selected = true;
+      selF.appendChild(o);
+    });
+    row1.appendChild(selF);
+    top.appendChild(row1);
+    root.appendChild(top);
+
+    if (indices.length === 0) {
+      const emptyCard = el("div", { className: "card" });
+      emptyCard.appendChild(el("p", null, "このフィルタに該当するペアはありません。"));
+      root.appendChild(emptyCard);
+      return;
+    }
+    if (REVIEW_IDX >= indices.length) REVIEW_IDX = indices.length - 1;
+    if (REVIEW_IDX < 0) REVIEW_IDX = 0;
+    const item = STATE.items[indices[REVIEW_IDX]];
+    const guide = STATE.emotion_guides[item.emotion] || { jp: "", focus: "" };
+
+    const card = el("div", { className: "card" });
+    const head = el("div", { className: "row" });
+    head.appendChild(el("strong", null, "[" + (REVIEW_IDX + 1) + " / " + indices.length + "] " + item.pair_id));
+    head.appendChild(el("span", { className: "badge badge-info" }, item.emotion + "（" + guide.jp + "）"));
+    head.appendChild(el("span", { className: "badge badge-warn" }, item.domain_label));
+    card.appendChild(head);
+
+    const revRow = el("div", { className: "row" });
+    revRow.style.margin = "10px 0";
+    const rWrap = el("div");
+    rWrap.style.minWidth = "260px";
+    rWrap.appendChild(el("label", null, "独立評価者氏名（reviewer・作成者とは別人物）"));
+    const defaultRev = item.review.reviewer || (STATE.items.find((x) => x.review.reviewer) || { review: { reviewer: "" } }).review.reviewer;
+    const revIn = el("input", { type: "text", value: defaultRev, placeholder: "例: Hanako Sato" });
+    rWrap.appendChild(revIn);
+    revRow.appendChild(rWrap);
+    const applyAllLabel = el("label");
+    const applyAllChk = el("input", { type: "checkbox" });
+    applyAllChk.checked = !item.review.reviewer && Boolean(defaultRev);
+    applyAllLabel.appendChild(applyAllChk);
+    applyAllLabel.appendChild(document.createTextNode(" この氏名を全 192 行にも反映"));
+    revRow.appendChild(applyAllLabel);
+    card.appendChild(revRow);
+
+    const textGrid = el("div", { className: "grid2" });
+    const bA = el("div");
+    bA.appendChild(el("label", null, "Clinical 本文（意図した感情: " + item.emotion + " / " + guide.jp + "）"));
+    bA.appendChild(el("div", { className: "quote-box" }, item.text_aff || "（未記入）"));
+    const bN = el("div");
+    bN.appendChild(el("label", null, "Neutral 本文（情動的でないこと）"));
+    bN.appendChild(el("div", { className: "quote-box" }, item.text_neu || "（未記入）"));
+    textGrid.appendChild(bA);
+    textGrid.appendChild(bN);
+    card.appendChild(textGrid);
+
+    let clinVal = item.review.clinical_reads_as_intended;
+    let neuVal = item.review.neutral_not_emotional;
+    let simDec = item.review.similarity_decision || "";
+
+    const choiceGrid = el("div", { className: "grid2" });
+    choiceGrid.style.marginTop = "14px";
+    const q1 = el("div");
+    q1.appendChild(el("label", null, "① Clinical は意図した感情（" + item.emotion + "）として自然に読めるか？"));
+    const q1Row = el("div", { className: "row" });
+    const bClinT = el("button", { type: "button", className: "btn-choice" }, "はい（合格: true）");
+    const bClinF = el("button", { type: "button", className: "btn-choice" }, "いいえ（要修正: false）");
+    q1Row.appendChild(bClinT);
+    q1Row.appendChild(bClinF);
+    q1.appendChild(q1Row);
+
+    const q2 = el("div");
+    q2.appendChild(el("label", null, "② Neutral は情動的でない中立描写か？"));
+    const q2Row = el("div", { className: "row" });
+    const bNeuT = el("button", { type: "button", className: "btn-choice" }, "はい（合格: true）");
+    const bNeuF = el("button", { type: "button", className: "btn-choice" }, "いいえ（要修正: false）");
+    q2Row.appendChild(bNeuT);
+    q2Row.appendChild(bNeuF);
+    q2.appendChild(q2Row);
+    choiceGrid.appendChild(q1);
+    choiceGrid.appendChild(q2);
+    card.appendChild(choiceGrid);
+
+    const simNotesIn = el("input", { type: "text", value: item.review.similarity_notes,
+      placeholder: "出来事・登場人物・因果関係の違いを記録..." });
+    let bDist = null, bDup = null;
+    if (item.similarity_flags.length > 0) {
+      const simBox = el("div", { className: "card" });
+      simBox.style.marginTop = "12px";
+      simBox.style.background = "#fffbeb";
+      simBox.appendChild(el("h3", null, "③ 類似度候補の人手比較（cosine ≥ " + STATE.constraints.similarity_threshold + "）"));
+      item.similarity_flags.forEach((f) => {
+        const p = el("div", { className: "quote-box" });
+        p.style.marginBottom = "8px";
+        p.textContent = "[" + f.scope + " | cosine=" + Number(f.cosine).toFixed(4) + "] 比較対象 "
+          + f.other_id + ":\n" + (f.other_text || "（テキスト参照不可）");
+        simBox.appendChild(p);
+      });
+      const sRow = el("div", { className: "row" });
+      bDist = el("button", { type: "button", className: "btn-choice" }, "別シナリオ（distinct）");
+      bDup = el("button", { type: "button", className: "btn-choice" }, "重複・要修正（duplicate）");
+      sRow.appendChild(bDist);
+      sRow.appendChild(bDup);
+      simBox.appendChild(sRow);
+      simBox.appendChild(el("label", null, "比較メモ（similarity_notes・必須）"));
+      simBox.appendChild(simNotesIn);
+      card.appendChild(simBox);
+    }
+
+    const notesWrap = el("div");
+    notesWrap.style.marginTop = "10px";
+    notesWrap.appendChild(el("label", null, "任意メモ（notes）"));
+    const notesIn = el("input", { type: "text", value: item.review.notes, placeholder: "改善点やコメントがあれば記入" });
+    notesWrap.appendChild(notesIn);
+    card.appendChild(notesWrap);
+
+    function syncChoiceButtons() {
+      bClinT.className = "btn-choice" + (clinVal === true ? " selected-ok" : "");
+      bClinF.className = "btn-choice" + (clinVal === false ? " selected-ng" : "");
+      bNeuT.className = "btn-choice" + (neuVal === true ? " selected-ok" : "");
+      bNeuF.className = "btn-choice" + (neuVal === false ? " selected-ng" : "");
+      if (bDist && bDup) {
+        bDist.className = "btn-choice" + (simDec === "distinct" ? " selected-ok" : "");
+        bDup.className = "btn-choice" + (simDec === "duplicate" ? " selected-ng" : "");
+      }
+    }
+    bClinT.addEventListener("click", () => { clinVal = true; syncChoiceButtons(); });
+    bClinF.addEventListener("click", () => { clinVal = false; syncChoiceButtons(); });
+    bNeuT.addEventListener("click", () => { neuVal = true; syncChoiceButtons(); });
+    bNeuF.addEventListener("click", () => { neuVal = false; syncChoiceButtons(); });
+    if (bDist && bDup) {
+      bDist.addEventListener("click", () => { simDec = "distinct"; syncChoiceButtons(); });
+      bDup.addEventListener("click", () => { simDec = "duplicate"; syncChoiceButtons(); });
+    }
+    syncChoiceButtons();
+
+    const statusBar = el("div", { className: "status-bar" });
+    card.appendChild(statusBar);
+
+    async function saveRev(moveDelta) {
+      try {
+        const res = await apiPost("/api/review", {
+          pair_id: item.pair_id,
+          reviewer: revIn.value,
+          clinical_reads_as_intended: clinVal,
+          neutral_not_emotional: neuVal,
+          similarity_decision: simDec,
+          similarity_notes: simNotesIn.value,
+          notes: notesIn.value,
+          apply_reviewer_all: applyAllChk.checked,
+        });
+        item.review = {
+          reviewer: revIn.value.trim(),
+          clinical_reads_as_intended: clinVal,
+          neutral_not_emotional: neuVal,
+          similarity_decision: simDec,
+          similarity_notes: simNotesIn.value.trim(),
+          notes: notesIn.value.trim(),
+        };
+        if (applyAllChk.checked && item.review.reviewer) {
+          STATE.items.forEach((x) => { x.review.reviewer = item.review.reviewer; });
+        }
+        statusBar.className = "status-bar show " + (res.same_person_warning ? "ng" : "ok");
+        statusBar.textContent = res.same_person_warning
+          ? "保存しましたが警告: 評価者が作成者と同一人物です（freeze 時に拒否されます）。"
+          : "評価を保存しました: " + item.pair_id;
+        if (moveDelta !== 0 && !res.same_person_warning) {
+          REVIEW_IDX = Math.max(0, Math.min(indices.length - 1, REVIEW_IDX + moveDelta));
+          renderReview();
+        }
+      } catch (err) {
+        statusBar.className = "status-bar show ng";
+        statusBar.textContent = "保存エラー: " + err.message;
+      }
+    }
+
+    const actions = el("div", { className: "row" });
+    actions.style.marginTop = "12px";
+    actions.appendChild(el("button", { type: "button", className: "btn-sub",
+      onClick: () => { REVIEW_IDX = Math.max(0, REVIEW_IDX - 1); renderReview(); } }, "← 前へ"));
+    actions.appendChild(el("button", { type: "button", className: "btn",
+      onClick: () => saveRev(0) }, "保存"));
+    actions.appendChild(el("button", { type: "button", className: "btn",
+      onClick: () => saveRev(1) }, "保存して次へ →"));
+    card.appendChild(actions);
+    root.appendChild(card);
+  }
+
+  function renderSummary() {
+    const root = document.getElementById("view-summary");
+    root.replaceChildren();
+    const card = el("div", { className: "card" });
+    card.appendChild(el("h2", null, "感情別の作成・評価進捗"));
+    const tbl = el("table");
+    const thead = el("thead");
+    const hr = el("tr");
+    ["感情", "総数", "記入済", "品質合格", "評価済"].forEach((h) => hr.appendChild(el("th", null, h)));
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    const tbody = el("tbody");
+    const byEmo = {};
+    STATE.items.forEach((it) => {
+      const g = byEmo[it.emotion] || (byEmo[it.emotion] = { total: 0, filled: 0, pass: 0, rev: 0 });
+      g.total += 1;
+      if (!it.quality.text_empty) g.filled += 1;
+      if (it.quality.quality_pass) g.pass += 1;
+      if (it.review.reviewer && it.review.clinical_reads_as_intended !== null
+          && it.review.neutral_not_emotional !== null) g.rev += 1;
+    });
+    Object.keys(byEmo).sort().forEach((emo) => {
+      const g = byEmo[emo];
+      const tr = el("tr");
+      tr.appendChild(el("td", null, emo));
+      tr.appendChild(el("td", null, String(g.total)));
+      tr.appendChild(el("td", null, String(g.filled)));
+      tr.appendChild(el("td", null, String(g.pass)));
+      tr.appendChild(el("td", null, String(g.rev)));
+      tbody.appendChild(tr);
+    });
+    tbl.appendChild(tbody);
+    card.appendChild(tbl);
+
+    const chkOut = el("div", { className: "status-bar" });
+    const btn = el("button", { type: "button", className: "btn", onClick: async () => {
+      try {
+        const res = await apiPost("/api/check_fast", {});
+        const allOk = res.n_quality_pass === res.n_pairs && res.n_exact_duplicates === 0;
+        chkOut.className = "status-bar show " + (allOk ? "ok" : "ng");
+        chkOut.textContent = "高速一括検査: 記入済 " + res.n_filled + "/" + res.n_pairs
+          + " | 品質合格 " + res.n_quality_pass + "/" + res.n_pairs
+          + " | Neutral禁止語 " + res.n_neutral_emotion_words + " 件"
+          + " | 完全一致重複 " + res.n_exact_duplicates + " 件";
+      } catch (err) {
+        chkOut.className = "status-bar show ng";
+        chkOut.textContent = "検査エラー: " + err.message;
+      }
+    } }, "高速一括検査を実行（語数・禁止語・完全一致）");
+    btn.style.marginTop = "12px";
+    card.appendChild(btn);
+    card.appendChild(chkOut);
+    root.appendChild(card);
+
+    const cmdCard = el("div", { className: "card" });
+    cmdCard.appendChild(el("h3", null, "完了後の本検査（埋め込み類似度）と freeze コマンド"));
+    cmdCard.appendChild(el("div", { className: "code-box" },
+      "python scripts/rebuttal/g8_data_tools.py check --pairs g8/data/authoring_sheet.csv --report g8/data/check_report.json\n"
+      + "# 類似度候補があれば画面を再読込して評価モードで判定し、最後に freeze:\n"
+      + "python scripts/rebuttal/g8_data_tools.py freeze --pairs g8/data/authoring_sheet.csv --reviews g8/data/review_sheet.csv"));
+    root.appendChild(cmdCard);
+  }
+
+  ["guide", "author", "review", "summary"].forEach((t) => {
+    document.getElementById("tab-" + t).addEventListener("click", () => switchTab(t));
+  });
+
+  apiGet("/api/state").then((data) => {
+    STATE = data;
+    renderCurrent();
+  }).catch((err) => {
+    const g = document.getElementById("view-guide");
+    g.textContent = "初期読込エラー: " + err.message;
+  });
+})();
+</script>
+</body>
+</html>

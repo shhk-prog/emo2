@@ -1,0 +1,101 @@
+{
+  "analysis": "e1_positive_control",
+  "approval_check": {
+    "approval_record_verified": false,
+    "format_validated": true,
+    "note": "形式の検査のみ。承認の記録そのもの（決定ログ・承認の発言）との照合はしていない。GPU 実行の承認は、run_id ごとに著者が確認する"
+  },
+  "approval_ref": "decision_log:future_prod_20261124",
+  "code_state": {
+    "files_sha256": {
+      "/mnt/nas/home/hiromi/src/emo2/scripts/future/e1_positive_control.py": "4cb2045ed86a39623d2e0a925729a5575f498343ad52a75ef3fb028a0b09a1f5"
+    },
+    "git_dirty": true,
+    "git_head": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4"
+  },
+  "environment": {
+    "cuda_available": true,
+    "cuda_visible_devices": "0",
+    "gpu_name": "NVIDIA H100 NVL",
+    "python": "3.12.3",
+    "run_kind": "production",
+    "slurm_job_id": "128514",
+    "torch": "2.14.0+cu130"
+  },
+  "experiment_id": "e1",
+  "independence": null,
+  "inputs_sha256": {
+    "/mnt/nas/home/hiromi/src/emo2/future/data/e1_goemotions_192.csv": "9cb2aed85795eadabbcf0b268ceeffb6fc4a93bc6c7773fe10fd190ad79e459c",
+    "/mnt/nas/home/hiromi/src/emo2/results/future/e1_stimulus_split/e1_split_001/ids.csv": "940a6b53484c6b915d613f8e6988b94a3959fb6531c50673bae2910bfdcc1626"
+  },
+  "phase": "calibration",
+  "protected_file_count": 60,
+  "run_id": "e1_calbase_001",
+  "run_kind": "production",
+  "slope_spec_hash": "2dac4e690770da5b04d075e89e5bdc690edd8cb072ae7694f3503bda606216dc",
+  "slurm_job_id": "128514",
+  "spec_hash": "da0f9f50785eaea4f324da448255eef0e6a96dd3b0d9a75f0bf6b9d6e11b3e4f",
+  "started_at": "2026-11-24T04:09:23Z",
+  "stimuli_sha256": "940a6b53484c6b915d613f8e6988b94a3959fb6531c50673bae2910bfdcc1626",
+  "upstream_api_check": {
+    "files": {
+      "scripts/rebuttal/u0_model.py": {
+        "exists": true,
+        "pinned_sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "signatures": {
+          "HFEngine.__init__": [
+            "self",
+            "bundle",
+            "layer",
+            "space",
+            "batch_size",
+            "recorder",
+            "numerics"
+          ],
+          "HFEngine.capture_site": [
+            "self",
+            "prep",
+            "layers",
+            "positions"
+          ],
+          "HFEngine.expected_site": [
+            "self",
+            "prep",
+            "layers",
+            "positions",
+            "patch",
+            "tag"
+          ],
+          "HFEngine.n_layers": [
+            "self"
+          ],
+          "HFEngine.prepare": [
+            "self",
+            "text",
+            "task",
+            "stage"
+          ],
+          "Numerics.from_spec": [
+            "cls",
+            "spec"
+          ],
+          "load_pinned_model": [
+            "model_id",
+            "device",
+            "models_config"
+          ]
+        }
+      },
+      "scripts/rebuttal/u0_synthetic.py": {
+        "exists": true,
+        "pinned_sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "signatures": {}
+      }
+    },
+    "matches": true,
+    "mismatches": []
+  },
+  "variant": "base"
+}

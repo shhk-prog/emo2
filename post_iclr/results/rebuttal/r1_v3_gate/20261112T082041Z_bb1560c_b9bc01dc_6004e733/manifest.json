@@ -1,0 +1,46 @@
+{
+  "analysis": "r1_v3_gate",
+  "run_id": "20261112T082041Z_bb1560c_b9bc01dc_6004e733",
+  "status": "completed",
+  "error": null,
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-12T08:20:41.543173+00:00",
+  "finished_at": "2026-11-12T08:20:41.576186+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/r1_v3_gate_tables.py"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py"
+  ],
+  "config_path": "configs/rebuttal_reanalysis.yaml",
+  "config_sha256": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "configs/rebuttal_reanalysis.yaml": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+    "configs/v3_experiments.yaml": "7facd22a50d5d5203b90e576b9a892a5a0caeae6b843de8b6fdf2c9790e5786a",
+    "v3/results/raw/v3_rq1_results.json": "2b410a9cbdb43827e6db25db7574b02ed03151962124f693d431b896479750b8",
+    "v3/results/archive/20260921T035455Z_v3_rq1_gate_qwen.json": "d25ea95e3d6b0d5497771f799cad8ade8f86eb55a77cec15df0f49d605422d18",
+    "v3/results/raw/v3_path_mediation_qwen.json": "2865d4ad56630ad068aadae9fe9ec895a8fc2e516d7a0d08d2ae31d6cf1dfc93"
+  },
+  "outputs_sha256": {
+    "gate_criteria_all_runs.csv": "8a048b029a41bd84cd4cbacecd8ace76467438273f8ef6aecc2c673931055836",
+    "gate_table_appendix_q.tex": "c9d90e8b3ac91851fa501bf872d2ba54a02979536ab83aa1091bc32d151e66c6",
+    "mediated_attenuation_confirmation.csv": "6ec46d329cd858c13d633f3644cd2b219864d1df8d9b522a27f62916fdf72a1d",
+    "threshold_sensitivity.csv": "28a96fb2e863ceae88369b3404340ce04f5c3af1480f3c50c0974b8b8507292a",
+    "summary.json": "fcd1e75bac95a37848f0ad81126e323c85d80f5efa27c171c69cf739284230c7"
+  },
+  "notes": []
+}

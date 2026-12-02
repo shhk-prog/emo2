@@ -1,0 +1,296 @@
+10199	\section{V3結果}
+10200	\label{sec:v3-results}
+10208	\subsection[State Induction Gateの定量結果]{\textcolor{red}{State Induction Gateの定量結果}}
+10209	\label{sec:v3-gate-quantitative}
+10210	{\color{red}
+10215	Qwen2.5-1.5B-Instruct、L14、\texttt{prompt\_end}、テスト刺激58件を対象として、State Induction Gateを評価した。事前に規定した判定基準は、Sufficiencyが95\%信頼区間の下限0.10を超えること、Specificityが下限0.05を超えること、Endogenous Relevanceが下限0.05を超えること、Topic Controlが95\%信頼区間の上限0.15未満であることである。表\ref{tab:v3_gate_decision}に、判定に用いた信頼区間と判定結果を示す。
+10216	}
+10217	\input{tables/v3_gate_decision.tex}
+10218	{\color{red}
+10225	表\ref{tab:v3_gate_decision}のSufficiency列は、本文のCriterion 1の介入傾き$\gamma$の信頼区間下限（閾値0.10）、Specificity列は本文のCriterion 2の特異性スコア$S$の信頼区間下限（閾値0.05）である。表の見出しは、投稿版では表を生成するスクリプトの記号$\beta_1$であったが、本文の記号に合わせて$\gamma$および$S$に訂正した（表の見出しの赤字）。本文で偏関連を表す$\beta(l,t)$とは別の量である。
+10228	{\color{red}
+10233	上の対応は、定義と生成コードの照合により対応づけたものであり、一次データからの再計算は行っていない。
+10234	}Sufficiency列と、表\ref{tab:v3_confirmatory_details}のH2の推定値は、いずれも同一の推定関数（doseに対する符号付きSelf-Report shiftの最小二乗の傾き）による$\gamma$である。一方、Specificity列は傾きではなく$S$であり、投稿版の見出しの$\beta_1$はスクリプトの記号の誤用であった。この見出しは$\gamma$と$S$に訂正した。
+10235	}
+10236	{\color{red}
+10241	表\ref{tab:v3_gate_decision}の信頼区間は、ValenceおよびArousalの双方で判定基準を満たさなかった。Sufficiencyの信頼区間下限は、Valenceで0.00043、Arousalで−0.00005であり、閾値0.10に届かなかった。Specificityの下限は、Valenceで−0.0025、Arousalで−0.00042であり、閾値0.05を下回った。Endogenous Relevanceの下限は、Valenceで−0.0366、Arousalで0.0013であり、閾値0.05を下回った。Topic Controlの上限は、Valenceで0.0043、Arousalで0.0045であり、閾値0.15を下回ったため、この軸のみ基準を満たした。以上より、Gateの判定はValenceおよびArousalの双方で\texttt{NO\_GO}となった。
+10242	}
+10243	{\color{red}
+10248	Gateの推定値（点推定値と95\%信頼区間）は次の通りである。Sufficiency（$\gamma$）は、Valenceで0.00129 [0.00043, 0.00212]、Arousalで0.00017 [−0.00005, 0.00039]であった。Specificity（$S$）は、Valenceで−0.00147 [−0.00248, −0.00044]、Arousalで−0.00011 [−0.00042, 0.00022]であった。Endogenous Attenuation Ratioは、Valenceで−0.0075 [−0.0366, 0.0216]、Arousalで0.0082 [0.0013, 0.0162]であった。Topic Control（TVD）は、Valenceで0.0036 [0.0031, 0.0043]、Arousalで0.0039 [0.0033, 0.0045]であった。
+10249	}
+10250	{\color{red}
+10256	NO\_GOの解釈は、指定した測定・介入条件に限定される。第一に、Sufficiencyの閾値0.10は、対象モデルの自然なClinical--Neutral変位（Valenceで0.072、Arousalで0.085）よりも大きく、絶対閾値が測定スケールに対して適切に較正されていなかった。第二に、事後の感度分析（post hoc）として、元のスコアリングのまま、{\color{red}充足性・特異性と媒介減衰の閾値を変えた24通りの設定を、2回の実行・両軸で評価した計96件の判定の}うち、GOとなるものはなかった。第三に、事後解析（post hoc）として、Qwen2.5-1.5B-Instructで12種類の代替スコア方式を用いてGateを再評価したところ、全方式でValenceおよびArousalともNO\_GOであった。ただし、代替スコア解析では介入方向を元のスコアから推定した方向に固定しており、スコアごとに方向を再推定した評価は行っていない。
+10257	}
+10258	{\color{red}
+10266	事後の感度分析（post hoc）として、介入効果を自然なClinical--Neutral変化量と比較した。V1の介入効果は、自然なClinical--Neutral変化量に対する比の中央値で0.039--0.328であった。一方、Gate（Sufficiency）の点推定は、自然変位の1.8\%（Valence）および0.2\%（Arousal）に相当した。ただし、V1は729候補空間、V3は81候補空間を用いるため、両者の絶対値は直接比較できない。また、本結果は、測定系がすべての有効な因果介入を検出できることを保証するものではない。より強い介入による較正や、完全な状態置換による較正は実施していない。したがって、NO\_GOは指定した条件での判定であり、一般的な因果制御の不存在を意味しない。
+10267	}
+10268	\input{tables/v3_confirmatory_details.tex}
+10269	{\color{red}
+10277	上の表のキャプションと注記は、生成スクリプトを修正して再生成し、「H1の符号付き方向基準は、他のファミリーの再現結果を算出した後に導入した事後的な基準である」という本文の訂正に合わせた。表中の数値と判定は変更していない。表中のH1のValenceにおける「PASS」は、事後に導入した符号付き基準（探索的）での判定である。元の符号なし基準ではLlama 3.2もOLMo 2も基準を満たしておらず、Qwenの空間的乖離が他のモデル系列で再現されたとは主張しない。
+10278	}
+10283	\subsection[追加の本番評価（G2〜G4、探索的・記述的）]{\textcolor{red}{追加の本番評価（G2〜G4、探索的・記述的）}}
+10284	\label{sec:v3-extra-runs}
+10285	{\color{red}
+10286	本節は、追加で実施した三つの評価の結果と条件を記録する。いずれもQwen2.5-1.5B-Instructの1モデルで、同一のコミットと、各評価の保存された設定を用いた。三つとも判定はinconclusiveであり、効果の不存在や仮説の否定とは解釈せず、探索的・記述的な結果として扱う。
+10288	\paragraph{G2：陽性対照（置換による回復）.}
+10293	L14のprompt\_endの活性を置換し、Self-Reportの変化の回復を調べた。テスト刺激58件で、対応する刺激のdonor（P1）と他の刺激のdonor（S1）の差$\Delta\beta=\beta(P1)-\beta(S1)$は、Valenceで$-0.0059$（95\%CI [$-0.0317$, $0.0259$]）、Arousalで$0.0005$（[$-0.0071$, $0.0072$]）であった。回復率はValenceで$0.012$（[$-0.014$, $0.040$]）、Arousalで$0.007$（[$-0.002$, $0.015$]）であった。有意な回復は検出されず{\color{red}（95\%信頼区間は両軸とも0を含み、肯定的な因果効果の確証とは扱わない）}、本研究の介入の検出感度は確立されていない。
+10295	\paragraph{G3：独立ゲート評価.}
+10296	新しい部位選択の手続き（Discoveryの結果に基づく）の下で、Confirmationの96ペアについて旧Gateの量を記述的に再評価した。充足性の傾きはValenceで$0.00067$（[$0.00027$, $0.00107$]）、Arousalで$-0.00003$（[$-0.00015$, $0.00008$]）、特異性はValenceで$-0.00062$（[$-0.00111$, $-0.00013$]）、Arousalで$-0.00023$（[$-0.00037$, $-0.00008$]）であった。旧Gateの絶対閾値は満たされなかったが、この判定は記述的であり、G2がinconclusiveであるため、効果の不存在の根拠としない。192ペアはすべて過去の分析に使われており、独立性は新しい部位選択の手続きに限る。
+10298	\paragraph{G4：自由生成.}
+10299	固定候補の期待値と、自由生成した1--9の整数との対応を、384件の生成（パース失敗5件、1.3\%）で調べた。Spearman相関はValenceで$0.207$（[$0.089$, $0.310$]）、Arousalで$0.372$（[$0.274$, $0.465$]）、完全一致率はValenceで$0.005$、Arousalで$0.108$であった。固定候補の期待値はほぼ平坦な分布の期待値で、自由生成の整数と粒度が大きく異なるため、一致率や相関の大きさはこの粒度の違いに強く影響される。介入効果が自由生成にも現れるかは検証していない。
+10300	}
+10309	\section{V3考察}
+10310	\label{sec:v3-discussion}
+10311	V3で最も重要な結果は、事前定義されたState Induction GateがValenceおよびArousalの双方で\texttt{NO\_GO}となったことである。
+10313	Sufficiency、Specificity、Endogenous Relevanceの各criterionはprespecified thresholdを満たさなかった一方、Topic Controlはpassした。したがって、今回同定したReader-grounded affect-related directionについて、
+10314	\[
+10315	\text{robust and specific causal control of Self-Report}
+10316	\]
+10317	が確認されたとは言えない。
+10319	この結果は、V1でaffect-relevant informationがdecodableであり、hidden-state interventionに対するlayer-wise causal sensitivityが観測されたことと矛盾しない。{\color{red}
+10329	本研究の指定した測定・介入条件の下では、デコード可能性と頑健な因果的利用が一致しないことが示された。これは、representationとuseの区別を支持する結果ではあるが、その区別を一般的な関係として確立するものではない。
+10330	}
+10332	State Induction Gateが\texttt{NO\_GO}であったため、RQ2以降は明示的overrideの下で実行されたexploratory / descriptive analysisとして解釈する。Qwen Discovery analysisで選択されたsiteおよびgeneration stageは、その後のcross-family analysisにおいて事前に固定されているが、Gate failure後に得られた結果をconfirmatory evidenceとしては扱わない。
+10334	Qwen Discovery analysisでは、ValenceとArousalの双方でdecodability peakはrelative depth
+10335	\[
+10336	d_D^{*}\simeq0.85
+10337	\]
+10338	付近に存在した一方、causal displacement peakは
+10339	\[
+10340	d_C^{*}\simeq0.74\text{--}0.78
+10341	\]
+10342	と、より前段に位置した。peak-levelでは、
+10343	\[
+10344	\Delta d^{*}
+10345	=
+10346	d_C^{*}-d_D^{*}
+10347	<0
+10348	\]
+10349	であり、最も高いdecodabilityを示すlayerと、最大のinterventional effectを生じるlayerが一致しない可能性が示された。
+10351	ただし、このQwen上のpatternをfamily-generalなspatiotemporal lawとして一般化することはできない。{\color{red}
+10355	Gate failure後に探索的に解釈したcross-family replication analysisでは、事後的に導入した符号付き方向性基準の下で、Valence軸においてLlama 3.2およびOLMo 2が基準を満たした（表\ref{tab:v3_confirmatory_details}）。ただし、この解析はGate failure後にoverrideによって実行され、符号付き基準は他系列の再現結果を計算した後に導入されたものであるため、confirmatory evidenceではなくexploratory observationとして解釈する。元の符号なし基準では、3系列のいずれも基準を満たさなかった。また、Gemma 3ではValenceの解離が支持されず、Arousal軸ではいずれのfamilyにおいても信頼区間が0を跨ぐか重心方向が一致しなかった。したがって、Qwen上の空間的乖離が3 families全体・Valence/Arousal双方で再現されたとは言えない。
+10356	}
+10358	またH2のSufficiencyについても、3つのprespecified replication familiesすべてでeffectは事前定義されたthresholdを大きく下回った。したがって、Qwen上で同定されたaffect-related directionが、固定siteにおいてfamily-generalにrobustなSelf-Report controlを与えるというpatternはreplicateされなかった。
+10360	H3のmediated attenuationについても、Qwen Discoveryではattenuation ratioが1\%未満と小さく、Valenceのconfidence intervalは0を含んだ。prespecified cross-family replicationにおいても、absolute attenuationとrandom-subspace controlを差し引いたnet attenuationの双方を要求するreplication criterionは、Llama、Gemma、OLMoのいずれでも満たされなかった。
+10362	したがって、今回同定したaffect-related subspaceがnatural stimulus-induced Self-Report shiftを主要に媒介するという主張は支持されない。とくに、本研究で用いたsubspace removalによるattenuationを、formal causal mediationの証拠として解釈することはできない。
+10364	一方、H4のgeneration-stage temporal contrastについては、Llama、Gemma、OLMoの3つのprespecified replication familiesすべてにおいて、Valence / Arousal双方のconfidence interval lower boundが0を上回った。すなわち、Qwen Discoveryで固定されたtarget generation stageにおけるcausal displacementは、candidate sequenceの開始stageにおけるeffectよりも大きいというpatternが3 familiesで共通して観測された。
+10366	この結果は、interventional sensitivityがgeneration process全体で完全に一様ではなく、generation stageに応じて変化し得ることを示す再現性のあるexploratory signalである。
+10368	ただし、このH4 patternの解釈には重要な制約がある。第一に、事前のState Induction GateはValence / Arousalの双方で\texttt{NO\_GO}であった。第二に、{\color{red}
+10373	H1のdirectional spatial dissociationは、Valenceにおいて一部familyで符号付き基準の下で観測されたものの（元の符号なし基準は満たされなかった）、双方の軸で一貫して成立したfamilyはなく
+10374	}、H2のSufficiencyおよびH3のmediated attenuationに対応するprespecified replication criteriaはいずれも満たされなかった。第三に、V3のgeneration-stage analysisは実際の自由生成trajectoryそのものではなく、固定したcanonical candidateをteacher forcingしたtrajectory上で行われている。
+10376	したがって、H4のみから、特定のgeneration stageにfamily-generalなSelf-Report causal mechanismが局在すると結論することはできない。より限定的には、本研究で用いたinterventionに対するlocal sensitivityがgeneration stageによって変化し得ることを示すexploratory evidenceとして解釈する。
+10378	また、V3で扱うtemporal localizationは、本研究で用いたinterventionによって測定されたrelative causal leverageを表すものであり、より早いgeneration stageにおいてaffect-related informationが利用されていないことを意味しない。同様に、あるstageでcausal displacementが大きいことは、そのstageが情報を最初に形成した時点であることや、唯一のcausal bottleneckであることを意味しない。
+10380	{\color{red}
+10390	以上から、V3が支持する結論は限定的である。第一に、指定した測定・介入条件の下では、高いdecodabilityからrobustかつspecificなSelf-Report controlを直接推論することはできなかった。
+10391	}
+10393	第二に、Qwen Discoveryではdecodability peakとcausal displacement peakの空間的乖離が観測され、{\color{red}
+10397	このdirectional spatial dissociationは、事後的に導入した符号付き基準の下でValence軸において一部のreplication families（Llama 3.2およびOLMo 2）で観測されたものの、元の符号なし基準は満たされず、Arousal軸やGemma 3を含む3 families全体には一貫して一般化されなかった。したがって、再現されたとは言えず、探索的な知見にとどまる。
+10398	}
+10400	第三に、今回同定したaffect-related subspaceがnatural Self-Report shiftを主要に媒介するというevidenceも得られなかった。
+10402	一方で、generation-stage temporal contrastについては3つのprespecified replication familiesで共通するexploratory patternが観測された。したがって、local interventional sensitivityにはgeneration-stage dependenceが存在し得る。
+10404	総合すると、V3はrobustでfamily-generalな単一のSelf-Report causal mechanismを同定したものではない。むしろ、affect-relevant informationのdecodability、外部介入に対するlocal sensitivity、natural computationにおけるendogenous relevanceを区別する必要性を示し、Self-Reportに関係するcausal organizationが単一のlayerや単一のgeneration stageへ単純に局在するという説明を支持しない結果となった。
+10410	\section{全体の考察}
+10411	\label{sec:general-discussion}
+10413	本研究では、LLMにおけるaffect-relevant internal representationとSelf-Reportの関係を、
+10414	{\color{red}
+10418	\[
+10419	\begin{gathered}
+10420	\text{Behavioral Covariation}
+10421	\rightarrow
+10422	\text{Internal Representation}\\
+10423	\rightarrow
+10424	\text{Post-training-Associated Reorganization}\\
+10425	\rightarrow
+10426	\text{Spatiotemporal Causal Utilization}
+10427	\end{gathered}
+10428	\]
+10429	}
+10430	という4段階のevidence hierarchyとして検証した。
+10432	中心的な問いは、LLMの情動関連内部表現がSelf-Reportとどのように結びつき、その関係がtask、post-training-associated difference、およびgeneration processを通じてどのように変化するかであった。
+10434	4 Stageを統合すると、最も重要な結果は、
+10435	\[
+10436	\text{Behavioral Coupling}
+10437	\neq
+10438	\text{Shared Representation}
+10439	\neq
+10440	\text{Shared Causal Code}
+10441	\neq
+10442	\text{Robust Causal Control}
+10443	\]
+10444	という段階的な分離である。
+10448	{\color{red}
+10452	\subsection{Behavioral couplingはmechanistic identityを意味しない}
+10453	}
+10455	Behavioral Stageでは、controlled Clinical--Neutral manipulationに対するReader changeとSelf changeの間に、{\color{red}
+10459	全Primary model conditionsで正のcouplingが観測された。ただし、事後解析（post hoc）では、このcouplingは課題非特異的な成分を大きく含み、記述的な共変動にとどまることが示された。}
+10461	一方、human VAD correspondence、Sensitivity、Dose-response、Specificityはmodel / task / axisによって大きく異なった。
+10463	したがって、
+10464	\[
+10465	\text{Reader--Self behavioral coupling}
+10466	\neq
+10467	\text{human-affect correspondence}
+10468	\]
+10469	である。
+10471	さらにV1では、ReaderとSelf双方からaffect-relevant informationがdecode可能であり、representation geometryやlayer-wise causal sensitivityにもpartial overlapが存在した。しかしdirect cross-decodingは弱く、linear alignmentが必要であり、Reader-derived representationをSelfへ移植するcross-task causal interchangeabilityもrobustには支持されなかった。
+10473	したがって、
+10474	\[
+10475	\text{shared or alignable information}
+10476	\neq
+10477	\text{shared causal code}
+10478	\]
+10479	である。
+10481	{\color{red}
+10485	Behavioral outputの水準ではReaderとSelfの変化は正に共変している（ただし課題非特異的な成分を大きく含む）にもかかわらず、}{\color{red}
+10489	内部mechanismの水準では、両taskが同一のmechanismを共有することを示す証拠は得られていない。
+10490	}これは、
+10491	\[
+10492	\text{surface coupling is stronger than mechanistic equivalence}
+10493	\]
+10494	という本研究全体の中心的な結果である。
+10498	\subsection{Post-training-associated differenceはerasureよりreorganizationとして現れた}
+10500	V2では、比較軸をReader--SelfからBase--Instructへ変更した。
+10501	Base--Instruct間では、Reader / Self双方について明瞭なrepresentation geometry differenceが観測された。一方、Instruct modelにおいてもaffect-relevant informationはdecode可能であった。
+10503	したがって、
+10504	\[
+10505	\text{post-training}
+10506	\rightarrow
+10507	\text{affect information erased}
+10508	\]
+10509	という単純な説明よりも、
+10510	\[
+10511	\text{information remains decodable}
+10512	+
+10513	\text{its internal organization differs}
+10514	\]
+10515	という説明が結果と整合する。
+10517	ただし、decodability peakは一貫して後段へ移動せず、Reader--Self sharingのcross-familyな低下も支持されなかった。causal profileでは、
+10518	ValenceのPost-training $\times$ Task interactionのみがPrimary FDR criterionを満たした一方、depth-dependent relocationは支持されなかった。さらにBase representationによるdistribution recoveryは強くfamily-dependentであり、Self--Reader recovery asymmetryも支持されなかった。
+10520	したがって、
+10521	\[
+10522	\text{Base--Instruct difference}
+10523	\neq
+10524	\text{single downstream gate}
+10525	\]
+10526	である。
+10528	V2の結果は、post-training-associated differenceを単一のerasure、一様なdepth relocation、または単一のoutput bottleneckとして説明するよりも、representation geometry、task-dependent causal sensitivity、およびmodel-specific recoverabilityにまたがるdistributed reorganizationという説明と整合する。
+10532	\subsection{Decodabilityとcausal utilizationはさらに分離される}
+10534	V3では、Instruct model内部に対象を限定し、affect-relevant informationがSelf-Report生成のいつ・どこでcausal leverageを持つかを検証した。最も重要な結果は、State Induction GateがValence / Arousalの双方で\texttt{NO\_GO}となったことである。
+10536	すなわち、今回同定したReader-grounded affect directionについて、
+10537	\[
+10538	\text{Sufficiency},
+10539	\qquad
+10540	\text{Specificity},
+10541	\qquad
+10542	\text{Endogenous Relevance}
+10543	\]
+10544	{\color{red}
+10554	を同時に満たす頑健な因果的制御は、指定した測定・介入条件の下では確認されなかった。これは、情動関連情報がデコード可能であっても、指定された条件の下では頑健に操作可能であるとは示されなかったことを意味する。ただし、これは一般的な関係の否定を意味するものではない。
+10555	}
+10557	Gate failure後のexploratory analysisでは、Qwenにおいてdecodability peakとcausal peakのspatial dissociationが観測された。{\color{red}
+10561	このdirectional spatial dissociationは、事後的に導入した符号付き基準の下ではValenceにおいてLlama 3.2およびOLMo 2で観測されたものの、元の符号なし基準は満たされず、Arousalでは再現されず、
+10562	}3 families全体で一貫したH1 criterionを満たすには至らなかった。さらにH2のSufficiencyおよびH3のmediated attenuationもcross-family criterionを満たさなかった。
+10564	一方、generation-stage temporal contrastであるH4は、3 prespecified replication familiesすべてについてValence / Arousal双方でcriterionを満たした。これは、causal sensitivityがgeneration process全体で完全に一様ではない可能性を示す。
+10566	ただしState Induction GateがNO\_GOであり、H1--H3のreplication criteriaが一貫して成立したわけではないため、このtemporal contrast単独から普遍的なcausal mechanismを同定したとは言えない。
+10568	V3で扱うtemporal localizationは、本研究で用いたinterventionによって測定されるrelative causal leverageであり、それ以前のstageで情報が利用されていないことを意味しない。またmediated attenuationもformal causal mediationではない。
+10572	\subsection{4 Stageから得られる統合的な計算像}
+10574	以上を統合すると、Reader PredictionとSelf-Reportの関係は、
+10575	\[
+10576	\text{one shared emotion representation}
+10577	\rightarrow
+10578	\text{two output heads}
+10579	\]
+10580	のような単純な構造ではなく、本研究の結果とより整合するのは、
+10581	\[
+10582	\begin{array}{c}
+10583	\text{共通stimulusからaffect-relevant informationが形成される}
+10584	\\
+10585	\downarrow
+10586	\\
+10590	\textcolor{red}{\text{ReaderとSelfの双方の内部表現から情動関連情報がデコード可能である}}
+10591	\\
+10592	\downarrow
+10593	\\
+10594	\text{しかしtaskごとにcoordinate systemとcausal organizationが異なり得る}
+10595	\\
+10596	\downarrow
+10597	\\
+10598	\text{Base--Instruct間ではgeometryとtask dependenceが再編される}
+10599	\\
+10600	\downarrow
+10601	\\
+10602	\text{Self-Reportに対するlocal interventional sensitivityは}
+10603	\\
+10604	\text{model、task、layer、generation stageによって異なり得る}
+10605	\end{array}
+10606	\]
+10607	というものである。
+10609	この結果は、最終outputの類似性やlinear probeの高いdecodabilityだけから、内部mechanismの同一性を推論することの危険性を示す。
+10613	\subsection{心理的ガードレールへの含意}
+10615	心理的ガードレールという観点から見ると、本研究の結果は、単一の``emotion representation''や単一の``Self-Report layer''を抑制すれば、
+10616	他者理解能力を維持しながらself-directed affective responseだけを普遍的に制御できるという単純な設計を支持しない。
+10618	{\color{red}
+10622	ReaderとSelfの双方から情動関連情報がデコード可能であり、表現幾何や層ごとの因果感受性に部分的な重なりが記述的に観測された。この重なりは共有された情動特異的処理を示すものではないが、粗いinterventionがReader Predictionに必要なinformationにも影響を与える可能性は排除できない。
+10623	}
+10625	一方、V1では完全なcausal interchangeabilityが支持されず、一部modelsではtask-specific specializationが観測された。
+10627	{\color{red}
+10631	したがって、ReaderとSelfが同一のmechanismを共有するとも、互いに独立したmechanismで処理されるとも結論することはできない。
+10632	}
+10634	このことから将来的なselective controlでは、
+10635	{\color{red}
+10639	\[
+10640	\begin{gathered}
+10641	\text{shared affect-relevant informationを保存しつつ、}\\
+10642	\text{task-specific causal utilizationを選択的に制御する}
+10643	\end{gathered}
+10644	\]
+10645	}
+10646	という設計が重要になると考える。
+10648	さらにV2とV3は、そのintervention targetを全model familyへ固定的に転用することにも慎重であるべきことを示す。
+10651	実際、Base-to-Instruct recoveryはfamily-dependentであり、V3のspatial dissociationもcross-family全体で普遍的にconfirmされたわけではない（Valenceにおいて一部familyで、{\color{red}事後的に導入した符号付き基準の下で}同方向の解離が{\color{red}観測された}にとどまる）。
+10653	したがって実用的なguardrailを構築する場合には、各modelについて、
+10654	\[
+10655	\text{representation geometry},
+10656	\qquad
+10657	\text{task specificity},
+10658	\qquad
+10659	\text{causal leverage},
+10660	\qquad
+10661	\text{generation stage}
+10662	\]
+10663	を個別にvalidationし、Reader能力への副作用とともにintervention effectを評価する必要がある。
+10667	\subsection{解釈上の限界}
+10669	本研究におけるSelf-Reportは、standardized promptに対して生成されるmodel-generated affective reportである。
+10671	したがって、本研究の結果はLLMが人間と同様の主観的情動、affective empathy、consciousness、あるいはsentienceを持つことの証拠ではない。同様にReader Predictionも、人間心理学におけるcognitive empathyそのものではない。
+10673	本研究が対象とするのは、これら二つのoperational taskを結ぶaffect-relevant information、representation geometry、およびcausal computationである。
+10675	また、BaseとInstructは独立して得られたtrained artifactsであり、本研究ではpost-training procedureそのものをrandomized interventionしていない。したがってV2で観測された差はpost-trainingのcausal effectではなく、post-training-associated differenceとして解釈する。
+10677	さらに、4-familyおよび3-familyのcross-family analysesは、任意のLLM populationへのpopulation-level generalizationではなく、prespecified model families間におけるconsistencyの評価として位置づける。
+10679	最後に、Behavioral / V1の729-state VAD spaceと、V2 / V3の81-state VA spaceは異なるprobability spaceであるため、Stage間でabsolute expected V/Aを直接比較しない。本研究を横断して統合するのは、各Stage内部で定義したcontrast、geometry、causal effect、relative depth、およびdistributional changeである。
+10683	\subsection{結論}
+10685	以上から本研究は、Reader PredictionとSelf-Reportの関係を、behavioral covariation、internal representation、causal intervention、post-training-associated comparison、generation-stage analysisへと段階的に分解して評価した。
+10687	{\color{red}
+10691	双方のタスクから情動関連情報がデコード可能であり、表現幾何に部分的な重なりが記述的に観測された一方、生のcoordinate systemが直接交換可能であることは示されず、causal organizationにもtask-dependentな差が存在し得る。
+10692	}Base--Instruct間ではrepresentation geometryおよびtask-dependent causal profileに差異が観測され、そのpatternは単純なinformation erasureや一様なdepth relocationだけでは説明できなかった。
+10694	さらにV3では、decodabilityからrobustなcausal controlを直接推論できないことが示され、Gate failure後のexploratory analysisではgeneration-stage-dependentなinterventional sensitivityが観測された。ただし、robustでfamily-generalな単一のSelf-Report causal mechanismは確認されなかった。
+10696	したがって、本研究が支持する中心的な結論は、
+10697	\[
+10698	\text{Behavioral Coupling}
+10699	\neq
+10700	\text{Shared Representation}
+10701	\neq
+10702	\text{Shared Causal Code}
+10703	\neq
+10704	\text{Robust Causal Control}
+10705	\]
+10706	という段階的な分離である。
+10708	この知見は、LLMに主観的感情が存在することを示すものではない。むしろ、他者情動推定に関わる機能を維持しながら、過度なself-directed affective responseを選択的に制御するためには、behavioral outputだけでなく、
+10709	\[
+10710	\text{representation}
+10711	\not\Rightarrow
+10712	\text{causal utilization}
+10713	\]
+10714	という区別を明示的に扱う必要があることを示す。
+10716	{\color{red}
+10720	したがって本研究は、心理的ガードレールそのものを確立するものではなく、将来的なselective interventionを評価するための枠組みを提供するものである。
+10721	}
+10724	\end{CJK*}
+10725	\end{document}

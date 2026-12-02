@@ -1,0 +1,154 @@
+experiment_id: g3
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: gemma
+    variant: base
+    task: self
+    prompt_format: plain
+  data:
+    dataset_path: v1/data/processed/aipsy_4split_all.csv
+    expected_n_pairs: 192
+    split:
+      unit: pair_id
+      ratio:
+      - 0.5
+      - 0.5
+      stratify_by: target_emotion
+    prior_splits:
+      rq1:
+        method: rq1_pair_split
+        train_ratio: 0.7
+        seed: 42
+      rq3:
+        method: rq3_pair_split
+        discovery_ratio: 0.5
+        seed: 42
+    prior_usage_review_path: aidlc/spaces/default/intents/261113-rebuttal-g2-g5/construction/u2-g3-independent-evaluation/functional-design/functional-spec.md
+  cells:
+  - position: prompt_end
+    axis: V
+  - position: prompt_end
+    axis: A
+  - position: pre_V
+    axis: V
+  - position: pre_A
+    axis: A
+  positions:
+  - prompt_end
+  - pre_V
+  - pre_A
+  hook_point: POST_MLP_RESID
+  candidates: va81
+  alpha_grid:
+  - -1.0
+  - -0.5
+  - 0.0
+  - 0.5
+  - 1.0
+  specificity_reference_alpha: 1.0
+  controls:
+    k_random: 5
+    k_orthogonal: 5
+  numerics:
+    capture_mode: batch_aligned
+    pad_to: 320
+  legacy_gate:
+    min_sufficiency_slope: 0.1
+    min_specificity_diff: 0.05
+    min_necessity_attenuation: 0.05
+    max_topic_tvd: 0.15
+    attenuation_min_natural_shift: 0.05
+  stats:
+    bootstrap:
+      unit: pair_id
+      n_boot: 1000
+      seed: 42
+      level: 0.95
+    holm: display_only
+    holm_groups:
+      prompt_end:
+      - prompt_end:V
+      - prompt_end:A
+      generation_stage:
+      - pre_V:V
+      - pre_A:A
+  verdict:
+    allowed:
+    - inconclusive
+    - not_applicable
+    primary_reason: method_unvalidated
+experiment:
+  analysis: g3_independent_gate
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  dry_run_n_pairs: 4
+  identity_check_n_pairs:
+    dry_run: 4
+    production: 2
+upstream:
+  split_seed: 20261117
+  selection_protocol:
+    cv_folds: 8
+    ridge_alphas:
+    - 1.0
+    - 10.0
+    - 100.0
+    - 1000.0
+    - 10000.0
+    preprocessing: standardize
+    tie_break: lowest_layer
+  control_seed: 1117
+  p_exploratory_design: null
+  rq2_causal_pair_ids_file: null
+  recalibration_reference_natural_shift: null
+  discovery_run: results/rebuttal/g3_independent_gate/g3_gemma_base_disc_001
+  g2_verdict_path: results/rebuttal/g2_positive_control/g2_gemma_base_prod_001/g2_verdict.json
+  g2_additional_approval:
+    ref: prod-multimodel-20261119
+    g3_run_id: g3_gemma_base_conf_001
+    source_g2_run_id: g2_gemma_base_prod_001
+    g2_verdict_sha256: 92686c3d25ed4c77de42d33d543978c2b5ab395a556b2f9444d95d8d9202f7e0
+    g2_verdict: inconclusive
+    constraints_acknowledged: true
+    recorded_at: '2026-11-20T08:39:09Z'
+    scope: exploratory_continuation
+    acknowledged_constraints:
+    - G2 (g2_gemma_base_prod_001) の判定は inconclusive。G2・G3 の結果を確認的な効果存在/不存在の証拠にしない。
+    - 192 ペアは既存データの再利用であり、独立性は新しい部位選択の手続きに限る。
+    - Discovery(legacy_single)と Confirmation(batch_aligned)の数値規約の混在を記録する。
+runtime:
+  phase: null
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+required:
+  dry_run:
+  - runtime.phase
+  - runtime.device
+  - runtime.batch_size
+  production:
+  - runtime.phase
+  - runtime.device
+  - runtime.batch_size
+  dry_run:discovery:
+  - upstream.split_seed
+  - upstream.selection_protocol
+  - upstream.control_seed
+  production:discovery:
+  - upstream.split_seed
+  - upstream.selection_protocol
+  - upstream.control_seed
+  dry_run:confirmation:
+  - upstream.discovery_run
+  production:confirmation:
+  - upstream.discovery_run
+  - upstream.g2_verdict_path
+  - upstream.g2_additional_approval

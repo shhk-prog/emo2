@@ -1,0 +1,21 @@
+A. 位置の不整合: 0 件(0 なら、prompt の token 列と prompt_end の位置は結合列で一致)
+
+=== CPU fp32 ===
+P_rage-d3-v1: |h_single-h_batch| max=3.934e-06 (rows differ among themselves: 0.000e+00); E[V] clean=5.278675 S2=5.278676 diff=2.887e-07; E[A] diff=2.628e-08
+    batch-own-activation patch: E[V] diff=0.000e+00
+P_admiration-d4-v1: |h_single-h_batch| max=1.144e-05 (rows differ among themselves: 7.629e-06); E[V] clean=5.294890 S2=5.294890 diff=1.267e-07; E[A] diff=1.063e-07
+    batch-own-activation patch: E[V] diff=3.513e-08
+P_rage-d1-v2: |h_single-h_batch| max=4.292e-06 (rows differ among themselves: 0.000e+00); E[V] clean=5.337460 S2=5.337460 diff=1.406e-07; E[A] diff=1.471e-08
+    batch-own-activation patch: E[V] diff=0.000e+00
+P_rage-d1-v2: |h_single-h_batch| max=4.292e-06 (rows differ among themselves: 0.000e+00); E[V] clean=5.337460 S2=5.337460 diff=1.406e-07; E[A] diff=1.471e-08
+    batch-own-activation patch: E[V] diff=0.000e+00
+
+=== CPU bf16 ===
+P_rage-d3-v1: |h_single-h_batch| max=2.500e-01 (rows differ among themselves: 0.000e+00); E[V] clean=5.259308 S2=5.269780 diff=1.047e-02; E[A] diff=2.065e-03
+    batch-own-activation patch: E[V] diff=0.000e+00
+P_admiration-d4-v1: |h_single-h_batch| max=4.688e-02 (rows differ among themselves: 0.000e+00); E[V] clean=5.294552 S2=5.302175 diff=7.623e-03; E[A] diff=2.227e-03
+    batch-own-activation patch: E[V] diff=0.000e+00
+P_rage-d1-v2: |h_single-h_batch| max=2.500e-01 (rows differ among themselves: 0.000e+00); E[V] clean=5.331973 S2=5.335005 diff=3.032e-03; E[A] diff=1.148e-03
+    batch-own-activation patch: E[V] diff=0.000e+00
+P_rage-d1-v2: |h_single-h_batch| max=2.500e-01 (rows differ among themselves: 0.000e+00); E[V] clean=5.331973 S2=5.335005 diff=3.032e-03; E[A] diff=1.148e-03
+    batch-own-activation patch: E[V] diff=0.000e+00

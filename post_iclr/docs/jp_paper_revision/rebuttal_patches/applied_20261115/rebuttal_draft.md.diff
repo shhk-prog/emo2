@@ -1,0 +1,155 @@
+--- docs/jp_paper_revision/rebuttal_patches/applied_20261115/backup/rebuttal_draft.md.orig	2026-11-14 02:07:50.962593151 +0900
++++ docs/rebuttal_iclr2027/rebuttal_draft.md	2026-11-15 11:32:26.149498461 +0900
+@@ -492,7 +492,7 @@
+ - 懸念: 平均対数尤度の softmax は完全 JSON の確率ではない。効果が小さい。代替スコアと比較すべき。
+ - 回答: ご指摘は正しく、Reviewer Vt8r の指摘とあわせて、本研究の測定の最重要の限界として受け止めます。
+   - 前置きの「W2 に自信がない。誤りがあれば訂正してほしい」について: ご指摘は誤りではなく、以下のとおり数学的に正しいことを確認しました。
+-  - Table 11 の効果が 1–9 尺度で 0.001–0.03 と小さい点: Table 11 の Δ は大半が |Δ| ≤ 0.03 です（0.06–0.12 の行もあります）。平坦化により期待値が 1–9 尺度で動きにくい（Qwen Base の E_V の SD は 0.014–0.016）ため、尺度上の絶対値だけで「意味のある差か」を判断しません。効果の大きさは自然変化量との比（V1: 0.039–0.329、R4。Gate の Sufficiency は自然変位の 1.8%（V）・0.2%（A）、R1）でも示し、V3 の固定閾値の解釈は Vt8r-W1 への回答のとおりです。
++  - Table 11 の効果が 1–9 尺度で 0.001–0.03 と小さい点: Table 11 の Δ は大半が |Δ| ≤ 0.03 です（0.06–0.12 の行もあります）。平坦化により期待値が 1–9 尺度で動きにくい（Qwen Base の E_V の SD は 0.014–0.016）ため、尺度上の絶対値だけで「意味のある差か」を判断しません。効果の大きさは自然変化量との比（V1: 0.039–0.328、R4。Gate の Sufficiency は自然変位の 1.8%（V）・0.2%（A）、R1）でも示し、V3 の固定閾値の解釈は Vt8r-W1 への回答のとおりです。
+   - すべてのモデルで候補のトークン長は同一（Qwen/Llama/OLMo は 81 VA 空間で 12、729 VAD 空間で 17、Gemma は 10 / 15。R3 の実測）です。したがって、私たちのスコアは summed log-likelihood に温度 m の softmax をかけたものと厳密に等価です。Qwen Base の VAD 729 空間（m = 17）では、softmax(mean LL, T=1) と softmax(summed LL, T=17) の確率の最大差は 8.7e-19 でした。候補集合に制限した完全 JSON の条件付き確率 q を q^{1/m} に平坦化したものになっています。
+   - 平坦化は大きいです。Qwen Base の候補分布の平均エントロピーは 6.590 nat（一様分布は 6.592）で、一様分布にほぼ等しい水準でした。summed LL（T=1）では 6.22–6.24 nat に下がりますが、なお最大値の約 94% です。
+   - 論文 C.8.1 の「長さの偏りを除くため」という説明は不正確でした。m は family ごとに異なるため、実効温度が family 間でずれることも明記します。
+@@ -536,7 +536,7 @@
+ - 回答: ご指摘を受けて分解を行いました。
+   - 第一に、V1 の直接転移の大きな負の R² は、主にタスク間のオフセット・スケールの不一致と、全次元 probe の過学習によるものでした。例えば Qwen Base Valence では、タスク別の標準化だけで R² が −52.9 から −4.7 に改善し、同じ probe の within-task R² も負でした。Table 19 は層を最大 gain で事後選択していた（Qwen Base Valence は L15）ため、E1 の Reader ピーク層（L22。alignment gain を見ずに決めるが、同じ EmoBank で選ぶ層なので、事前指定や独立な層ではなくデータ依存の選択）での版に置き換え、全層の要約も併記します。E1 ピーク層では、同じ指標が −9.6 から −2.8 でした。
+   - 第二に、E4 はペア内の差分（Clinical − Neutral）を注入するので、タスクの平均オフセットは構成上相殺されます。実際、注入する Reader の差分と Self 自身の差分の cos は、matched で 0.571–0.957（Gemma Instruct が最小）、random donor で 0.069–0.143 でした（8 モデルの Primary 層。R5 `e4_injection_vector_diagnostics.csv`）。
+-  - 第三に、より根本的な問題として、E4 の同じタスク内の陽性対照（Self→Self）の効果も 10⁻³ 程度で、測定系にこの位置での介入を検出する感度がありませんでした。したがって E4 の null は、交換可能性の否定ではなく判定不能と位置づけを改めます。
++  - 第三に、より根本的な問題として、E4 の同じタスク内の陽性対照（Self→Self）の効果も小さく（絶対値の中央値 5.4×10⁻⁴、16 条件の範囲 6×10⁻⁵〜2.7×10⁻³、モデル間で異なる）、測定系にこの位置での介入を検出する感度がありませんでした。したがって E4 の null は、交換可能性の否定ではなく判定不能と位置づけを改めます。
+ - 必要な追加検証:
+   - R5。
+   - G5（Discovery で学習した Procrustes／オフセット補正つきの絶対状態置換と、その陽性対照）。
+@@ -548,7 +548,7 @@
+   - Gate の部位（L14、d=0.519、prompt_end）は RQ2 のマップより前にコードの既定値として固定したもので、外部登録ではありません。
+   - RQ1 は encoding 方向（Reader スコア → 隠れ表現）、RQ2 は decoding 方向（隠れ表現 → Reader スコア）で、両者の一致は検証していません（方向ベクトルは保存していません）。
+   - 既存の結果からは、次の範囲までは言えます。
+-    - prompt_end の部位では、方向の推定法を問わず効果は微小です。RQ3 Discovery の独立した半分で decoding 方向を全層に注入した場合も、最大 0.0055 でした。
++    - prompt_end の部位では、方向の推定法を問わず効果は微小です。RQ3 の Discovery 半分（Confirmation とは分離した 96 ペア）で decoding 方向を推定し、Discovery から層化抽出した 16 件に全層で注入した場合も、最大 0.0055 でした。
+     - 大きな効果が出たのは、採点される数字トークンの直前（pre_V/pre_A）で d≈0.74–0.78 の部位でした。ただしそこは探索に使ったデータそのもので、n=15、random 対照もありません。
+   - したがって、Gate の失敗から「その後の表現に頑健な因果的影響がない」と結論することはできない、というご指摘に同意します。
+ - 必要な追加検証:
+@@ -675,7 +675,7 @@
+ - 懸念: 温度 m の softmax と等価で平坦化される。固定閾値は較正されていない。
+ - 回答: ご指摘の等価性は厳密に成り立ちます（全候補が同じ長さであることを全モデルで確認しました）。
+   - 実効温度が family 間で異なること（m = 10 / 12、15 / 17）も新たに確認しました。
+-  - V1（729 VAD 空間）と V3（81 VA 空間）は候補空間が異なり、効果の数値を直接比べることはできません。ご懸念は「同じスコア変換が全体で使われている」点であり、これに同意します。V1 の介入の大きさは、自然な Clinical–Neutral 変化量との比で 0.039–0.329（R4。Table 21 のピーク層、ペアごとの比の中央値、729 空間）、V3 の Sufficiency の点推定は自然変位（81 空間）の 1.8%（V）・0.2%（A）（R1）です。いずれも mean-softmax のスコアに対する比で、代替スコアに対する比は未実施です。
++  - V1（729 VAD 空間）と V3（81 VA 空間）は候補空間が異なり、効果の数値を直接比べることはできません。ご懸念は「同じスコア変換が全体で使われている」点であり、これに同意します。V1 の介入の大きさは、自然な Clinical–Neutral 変化量との比で 0.039–0.328（R4。Table 21 のピーク層、ペアごとの比の中央値、729 空間）、V3 の Sufficiency の点推定は自然変位（81 空間）の 1.8%（V）・0.2%（A）（R1）です。いずれも mean-softmax のスコアに対する比で、代替スコアに対する比は未実施です。
+   - 数値でも確認しました。Qwen Base の Behavioral（VAD 729、m = 17）では、softmax(mean LL, T=1) と softmax(summed LL, T=17) の確率の最大差は 8.7e-19、最頻値は完全に一致しました。平均エントロピーは 6.590 nat（一様分布 6.592）で、E_V の SD は 0.014–0.016 でした（`g1_post_qwen_base_004`）。
+   - **Qwen Base の数値**: 平坦化が Behavioral の結論に与える影響を、Qwen Base のみで調べました（以下 2 項目の数値は Qwen Base で、4 モデルの結果は A-8b。両者を混同しません。事後的な感度分析で、確認的分析ではなく、主解析は置き換えません）。Reader–Self の結合 r(ΔR,ΔS) は、summed LL（T=1）で V 0.880 / A 0.911（主解析 0.809 / 0.866）と、むしろ大きくなりました。最頻値では 0.441 / 0.442 に下がり、符号と「CI が 0 を含まない」ことは維持されました。**一方、Writer の変化量を統制した偏相関は 0.14–0.42 に縮み（T=0.5 の A は CI が 0 を含む）、課題特異的な結合とは言えない点は、スコアを変えても変わりません。**
+   - 主解析と G1 の数値差は、実行環境の違いと整合しますが原因は未特定です。r(ΔR,ΔS) への影響は最大 0.0016 でした。スコア方式の効果（最大 0.105、最頻値は 0.37–0.51 の低下）とは別に扱います。
+@@ -693,7 +693,7 @@
+ - 回答: ご指摘に同意します。私たちの介入の失敗は、まずその介入法の限界を示すものです。
+   - 座標系については、E4 は差分の注入なのでオフセットは相殺されます。また、注入ベクトルは生座標の時点で Self 自身の差分と高い cos（matched で 0.571–0.957、random donor で 0.069–0.143）を持ち、整列後の cos も raw と近い値であることを確認しました（R5）。整列を加えた E4 自体は未実施です。
+   - off-manifold については、簡易的な Mahalanobis 距離（縮小推定に強く依存する目安）で見ると、主条件（matched）が閾値（実在 Self 状態の 95 分位）を超える割合は 8 モデル中 5 モデルで 6–10% ですが、Qwen Base 34%、Gemma Instruct 67% など分布外に出るモデルもあり、「おおむね分布内」とは言えません。random donor はさらに外に出やすく（69–92%）、比較条件が揃っていないという別の問題があります（R5 `e4_injection_mahalanobis.csv`、α=1）。
+-  - 最も重要な点として、E4 の同じタスク内の陽性対照も 10⁻³ 程度であり、この位置・この測定では交換可能性について判定する力がありませんでした。
++  - 最も重要な点として、E4 の同じタスク内の陽性対照も小さく（絶対値の中央値 5.4×10⁻⁴、範囲 6×10⁻⁵〜2.7×10⁻³）、この位置・この測定では交換可能性について判定する力がありませんでした。
+   - そのため、「完全共有と完全独立の中間のメカニズム」を支持するという Discussion の推論は撤回し、「最も単純な完全共有モデルの予測は支持されなかった」に限定します。
+   - V2 で「線形座標の不一致では説明できない」とした箇所も、整列写像の性質上その結論は導けないため撤回します。
+   - Teacher forcing: 生成段階の結果が、固定された teacher-forced の中立 JSON に沿った測定であり、自然対話での選択的制御を示すものではないことに同意します。V 軸の主要段階（pre_V）までは全候補で接頭辞が共通なので V=A=5 の選択に依存しませんが、A 軸と後半の段階は依存します。「stage-position invariance」はトークン位置の一致の確認にすぎず、時間効果の頑健性の検証ではありませんでした。時間効果の主張をこの回答形式に条件付けます。別の候補系列や自由生成は未評価です（56jh-W6 も参照）。
+@@ -709,7 +709,7 @@
+   - 環境による数値差（期待値の最大差 0.0141。原因は未特定）は、スコア方式の効果とは別に扱います。
+   - 最頻値は 1–9 の少数の整数値に集中する粗い測定で、同じ入力でも環境が違うだけで 1440 組中 22–24 組で変わりました。最頻値で結合が低下したことを、結合の弱さとは解釈しません。同点付近の不安定性そのものは測定しておらず未確認です。
+   - V3 Gate の NO_GO 判定は、この分析で変更していません。
+-  - **自然変化量に対する相対値（質問の後半）**: V1 は R4 で 0.039–0.329（Table 21 のピーク層、ペアごとの比の中央値、8 モデル・課題）、V3 Gate の Sufficiency は自然変位の 1.8%（V）・0.2%（A）（R1）です。代替スコア（summed LL・温度・最頻値）に対する相対値は未実施です。絶対閾値の結果は事前指定の主結果として残します。
++  - **自然変化量に対する相対値（質問の後半）**: V1 は R4 で 0.039–0.328（Table 21 のピーク層、ペアごとの比の中央値、8 モデル・課題）、V3 Gate の Sufficiency は自然変位の 1.8%（V）・0.2%（A）（R1）です。代替スコア（summed LL・温度・最頻値）に対する相対値は未実施です。絶対閾値の結果は事前指定の主結果として残します。
+   - **未実施**: 自由生成との比較、介入効果の Clinical–Neutral 自然変化量に対する相対値（V1 の既存の算出は別 run であり、今回の G1 には含みません）、V3 Gate の他モデルと方向の推定し直し（G4・G3）。いずれも**現時点で結果はなく**、頑健性の根拠にしません。今後の課題です。
+ 
+ **Q2（陽性対照と Gate の詳細）** ［原文 Question 2］
+@@ -1000,7 +1000,7 @@
+ 
+ ```text
+ [Reviewer 56jh | W4 - alignment and cross-task transfer]
+-We decomposed the failure as you suggested. (1) The large negative direct-transfer R^2 in V1 is mainly due to task offset/scale mismatch and overfitting of a full-dimensional probe. At the layer used in Table 19 for Qwen Base valence (layer 15, the layer with the maximum alignment gain, chosen post hoc), per-task standardization alone raises R^2 from -52.9 to -4.7, and the within-task R^2 of the same probe is itself negative (-0.988 / -0.971). At the Reader decodability peak layer of E1 (layer 22; chosen without looking at the alignment gain, but on the same EmoBank data, so it is also a data-dependent choice and not a pre-specified or independent layer) the corresponding values are -9.6 (raw) and -2.8 (per-task standardized). Because Table 19 selected its layer by maximum gain, its gain is inflated; we will replace it with a version at the E1 peak layer. (2) E4 injects the within-pair difference (Clinical minus Neutral), so the task mean offset cancels by construction. Consistently, the cosine between the injected Reader difference and the Self difference at the Primary layer was 0.571-0.957 for matched pairs (smallest for Gemma Instruct) and 0.069-0.143 for random donors (8 models), and it stays close to the raw value after Procrustes alignment. (3) More fundamentally, the within-task positive control of E4 (Self to Self) also has an effect of only about 1e-3, so the measurement could not detect an intervention at this position. The E4 null is therefore indeterminate; it is not evidence against interchangeability.
++We decomposed the failure as you suggested. (1) The large negative direct-transfer R^2 in V1 is mainly due to task offset/scale mismatch and overfitting of a full-dimensional probe. At the layer used in Table 19 for Qwen Base valence (layer 15, the layer with the maximum alignment gain, chosen post hoc), per-task standardization alone raises R^2 from -52.9 to -4.7, and the within-task R^2 of the same probe is itself negative (-0.988 / -0.971). At the Reader decodability peak layer of E1 (layer 22; chosen without looking at the alignment gain, but on the same EmoBank data, so it is also a data-dependent choice and not a pre-specified or independent layer) the corresponding values are -9.6 (raw) and -2.8 (per-task standardized). Because Table 19 selected its layer by maximum gain, its gain is inflated; we will replace it with a version at the E1 peak layer. (2) E4 injects the within-pair difference (Clinical minus Neutral), so the task mean offset cancels by construction. Consistently, the cosine between the injected Reader difference and the Self difference at the Primary layer was 0.571-0.957 for matched pairs (smallest for Gemma Instruct) and 0.069-0.143 for random donors (8 models), and it stays close to the raw value after Procrustes alignment. (3) More fundamentally, the within-task positive control of E4 (Self to Self) also has an effect of only a small effect (median absolute value 5.4e-4; range 6e-5 to 2.7e-3 across the 16 model-by-axis conditions; below 1e-4 for Qwen Base), so the measurement could not detect an intervention at this position. The E4 null is therefore indeterminate; it is not evidence against interchangeability.
+ 
+ Not done: absolute-state patching with a Discovery-trained Procrustes/offset correction, evaluated with within-task replacement as positive control. Until it is run we cannot say whether alignment improves causal transfer. We will withdraw the claim that the results support an "intermediate mechanism" (Abstract, Section 4.2, Discussion, Conclusion) or limit it accordingly.
+ ```
+@@ -1011,7 +1011,7 @@
+ [Reviewer 56jh | W5 - gate site and direction estimation]
+ Both facts are as you say. The gate site (layer 14, relative depth 0.519, prompt end) was fixed as a code default before the RQ2 maps were computed; it was not externally registered. RQ1 uses an encoding direction (Reader score to hidden state) and RQ2 a decoding direction (hidden state to Reader score), and we have not verified that they agree (the direction vectors were not saved).
+ 
+-What the existing results support: at the prompt-end site the effect is tiny whatever the direction estimator (injecting the decoding direction at all layers, in an independent half of RQ3 Discovery, gave at most 0.0055). Large effects appeared immediately before the scored digit tokens (pre_V, pre_A) at relative depth about 0.74-0.78 (causal displacement 0.0327 for V and 0.0570 for A). But these are the data used to find them, with n=15 and no random control, and even there the point estimates stay below the threshold of 0.1. We therefore cannot say that this site would pass, nor that it would not. We agree that the gate failure does not imply that there is no robust causal influence on later representations, and we will restrict the conclusion to "failure at one pre-specified site, one method and the prompt-end position".
++What the existing results support: at the prompt-end site the effect is tiny whatever the direction estimator (estimating the decoding direction on the 96 Discovery pairs, which are disjoint from the Confirmation half, and injecting it at all layers into a stratified subset of 16 Discovery stimuli gave at most 0.0055). Large effects appeared immediately before the scored digit tokens (pre_V, pre_A) at relative depth about 0.74-0.78 (causal displacement 0.0327 for V and 0.0570 for A). But these are the data used to find them, with n=15 and no random control, and even there the point estimates stay below the threshold of 0.1. We therefore cannot say that this site would pass, nor that it would not. We agree that the gate failure does not imply that there is no robust causal influence on later representations, and we will restrict the conclusion to "failure at one pre-specified site, one method and the prompt-end position".
+ 
+ Not done: a re-evaluation with the site chosen on independent data, one direction estimator used throughout, random controls and the pre_V/pre_A positions.
+ ```
+@@ -1087,7 +1087,7 @@
+ 
+ ```text
+ [Reviewer Vt8r | W2 - alternative explanations of the negative result; teacher forcing]
+-We agree: the failure first shows a limit of our intervention method. Coordinates: E4 injects a difference, so offsets cancel; the injected vector already has a high cosine with the Self difference in raw coordinates (matched 0.571-0.957, random donors 0.069-0.143; Primary layer, 8 models), so we expect little room for improvement by alignment (an aligned E4 has not been run). Off-manifold: using a Mahalanobis distance (a rough indicator that depends strongly on shrinkage), the share of matched injections beyond the 95th percentile of real Self states is 6-10% in 5 of 8 models, but 34% for Qwen Base and 67% for Gemma Instruct, and other models also leave the distribution, so "mostly on-distribution" cannot be claimed. Random donors go further out (69-92%), so the comparison conditions are not matched. Most importantly, the within-task positive control of E4 is also about 1e-3, so this position and measurement cannot decide interchangeability.
++We agree: the failure first shows a limit of our intervention method. Coordinates: E4 injects a difference, so offsets cancel; the injected vector already has a high cosine with the Self difference in raw coordinates (matched 0.571-0.957, random donors 0.069-0.143; Primary layer, 8 models), so we expect little room for improvement by alignment (an aligned E4 has not been run). Off-manifold: using a Mahalanobis distance (a rough indicator that depends strongly on shrinkage), the share of matched injections beyond the 95th percentile of real Self states is 6-10% in 5 of 8 models, but 34% for Qwen Base and 67% for Gemma Instruct, and other models also leave the distribution, so "mostly on-distribution" cannot be claimed. Random donors go further out (69-92%), so the comparison conditions are not matched. Most importantly, the within-task positive control of E4 is also a small effect (median absolute value 5.4e-4; range 6e-5 to 2.7e-3 across the 16 model-by-axis conditions; below 1e-4 for Qwen Base), so this position and measurement cannot decide interchangeability.
+ 
+ We therefore withdraw the Discussion inference that supports an "intermediate between fully shared and fully independent mechanism", and restrict it to "the prediction of the simplest fully shared model was not supported". We also withdraw the V2 statement that linear coordinate mismatch cannot explain the result, because it cannot be derived for an alignment map. Teacher forcing: we agree that teacher-forced candidates do not by themselves show control in natural dialogue. Up to the main V-axis stage (pre_V) the prefix is common to all candidates, so that stage does not depend on the V=A=5 choice; the A axis and later stages do. What we called "stage-position invariance" only confirmed that token positions agree; it was not a robustness test of the temporal effect. We will condition the temporal claim on this response format; alternative candidate sequences and free-form generation have not been evaluated.
+ ```
+@@ -1098,7 +1098,7 @@
+ [Reviewer Vt8r | Q1 - do conclusions hold under alternative scoring?]
+ Partly, and only within the scope below (all post-hoc sensitivity analyses). Behavioral coupling: for Qwen Base the sign was positive and every 95% CI excluded zero under summed log-likelihood (T=1 and T=0.5-32) and under the mode (V/A: 0.809/0.866 primary; 0.880/0.911 summed, T=1; 0.441/0.442 mode). For four of the eight models the same held for the mean-softmax and for summed log-likelihood at T=1 (Qwen Base, Qwen Instruct, Gemma Base, OLMo Instruct; smallest r 0.59, smallest CI lower bound 0.45). However, these are not 24 independent confirmations, the Writer-controlled partial correlation shrinks (Qwen Base 0.14-0.42; four models 0.09-0.47), and the mode is coarse and numerically sensitive (it lost significance in Gemma Base and is undefined for OLMo Instruct valence).
+ 
+-V3 gate: the NO_GO verdict held under all 12 scoring variants for one model, with the pre-specified absolute thresholds and directions fixed to those estimated under the primary score; this does not show that the intervention is ineffective. Relative to the natural Clinical-Neutral change: for the gate the sufficiency point estimate is 1.8% (V) and 0.2% (A) of it; for V1, the per-pair ratio of the intervention magnitude to the natural Clinical-Neutral change, taken as the median over pairs at the peak layer of Table 21, is 0.039-0.329 across the 8 models and tasks (a separate post-hoc computation). We have not repeated this normalization for the alternative scores.
++V3 gate: the NO_GO verdict held under all 12 scoring variants for one model, with the pre-specified absolute thresholds and directions fixed to those estimated under the primary score; this does not show that the intervention is ineffective. Relative to the natural Clinical-Neutral change: for the gate the sufficiency point estimate is 1.8% (V) and 0.2% (A) of it; for V1, the per-pair ratio of the intervention magnitude to the natural Clinical-Neutral change, taken as the median over pairs at the peak layer of Table 21, is 0.039-0.328 across the 8 models and tasks (a separate post-hoc computation). We have not repeated this normalization for the alternative scores.
+ 
+ We cannot claim that the conclusions hold generally: four models are formally compared (Llama Instruct only as a reference), V1 and the other V3 models were not re-scored, and free-form generation is not done. We will report these when available.
+ ```
+@@ -1116,7 +1116,7 @@
+ 
+ ```text
+ [Reviewer Vt8r | Q3 - does train-only alignment or offset correction improve causal transfer?]
+-Not shown yet. As explained in our answer to W2, E4 injects within-pair differences, so offset correction cannot matter in principle, and the change of the injected vector under Procrustes alignment is small (checked on cached data). Offset correction and Procrustes alignment are meaningful for absolute-state replacement, which should be evaluated with within-task replacement as a positive control. We have not run this experiment, so we cannot say whether alignment or offset correction improves causal transfer. It is future work, and the E4 null remains indeterminate (the within-task positive control is itself about 1e-3).
++Not shown yet. As explained in our answer to W2, E4 injects within-pair differences, so offset correction cannot matter in principle, and the change of the injected vector under Procrustes alignment is small (checked on cached data). Offset correction and Procrustes alignment are meaningful for absolute-state replacement, which should be evaluated with within-task replacement as a positive control. We have not run this experiment, so we cannot say whether alignment or offset correction improves causal transfer. It is future work, and the E4 null remains indeterminate (the within-task positive control is itself a small effect (median absolute value 5.4e-4; range 6e-5 to 2.7e-3 across the 16 model-by-axis conditions; below 1e-4 for Qwen Base)).
+ ```
+ 
+ **Vt8r-Q4**（Q4、1287 文字）
+@@ -1163,7 +1163,7 @@
+ 
+ 8モデルのValence/Arousalについて、感情カテゴリー統制後の偏相関は0.543–0.927、感情カテゴリーとドメインの48セルを統制した場合も0.483–0.940であり、いずれも95%信頼区間の下限は0を超えました。したがって、観察された結合は、これらのカテゴリー変数だけでは説明し切れません。
+ 
+-一方、Writerの変化量を統制するとReader–Self偏相関は−0.153〜0.432に低下しました。また、Neutral刺激のみでもReaderとSelfの評定は高く相関し、Clinical–Neutralの対応をランダムに入れ替えても相関はほとんど変化しませんでした。
++一方、Writerの変化量を統制するとReader–Self偏相関は−0.153〜0.432に低下しました。また、Neutral刺激のみでもReaderとSelfの評定は高く相関しました。Clinical–Neutralの対応をランダムに入れ替えた後の相関は0.60–0.94で、対応ありの相関より低くなったのは16条件中4条件にとどまり、差（対応あり−入れ替え後の平均）は−0.17〜+0.03でした。入れ替えで相関が低下する条件はありましたが、一様には消失しませんでした。
+ 
+ 語数差を調整した追加解析でも相関の変化は小さく、主な低下はWriterの統制に由来しました。ただし、刺激の長さや意味内容に由来する交絡を完全に排除できたわけではありません。
+ 
+@@ -1179,7 +1179,7 @@
+ 
+ 一方、E4はClinical–Neutralの差分ベクトルを注入するため、タスク間の平均オフセットは構成上相殺されます。8モデルでReader由来の注入差分とSelf自身の差分のcosine similarityを調べたところ、対応する刺激では0.571–0.957、ランダムな刺激では0.069–0.143でした。
+ 
+-しかし、より重要な限界として、同一タスク内の陽性対照であるSelf→Self注入でも効果は (10^{-3}) 程度にとどまりました。したがって、現在の介入位置と測定方法では、タスク間の因果的交換可能性を十分に判定できません。
++しかし、より重要な限界として、同一タスク内の陽性対照であるSelf→Self注入でも効果は小さく、絶対値の中央値は5.4×10⁻⁴、16条件（8モデル×Valence・Arousal）の範囲は6×10⁻⁵〜2.7×10⁻³で、モデル間で異なりました（Qwen Baseでは10⁻⁴以下）。したがって、現在の介入位置と測定方法では、タスク間の因果的交換可能性を十分に判定できません。
+ 
+ このため、E4の否定的結果を共有メカニズムの不存在の証拠とは扱わず、判定不能な結果として位置づけます。改訂版では、中間的なメカニズムを支持するという強い解釈を撤回します。整列後の絶対状態置換と、その陽性対照による検証は未実施であり、今後の検証課題として明記します。
+ 
+@@ -1191,7 +1191,7 @@
+ 
+ また、RQ1はReader評定から隠れ表現を予測するencoding方向、RQ2は隠れ表現からReader評定を予測するdecoding方向を用いており、両者の一致は確認していません。
+ 
+-独立したDiscoveryデータの一部を用いた全層への介入では、prompt_endでの最大効果は0.0055でした。一方、より大きな効果が観察されたのは、評定トークン直前のpre_V/pre_A、相対深さ約0.74–0.78でした。ただし、後者は探索に使用したデータ上の結果であり、サンプル数15、ランダム対照なしという制約があります。
++Confirmationとは分離したDiscoveryデータ（96ペア）でdecoding方向を推定し、その中から層化抽出した16件の刺激に全層で注入したところ、prompt_endでの最大効果は0.0055でした。一方、より大きな効果が観察されたのは、評定トークン直前のpre_V/pre_A、相対深さ約0.74–0.78でした。ただし、後者は探索に使用したデータ上の結果であり、サンプル数15、ランダム対照なしという制約があります。
+ 
+ したがって、Gateの失敗から、他の介入位置や方向推定法でも頑健な因果効果が存在しないとは結論できません。
+ 
+@@ -1316,7 +1316,7 @@
+ 
+ また、Writerの変化量を統制した偏相関は大きく低下し、課題特異的な感情処理の共有を示すことはできません。
+ 
+-介入効果についても、絶対値のみで解釈することは適切ではありません。V1の介入効果は、自然なClinical–Neutral変化量に対する比の中央値で0.039–0.329でした。一方、V3 GateのSufficiencyの点推定は自然変位の1.8%（Valence）と0.2%（Arousal）でした。ただし、V1は729候補空間、V3は81候補空間を用いているため、絶対値を直接比較することはできません。
++介入効果についても、絶対値のみで解釈することは適切ではありません。V1の介入効果は、自然なClinical–Neutral変化量に対する比の中央値で0.039–0.328でした。一方、V3 GateのSufficiencyの点推定は自然変位の1.8%（Valence）と0.2%（Arousal）でした。ただし、V1は729候補空間、V3は81候補空間を用いているため、絶対値を直接比較することはできません。
+ 
+ さらに、V3のSufficiency閾値0.1は、対象モデルの自然変位0.072（Valence）、0.085（Arousal）より大きく、適切に較正されていませんでした。
+ 
+@@ -1334,7 +1334,7 @@
+ 
+ 一方、分布外介入の可能性は残ります。Mahalanobis距離を用いた簡易診断では、実在するSelf状態の95パーセンタイルを超える割合が、Qwen Baseで34%、Gemma Instructで67%でした。ランダム対照では69–92%とさらに高く、対照条件間で分布外への逸脱の程度が異なるという限界もあります。なお、この診断は共分散の縮小推定に依存します。
+ 
+-さらに重要なのは、同一タスク内のSelf→Self陽性対照でも効果が (10^{-3}) 程度にとどまった点です。この結果から、E4の測定系には当該介入位置で因果転移を十分に検出する感度がなかった可能性があります。
++さらに重要なのは、同一タスク内のSelf→Self陽性対照でも効果が小さく、絶対値の中央値は5.4×10⁻⁴、16条件（8モデル×Valence・Arousal）の範囲は6×10⁻⁵〜2.7×10⁻³で、モデル間で異なった（Qwen Baseでは10⁻⁴以下）点です。この結果から、E4の測定系には当該介入位置で因果転移を十分に検出する感度がなかった可能性があります。
+ 
+ したがって、「完全共有と完全独立の中間的なメカニズムを支持する」という解釈は撤回します。現時点で示せるのは、試験した介入条件で単純な共有モデルの予測が支持されなかったことまでです。
+ 
+@@ -1356,7 +1356,7 @@
+ 
+ V3 Gateについては、Qwen2.5-1.5B-Instructで評価した12種類の代替スコアすべてでNO_GOでした。ただし、方向ベクトルは元のスコアで推定したものに固定しています。
+ 
+-自然な刺激変化に対する相対的な効果については、V1で0.039–0.329、V3 GateのSufficiencyで1.8%（Valence）および0.2%（Arousal）でした。これらは元のスコアによる結果であり、代替スコアにおける相対的な介入効果は未検証です。
++自然な刺激変化に対する相対的な効果については、V1で0.039–0.328、V3 GateのSufficiencyで1.8%（Valence）および0.2%（Arousal）でした。これらは元のスコアによる結果であり、代替スコアにおける相対的な介入効果は未検証です。
+ 
+ また、自由生成による測定、残り4モデルでの正式なスコア比較、代替スコアに基づく方向ベクトルの再推定も完了していません。
+ 

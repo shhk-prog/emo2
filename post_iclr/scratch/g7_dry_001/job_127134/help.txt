@@ -1,0 +1,18 @@
+usage: g7_necessity.py [-h] [--config CONFIG] --run-kind
+                       {dry_run,production,cpu_test} [--run-id RUN_ID]
+                       [--approval-ref APPROVAL_REF] [--device DEVICE]
+                       [--batch-size BATCH_SIZE] [--output-root OUTPUT_ROOT]
+                       [--preflight]
+
+G7: 必要性の再設計(行ごとの射影除去。案 A)。pre_A の 4 構成。探索的解析。
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --run-kind {dry_run,production,cpu_test}
+  --run-id RUN_ID
+  --approval-ref APPROVAL_REF
+  --device DEVICE
+  --batch-size BATCH_SIZE
+  --output-root OUTPUT_ROOT
+  --preflight

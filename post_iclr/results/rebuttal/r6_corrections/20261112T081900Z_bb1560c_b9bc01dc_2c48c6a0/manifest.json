@@ -1,0 +1,49 @@
+{
+  "analysis": "r6_corrections",
+  "run_id": "20261112T081900Z_bb1560c_b9bc01dc_2c48c6a0",
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-12T08:19:00.874895+00:00",
+  "finished_at": "2026-11-12T08:19:00.906978+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/r6_corrections.py"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py"
+  ],
+  "config_path": "configs/rebuttal_reanalysis.yaml",
+  "config_sha256": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "configs/rebuttal_reanalysis.yaml": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+    "v1/results/derived/v1_phase_c_prompt_end/qwen_base/e4_interchangeability_results.csv": "52b9c86a608b7bbb32ee70663d141849cfd5b65d33e65c8824a0a22a3bad096d",
+    "v1/results/derived/v1_phase_c_prompt_end/qwen_instruct/e4_interchangeability_results.csv": "dd66501d627dd970ec8d1e2271f81e5755638b7716b334491797e43b5c70404a",
+    "v1/results/derived/v1_phase_c_prompt_end/llama_base/e4_interchangeability_results.csv": "da24989030955b7b980b3dfa8e8a5ec0001e97540511bdc47d6189c159b35199",
+    "v1/results/derived/v1_phase_c_prompt_end/llama_instruct/e4_interchangeability_results.csv": "7e3953a427a7bd145ebf6022f750a837e55be13e66c3b2168936c699d18643fb",
+    "v1/results/derived/v1_phase_c_prompt_end/gemma_base/e4_interchangeability_results.csv": "44232a3eae179f4d0129ffd39de6a60be2827e24c94cad2bcfb918cc618d7738",
+    "v1/results/derived/v1_phase_c_prompt_end/gemma_instruct/e4_interchangeability_results.csv": "3383709af718758f633b53b527486d76cb8784255e05b072b6f06e6c7ba4256b",
+    "v1/results/derived/v1_phase_c_prompt_end/olmo_base/e4_interchangeability_results.csv": "b925263cc19b5d5daf3d5371be89d6b5caeead02d87cb63152fac629389c250b",
+    "v1/results/derived/v1_phase_c_prompt_end/olmo_instruct/e4_interchangeability_results.csv": "90ccc9cccf83e14653e34afe7d458e2f5d34260601fdf9c00cddc5a1b0904ce7",
+    "v3/results/derived/v3_cross_model_replication_summary.json": "61a11c4a3d7cf999171a103916d55693b385e8b7b7a89f7e5cb34ca7dcc66188",
+    "v3/results/derived/frozen_h1_replication_direction.json": "ce13bb7f32013842321238900a4309a074fac4bca2bfb5a0bd404933be3af544"
+  },
+  "outputs_sha256": {
+    "table22_e4_primary.csv": "8695798a8466e6d869511807a0a4e3c8ca5e08f29a2b20237439c1aad0190b23",
+    "table22_e4_primary.tex": "2cd6f6286b77f908cfd5a1b973a47cfe1b03fc81e0af72f3da8acd4289ae9a04",
+    "h1_replication_two_criteria.csv": "81832242d2fbba3e834afd0d9063524d763cb0cac34ab7032981640f57d2bc01",
+    "summary.json": "9512e3037fa667ab3dc22bd71d05151ab5a99c63a6e0815a1d20d97e945c0951"
+  },
+  "notes": []
+}

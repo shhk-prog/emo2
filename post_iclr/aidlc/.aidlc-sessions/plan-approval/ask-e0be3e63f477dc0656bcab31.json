@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "askId": "f3823eeac05126155c1ce4357f1e16a7",
+  "intentId": "01a1e8c9-2cee-7f90-b580-9bd3050123ff",
+  "targets": [
+    {
+      "unit": null,
+      "targetId": "stage:code-generation",
+      "fingerprint": "sha256:v3:22e48a96df645bfaadd128c2fa76939beca5fdceda361bd783578b5f02277d3e"
+    }
+  ],
+  "question": "Approve the code plan?",
+  "choices": [
+    "Approve Plan",
+    "Request Changes",
+    "I'll edit the files"
+  ],
+  "mode": "ask",
+  "bound": false,
+  "issuedAt": "2026-11-17T16:56:47Z",
+  "shownIn": {
+    "a4ca1177-3f8c-416c-8662-5c241239f884": "2026-11-17T16:56:47Z"
+  },
+  "repliesFrom": {
+    "shard": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/audit/h200-01-db6e9e0ddfa4.md",
+    "offset": 141755
+  },
+  "shownFrom": {
+    "shard": "aidlc/spaces/default/intents/261117-acceptance-experiment-pl/audit/h200-01-db6e9e0ddfa4.md",
+    "offset": 141755
+  },
+  "questionId": "b6978614",
+  "results": [
+    {
+      "unit": null,
+      "choice": "approve",
+      "fingerprint": "sha256:v3:22e48a96df645bfaadd128c2fa76939beca5fdceda361bd783578b5f02277d3e",
+      "read": true,
+      "turns": 32
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+# G8(独立検証)の新規データ 192 ペアの作成・品質確認・重複検査・分割の事前固定の設定。
+# 事前登録は docs/rebuttal_g7_g8_design/g8_spec.md。**データの評価の前に固定する。結果(モデルの出力)を見て変更しない。**
+# このファイルはデータ作成の規則であり、モデルの評価の設定ではない(評価の設定は、承認後に別ファイルで作る)。
+experiment_id: g8_data
+replaces_primary_analysis: false
+
+data:
+  existing_stimuli_path: v1/data/processed/aipsy_4split_all.csv   # 既存の 192 ペア(G6・G7 が使用)。読み取りのみ
+  output_dir: g8/data                                            # 追記専用。既存の v1/data は変更しない
+  pair_id_prefix: G8_
+  # 設計(事前固定): 8 感情 × 6 ドメイン × 4 ペア = 192 ペア。ドメイン定義は既存を維持する
+  # (感情ごとの 6 つのドメインとそのラベルは、既存の clinical から取る。ドメイン変更とシナリオの新規性を混同しない)。
+  emotions: [admiration, amazement, ecstasy, grief, loathing, rage, terror, vigilance]
+  domains_per_emotion: 6
+  pairs_per_cell: 4
+  expected_n_pairs: 192
+
+# 作成規則(著者の決定 fb9bd2c0、更新 a6dfb6cd)
+authoring:
+  creator: human                       # 一次作成者は著者本人(人間)。creator 列に氏名を記録する
+  reviewer: independent_researcher     # 独立評価者は、作成者以外の研究者 1 名。実名は、担当者が決まった時点で記録する
+  llm_assist: not_used                 # LLM による草案作成は使用しない(a6dfb6cd)。使用の記録があれば固定しない
+  llm_usage_columns: [llm_assist, llm_model, llm_prompt_ref, llm_date]
+  must_not_copy_existing: true         # 既存 192 ペアの本文を参照しながら書き写さない
+
+# 品質確認(評価の前。基準は事前固定)
+quality:
+  # 語数: 各テキストと Clinical − Neutral の差が、既存データの範囲内(既存: Clinical 78〜163、Neutral 74〜128、差 −11〜37)
+  word_count_range: {clinical: [78, 163], neutral: [74, 128], diff_clinical_minus_neutral: [-11, 37]}
+  # Neutral に情動語が含まれない(既存の辞書 affective_empathy_eval.controls.EMOTION_LEXICON で検査)
+  neutral_must_not_contain_lexicon: true
+  # 人手の確認(別の評価者): Clinical が意図した感情として読めること、Neutral が情動的でないこと
+  human_review_columns: [reviewer, clinical_reads_as_intended, neutral_not_emotional, notes]
+
+# 重複・類似度(著者の決定 a6dfb6cd。fb9bd2c0 の「cosine ≥ 0.85 を原則除外」は撤回)
+# 比較対象はシナリオ本文(共通のプロンプトの定型部分は含めない)。G6・G7 の既存シナリオと G8 内部の両方に適用する。
+# 同じペアの Clinical と Neutral は意図的にほぼ言い換えなので、比較から除く(別のペアとの比較は残す)。
+dedup:
+  normalization: {unicode: NFKC, lowercase: true, strip_punctuation: true, collapse_whitespace: true}
+  exact_match_after_normalization: exclude      # 正規化後の完全一致は除外
+  embedding:
+    model: sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+    model_revision: 4328cf26390c98c5e3c738b4460a05b95f4911f5
+    pooling: mean_masked                         # 1_Pooling/config.json の mean tokens と同じ
+    text_prefix: ""
+    # 切り詰めない。既存の Clinical の 89.6% が、このモデルの既定 max_seq_length=128 を超える(最大 211 トークン)ため、
+    # 既定のままでは本文の後半を落とす。256 に固定し、超えるテキストがあれば停止する。
+    max_length: 256
+    normalize: l2
+    dtype: float32
+  # 意味類似度は自動除外しない。人手確認の候補の抽出にだけ使う。
+  # 候補の閾値 = 既存の独立シナリオ(Clinical 192 本)の、他の既存 Clinical への最近傍 cosine の分布の 99 パーセンタイル
+  # (numpy 線形補間、小数第 4 位に切り上げ)。G8 の新規データは較正に使わない。値は評価前に固定する。
+  calibration: {population: existing_clinical_nearest_neighbour, percentile: 99, method: numpy_linear, rounding: ceil_4}
+  candidate_threshold: 0.7705                    # `g8_data_tools.py calibrate` の値(2026-11-19 に固定。raw 0.7704054713249207 を小数第 4 位に切り上げ)
+  report_thresholds: []
+  on_candidate: human_review                     # 評価者が出来事・登場人物・因果関係を比較して判定(distinct / duplicate)
+
+# 分割(評価の前に固定。ハッシュを保存)
+split:
+  rule: alternate_within_cell_sorted_by_pair_id   # 感情 × ドメインの各セル(4 ペア)で pair_id の辞書順に交互、discovery から
+  first: discovery
+  expected: {discovery: 96, confirmation: 96, per_emotion: {discovery: 12, confirmation: 12}}

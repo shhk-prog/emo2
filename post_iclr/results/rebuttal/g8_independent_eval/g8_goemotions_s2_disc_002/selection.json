@@ -1,0 +1,42 @@
+{
+  "stage": "stage2",
+  "phase": "discovery",
+  "run_id": "g8_goemotions_s2_disc_002",
+  "registry_sha256": "196a36a0157f6adb37301c12d4b519bb8966a09ec36bbda55031bf6a54cfe423",
+  "target_axes": [
+    "V"
+  ],
+  "selected": "single-token-pre_V",
+  "n_passing_target_axes": 6,
+  "passing_target_axes_config_ids": [
+    "single-token-pre_V",
+    "single-window-pre_V",
+    "single-window-pre_A",
+    "window-token-pre_V",
+    "window-window-pre_V",
+    "window-window-pre_A"
+  ],
+  "n_passing_both_axes": 6,
+  "passing_both_axes_config_ids": [
+    "single-token-pre_V",
+    "single-window-pre_V",
+    "single-window-pre_A",
+    "window-token-pre_V",
+    "window-window-pre_V",
+    "window-window-pre_A"
+  ],
+  "priority_order": [
+    "single-token-prompt_end",
+    "single-token-pre_V",
+    "single-token-pre_A",
+    "single-window-prompt_end",
+    "single-window-pre_V",
+    "single-window-pre_A",
+    "window-token-prompt_end",
+    "window-token-pre_V",
+    "window-token-pre_A",
+    "window-window-prompt_end",
+    "window-window-pre_V",
+    "window-window-pre_A"
+  ]
+}

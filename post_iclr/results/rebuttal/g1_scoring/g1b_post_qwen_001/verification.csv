@@ -1,0 +1,40 @@
+check,value,tolerance,passed,informational,note
+mean_softmax/probabilities_sum_to_one,3.3306690738754696e-16,1e-09,True,False,
+sum_softmax/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+mode/probabilities_sum_to_one,0.0,1e-09,True,False,
+sum_softmax_T0.5/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+sum_softmax_T2/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+sum_softmax_T4/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+sum_softmax_T8/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+sum_softmax_T15/probabilities_sum_to_one,3.3306690738754696e-16,1e-09,True,False,
+sum_softmax_T17/probabilities_sum_to_one,3.3306690738754696e-16,1e-09,True,False,
+sum_softmax_T32/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+mode_mean/probabilities_sum_to_one,0.0,1e-09,True,False,
+sum_softmax_T12/probabilities_sum_to_one,4.440892098500626e-16,1e-09,True,False,
+va_candidate_length_is_constant,1.0,,True,True,長さの種類=[12]
+va_sum_softmax_T_m_equals_mean_softmax,1.0408340855860843e-17,1e-09,True,False,
+va_mode_equals_mode_mean,0.0,0.0,True,False,
+topic_candidate_length_distinct_values,2.0,,True,True,"長さ=[6, 7]"
+topic_argmax_sum_differs_from_argmax_mean_rate,0.011494252873563218,,True,True,Topic の mode（summed）と mode_mean（token 平均）が違う記録の割合。長さが同じなら 0
+test_rows_complete_all_conditions,58.0,,True,False,
+structure/n_records_VA_81,0.0,0.0,True,False,2182 vs 2182
+structure/n_records_TOPIC,0.0,0.0,True,False,174 vs 174
+structure/n_train_rows,0.0,0.0,True,False,134 vs 134
+structure/n_test_rows,0.0,0.0,True,False,58 vs 58
+structure/n_records_VA_81_equals_formula,0.0,0.0,True,False,2182 vs 2182
+structure/n_records_TOPIC_equals_formula,0.0,0.0,True,False,174 vs 174
+structure/config_expected_equals_formula,0.0,0.0,True,False,2182/174 vs 2182/174
+structure/raw_va_shape,0.0,0.0,True,False,"[2182, 81] vs [2182, 81]"
+structure/raw_topic_shape,0.0,0.0,True,False,"[174, 4] vs [174, 4]"
+structure/no_duplicate_condition_records,0.0,0.0,True,False,0 vs 0
+gate_criteria_equal_v3_config,0.0,0.0,True,False,model_info の gate_criteria と V3 設定が同じ（閾値を結果に合わせて変えていない）
+rescore_structure_check_passed,0.0,0.0,True,False,failed=[]
+runtime_environment_recorded,0.0,0.0,True,False,
+actual_dtype_is_bfloat16,0.0,0.0,True,False,actual_dtype=torch.bfloat16
+code_sha256_recorded,28.0,,True,False,
+mean_softmax_vs_same_run_rq1_results/gate_quantities_max_abs_diff,2.1614654510671016e-15,1e-06,True,False,
+mean_softmax_vs_same_run_rq1_results/decision_valence_equal,0.0,0.0,True,False,NO_GO vs NO_GO
+mean_softmax_vs_same_run_rq1_results/decision_arousal_equal,0.0,0.0,True,False,NO_GO vs NO_GO
+mean_softmax_vs_same_run_rq1_results/decision_equal,0.0,0.0,True,False,NO_GO vs NO_GO
+mean_softmax_vs_same_run_rq1_results/criteria_pass_flags_equal,0.0,0.0,True,False,
+mean_softmax_decision_equals_primary_v3_rq1_results,1.0,,True,True,主解析 run（別 GPU・別時刻）との比較。数値は GPU・環境で動くので参考値

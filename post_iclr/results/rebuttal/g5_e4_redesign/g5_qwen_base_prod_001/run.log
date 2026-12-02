@@ -1,0 +1,6 @@
+2026-11-19T13:21:05Z	allocate	run_id=g5_qwen_base_prod_001 run_kind=production experiment_id=g5
+2026-11-19T13:21:09Z	begin	manifest.start.json を作成
+2026-11-19T13:21:09Z	fit	transform_sha256=75804a98fb92167dcd07d91dde39f9d95f151431ec0f9d46d233c58971f4f7db
+2026-11-19T13:23:40Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 292, "n_checked": 384, "max_joint_length_by_task": {"self": 290, "reader": 292}}
+2026-11-19T13:24:19Z	identity_check	within_tolerance=True max_abs_diff=0.0
+2026-11-19T16:56:12Z	finish	status=completed error=None

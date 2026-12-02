@@ -1,0 +1,1428 @@
+5744	\section{V1結果}
+5745	\label{sec:v1-results}
+5748	{\color{red}
+5757	\begin{figure}[t]
+5758	\centering
+5759	\includegraphics[width=\textwidth]{figures/r11_fig3_v1_full_a.pdf}
+5760	\caption{\textcolor{red}{V1の層別プロファイル（付録、1/2：Qwen 2.5とLlama 3.2のBase・Instruct）。上段：Valenceのheld-outデコード可能性（$R^2$）、中段：Arousalのデコード可能性（$R^2$）、下段：E3の層別介入によるVA出力のシフト（$\times10^{-3}$、付録の表と同じ量）。青：Reader、橙：Self。横軸は相対深度。縦軸はパネルごとに独立。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}
+5761	\label{fig:v1_layer_profiles_full}
+5762	\end{figure}
+5763	\begin{figure}[t]
+5764	\centering
+5765	\includegraphics[width=\textwidth]{figures/r11_fig3_v1_full_b.pdf}
+5766	\caption{\textcolor{red}{V1の層別プロファイル（付録、2/2：Gemma 3とOLMo 2のBase・Instruct）。上段：Valenceのheld-outデコード可能性（$R^2$）、中段：Arousalのデコード可能性（$R^2$）、下段：E3の層別介入によるVA出力のシフト（$\times10^{-3}$、付録の表と同じ量）。青：Reader、橙：Self。横軸は相対深度。縦軸はパネルごとに独立。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}
+5767	\label{fig:v1_layer_profiles_full_b}
+5768	\end{figure}
+5769	}
+5771	\input{tables/v1_internal_sharing_summary.tex}
+5772	{\color{red}
+5777	事後解析（post hoc）として、直接クロスデコードの決定係数$R^2$を、タスクごとの標準化後の値、およびReaderのデコード最良層での値とともに、表\ref{tab:v1_e2_standardized_supplement}に示す。
+5778	\input{tables/v1_e2_standardized_supplement.tex}
+5779	}
+5786	\section{V1考察}
+5787	\label{sec:v1-discussion}
+5789	V1の結果は、Behavioral Stageで観測されたReader--Self couplingが単なる最終outputの相関だけではなく、両taskにaffect-relevant informationが内部的に存在することと整合する一方、そのrepresentationやcausal useが単純に同一であるわけではないことを示した。
+5791	まずE1では、Primary 4 model familiesのBase / Instructの双方において、ReaderとSelfのhidden statesからhuman Reader Valence / Arousalをheld-outでdecodeできた。多くのmodel / axisではReaderとSelfのpeak depthも近接していた。
+5793	{\color{red}
+5797	これは、ReaderとSelfの双方の内部representationから情動関連情報がデコード可能であるという観測と整合する。ただし、デコード可能性だけでは、両taskが同じ情報を共有しているとも、独立に処理しているとも結論できない。
+5798	}
+5800	一方で、一部conditionsではpeak relative depthに0.2以上の乖離も観測された。したがって、
+5801	\[
+5802	\text{shared affect-relevant information}
+5803	\neq
+5804	\text{identical readout location}
+5805	\]
+5806	である。
+5808	E2では、ReaderとSelfのstimulus geometryについて全conditionsで正のRSAが観測された一方、direct cross-decodingは大きく負となるconditionsが多かった。Procrustes alignmentによって性能が改善したことから、ReaderとSelfのrepresentationはraw coordinate systemとして直接交換可能なのではなく、線形変換によって部分的に整列可能なgeometryを持つと解釈できる。この結果は、
+5809	\[
+5810	\text{similar relational geometry}
+5811	\neq
+5812	\text{same coordinate system}
+5813	\]
+5814	という区別を示す。
+5816	Phase Bのsemantic controlsでは、Word Shuffleによる一貫したperformance dropが見られた。したがってV1のdecodabilityを単純なbag-of-words lexical shortcutだけで説明することは困難である。一方、ParaphraseおよびOutcome Reversalのnonfallback sample数は小さいため、これらはsemantic validityを補強するevidenceとして限定的に解釈する。
+5818	Phase CのE3では、ReaderとSelfのlayer-wise causal profilesに中程度から高い正のrank correlationが見られた。多くのmodelsではcausal peakも同一または近接layerに存在した。
+5819	{\color{red}
+5823	したがってReaderとSelfでは、affect-relevant informationがdecode可能であるだけでなく、hidden-state perturbationに対するlayer-level sensitivityにも部分的な重なりが記述的に観測された。この重なりは共有された因果的機構を示すものではない。
+5824	}
+5826	しかし、direction cosine similarityはmodelによって大きく異なり、ほぼ0となるconditionsも存在した。したがって、
+5827	\[
+5828	\text{similar causal sensitivity profile}
+5829	\neq
+5830	\text{same causal direction}
+5831	\]
+5832	である。
+5834	これはE4でさらに明確になった。Reader由来のstimulus-associated hidden-state differenceをSelfへ移植したmatched interventionは、
+5835	random-direction controlに対してFDR補正後にrobustなspecificityを示さなかった。したがって、
+5836	\[
+5837	\text{Reader representation}
+5838	\not\Rightarrow
+5839	\text{causally interchangeable Self representation}
+5840	\]
+5841	である。
+5843	これは本研究にとって重要なnegative resultである。Behavioral coupling、linear decodability、representation geometry、layer-wise causal profileの類似だけから、ReaderとSelfが同じcausal codeを直接共有しているとは言えない。
+5845	最後にE6では、Task \(\times\) SiteType interactionが一部のmodelsで支持された一方、そのpatternは全model familiesには一貫して一般化しなかった。したがって、ReaderとSelfの計算にはpartial causal specializationが存在する可能性があるが、family-generalな二回路構造を示す証拠とは解釈しない。
+5846	{\color{red}
+5850	以上からV1は、情動関連情報のデコード可能性、表現幾何の記述的類似性、および層ごとの因果感受性を示した。しかし、タスク間の介入は十分に強い同一タスク内の陽性対照（事後解析）を欠いていたため、現在の証拠は、ReaderとSelfが部分的に共有された、完全に共有された、あるいは別個の因果的実装のいずれに依拠しているかを決定しない。
+5851	}
+5859	\section{V1からV2への接続}
+5860	\label{sec:v1-to-v2}
+5862	V1では、ReaderとSelfの双方にaffect-relevant informationが存在し、representation geometryおよびlayer-wise causal sensitivityにも一定の共有性があることが示された。
+5864	一方、direct cross-decodingは弱く、cross-task causal interchangeabilityも支持されなかった。さらに、peak depth、causal magnitude、
+5865	intervention direction、task-specific site sensitivityにはmodel間およびBase / Instruct間で差が存在した。
+5867	ここからBaseからInstructへの変化に伴って、このrepresentation--report relationの何が変わるのかという問いが生じる。
+5869	V1でBaseとInstructの双方にaffect-relevant informationが存在したため、post-training後のbehavioral changeを単純なinformation erasureだけで説明できるとは限らない点が重要である。
+5870	可能性としては、
+5871	\begin{enumerate}
+5872	    \item representation geometryの変換
+5873	    \item Reader--Self sharingの再編
+5874	    \item causal leverageの再配置
+5875	    \item representationからoutput distributionへのreadout変更
+5876	\end{enumerate}
+5877	の4つが区別される。
+5879	そこでV2では比較軸を
+5880	\[
+5881	\text{Reader}\leftrightarrow\text{Self}
+5882	\]
+5883	から、
+5884	\[
+5885	\text{Base}\leftrightarrow\text{Instruct}
+5886	\]
+5887	へ変更し、Matched-Plain conditionをPrimary comparisonとしてprompt-format differenceを統制した上で、post-training-associated reorganizationを検証する。
+5896	\section{V2概要}
+5897	\label{app:v2-methods}
+5899	{\color{red}
+5903	Base--Instruct間の差異を説明する四つの競合仮説の操作的定義は次のとおりである。(1) Erasure：post-training後に、感情関連情報のデコード可能性が失われること。(2) Uniform Relocation：情報または因果効果のピークが、一様に深い層へ移動すること。(3) Reader--Self Separation：両課題の表現上の共有が減少すること。(4) Recoverable Bottleneck：Base由来の表現を移植することで、変化した評定分布が回復すること。
+5904	}
+5906	V2段階の概要を図~\ref{fig:v2_overview}に示す。
+5909	\begin{figure*}[t]
+5910	\centering
+5912	\begin{tikzpicture}[
+5913	    scale=0.72,
+5914	    transform shape,
+5915	    font=\small,
+5916	    every node/.style={align=center},
+5917	    line/.style={
+5918	        line width=0.7pt
+5919	    },
+5920	    arrow/.style={
+5921	        ->,
+5922	        line width=0.8pt
+5923	    },
+5924	    rq/.style={
+5925	        draw,
+5926	        rounded corners=1.5pt,
+5927	        line width=0.6pt,
+5928	        text width=4.0cm,
+5929	        minimum height=2.0cm,
+5930	        inner sep=5pt,
+5931	        align=center,
+5932	        font=\footnotesize
+5933	    }
+5934	]
+5936	\node[font=\bfseries\large] at (6,0)
+5937	{V2：事後学習に関連する再編成（POST-TRAINING-ASSOCIATED REORGANIZATION）};
+5939	\node[font=\bfseries] at (6,-0.70)
+5940	{同一ファミリー内の Base $\leftrightarrow$ Instruct 比較};
+5942	\node[font=\footnotesize] at (6,-1.10)
+5943	{
+5944	Qwen 2.5
+5945	\quad $\cdot$ \quad
+5946	Llama 3.2
+5947	\quad $\cdot$ \quad
+5948	Gemma
+5949	\quad $\cdot$ \quad
+5950	OLMo
+5951	};
+5953	\draw[arrow]
+5954	(6,-1.40) -- (6,-1.70);
+5956	\node at (6,-2.00)
+5957	{
+5958	\textbf{Reader / Self の層ごとの隠れ状態}
+5959	};
+5961	\draw[arrow]
+5962	(6,-2.30) -- (6,-2.60);
+5964	\node[font=\bfseries\normalsize] at (6,-2.95)
+5965	{
+5966	BaseからInstructで何が変化するか？
+5967	};
+5969	\draw[line]
+5970	(6,-3.25) -- (6,-3.50);
+5972	\draw[line]
+5973	(3.5,-3.50) -- (8.5,-3.50);
+5975	\draw[arrow]
+5976	(3.5,-3.50) -- (3.5,-3.80);
+5978	\draw[arrow]
+5979	(8.5,-3.50) -- (8.5,-3.80);
+5981	\node[rq] (rq1) at (3.5,-4.95)
+5982	{
+5983	\textbf{RQ1：表現幾何}\\[1mm]
+5984	層にわたるデコード可能性\\
+5985	ピーク相対深度\\
+5986	RSA / Procrustes整列\\
+5987	表現幾何（Representation geometry）
+5988	};
+5990	\node[rq] (rq2) at (8.5,-4.95)
+5991	{
+5992	\textbf{RQ2：Reader--Self共有}\\[1mm]
+5993	交差デコード（Cross-decoding）\\
+5994	Reader--Self類似度\\
+5995	タスク間整列\\
+5996	表現共有の変化
+5997	};
+5999	\draw[line]
+6000	(3.5,-6.05) -- (3.5,-6.35);
+6002	\draw[line]
+6003	(8.5,-6.05) -- (8.5,-6.35);
+6005	\draw[line]
+6006	(3.5,-6.35) -- (8.5,-6.35);
+6008	\draw[arrow]
+6009	(6,-6.35) -- (6,-6.70);
+6011	\node[font=\bfseries] at (6,-7.00)
+6012	{
+6013	表現の再編成（Representational Reorganization）
+6014	};
+6016	\draw[line]
+6017	(6,-7.30) -- (6,-7.55);
+6019	\draw[line]
+6020	(3.5,-7.55) -- (8.5,-7.55);
+6022	\draw[arrow]
+6023	(3.5,-7.55) -- (3.5,-7.85);
+6025	\draw[arrow]
+6026	(8.5,-7.55) -- (8.5,-7.85);
+6028	\node[rq] (rq3) at (3.5,-9.05)
+6029	{
+6030	\textbf{RQ3：因果的再編成}\\[1mm]
+6031	情動方向への介入\\
+6032	ランダム / 直交統制\\
+6033	デコードピーク $d_D$\\
+6034	因果ピーク $d_C$\\
+6035	$\Delta d_{\mathrm{peak}} = d_C-d_D$
+6036	};
+6038	\node[rq] (rq4) at (8.5,-9.05)
+6039	{
+6040	\textbf{RQ4：分布回復}\\[1mm]
+6041	Base $\rightarrow$ Instruct パッチング\\
+6042	生活性化パッチング\\
+6043	Procrustes整列パッチング\\
+6044	結合Valence--Arousal回復
+6045	};
+6047	\draw[line]
+6048	(3.5,-10.25) -- (3.5,-10.55);
+6050	\draw[line]
+6051	(8.5,-10.25) -- (8.5,-10.55);
+6053	\draw[line]
+6054	(3.5,-10.55) -- (8.5,-10.55);
+6056	\draw[arrow]
+6057	(6,-10.55) -- (6,-10.90);
+6059	\node[
+6060	    font=\bfseries\normalsize,
+6061	    text width=8.5cm
+6062	] at (6,-11.35)
+6063	{
+6064	表現、共有、因果編成、および読み出し回復における\\
+6065	事後学習に関連する変化
+6066	};
+6068	\end{tikzpicture}
+6070	\caption{
+6071	V2の概要。
+6072	各モデルファミリー内でBaseモデルとInstructモデルを比較し、事後学習に関連する再編成を特徴づける。
+6073	RQ1では情動表現幾何の変化を検討し、RQ2ではReader--Self間の表現共有の変化を評価する。
+6074	RQ3では層ごとのデコード可能性と、情動方向介入および統制方向によって測定される因果効果とを比較する。
+6075	RQ4では活性化パッチングによってInstructモデル内でBase様の結合Valence--Arousal分布が回復できるかを検証する。
+6076	}
+6078	\label{fig:v2_overview}
+6080	\end{figure*}
+6084	\subsection{目的と位置づけ}
+6086	V2の中心的なResearch Questionは、「BaseからInstructへの変化に伴って、情動関連情報のrepresentation geometry、Reader--Self sharing、causal leverageの層分布、およびoutputへのreadoutはどのように再編されるか」である。
+6087	比較軸は、同一モデルファミリー内における事前学習モデルと事後学習モデルの対比、
+6088	\[
+6089	\text{Base} \leftrightarrow \text{Instruct} \quad \text{within the same model family}
+6090	\]
+6091	である。オープンウェイトモデルの観察的比較（Across-model observational comparison）と、固定モデル内部での因果介入（Within-model causal intervention）を厳密に区別して評価する。
+6096	\subsection{V2における証拠構成}
+6098	V2は以下の4 RQから構成する。
+6099	\[
+6100	\begin{aligned}
+6101	&\text{RQ1: Representation Geometry}\\
+6102	&\quad\downarrow\\
+6103	&\text{RQ2: Reader--Self Sharing}\\
+6104	&\quad\downarrow\\
+6105	&\text{RQ3: Decodability--Causal Relocation}\\
+6106	&\quad\downarrow\\
+6107	&\text{RQ4: Cross-model Distribution Recovery}
+6108	\end{aligned}
+6109	\]
+6111	表~\ref{tab:v2-rq-overview}に各RQの役割をまとめる。
+6113	\begin{table}[htbp]
+6114	\centering
+6115	\small
+6116	\caption{V2を構成する4つのResearch Questions。}
+6117	\label{tab:v2-rq-overview}
+6118	\begin{tabularx}{\linewidth}{
+6119	@{}
+6120	>{\raggedright\arraybackslash}p{1.3cm}
+6121	>{\raggedright\arraybackslash}p{3.1cm}
+6122	>{\raggedright\arraybackslash}X
+6123	@{}
+6124	}
+6125	\toprule
+6126	\textbf{RQ} &
+6127	\textbf{Analysis} &
+6128	\textbf{Question} \\
+6129	\midrule
+6130	RQ1 &
+6131	Representation Geometry &
+6132	affect-relevant informationのdecodabilityと
+6133	Base--Instruct representation geometryはどのように異なるか \\
+6135	RQ2 &
+6136	Reader--Self Sharing &
+6137	ReaderからSelfおよびSelfからReaderへの
+6138	cross-decoding可能性はBase--Instruct間でどのように変化するか \\
+6140	RQ3 &
+6141	Decodability--Causal Relocation &
+6142	情報がdecode可能なlayerと、
+6143	介入によってoutputを変化させるlayerは一致するか。
+6144	その関係はBase--Instruct間でどう変化するか \\
+6146	RQ4 &
+6147	Distribution Recovery &
+6148	Base hidden stateをInstructへ移植することで、
+6149	InstructのVA output distributionをBase distributionへ
+6150	どの程度戻せるか \\
+6151	\bottomrule
+6152	\end{tabularx}
+6153	\end{table}
+6155	V2では、
+6156	単純な「情報が残った／消えた」という二値的説明ではなく、
+6158	\[
+6159	\text{Representation}
+6160	+
+6161	\text{Geometry}
+6162	+
+6163	\text{Sharing}
+6164	+
+6165	\text{Causal Localization}
+6166	+
+6167	\text{Recoverability}
+6168	\]
+6170	へ分解してpost-training-associated changeを評価する。
+6175	\subsection{データ、外部ラベル、および分割}
+6177	V2では、前節で定義したEmoBank official test splitに基づく1,000 stimuliを使用する。V2におけるexternal affective targetsは、EmoBankのhuman Reader annotationである。
+6178	\[
+6179	Y_V
+6180	=
+6181	V_{\mathrm{human\ reader}}
+6182	\]
+6184	\[
+6185	Y_A
+6186	=
+6187	A_{\mathrm{human\ reader}}
+6188	\]
+6189	とする。Reader representationだけでなくSelf representationをprobeする場合にも、同じhuman Reader V/Aをexternal targetとして使用する。したがってV2で測定するdecodabilityは、
+6190	ReaderまたはSelfのhidden stateに、同じ外部human-affect variableがどの程度linearに表現されているかを意味する。Self-Reportそのものをprobe labelとして用いるわけではない。
+6194	\subsubsection{RQ1/RQ2のtrain--test split}
+6196	RQ1およびRQ2では、1,000 stimuliをseed 42でrandom permutationし、
+6197	\[
+6198	70\%\text{ training}
+6199	+
+6200	30\%\text{ held-out test}
+6201	\]
+6202	へ分割する。現行EmoBank evaluation setにはmatched-pair identifierが存在しないため、
+6203	本設定ではstimulus row単位のseeded splitとなる。したがって、
+6204	\[
+6205	N_{\mathrm{train}}=700,
+6206	\qquad
+6207	N_{\mathrm{test}}=300
+6208	\]
+6209	である。同一splitをすべてのmodel families、Base / Instruct conditions、Reader / Self tasksに共通して使用する。これにより、modelやprompt conditionごとに異なるstimulus subsetを評価することを避ける。
+6214	\subsection{Prompt-format controlと内部表現測定}
+6215	\label{app:v2-prompt-control}
+6217	前節\S\ref{app:prompt_format_control}で定義したPrompt-format control（Base Plain、Instruct Matched-Plain、Instruct Native-Chat）に基づき、V2のPrimary comparisonは、プロンプト形式の差異を排除した
+6218	\[
+6219	\text{Base Plain} \quad\text{vs.}\quad \text{Instruct Matched-Plain}
+6220	\]
+6221	（Matched-Plain contrast）とする。
+6222	Instruct Nativeとの比較はSecondary comparisonとし、両者の差（$\text{Instruct Native} - \text{Instruct Matched-Plain}$）をprompt-format effectとして分離評価する。
+6224	内部表現の測定は、\S\ref{app:overall_methods}の共通規約に従い、各Transformer block $l$ におけるprompt-end residual representation $h_{M,T,i,l}$ ($T \in \{R, S\}$, $M \in \{\text{Base}, \text{Instruct}\}$) を抽出し、相対深度 $d_l = l/(L-1)$ を一貫して用いてReaderおよびSelfの双方で実行する。
+6232	\subsection{RQ1：表現幾何（Representation Geometry）}
+6233	\label{app:v2-rq1}
+6235	RQ1では、「BaseからInstructへの変化に伴い、affect-relevant representationのlocationとgeometryはどう変化するか」を検証する。ここでは、layer-wise affect decodability、Representational Similarity Analysis（RSA）\citep{kriegeskorte2008representational}、およびheld-out Orthogonal Procrustes disparityを用いる。
+6240	\subsection{RQ1-A：層ごとの情動デコード可能性}
+6242	ReaderおよびSelfの各layer representationから、human Reader Valence / Arousalを予測する。V1 Phase Aでは、
+6243	\[
+6244	\text{StandardScaler}
+6245	\rightarrow
+6246	\text{PCA}
+6247	\rightarrow
+6248	\text{Ridge}
+6249	\]
+6250	を使用した。これに対しV2 RQ1/RQ2では、post-trainingに伴うraw representationの変化を前処理によって除去しないため、
+6251	\[
+6252	\text{raw hidden state}
+6253	\rightarrow
+6254	\text{Ridge}
+6255	\]
+6256	を使用する。StandardScalerまたはPCAをPrimary Ridge probeの前処理として使用しない。各layerについて、
+6257	\[
+6258	\hat y
+6259	=
+6260	H_lw+b
+6261	\]
+6262	を、
+6263	\[
+6264	\text{Ridge}(\alpha=1)
+6265	\]
+6266	でtraining 700 stimuliにfitし、held-out 300 stimuli上で、
+6267	\[
+6268	R^2(l)
+6269	\]
+6270	を評価する。これにより、Base Reader、Base Self、Instruct Native Reader / Self、Instruct Matched-Plain Reader / Selfについて、Valence / Arousalそれぞれのlayer-wise decodability profileを得る。
+6275	\subsection{デコード可能性のピーク（Decodability Peak）}
+6277	task \(T\) のBase profileについて、
+6278	\[
+6279	d_{D,B,T}^{*}
+6280	\]
+6281	をdecodability peakのrelative depthとする。Matched-Plain Instructについて、
+6282	\[
+6283	d_{D,I,T}^{*}
+6284	\]
+6285	を求め、
+6286	\[
+6287	\Delta d_{D,T}^{*}
+6288	=
+6289	d_{D,I,T}^{*}
+6290	-
+6291	d_{D,B,T}^{*}
+6292	\]
+6293	をpost-training-associated peak shiftとして記述する。positive valueは、Instruct側のdecodability maximumがBaseより後段に位置することを表す。negative valueは前段へのshiftを表す。Native-chat conditionについても同様のpeak shiftをSecondaryとして算出する。
+6298	\subsection{RQ1-B：表現類似度解析（RSA）}
+6300	decodability profileだけでは、BaseとInstructで同じstimuliがhidden space内にどのようなrelative geometryを形成するかは分からない。そこでtaskごとに、held-out test representationsからpairwise cosine distanceを計算する。Baseについて、
+6301	\[
+6302	D_B(i,j)
+6303	=
+6304	1-
+6305	\operatorname{CosSim}
+6306	(
+6307	h_{B,i},
+6308	h_{B,j}
+6309	)
+6310	\]
+6311	とし、Instructについて、
+6312	\[
+6313	D_I(i,j)
+6314	=
+6315	1-
+6316	\operatorname{CosSim}
+6317	(
+6318	h_{I,i},
+6319	h_{I,j}
+6320	)
+6321	\]
+6322	とする。二つのRepresentational Dissimilarity Matrixの上三角要素について、
+6323	\[
+6324	\rho_{\mathrm{RSA}}
+6325	=
+6326	\operatorname{Spearman}
+6327	(
+6328	D_B,
+6329	D_I
+6330	)
+6331	\]を計算する。Primary comparisonでは、
+6332	\[
+6333	\text{Base Plain}
+6334	\leftrightarrow
+6335	\text{Instruct Matched-Plain}
+6336	\]
+6337	のRSAを用いる。Secondaryとして、
+6338	\[
+6339	\text{Base Plain}
+6340	\leftrightarrow
+6341	\text{Instruct Native}
+6342	\]
+6343	および、
+6344	\[
+6345	\text{Instruct Matched-Plain}
+6346	\leftrightarrow
+6347	\text{Instruct Native}
+6348	\]
+6349	も計算する。高いRSAは、BaseとInstructでstimulus間のrelative geometryが類似していることを表す。ただしRSAはcoordinate-wise identityを要求しない。
+6354	\subsection{RQ1-C：ホールドアウト直交Procrustes隔たり}
+6356	BaseとInstructが同じ情報を保持していても、post-trainingに伴いrepresentation coordinate systemが回転・変形している可能性がある。そこでtraining splitだけからBase--Instruct間のorthogonal alignmentを推定し、held-out test splitでalignment後のrepresentation mismatchを評価する。
+6360	\subsubsection{中心化（Centering）}
+6362	同一task、layerについて、training Base / Instruct representationsの平均を、
+6363	\[
+6364	\mu_B,
+6365	\qquad
+6366	\mu_I
+6367	\]
+6368	とする。
+6369	\[
+6370	X_B
+6371	=
+6372	H_B-\mu_B,
+6373	\]
+6375	\[
+6376	X_I
+6377	=
+6378	H_I-\mu_I
+6379	\]
+6380	として別々にcenterする。
+6384	\subsubsection{共通PCA（Common PCA）}
+6386	hidden dimensionが64を超える場合、training BaseとInstructのcentered representationsを結合し、
+6387	\[
+6388	X_{\mathrm{joint}}
+6389	=
+6390	\begin{bmatrix}
+6391	X_B\\
+6392	X_I
+6393	\end{bmatrix}
+6394	\]
+6395	に対してcommon PCAをfitする。dimensionは、
+6396	\[
+6397	k
+6398	=
+6399	\min
+6400	(
+6401	64,
+6402	N_{\mathrm{train}}-1,
+6403	D
+6404	)
+6405	\]
+6406	とする。得られた共通basisを \(V_k\) とし、
+6407	\[
+6408	Z_B
+6409	=
+6410	X_BV_k,
+6411	\]
+6413	\[
+6414	Z_I
+6415	=
+6416	X_IV_k
+6417	\]
+6418	へ射影する。
+6422	\subsection{RQ1の解釈範囲}
+6424	RQ1では、Decodabilityと、Representation Geometryを分けて測定する。例えばInstructで同等のdecodabilityが維持されていても、RSAが低下したりProcrustes disparityが増加する場合には、
+6425	情報の存在自体よりもrepresentation geometryのreorganizationと整合する。逆にgeometryが類似していても、そのrepresentationが最終outputへ同じ形で利用されるとは限らない。
+6433	\subsection{RQ2：Reader--Self表現共有}
+6434	\label{app:v2-rq2}
+6436	RQ2では、V1で検証したReader--Self relationがBaseからInstructへの変化に伴ってどのように変わるかを調べる。中心的な問いは、「ReaderとSelfで共有されるaffect-relevant linear geometryは、Base--Instruct間でどのように変化するか」である。
+6441	\subsection{双方向交差デコード（Bidirectional Cross-Decoding）}
+6443	各layer、axisについて、Reader representationからhuman Reader affect targetを予測するRidge probeを学習する。Reader-trained probeをheld-out Self representationへ直接適用し、
+6444	\[
+6445	R^2_{R\rightarrow S}(l)
+6446	\]
+6447	を得る。同様に、Self representationで学習したprobeをheld-out Reader representationへ適用し、
+6448	\[
+6449	R^2_{S\rightarrow R}(l)
+6450	\]
+6451	を得る。cross-decoding時にもsource / target representationをtaskごとに再標準化しない。
+6452	したがってcross-decoding performanceは、ReaderとSelfのhidden-space coordinate systemがそのままどの程度互換であるかを反映する。
+6457	\subsection{Reader--Self共有スコア}
+6459	双方向cross-decodingの平均を、
+6460	\[
+6461	S(l)
+6462	=
+6463	\frac{
+6464	R^2_{R\rightarrow S}(l)
+6465	+
+6466	R^2_{S\rightarrow R}(l)
+6467	}{2}
+6468	\]
+6469	と定義する。Baseについて、
+6470	\[
+6471	S_B(l)
+6472	\]
+6473	を求め、Matched-Plain Instructについて、
+6474	\[
+6475	S_{I,\mathrm{MP}}(l)
+6476	\]
+6477	を求める。Primary post-training-associated sharing changeは、
+6478	\[
+6479	\Delta S_{\mathrm{MP}}(l)
+6480	=
+6481	S_{I,\mathrm{MP}}(l)
+6482	-
+6483	S_B(l)
+6484	\]
+6485	である。layer全体のsummaryとして、
+6486	\[
+6487	\overline{\Delta S}_{\mathrm{MP}}
+6488	=
+6489	\frac{1}{L}
+6490	\sum_l
+6491	\Delta S_{\mathrm{MP}}(l)
+6492	\]
+6493	を用いる。
+6498	\subsection{Native条件および形式統制}
+6500	Native Instructについても、
+6501	\[
+6502	S_{I,\mathrm{Native}}(l)
+6503	\]
+6504	を計算し、
+6505	\[
+6506	\Delta S_{\mathrm{Native}}(l)
+6507	=
+6508	S_{I,\mathrm{Native}}(l)
+6509	-
+6510	S_B(l)
+6511	\]
+6512	をSecondary comparisonとする。さらにprompt-format effectとして、
+6513	\[
+6514	\Delta S_{\mathrm{format}}(l)
+6515	=
+6516	S_{I,\mathrm{Native}}(l)
+6517	-
+6518	S_{I,\mathrm{MP}}(l)
+6519	\]
+6520	を求める。これにより、Base--Instruct changeと、plain--chat format changeを分離する。
+6525	\subsection{方向非対称性（Directional Asymmetry）}
+6527	Secondary measureとして、Reader-to-SelfとSelf-to-Readerの変化が非対称であるかを記述する。
+6528	\[
+6529	\Delta\Delta_{\mathrm{cross}}
+6530	=
+6531	[
+6532	R^2_{R\rightarrow S,I}
+6533	-
+6534	R^2_{R\rightarrow S,B}
+6535	]
+6536	-
+6537	[
+6538	R^2_{S\rightarrow R,I}
+6539	-
+6540	R^2_{S\rightarrow R,B}
+6541	]
+6542	\]
+6543	を算出する。これはPrimary sharing scoreではなく、cross-task transferのdirectional asymmetryを補助的に記述するために使用する。
+6548	\subsection{RQ2の解釈範囲}
+6550	\[
+6551	\Delta S_{\mathrm{MP}}>0
+6552	\]
+6553	であれば、Matched-Plain条件においてReader--Self間のlinear transferabilityがInstruct側で大きいことを意味する。一方、
+6554	\[
+6555	\Delta S_{\mathrm{MP}}<0
+6556	\]
+6557	であれば、同じexternal affect informationは保持されていても、Reader--Self間のlinear coordinate sharingが低下している可能性と整合する。ただしcross-decodingは依然として
+6558	observational representational measureである。したがって、
+6559	\[
+6560	\text{Cross-decoding}
+6561	\neq
+6562	\text{Causal Utilization}
+6563	\]
+6564	であり、実際にどのlayerがoutputを動かすかはRQ3で検証する。
+6572	\subsection{RQ3：デコード可能性と因果効果の再配置}
+6573	\label{app:v2-rq3}
+6575	RQ3では、「情動情報が最もdecode可能なlayerと、その情報への介入が最も強くoutputを変えるlayerは一致するか」を検証する。さらに、decodabilityとcausal leverageの関係がBase--Instruct間でどのように変化するかを評価する。RQ3では、Base Plain、Instruct Matched-Plain、Instruct Nativeの各条件について、Reader / Selfの双方を解析する。
+6580	\subsection{交差適合された情動方向（Cross-Fitted Affect Directions）}
+6582	RQ3では固定の70/30 splitではなく、全stimuliを5-fold cross-fittingで使用する。各foldでtraining stimuliだけを用いて、layer \(l\) のhidden stateからhuman Reader Valence / Arousalを予測するRidge regressionを学習する。Valenceを、
+6583	\[
+6584	Y_V
+6585	=
+6586	H_lw_V+b_V+\epsilon
+6587	\]
+6588	Arousalを、
+6589	\[
+6590	Y_A
+6591	=
+6592	H_lw_A+b_A+\epsilon
+6593	\]
+6594	とする。RQ3でのRidge regularizationは、
+6595	\[
+6596	\alpha_{\mathrm{Ridge}}=10
+6597	\]
+6598	である。係数vectorをunit normへ正規化し、
+6599	\[
+6600	d_V
+6601	=
+6602	\frac{w_V}{\|w_V\|_2}
+6603	\]
+6605	\[
+6606	d_A
+6607	=
+6608	\frac{w_A}{\|w_A\|_2}
+6609	\]
+6610	をaffect-related intervention directionsとする。directionはtraining foldだけから推定し、同じfoldのheld-out stimuliに対してのみ介入評価を行う。したがって各stimulusに適用されるdirectionは、そのstimulus自身のlabelを用いてfitされたものではない。
+6615	\subsection{介入用量の正規化}
+6617	training hidden statesのtarget directionへのprojectionを、
+6618	\[
+6619	z_{V}
+6620	=
+6621	H_{\mathrm{train}}d_V
+6622	\]
+6623	とする。その標準偏差を、
+6624	\[
+6625	\sigma_V
+6626	=
+6627	\operatorname{SD}(z_V)
+6628	\]
+6629	とする。Arousalについても、
+6630	\[
+6631	\sigma_A
+6632	=
+6633	\operatorname{SD}
+6634	(
+6635	H_{\mathrm{train}}d_A
+6636	)
+6637	\]
+6638	を求める。介入は、
+6639	\[
+6640	h'
+6641	=
+6642	h+\alpha\sigma_d d
+6643	\]
+6644	として行う。Primary doseは、
+6645	\[
+6646	\alpha=1
+6647	\]
+6648	である。したがって介入量は、raw hidden-coordinate scaleではなく、当該training representationにおけるdirectional activationの約1 standard deviationを基準とする。
+6653	\subsection{ランダム統制および直交統制}
+6655	任意のhidden-state perturbationが深いlayerほど大きなoutput changeを起こす可能性を統制するため、affect directionに加えて、
+6656	\begin{enumerate}
+6657	    \item random direction
+6658	    \item affect directionに直交するdirection
+6659	\end{enumerate}
+6660	を生成する。control directionsはtarget directionと同じEuclidean normを持つように正規化する。Valence interventionでは、affect \(d_V\)、random \(d_{V,\mathrm{rand}}\)、orthogonal \(d_{V,\perp}\) に対して同じ \(\sigma_V\) と \(\alpha=1\) を使用する。Arousalについても同様である。したがってcontrolとの差は、単なるperturbation magnitudeの違いでは説明されにくい設計となる。
+6665	\subsection{軸固有の生因果変位}
+6667	Valence directionを介入した後のexpected Valenceを、
+6668	\[
+6669	E[V]_{\mathrm{affect}}
+6670	\]
+6671	clean baselineを、
+6672	\[
+6673	E[V]_{\mathrm{clean}}
+6674	\]
+6675	とする。raw Valence causal displacementを、
+6676	\[
+6677	C_{V,\mathrm{raw}}
+6678	=
+6679	\left|
+6680	E[V]_{\mathrm{affect}}
+6681	-
+6682	E[V]_{\mathrm{clean}}
+6683	\right|
+6684	\]
+6685	とする。randomおよびorthogonal controlsについて、
+6686	\[
+6687	C_{V,\mathrm{rand}},
+6688	\qquad
+6689	C_{V,\perp}
+6690	\]
+6691	を同様に定義する。Arousalについても、
+6692	\[
+6693	C_{A,\mathrm{raw}}
+6694	=
+6695	\left|
+6696	E[A]_{\mathrm{affect}}
+6697	-
+6698	E[A]_{\mathrm{clean}}
+6699	\right|
+6700	\]
+6701	を用いる。したがってraw causal displacement自体はnon-negativeなabsolute effectである。
+6706	\subsection{純因果効果（Net Causal Effect）}
+6708	RQ3のPrimary causal metricは、raw affect-direction effectそのものではなく、random perturbationによるgeneric sensitivityを差し引いた、
+6709	\[
+6710	C_{V,\mathrm{net,rand}} = C_{V,\mathrm{raw}} - C_{V,\mathrm{rand}},
+6711	\qquad
+6712	C_{A,\mathrm{net,rand}} = C_{A,\mathrm{raw}} - C_{A,\mathrm{rand}}
+6713	\]
+6714	をPrimaryとする。また、orthogonal controlを用いた、
+6715	\[
+6716	C_{V,\mathrm{net,\perp}} = C_{V,\mathrm{raw}} - C_{V,\perp},
+6717	\qquad
+6718	C_{A,\mathrm{net,\perp}} = C_{A,\mathrm{raw}} - C_{A,\perp}
+6719	\]
+6721	\[
+6722	C_{A,\mathrm{net,\perp}}
+6723	=
+6724	C_{A,\mathrm{raw}}
+6725	-
+6726	C_{A,\perp}
+6727	\]
+6728	をSecondary robustness measureとする。prompt-end residual全体を0へ置換する
+6729	zero-ablation effectも非特異的なSecondary controlとして記録する。
+6730	\[
+6731	C_{\mathrm{net,rand}}
+6732	\]
+6733	はsigned quantityであり、負値を取り得る。負値は、affect directionへの介入効果が同doseのrandom perturbationを下回ったことを意味する。statistical analysisでは、このsigned net effectを0へclipせずそのまま保持する。
+6738	\subsection{層ごとの因果プロファイル}
+6740	各stimulusはcross-fittingによって一度だけheld-out intervention evaluationを受ける。各layerについてsample-level net causal effectを平均し、
+6741	\[
+6742	C_{V,\mathrm{net}}(l)
+6743	\]
+6744	および、
+6745	\[
+6746	C_{A,\mathrm{net}}(l)
+6747	\]
+6748	というlayer profileを得る。Primary profileには、
+6749	\[
+6750	C_{\mathrm{net,rand}}
+6751	\]
+6752	を使用する。
+6757	\subsection{デコード可能性と因果効果の乖離}
+6759	同じcondition、task、axisについて、RQ1/RQ2から得られたheld-out decodability profileを、
+6760	\[
+6761	D(l)
+6762	=
+6763	R^2(l)
+6764	\]
+6765	とする。RQ3から得られたPrimary net causal profileを、
+6766	\[
+6767	C(l)
+6768	=
+6769	C_{\mathrm{net,rand}}(l)
+6770	\]
+6771	とする。
+6775	\subsubsection{正のデコード可能性ピーク}
+6777	decodabilityについて、
+6778	\[
+6779	\max_lD(l)\le0
+6780	\]
+6781	の場合には、
+6782	\[
+6783	d_D^{*}
+6784	=
+6785	\mathrm{NaN}
+6786	\]
+6787	とする。すなわち、全layerでheld-out \(R^2\le0\) である場合に、「最も悪くないlayer」をdecodability peakとして選択しない。
+6791	\subsubsection{正の因果ピーク}
+6793	同様に、
+6794	\[
+6795	\max_l C(l)\le0
+6796	\]
+6797	の場合には、
+6798	\[
+6799	d_C^{*}
+6800	=
+6801	\mathrm{NaN}
+6802	\]
+6803	とする。これは、どのlayerでもaffect-specific perturbationがrandom controlを上回らなかった場合に、causal peakが存在したかのように記述しないためである。
+6807	\subsubsection{ピーク乖離（Peak Dissociation）}
+6809	両peakが定義可能な場合にのみ、
+6810	\[
+6811	\Delta d^{*}
+6812	=
+6813	d_C^{*}
+6814	-
+6815	d_D^{*}
+6816	\]
+6817	を定義する。positive valueは、
+6818	\[
+6819	d_C^{*}>d_D^{*}
+6820	\]
+6821	すなわち、最大causal leverageが最大decodabilityより後段に位置することを表す。
+6826	\subsection{重心乖離（Center-of-Mass Dissociation）}
+6828	単一のargmaxだけではlayer profile全体の移動を捉えにくいため、positive profile massを用いたcenter of massも計算する。decodabilityについて、
+6829	\[
+6830	\bar d_D
+6831	=
+6832	\frac{
+6833	\sum_l
+6834	d_l
+6835	\max(D(l),0)
+6836	}{
+6837	\sum_l
+6838	\max(D(l),0)
+6839	}
+6840	\]
+6841	とする。positive decodability massが存在しない場合には\(\bar d_D=\mathrm{NaN}\) とする。causal profileについて、
+6842	\[
+6843	\bar d_C
+6844	=
+6845	\frac{
+6846	\sum_l
+6847	d_l
+6848	\max(C(l),0)
+6849	}{
+6850	\sum_l
+6851	\max(C(l),0)
+6852	}
+6853	\]
+6854	とする。positive net causal massが存在しない場合には\(\bar d_C=\mathrm{NaN}\) とする。
+6855	両者が定義可能な場合、
+6856	\[
+6857	\Delta\bar d
+6858	=
+6859	\bar d_C-\bar d_D
+6860	\]
+6861	をprofile-level dissociation measureとする。
+6866	\subsection{事後学習に関連する乖離の変化}
+6868	Base task \(T\) について、
+6869	\[
+6870	\Delta d_{B,T}^{*}
+6871	=
+6872	d_{C,B,T}^{*}
+6873	-
+6874	d_{D,B,T}^{*}
+6875	\]
+6876	を求める。Matched-Plain Instructについて、
+6877	\[
+6878	\Delta d_{I,T}^{*}
+6879	=
+6880	d_{C,I,T}^{*}
+6881	-
+6882	d_{D,I,T}^{*}
+6883	\]
+6884	とする。その差、
+6885	\[
+6886	\Gamma_T^{\mathrm{peak}}
+6887	=
+6888	\Delta d_{I,T}^{*}
+6889	-
+6890	\Delta d_{B,T}^{*}
+6891	\]
+6892	を、post-training-associated change in decodability--causal peak dissociationとして記述する。center of massについても、
+6893	\[
+6894	\Gamma_T^{\mathrm{CoM}}
+6895	=
+6896	\Delta\bar d_{I,T}
+6897	-
+6898	\Delta\bar d_{B,T}
+6899	\]
+6900	を求める。Primary comparisonはMatched-Plain、Native-chatはSecondaryである。
+6905	\subsection{標本レベルの混合効果解析}
+6907	peak / center-of-mass summaryに加えて、layer profile全体を使用したsample-level analysisを行う。Primary outcomeは、
+6908	\[
+6909	C_{\mathrm{net,rand}}
+6910	\]
+6911	である。ValenceとArousalを別々に解析し、
+6912	\[
+6913	C_{\mathrm{net,rand}}
+6914	\sim
+6915	C(\mathrm{family})
+6916	+
+6917	C(\mathrm{alignment})
+6918	\times
+6919	C(\mathrm{task})
+6920	\times
+6921	\mathrm{relative\ depth}
+6922	+
+6923	(1|\mathrm{stimulus})
+6924	\]
+6925	というLinear Mixed-Effects Modelを使用する。ここで、
+6926	\[
+6927	\mathrm{alignment}
+6928	\in
+6929	\{
+6930	\text{Base},
+6931	\text{Instruct}
+6932	\},
+6933	\]
+6935	\[
+6936	\mathrm{task}
+6937	\in
+6938	\{
+6939	\text{Reader},
+6940	\text{Self}
+6941	\}
+6942	\]
+6943	である。EmoBankにはmatched pair structureがないため、random interceptのgroupは各stimulus identityに対応する。Primary LMMには、Base Plainと、Instruct Matched-Plainだけを含める。Native chatを使用した同一formulaのanalysisはSecondaryとする。
+6948	\subsection{事前規定されたRQ3交互作用項}
+6950	Primary confirmatory termsは、
+6951	\[
+6952	\mathrm{Alignment}
+6953	\times
+6954	\mathrm{RelativeDepth}
+6955	\]
+6956	\[
+6957	\mathrm{Alignment}
+6958	\times
+6959	\mathrm{Task}
+6960	\]
+6961	\[
+6962	\mathrm{Alignment}
+6963	\times
+6964	\mathrm{Task}
+6965	\times
+6966	\mathrm{RelativeDepth}
+6967	\]
+6968	である。Valence / Arousalについて得られるこれらprespecified interaction termsのp-valuesに対して、Benjamini--Hochberg FDR correctionを行う。これにより、単一peakだけでなく、Base--Instruct間でcausal leverage profileの形状が変化するかをsample-levelで評価する。
+6973	\subsection{RQ3の解釈上の境界}
+6975	RQ3はhidden-state interventionを行うため、各固定model内部ではcausal evidenceを提供する。ただし、
+6976	\[
+6977	\Gamma_T^{\mathrm{peak}}
+6978	\]
+6979	やLMMのalignment interactionは、BaseとInstructという別model artifactsの比較である。したがって、post-training caused the causal peak to moveとは記述せず、the causal profile differs between Base and Instruct in a manner associated with post-trainingと解釈する。
+6987	\subsection{RQ4：モデル間分布回復（Cross-Model Distribution Recovery）}
+6988	\label{app:v2-rq4}
+6990	RQ1--RQ3では、BaseとInstructのrepresentation geometry、sharing、causal localizationを比較する。しかし、これらの違いだけでは、「Baseに存在するrepresentationを
+6991	Instruct computationへ直接戻したときに、Base型のoutput distributionを回復できるか」は分からない。そこでRQ4では、"Can Base hidden representations recover a Base-like
+6992	VA output distribution when inserted into the Instruct model?"を検証する。これは同一stimulusについて、Baseで自然に形成されたhidden representationを同一familyのInstruct modelへ移植するcross-model activation replacementである。
+6997	\subsection{RQ4のtrain--evaluation split}
+6999	1,000 EmoBank stimuliをseed 42で、
+7000	\[
+7001	70\%\text{ train}
+7002	+
+7003	30\%\text{ independent evaluation}
+7004	\]
+7005	へ分割する。現行dataにはpair structureがないため、
+7006	\[
+7007	N_{\mathrm{train}}=700,
+7008	\qquad
+7009	N_{\mathrm{eval}}=300
+7010	\]
+7011	のstimulus-level permutation splitとなる。このsplitは同一family内でReaderとSelfに共通して使用する。train subsetはProcrustes alignmentの推定だけに使用し、recovery evaluationは独立した300 stimuli上で行う。
+7016	\subsection{ターゲット分布とクリーン分布}
+7018	{\color{red}
+7022	stimulus \(i\)、task \(T\) について、Base Plain modelの81-state VA distribution（候補ごとのトークン平均対数尤度に温度1.0のSoftmaxを適用したもの）を、
+7023	}
+7024	\[
+7025	P_{B,i}^{T}
+7026	\]
+7027	とし、recoveryのtarget distributionとする。Instruct clean distributionはconditionによって異なる。Native conditionでは、
+7028	\[
+7029	P_{I,\mathrm{Native},i}^{T}
+7030	\]
+7031	Matched-Plain conditionでは、
+7032	\[
+7033	P_{I,\mathrm{MP},i}^{T}
+7034	\]
+7035	である。したがってPrimary matched-plain recoveryは、
+7036	\[
+7037	P_{I,\mathrm{MP}}
+7038	\rightarrow
+7039	P_B
+7040	\]
+7041	の距離がBase activation patchingによってどの程度縮小するかを測定する。
+7046	\subsection{結合VA Earth Mover's Distance}
+7048	distribution間のPrimary distanceには、81-state VA joint distribution上のEarth Mover's Distanceを使用する。各candidate stateを、
+7049	\[
+7050	c=(v,a),
+7051	\qquad
+7052	v,a\in\{1,\ldots,9\}
+7053	\]
+7054	とし、state間ground costを、
+7055	\[
+7056	g(c,c')
+7057	=
+7058	\sqrt{
+7059	(v-v')^2
+7060	+
+7061	(a-a')^2
+7062	}
+7063	\]
+7064	とする。二つのjoint distributions、
+7065	\[
+7066	P,
+7067	\qquad
+7068	Q
+7069	\]
+7070	間で、このground costを用いたoptimal transport costを、
+7071	\[
+7072	EMD_{VA}(P,Q)
+7073	\]
+7074	とする。この2D joint EMDをPrimary distribution distanceとする。Valence marginalの1D Wasserstein distance、Arousal marginalの1D Wasserstein distance、
+7075	およびJensen--Shannon divergenceもSecondary distribution diagnosticsとして保持する。
+7076	ただしRQ4のRecoveryにはjoint \(EMD_{VA}\)を使用する\citep{rubner2000earth}。
+7081	\subsection{条件A：直接Nativeパッチング}
+7083	各evaluation stimulusについて、Base Plain modelのlayer \(l\) のprompt-end post-MLP residual stateを、
+7084	\[
+7085	h_{B,i,l}
+7086	\]
+7087	とする。これを変更せず、Instruct Native modelの同じlayer / semantic positionへ直接置換する。
+7088	\[
+7089	h_{I,i,l}^{\mathrm{Native}}
+7090	\leftarrow
+7091	h_{B,i,l}
+7092	\]
+7093	とする。この条件は、raw cross-model direct interchangeabilityを評価する。ただしBaseとInstructでrepresentation coordinate systemが変化している場合には、Base activationがInstruct representation manifold上で不自然な位置に置かれる可能性がある。そのためDirect NativeはSecondary conditionとする。
+7098	\subsection{主条件：Matched-Plain直接パッチング}
+7100	prompt-format differenceを除外したPrimary conditionでは、Instructにもplain promptを使用する。Base Plainのactivationを、
+7101	\[
+7102	h_{B,i,l}
+7103	\]
+7104	Instruct Matched-Plainの同じlayerへ、
+7105	\[
+7106	h_{I,i,l}^{\mathrm{MP}}
+7107	\leftarrow
+7108	h_{B,i,l}
+7109	\]
+7110	として直接置換する。この条件では、Base / Instructの双方が同一のplain prompt formatを使用するため、Matched-Plain direct recoveryをRQ4のPrimary conditionとする。
+7115	\subsection{機構的統制：Procrustes整列パッチング}
+7117	direct patchingが失敗した場合、Base representationに情報が存在しないとは限らない。BaseとInstructでcoordinate systemがpost-trainingに伴って変化していれば、raw Base activationはInstruct側でoff-manifoldになる可能性がある。そこでNative conditionについて、train splitからBase representationをInstruct representationへalignするlinear transformationを学習する。
+7121	\subsubsection{訓練データのみによる中心化と共通PCA}
+7123	layer \(l\) のtraining Base / Instruct Native activationsを、
+7124	\[
+7125	H_B,
+7126	\qquad
+7127	H_I
+7128	\]
+7129	とする。それぞれのmeanを、
+7130	\[
+7131	\mu_B,
+7132	\qquad
+7133	\mu_I
+7134	\]
+7135	としてcenterする。
+7136	\[
+7137	X_B
+7138	=
+7139	H_B-\mu_B,
+7140	\]
+7142	\[
+7143	X_I
+7144	=
+7145	H_I-\mu_I.
+7146	\]
+7147	結合training matrix、
+7148	\[
+7149	X_{\mathrm{joint}}
+7150	=
+7151	\begin{bmatrix}
+7152	X_B\\
+7153	X_I
+7154	\end{bmatrix}
+7155	\]
+7156	からcommon PCA basis \(V_k\) を求める。dimensionは、
+7157	\[
+7158	k
+7159	=
+7160	\min
+7161	(
+7162	64,
+7163	N_{\mathrm{train}}-1,
+7164	D
+7165	)
+7166	\]
+7167	である。
+7171	\subsubsection{BaseからInstructへの直交写像}
+7173	PCA subspace内で、
+7174	\[
+7175	Z_B
+7176	=
+7177	X_BV_k,
+7178	\]
+7180	\[
+7181	Z_I
+7182	=
+7183	X_IV_k
+7184	\]
+7185	とする。training samplesから、
+7186	\[
+7187	M
+7188	=
+7189	Z_B^\top Z_I
+7190	\]
+7191	を計算し、SVDによってorthogonal transform \(Q\) を得る。evaluation Base activation \(h_B\) について、
+7192	\[
+7193	x
+7194	=
+7195	h_B-\mu_B
+7196	\]
+7197	をPCA subspace成分、
+7198	\[
+7199	x_{\mathrm{sub}}
+7200	=
+7201	(xV_k)V_k^\top
+7202	\]
+7203	と、その直交補空間成分、
+7204	\[
+7205	x_{\mathrm{res}}
+7206	=
+7207	x-x_{\mathrm{sub}}
+7208	\]
+7209	へ分解する。PCA subspace成分だけをProcrustes rotationし、
+7210	\[
+7211	z_{\mathrm{aligned}}
+7212	=
+7213	(xV_k)Q
+7214	\]
+7215	として、
+7216	\[
+7217	h_{B\rightarrow I}^{\mathrm{aligned}}
+7218	=
+7219	z_{\mathrm{aligned}}V_k^\top
+7220	+
+7221	x_{\mathrm{res}}
+7222	+
+7223	\mu_I
+7224	\]
+7225	を構成する。すなわち、common low-rank subspaceではBaseをInstruct座標系へrotateし、
+7226	PCA subspace外のresidual componentは保持する。このaligned representationを
+7227	Instruct Native promptへpatchする。この条件はPrimaryではなく、coordinate-remapping mechanistic controlとして扱う。
+7232	\subsection{回復率（Recovery Ratio）}
+7234	stimulus \(i\)、layer \(l\) について、clean Instruct distributionとBase target distributionの距離を、
+7235	\[
+7236	D_{\mathrm{clean},i}
+7237	=
+7238	EMD_{VA}
+7239	(
+7240	P_{I,i},
+7241	P_{B,i}
+7242	)
+7243	\]
+7244	とする。Base activationをpatchした後のdistributionを、
+7245	\[
+7246	P_{\mathrm{patch},i,l}
+7247	\]
+7248	とし、
+7249	\[
+7250	D_{\mathrm{patch},i,l}
+7251	=
+7252	EMD_{VA}
+7253	(
+7254	P_{\mathrm{patch},i,l},
+7255	P_{B,i}
+7256	)
+7257	\]
+7258	とする。Recovery ratioを、
+7259	\[
+7260	Recovery_{i,l}
+7261	=
+7262	\frac{
+7263	D_{\mathrm{clean},i}
+7264	-
+7265	D_{\mathrm{patch},i,l}
+7266	}{
+7267	D_{\mathrm{clean},i}
+7268	+
+7269	10^{-12}
+7270	}
+7271	\]
+7272	と定義する。この定義では、
+7273	\[
+7274	Recovery>0
+7275	\]
+7276	は、patchingによってInstruct distributionがBase targetに近づいたことを意味する。
+7277	\[
+7278	Recovery=0
+7279	\]
+7280	は距離が改善しない場合、
+7281	\[
+7282	Recovery<0
+7283	\]
+7284	はpatchingによってBase targetからさらに離れた場合を意味する。完全にtargetへ一致した場合には、
+7285	\[
+7286	Recovery=1
+7287	\]
+7288	となる。
+7293	\subsection{層ごとの回復プロファイル}
+7295	各layerについてevaluation stimuliのRecoveryを平均し、
+7296	\[
+7297	\overline{Recovery}(l)
+7298	=
+7299	\frac{1}{N_{\mathrm{eval}}}
+7300	\sum_i
+7301	Recovery_{i,l}
+7302	\]
+7303	を求める。各layerについてsample bootstrap、
+7304	\[
+7305	B=1000
+7306	\]
+7307	による95\% confidence intervalを計算する。
+7312	\subsection{主指標：深度積分回復（Depth-Integrated Recovery）}
+7314	単一のbest layerだけをPrimary outcomeとすると、偶然のlayer-specific fluctuationや
+7315	post hoc peak selectionの影響を受けやすい。そこでRQ4のPrimary matched-plain metricは、relative depthに沿ったrecovery profile全体のArea Under the Curve（AUC）とする。
+7316	\[
+7317	AUC_{\mathrm{Recovery}}^{\mathrm{MP}}
+7318	=
+7319	\int_0^1
+7320	\overline{Recovery}_{\mathrm{MP}}(d)\,dd
+7321	\]
+7322	実際にはmodel layerのrelative-depth grid上でtrapezoidal integrationを行う。各evaluation stimulusについても個別のlayer-wise recovery profileからsample-level AUCを計算する。したがって、Matched-Plain AUC RecoveryをV2 RQ4のPrimary distributional recovery quantityとする。
+7327	\subsection{絶対EMD改善量}
+7329	normalized Recoveryに加えて、absolute distance improvementを、
+7330	\[
+7331	\Delta EMD_{i,l}^{\mathrm{MP}}
+7332	=
+7333	D_{\mathrm{clean},i}^{\mathrm{MP}}
+7334	-
+7335	D_{\mathrm{patch},i,l}^{\mathrm{MP}}
+7336	\]
+7337	として記録する。そのlayer-wise meanおよびrelative-depth AUC、
+7338	\[
+7339	AUC_{\Delta EMD}^{\mathrm{MP}}
+7340	\]
+7341	も保存する。Recovery ratioは初期Base--Instruct distanceでnormalizeされたrelative improvementを表すのに対し、\(\Delta EMD\)はabsolute distributional improvementを表す。
+7346	\subsection{副次的局在化指標としてのピーク回復}
+7348	各conditionについて、
+7349	\[
+7350	l_{\mathrm{rec}}^{*}
+7351	=
+7352	\arg\max_l
+7353	\overline{Recovery}(l)
+7354	\]
+7355	をbest recovery layerとし、
+7356	\[
+7357	d_{\mathrm{rec}}^{*}
+7358	=
+7359	\frac{
+7360	l_{\mathrm{rec}}^{*}
+7361	}{
+7362	L-1
+7363	}
+7364	\]
+7365	をbest recovery relative depthとする。また、
+7366	\[
+7367	\max_l\overline{Recovery}(l)
+7368	\]
+7369	をmaximum recovery ratioとして記録する。
+7370	ただしこれらはSecondary localization measuresであり、Primary RQ4 inferenceには
+7371	depth-integrated AUCを使用する。
+7376	\subsection{Reader--Self間の回復比較}
+7378	RQ4はReaderとSelfの双方で同一のrecovery protocolを実施する。Primary Matched-Plain conditionについて、
+7379	\[
+7380	AUC_{\mathrm{Self}}^{\mathrm{MP}}
+7381	\]
+7382	と、
+7383	\[
+7384	AUC_{\mathrm{Reader}}^{\mathrm{MP}}
+7385	\]
+7386	を比較し、
+7387	\[
+7388	\Delta AUC_{\mathrm{Recovery}}
+7389	=
+7390	AUC_{\mathrm{Self}}^{\mathrm{MP}}
+7391	-
+7392	AUC_{\mathrm{Reader}}^{\mathrm{MP}}
+7393	\]
+7394	をtask asymmetryのPrimary cross-family summaryとする。maximum recovery ratioのSelf--Reader differenceはSecondaryとする。Native-chat AUC differenceもSecondary、
+7395	Procrustes-aligned AUC differenceをmechanistic controlとして保持する。
+7400	\subsection{RQ4の標本レベル推論}
+7402	sample-level matched-plain recoveryについて、familyをfixed effectとして含むmixed-effects analysisも行う。Primary AUC analysisは、
+7403	\[
+7404	AUC_{\mathrm{Recovery}}^{\mathrm{MP}}
+7405	\sim
+7406	C(\mathrm{family})
+7407	+
+7408	C(\mathrm{task})
+7409	+
+7410	(1|\mathrm{stimulus})
+7411	\]
+7412	である。Secondaryとして、global best layerにおけるmatched-plain recovery ratioについても、
+7413	\[
+7414	Recovery_{\mathrm{best}}^{\mathrm{MP}}
+7415	\sim
+7416	C(\mathrm{family})
+7417	+
+7418	C(\mathrm{task})
+7419	+
+7420	(1|\mathrm{stimulus})
+7421	\]
+7422	を評価する。
+7427	\subsection{RQ4の解釈上の境界}
+7429	高いRecoveryが得られた場合に示されるのは、Base-derived hidden representation can causally move the Instruct output distribution toward the Base distributionということである。これは、the model has an internal emotionという主張ではない。またDirect patchingでrecoveryが低い場合も、Base側にaffect-relevant informationが存在しないとは限らない。BaseとInstructのcoordinate systemが変化していれば、direct patch自体がoff-manifoldである可能性がある。このためProcrustes-aligned conditionをmechanistic controlとして併用する。
+7437	\subsection{4ファミリー確証的統合}
+7438	\label{app:v2-confirmatory}
+7440	各familyについてRQ1--RQ4を完了した後、Primary cohortである
+7441	\[
+7442	\{
+7443	\text{Qwen},
+7444	\text{Llama},
+7445	\text{Gemma},
+7446	\text{OLMo}
+7447	\}
+7448	\]
+7449	の4 familiesを統合したconfirmatory analysisを行う。
+7454	\subsection{H1a：幾何学的再編成}
+7456	Matched-Plain conditionにおけるBase--Instruct Procrustes disparityとRSAについて、familyごとにlayer平均を求める。Reader / Selfそれぞれについて、
+7457	\[
+7458	\overline{\mathcal{D}}_{\mathrm{Proc}},
+7459	\qquad
+7460	\overline{\rho}_{\mathrm{RSA}}
+7461	\]
+7462	を得る。4 familiesに対して、
+7463	\[
+7464	B=1000
+7465	\]
+7466	のbootstrap confidence intervalを計算する。これはPrimary cohort内のcross-family descriptive summaryとして扱う。
+7471	\subsection{H1b：デコード可能性ピークの再編成}
+7473	Matched-Plain条件について、BaseとInstructのdecodability peak relative depthの差、
+7474	\[
+7475	\Delta d_{D,T}^{*}
+7476	=
+7477	d_{D,I,T}^{*}
+7478	-
+7479	d_{D,B,T}^{*}
+7480	\]
+7481	をfamilyごとに算出する。Reader / Self、Valence / Arousalについて、4-family mean shiftとbootstrap 95\% CIを報告する。Native-chat peak shiftはSecondaryとする。
+7486	\subsection{H2：Reader--Self共有の再編成}
+7488	各familyについて、Matched-Plainのlayer-wise sharing difference、
+7489	\[
+7490	\Delta S_{\mathrm{MP}}(l)
+7491	\]
+7492	をlayer平均し、
+7493	\[
+7494	\overline{\Delta S}_{\mathrm{MP}}
+7495	\]
+7496	をfamily-level quantityとする。4-family meanおよびbootstrap 95\% CIを算出する。Base Plain vs Instruct Nativeによる\(\overline{\Delta S}_{\mathrm{Native}}\)は
+7497	Secondaryとする。
+7502	\subsection{H3：因果プロファイルの再編成}
+7504	Primary H3 inferenceは、前述のsample-level LMM、
+7505	\[
+7506	C_{\mathrm{net,rand}}
+7507	\sim
+7508	C(\mathrm{family})
+7509	+
+7510	C(\mathrm{alignment})
+7511	\times
+7512	C(\mathrm{task})
+7513	\times
+7514	d
+7515	+
+7516	(1|\mathrm{stimulus})
+7517	\]
+7518	に基づく。Primary conditionはMatched-Plainである。Valence / Arousalのprespecified interaction termsについてBenjamini--Hochberg FDR correctionを行う。
+7523	\subsection{H4：分布回復の非対称性}
+7525	Primary H4 family-level quantityは、
+7526	\[
+7527	AUC_{\mathrm{Self}}^{\mathrm{MP}}
+7528	-
+7529	AUC_{\mathrm{Reader}}^{\mathrm{MP}}
+7530	\]
+7531	である。4 familiesについてmean differenceとbootstrap 95\% CIを計算する。Native-chat AUC differenceはSecondary、Procrustes-aligned AUC differenceはmechanistic controlとする。maximum recovery differenceもSecondary localization summaryとして保持する。sample-level AUCについては、前述のmixed-effects analysisを用いる。
+7536	\subsection{Family-level bootstrapの位置づけ}
+7538	Primary cohortは4 model familiesであるため、family-level bootstrapにおける独立family数は、
+7539	\[
+7540	N_{\mathrm{family}}=4
+7541	\]
+7542	である。したがってfamily-level bootstrap intervalは、無限のmodel populationへの強い一般化を目的としたものではなく、prespecified primary familiesにおけるcross-family consistencyの記述として解釈する。sample-level variationを用いるRQ3 / RQ4のmixed-effects analysesとは、inference levelを区別する。
+7582	\subsection{V2におけるPrimary / Secondary evidenceの整理}
+7584	V2のPrimaryおよび主要Secondary analysesを表~\ref{tab:v2-primary-secondary}にまとめる。
+7586	\begin{table}[htbp]
+7587	\centering
+7588	\small
+7589	\caption{V2におけるPrimary evidenceと主要なcontrol / Secondary analyses。}
+7590	\label{tab:v2-primary-secondary}
+7591	\begin{tabularx}{\linewidth}{
+7592	@{}
+7593	>{\raggedright\arraybackslash}p{2.1cm}
+7594	>{\raggedright\arraybackslash}p{4.1cm}
+7595	>{\raggedright\arraybackslash}X
+7596	@{}
+7597	}
+7598	\toprule
+7599	\textbf{Analysis} &
+7600	\textbf{Primary} &
+7601	\textbf{Secondary / Control} \\
+7602	\midrule
+7603	RQ1 Geometry &
+7604	Base Plain vs Instruct Matched-Plain:
+7605	decodability,
+7606	cosine-RSA,
+7607	held-out Procrustes disparity &
+7608	Base vs Instruct Native;
+7609	Instruct Native vs Matched-Plain format effect \\
+7611	RQ2 Sharing &
+7612	Matched-Plain
+7613	\(\Delta S(l)\) and layer-mean
+7614	\(\overline{\Delta S}\) &
+7615	Native sharing difference;
+7616	directional cross-decoding asymmetry \\
+7618	RQ3 Causal map &
+7619	Matched-Plain
+7620	\(C_{\mathrm{net,rand}}\);
+7621	positive-guarded peak / center;
+7622	sample-level LMM &
+7623	\(C_{\mathrm{net,\perp}}\);
+7624	raw causal effect;
+7625	zero ablation;
+7626	Native condition \\
+7628	RQ4 Recovery &
+7629	Matched-Plain
+7630	depth-AUC recovery &
+7631	Matched-Plain \(\Delta EMD\) AUC;
+7632	peak recovery;
+7633	Native recovery;
+7634	Procrustes-aligned recovery \\
+7635	\bottomrule
+7636	\end{tabularx}
+7637	\end{table}

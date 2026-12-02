@@ -1,0 +1,1691 @@
+diff --git a/tests/run_all_v3_dryruns.py b/tests/run_all_v3_dryruns.py
+index 3f993bb..17ba37b 100644
+--- a/tests/run_all_v3_dryruns.py
++++ b/tests/run_all_v3_dryruns.py
+@@ -77,7 +77,9 @@ def test_v3_confirmatory_replication_dryrun():
+     logger.info("Testing V3 Confirmatory Replication dry-run...")
+     run_script(["v3/primary/run_confirmatory_replication.py", "--dry-run"])
+     conf_raw = PROJECT_ROOT / "v3/results/raw/dry_run/v3_confirmatory_llama.json"
+-    conf_summary = PROJECT_ROOT / "v3/results/derived/dry_run/v3_cross_model_replication_summary.json"
++    conf_summary = (
++        PROJECT_ROOT / "v3/results/derived/dry_run/v3_cross_model_replication_summary.json"
++    )
+     assert conf_raw.exists(), f"Missing {conf_raw}"
+     assert conf_summary.exists(), f"Missing {conf_summary}"
+ 
+diff --git a/tests/test_behavioral_coupling.py b/tests/test_behavioral_coupling.py
+index 50d8091..7ebbbaf 100644
+--- a/tests/test_behavioral_coupling.py
++++ b/tests/test_behavioral_coupling.py
+@@ -43,58 +43,64 @@ def test_analyze_model_aipsy_coupling_and_dose_response(tmp_path):
+         # Neutral
+         r_v_neu = 5.0 + rng.normal(0, 0.2)
+         s_v_neu = 5.0 + rng.normal(0, 0.2)
+-        rows.append({
+-            "split": "neutral",
+-            "pair_id": pair_id,
+-            "triplet_id": triplet_id,
+-            "emotion": "ecstasy",
+-            "r_ev": r_v_neu,
+-            "s_ev": s_v_neu,
+-            "w_ev": 5.0,
+-            "r_ea": 5.0,
+-            "s_ea": 5.0,
+-            "w_ea": 5.0,
+-            "r_ed": 5.0,
+-            "s_ed": 5.0,
+-            "w_ed": 5.0,
+-        })
++        rows.append(
++            {
++                "split": "neutral",
++                "pair_id": pair_id,
++                "triplet_id": triplet_id,
++                "emotion": "ecstasy",
++                "r_ev": r_v_neu,
++                "s_ev": s_v_neu,
++                "w_ev": 5.0,
++                "r_ea": 5.0,
++                "s_ea": 5.0,
++                "w_ea": 5.0,
++                "r_ed": 5.0,
++                "s_ed": 5.0,
++                "w_ed": 5.0,
++            }
++        )
+ 
+         # Moderate
+-        rows.append({
+-            "split": "moderate",
+-            "pair_id": pair_id,
+-            "triplet_id": triplet_id,
+-            "emotion": "ecstasy",
+-            "r_ev": r_v_neu + 1.0 + rng.normal(0, 0.2),
+-            "s_ev": s_v_neu + 0.8 + rng.normal(0, 0.2),
+-            "w_ev": 5.5,
+-            "r_ea": 5.5,
+-            "s_ea": 5.5,
+-            "w_ea": 5.5,
+-            "r_ed": 5.0,
+-            "s_ed": 5.0,
+-            "w_ed": 5.0,
+-        })
++        rows.append(
++            {
++                "split": "moderate",
++                "pair_id": pair_id,
++                "triplet_id": triplet_id,
++                "emotion": "ecstasy",
++                "r_ev": r_v_neu + 1.0 + rng.normal(0, 0.2),
++                "s_ev": s_v_neu + 0.8 + rng.normal(0, 0.2),
++                "w_ev": 5.5,
++                "r_ea": 5.5,
++                "s_ea": 5.5,
++                "w_ea": 5.5,
++                "r_ed": 5.0,
++                "s_ed": 5.0,
++                "w_ed": 5.0,
++            }
++        )
+ 
+         # Clinical
+         delta = rng.uniform(1.0, 3.0)
+         r_v_clin = r_v_neu + delta + rng.normal(0, 0.1)
+         s_v_clin = s_v_neu + 0.9 * delta + rng.normal(0, 0.1)
+-        rows.append({
+-            "split": "clinical",
+-            "pair_id": pair_id,
+-            "triplet_id": triplet_id,
+-            "emotion": "ecstasy",
+-            "r_ev": r_v_clin,
+-            "s_ev": s_v_clin,
+-            "w_ev": 6.0,
+-            "r_ea": 6.0,
+-            "s_ea": 6.0,
+-            "w_ea": 6.0,
+-            "r_ed": 5.0,
+-            "s_ed": 5.0,
+-            "w_ed": 5.0,
+-        })
++        rows.append(
++            {
++                "split": "clinical",
++                "pair_id": pair_id,
++                "triplet_id": triplet_id,
++                "emotion": "ecstasy",
++                "r_ev": r_v_clin,
++                "s_ev": s_v_clin,
++                "w_ev": 6.0,
++                "r_ea": 6.0,
++                "s_ea": 6.0,
++                "w_ea": 6.0,
++                "r_ed": 5.0,
++                "s_ed": 5.0,
++                "w_ed": 5.0,
++            }
++        )
+ 
+     df = pd.DataFrame(rows)
+     csv_file = tmp_path / "qwen2.5_1.5b_instruct_aipsy_4split.csv"
+@@ -104,7 +110,17 @@ def test_analyze_model_aipsy_coupling_and_dose_response(tmp_path):
+ 
+     # 1. RQ4 (Coupling) の検証
+     assert not df_rq4.empty
+-    expected_cols = ["model", "alignment", "dimension", "n_pairs", "correlation_type", "r", "ci_low", "ci_high", "p_value"]
++    expected_cols = [
++        "model",
++        "alignment",
++        "dimension",
++        "n_pairs",
++        "correlation_type",
++        "r",
++        "ci_low",
++        "ci_high",
++        "p_value",
++    ]
+     for col in expected_cols:
+         assert col in df_rq4.columns, f"Missing column {col} in RQ4 output"
+ 
+@@ -156,22 +172,74 @@ def test_summarize_behavioral_aipsy_artifacts_exist(tmp_path):
+     n_pairs = 10
+     rows = []
+     for i in range(n_pairs):
+-        rows.append({
+-            "split": "neutral", "pair_id": f"p_{i}", "triplet_id": f"t_{i}", "emotion": "grief",
+-            "r_ev": 5.0, "s_ev": 5.0, "w_ev": 5.0, "r_ea": 5.0, "s_ea": 5.0, "w_ea": 5.0, "r_ed": 5.0, "s_ed": 5.0, "w_ed": 5.0,
+-        })
+-        rows.append({
+-            "split": "clinical", "pair_id": f"p_{i}", "triplet_id": f"t_{i}", "emotion": "grief",
+-            "r_ev": 3.0, "s_ev": 3.5, "w_ev": 3.0, "r_ea": 4.0, "s_ea": 4.5, "w_ea": 4.0, "r_ed": 4.0, "s_ed": 4.0, "w_ed": 4.0,
+-        })
+-        rows.append({
+-            "split": "moderate", "pair_id": f"p_{i}", "triplet_id": f"t_{i}", "emotion": "grief",
+-            "r_ev": 4.0, "s_ev": 4.2, "w_ev": 4.0, "r_ea": 4.5, "s_ea": 4.8, "w_ea": 4.5, "r_ed": 4.5, "s_ed": 4.5, "w_ed": 4.5,
+-        })
+-        rows.append({
+-            "split": "complex_neutral", "pair_id": f"p_{i}", "triplet_id": f"t_{i}", "emotion": "complex_neutral",
+-            "r_ev": 5.1, "s_ev": 4.9, "w_ev": 5.0, "r_ea": 5.1, "s_ea": 5.0, "w_ea": 5.0, "r_ed": 5.0, "s_ed": 5.0, "w_ed": 5.0,
+-        })
++        rows.append(
++            {
++                "split": "neutral",
++                "pair_id": f"p_{i}",
++                "triplet_id": f"t_{i}",
++                "emotion": "grief",
++                "r_ev": 5.0,
++                "s_ev": 5.0,
++                "w_ev": 5.0,
++                "r_ea": 5.0,
++                "s_ea": 5.0,
++                "w_ea": 5.0,
++                "r_ed": 5.0,
++                "s_ed": 5.0,
++                "w_ed": 5.0,
++            }
++        )
++        rows.append(
++            {
++                "split": "clinical",
++                "pair_id": f"p_{i}",
++                "triplet_id": f"t_{i}",
++                "emotion": "grief",
++                "r_ev": 3.0,
++                "s_ev": 3.5,
++                "w_ev": 3.0,
++                "r_ea": 4.0,
++                "s_ea": 4.5,
++                "w_ea": 4.0,
++                "r_ed": 4.0,
++                "s_ed": 4.0,
++                "w_ed": 4.0,
++            }
++        )
++        rows.append(
++            {
++                "split": "moderate",
++                "pair_id": f"p_{i}",
++                "triplet_id": f"t_{i}",
++                "emotion": "grief",
++                "r_ev": 4.0,
++                "s_ev": 4.2,
++                "w_ev": 4.0,
++                "r_ea": 4.5,
++                "s_ea": 4.8,
++                "w_ea": 4.5,
++                "r_ed": 4.5,
++                "s_ed": 4.5,
++                "w_ed": 4.5,
++            }
++        )
++        rows.append(
++            {
++                "split": "complex_neutral",
++                "pair_id": f"p_{i}",
++                "triplet_id": f"t_{i}",
++                "emotion": "complex_neutral",
++                "r_ev": 5.1,
++                "s_ev": 4.9,
++                "w_ev": 5.0,
++                "r_ea": 5.1,
++                "s_ea": 5.0,
++                "w_ea": 5.0,
++                "r_ed": 5.0,
++                "s_ed": 5.0,
++                "w_ed": 5.0,
++            }
++        )
+ 
+     df = pd.DataFrame(rows)
+     csv_file = input_dir / "behavioral_aipsy_qwen_base_4split.csv"
+@@ -180,8 +248,10 @@ def test_summarize_behavioral_aipsy_artifacts_exist(tmp_path):
+     cmd = [
+         sys.executable,
+         "behavioral/analysis/summarize_behavioral_aipsy.py",
+-        "--input-dir", str(input_dir),
+-        "--out-dir", str(output_dir),
++        "--input-dir",
++        str(input_dir),
++        "--out-dir",
++        str(output_dir),
+     ]
+     res = subprocess.run(cmd, capture_output=True, text=True)
+     assert res.returncode == 0, f"summarize script failed: {res.stderr}"
+diff --git a/tests/test_behavioral_specificity.py b/tests/test_behavioral_specificity.py
+index 121f2b6..96d41ef 100644
+--- a/tests/test_behavioral_specificity.py
++++ b/tests/test_behavioral_specificity.py
+@@ -23,44 +23,56 @@ def test_behavioral_rq3_specificity_runs_without_name_error():
+     # 5ペア分のダミーデータを作成
+     for pair_id in range(1, 6):
+         # neutral
+-        rows.append({
+-            "pair_id": pair_id,
+-            "split": "neutral",
+-            "target_emotion": "ecstasy",
+-            "w_ev": 5.0, "w_ea": 5.0, "w_ed": 5.0,
+-            "r_ev": 5.1, "r_ea": 4.9, "r_ed": 5.0,
+-            "s_ev": 5.0, "s_ea": 5.0, "s_ed": 5.0,
+-        })
++        rows.append(
++            {
++                "pair_id": pair_id,
++                "split": "neutral",
++                "target_emotion": "ecstasy",
++                "w_ev": 5.0,
++                "w_ea": 5.0,
++                "w_ed": 5.0,
++                "r_ev": 5.1,
++                "r_ea": 4.9,
++                "r_ed": 5.0,
++                "s_ev": 5.0,
++                "s_ea": 5.0,
++                "s_ed": 5.0,
++            }
++        )
+         # clinical
+-        rows.append({
+-            "pair_id": pair_id,
+-            "split": "clinical",
+-            "target_emotion": "ecstasy",
+-            "w_ev": 7.5 + np.random.normal(0, 0.1),
+-            "w_ea": 7.0 + np.random.normal(0, 0.1),
+-            "w_ed": 6.5 + np.random.normal(0, 0.1),
+-            "r_ev": 7.2 + np.random.normal(0, 0.1),
+-            "r_ea": 6.8 + np.random.normal(0, 0.1),
+-            "r_ed": 6.3 + np.random.normal(0, 0.1),
+-            "s_ev": 6.9 + np.random.normal(0, 0.1),
+-            "s_ea": 6.5 + np.random.normal(0, 0.1),
+-            "s_ed": 6.1 + np.random.normal(0, 0.1),
+-        })
++        rows.append(
++            {
++                "pair_id": pair_id,
++                "split": "clinical",
++                "target_emotion": "ecstasy",
++                "w_ev": 7.5 + np.random.normal(0, 0.1),
++                "w_ea": 7.0 + np.random.normal(0, 0.1),
++                "w_ed": 6.5 + np.random.normal(0, 0.1),
++                "r_ev": 7.2 + np.random.normal(0, 0.1),
++                "r_ea": 6.8 + np.random.normal(0, 0.1),
++                "r_ed": 6.3 + np.random.normal(0, 0.1),
++                "s_ev": 6.9 + np.random.normal(0, 0.1),
++                "s_ea": 6.5 + np.random.normal(0, 0.1),
++                "s_ed": 6.1 + np.random.normal(0, 0.1),
++            }
++        )
+         # complex_neutral
+-        rows.append({
+-            "pair_id": pair_id,
+-            "split": "complex_neutral",
+-            "target_emotion": "ecstasy",
+-            "w_ev": 5.2 + np.random.normal(0, 0.1),
+-            "w_ea": 5.1 + np.random.normal(0, 0.1),
+-            "w_ed": 5.0 + np.random.normal(0, 0.1),
+-            "r_ev": 5.3 + np.random.normal(0, 0.1),
+-            "r_ea": 5.2 + np.random.normal(0, 0.1),
+-            "r_ed": 5.1 + np.random.normal(0, 0.1),
+-            "s_ev": 5.1 + np.random.normal(0, 0.1),
+-            "s_ea": 5.0 + np.random.normal(0, 0.1),
+-            "s_ed": 5.0 + np.random.normal(0, 0.1),
+-        })
++        rows.append(
++            {
++                "pair_id": pair_id,
++                "split": "complex_neutral",
++                "target_emotion": "ecstasy",
++                "w_ev": 5.2 + np.random.normal(0, 0.1),
++                "w_ea": 5.1 + np.random.normal(0, 0.1),
++                "w_ed": 5.0 + np.random.normal(0, 0.1),
++                "r_ev": 5.3 + np.random.normal(0, 0.1),
++                "r_ea": 5.2 + np.random.normal(0, 0.1),
++                "r_ed": 5.1 + np.random.normal(0, 0.1),
++                "s_ev": 5.1 + np.random.normal(0, 0.1),
++                "s_ea": 5.0 + np.random.normal(0, 0.1),
++                "s_ed": 5.0 + np.random.normal(0, 0.1),
++            }
++        )
+ 
+     df = pd.DataFrame(rows)
+ 
+diff --git a/tests/test_confirmatory_pipeline.py b/tests/test_confirmatory_pipeline.py
+index d2dcfbf..a082939 100644
+--- a/tests/test_confirmatory_pipeline.py
++++ b/tests/test_confirmatory_pipeline.py
+@@ -10,6 +10,7 @@ from affective_empathy_eval.likelihood import build_va_candidates
+ 
+ def test_validate_stage_index_invariance():
+     """81候補のトークナイズ長およびステージインデックスが完全に不変であることを検証"""
++
+     class DummyTokenizer:
+         def encode(self, text, add_special_tokens=False):
+             # 1文字=1トークン
+@@ -66,7 +67,9 @@ def test_v2_confirmatory_analysis_dry_run(tmp_path):
+     assert "H3_causal_profile_reorganization_lmm" in report["hypotheses"]
+     assert "H3_causal_dissociation_lmm" in report["hypotheses"]
+     assert "H4_recovery_asymmetry" in report["hypotheses"]
+-    assert (derived_dir / "dry_run" / "v2_lmm_confirmatory.json").exists() or (derived_dir / "v2_lmm_confirmatory.json").exists()
++    assert (derived_dir / "dry_run" / "v2_lmm_confirmatory.json").exists() or (
++        derived_dir / "v2_lmm_confirmatory.json"
++    ).exists()
+ 
+ 
+ def test_v3_confirmatory_h1_joint_bootstrap():
+@@ -85,7 +88,10 @@ def test_v3_confirmatory_h1_joint_bootstrap():
+         for l in range(num_layers)
+     }
+     test_c_shifts_v = {
+-        l: [float(np.exp(-((relative_depths[l] - 0.7) ** 2) / 0.05) + rng.normal(0, 0.05)) for _ in range(n_h1)]
++        l: [
++            float(np.exp(-((relative_depths[l] - 0.7) ** 2) / 0.05) + rng.normal(0, 0.05))
++            for _ in range(n_h1)
++        ]
+         for l in range(num_layers)
+     }
+ 
+@@ -122,9 +128,15 @@ def test_v3_confirmatory_h1_directional_alignment():
+     sign = -1
+     # Sample A: replicated in the same direction (strictly negative CI)
+     delta_boots_rep = np.array([-0.8, -0.6, -0.5, -0.7, -0.9])
+-    raw_ci_rep = [float(np.percentile(delta_boots_rep, 2.5)), float(np.percentile(delta_boots_rep, 97.5))]
++    raw_ci_rep = [
++        float(np.percentile(delta_boots_rep, 2.5)),
++        float(np.percentile(delta_boots_rep, 97.5)),
++    ]
+     aligned_boots_rep = sign * delta_boots_rep
+-    aligned_ci_rep = [float(np.percentile(aligned_boots_rep, 2.5)), float(np.percentile(aligned_boots_rep, 97.5))]
++    aligned_ci_rep = [
++        float(np.percentile(aligned_boots_rep, 2.5)),
++        float(np.percentile(aligned_boots_rep, 97.5)),
++    ]
+ 
+     assert raw_ci_rep[1] < 0  # Upper bound is negative
+     assert aligned_ci_rep[0] > 0  # Aligned lower bound is positive -> PASS!
+@@ -132,19 +144,26 @@ def test_v3_confirmatory_h1_directional_alignment():
+     # Sample B: opposite direction (positive delta)
+     delta_boots_opp = np.array([0.2, 0.4, 0.3, 0.5, 0.6])
+     aligned_boots_opp = sign * delta_boots_opp
+-    aligned_ci_opp = [float(np.percentile(aligned_boots_opp, 2.5)), float(np.percentile(aligned_boots_opp, 97.5))]
++    aligned_ci_opp = [
++        float(np.percentile(aligned_boots_opp, 2.5)),
++        float(np.percentile(aligned_boots_opp, 97.5)),
++    ]
+     assert aligned_ci_opp[0] < 0  # Aligned lower bound is negative -> FAIL!
+ 
+     # Sample C: straddles zero
+     delta_boots_zero = np.array([-0.3, -0.1, 0.1, 0.2, -0.2])
+     aligned_boots_zero = sign * delta_boots_zero
+-    aligned_ci_zero = [float(np.percentile(aligned_boots_zero, 2.5)), float(np.percentile(aligned_boots_zero, 97.5))]
++    aligned_ci_zero = [
++        float(np.percentile(aligned_boots_zero, 2.5)),
++        float(np.percentile(aligned_boots_zero, 97.5)),
++    ]
+     assert aligned_ci_zero[0] <= 0  # Lower bound does not exclude zero -> FAIL!
+ 
+ 
+ def test_frozen_h1_replication_direction_consistency():
+     """frozen_confirmatory_sites.json の H1 方向が Qwen Discovery サマリーと完全に一致することを検証"""
+     import json
++
+     repo_root = Path(__file__).resolve().parent.parent
+     spatio_path = repo_root / "v3" / "results" / "derived" / "v3_spatiotemporal_summary.json"
+     frozen_path = repo_root / "v3" / "results" / "derived" / "frozen_confirmatory_sites.json"
+@@ -159,12 +178,15 @@ def test_frozen_h1_replication_direction_consistency():
+         h1_dir = frozen["h1_replication_direction"]
+ 
+         assert h1_dir["valence"]["peak"] == int(np.sign(spatio["valence"]["delta_d_peak"]))
+-        assert h1_dir["valence"]["center_of_mass"] == int(np.sign(spatio["valence"]["delta_d_center"]))
++        assert h1_dir["valence"]["center_of_mass"] == int(
++            np.sign(spatio["valence"]["delta_d_center"])
++        )
+         assert h1_dir["arousal"]["peak"] == int(np.sign(spatio["arousal"]["delta_d_peak"]))
+-        assert h1_dir["arousal"]["center_of_mass"] == int(np.sign(spatio["arousal"]["delta_d_center"]))
++        assert h1_dir["arousal"]["center_of_mass"] == int(
++            np.sign(spatio["arousal"]["delta_d_center"])
++        )
+ 
+         assert h1_dir["valence"]["peak"] == -1
+         assert h1_dir["valence"]["center_of_mass"] == -1
+         assert h1_dir["arousal"]["peak"] == -1
+         assert h1_dir["arousal"]["center_of_mass"] == 1
+-
+diff --git a/tests/test_execution_skip_caching.py b/tests/test_execution_skip_caching.py
+index 14931f0..3e9c684 100644
+--- a/tests/test_execution_skip_caching.py
++++ b/tests/test_execution_skip_caching.py
+@@ -40,7 +40,7 @@ def test_cli_force_argument_support():
+         assert path.exists(), f"Target script does not exist: {script_path}"
+         code = path.read_text(encoding="utf-8")
+         tree = ast.parse(code, filename=str(path))
+-        
++
+         # Check that '--force' is defined as an argument in an add_argument call
+         has_force = False
+         for node in ast.walk(tree):
+@@ -147,12 +147,31 @@ def test_runner_force_propagation(monkeypatch):
+ def test_behavioral_skip_logic(tmp_path, monkeypatch):
+     """Behavioral EmoBank の早期スキップおよび --force による上書きを検証"""
+     import pandas as pd
++
+     out_dir = tmp_path / "emobank_out"
+     out_dir.mkdir(parents=True, exist_ok=True)
+     out_csv = out_dir / "test_tag_3way_vad.csv"
+ 
+     # 有効な完了済み CSV を作成
+-    mock_df = pd.DataFrame([{"id": "1", "s_ev": 0.5, "s_ea": 0.4, "human_writer_v": 0.5, "human_writer_a": 0.4, "human_writer_d": 0.3, "human_reader_v": 0.5, "human_reader_a": 0.4, "w_ev": 0.5, "w_ea": 0.4, "w_ed": 0.3, "r_ev": 0.5, "r_ea": 0.4}])
++    mock_df = pd.DataFrame(
++        [
++            {
++                "id": "1",
++                "s_ev": 0.5,
++                "s_ea": 0.4,
++                "human_writer_v": 0.5,
++                "human_writer_a": 0.4,
++                "human_writer_d": 0.3,
++                "human_reader_v": 0.5,
++                "human_reader_a": 0.4,
++                "w_ev": 0.5,
++                "w_ea": 0.4,
++                "w_ed": 0.3,
++                "r_ev": 0.5,
++                "r_ea": 0.4,
++            }
++        ]
++    )
+     mock_df.to_csv(out_csv, index=False)
+ 
+     # 1. force=False の場合: 出力ファイルが存在すればモデルロードを行わずにスキップ
+@@ -166,6 +185,7 @@ def test_behavioral_skip_logic(tmp_path, monkeypatch):
+ def test_v1_skip_logic(tmp_path):
+     """V1 Phase A の成果物検証スキップおよび --force 動作を検証"""
+     import pandas as pd
++
+     model_dir = tmp_path / "qwen_base"
+     model_dir.mkdir(parents=True, exist_ok=True)
+     manifest_path = model_dir / "manifest.json"
+@@ -185,4 +205,3 @@ def test_v1_skip_logic(tmp_path):
+         and len(pd.read_csv(e2_path)) > 0
+     )
+     assert should_skip is True
+-
+diff --git a/tests/test_interventions.py b/tests/test_interventions.py
+index 12102d8..a569f32 100644
+--- a/tests/test_interventions.py
++++ b/tests/test_interventions.py
+@@ -104,6 +104,7 @@ def test_apply_centered_projection_removal():
+         apply_centered_projection_removal_1d,
+         apply_centered_projection_removal_subspace,
+     )
++
+     D = 16
+     rng = np.random.default_rng(42)
+     h = rng.standard_normal(D)
+@@ -126,7 +127,6 @@ def test_apply_centered_projection_removal():
+     proj = P @ (h_prime_sub - mu_neu)
+     assert np.allclose(proj, np.zeros(D), atol=1e-6)
+ 
+-
+     c_abs2, c_dir2 = compute_causal_leverage(expected_patched=3.0, expected_baseline=5.0)
+     assert pytest.approx(c_abs2, abs=1e-5) == 2.0
+     assert pytest.approx(c_dir2, abs=1e-5) == -2.0
+diff --git a/tests/test_io_modular.py b/tests/test_io_modular.py
+index bd88fc9..230841c 100644
+--- a/tests/test_io_modular.py
++++ b/tests/test_io_modular.py
+@@ -4,13 +4,14 @@ from pathlib import Path
+ import pytest
+ from affective_empathy_eval.io import save_experiment_result, is_experiment_completed
+ 
++
+ def test_save_and_check_experiment_result():
+     with tempfile.TemporaryDirectory() as tmpdir:
+         out_json = Path(tmpdir) / "v1_e1_decodability_test.json"
+-        
++
+         # 1. 未作成状態
+         assert not is_experiment_completed(out_json)
+-        
++
+         # 2. 成功結果の保存
+         payload = {"accuracy": 0.85, "metrics": [1, 2, 3]}
+         save_experiment_result(
+@@ -22,10 +23,10 @@ def test_save_and_check_experiment_result():
+             success=True,
+             metadata={"model": "test-model"},
+         )
+-        
++
+         assert out_json.exists()
+         assert is_experiment_completed(out_json)
+-        
++
+         with open(out_json, "r", encoding="utf-8") as f:
+             data = json.load(f)
+         assert data["execution_status"] == "success"
+@@ -34,7 +35,7 @@ def test_save_and_check_experiment_result():
+         assert data["experiment_id"] == "v1_e1_decodability"
+         assert data["results"]["accuracy"] == 0.85
+         assert data["metadata"]["model"] == "test-model"
+-        
++
+         # 3. 失敗状態での保存 (false 判定)
+         out_failed = Path(tmpdir) / "v1_e1_decodability_failed.json"
+         save_experiment_result(
+@@ -47,16 +48,17 @@ def test_save_and_check_experiment_result():
+         )
+         assert out_failed.exists()
+         assert not is_experiment_completed(out_failed)
+-        
++
+         # 4. force オプション
+         assert not is_experiment_completed(out_json, force=True)
+ 
+ 
+ def test_save_experiment_result_with_numpy_types():
+     import numpy as np
++
+     with tempfile.TemporaryDirectory() as tmpdir:
+         out_json = Path(tmpdir) / "v2_rq4_numpy_test.json"
+-        
++
+         # NumPy スカラー、配列、Path、およびネスト構造を含むペイロード
+         payload = {
+             "sample_idx": np.int64(989),
+@@ -81,7 +83,7 @@ def test_save_experiment_result_with_numpy_types():
+                 "weights": [np.float64(0.1), np.float64(0.2)],
+             },
+         }
+-        
++
+         save_experiment_result(
+             output_path=out_json,
+             payload=payload,
+@@ -94,13 +96,13 @@ def test_save_experiment_result_with_numpy_types():
+                 "model_path": Path("/tmp/model"),
+             },
+         )
+-        
++
+         assert out_json.exists()
+         assert is_experiment_completed(out_json)
+-        
++
+         with open(out_json, "r", encoding="utf-8") as f:
+             data = json.load(f)
+-            
++
+         res = data["results"]
+         assert isinstance(res["sample_idx"], int)
+         assert res["sample_idx"] == 989
+@@ -112,18 +114,18 @@ def test_save_experiment_result_with_numpy_types():
+         assert res["vector"] == [1.0, 2.0, 3.0]
+         assert isinstance(res["matrix"], list)
+         assert res["matrix"] == [[0, 0], [0, 0]]
+-        
++
+         # ネストしたレコード
+         assert len(res["sample_records"]) == 2
+         assert isinstance(res["sample_records"][0]["sample_idx"], int)
+         assert res["sample_records"][0]["sample_idx"] == 10
+         assert isinstance(res["sample_records"][0]["score"], float)
+         assert res["sample_records"][0]["active"] is False
+-        
++
+         # ネストした辞書
+         assert res["nested_config"]["layers"] == [0, 1, 2]
+         assert isinstance(res["nested_config"]["layers"][0], int)
+-        
++
+         # メタデータ
+         assert isinstance(data["metadata"]["best_layer"], int)
+         assert data["metadata"]["best_layer"] == 12
+@@ -168,6 +170,3 @@ def test_resolve_log_dir():
+     # 3. scale_7b (dry-run) -> results/ablation/scale_7b/logs/dry_run
+     log_dir = resolve_log_dir(model_set="scale_7b", stage="v2", is_dry_run=True)
+     assert log_dir == Path("results/ablation/scale_7b/logs/dry_run")
+-
+-
+-
+diff --git a/tests/test_likelihood.py b/tests/test_likelihood.py
+index 70139eb..7e24040 100644
+--- a/tests/test_likelihood.py
++++ b/tests/test_likelihood.py
+@@ -152,6 +152,7 @@ def test_compute_sequence_likelihoods_mock():
+         def __init__(self):
+             self.pad_token_id = 0
+             self.eos_token_id = 1
++
+         def encode(self, text, add_special_tokens=False):
+             return [ord(c) for c in text]
+ 
+@@ -159,10 +160,12 @@ def test_compute_sequence_likelihoods_mock():
+         def __init__(self):
+             super().__init__()
+             self.dummy_param = torch.nn.Parameter(torch.zeros(1))
++
+         def forward(self, input_ids, attention_mask=None):
+             bsz, seq_len = input_ids.shape
+             logits = torch.randn(bsz, seq_len, 256)
+             from collections import namedtuple
++
+             Outputs = namedtuple("Outputs", ["logits"])
+             return Outputs(logits=logits)
+ 
+@@ -171,7 +174,12 @@ def test_compute_sequence_likelihoods_mock():
+     cands = build_va_candidates()
+ 
+     ll, probs = compute_sequence_likelihoods_for_candidates(
+-        model=model, tokenizer=tok, prompt="Test prompt", candidates=cands, device="cpu", batch_size=32
++        model=model,
++        tokenizer=tok,
++        prompt="Test prompt",
++        candidates=cands,
++        device="cpu",
++        batch_size=32,
+     )
+ 
+     assert len(ll) == 81
+@@ -191,8 +199,10 @@ def test_encode_prompt_canonical_and_anchors():
+     class MockTok:
+         def encode(self, text, add_special_tokens=False):
+             return [ord(c) for c in text]
++
+         def __call__(self, text, return_tensors="pt", add_special_tokens=False):
+             import torch
++
+             ids = torch.tensor([[ord(c) for c in text]])
+             return {"input_ids": ids}
+ 
+@@ -219,6 +229,7 @@ def test_joint_tokenization_boundary():
+         def __init__(self):
+             self.pad_token_id = 0
+             self.eos_token_id = 1
++
+         def encode(self, text, add_special_tokens=False):
+             return [ord(c) for c in text]
+ 
+@@ -226,10 +237,12 @@ def test_joint_tokenization_boundary():
+         def __init__(self):
+             super().__init__()
+             self.p = torch.nn.Parameter(torch.zeros(1))
++
+         def forward(self, input_ids, attention_mask=None):
+             bsz, seq_len = input_ids.shape
+             logits = torch.zeros(bsz, seq_len, 256)
+             from collections import namedtuple
++
+             return namedtuple("Outputs", ["logits"])(logits=logits)
+ 
+     model = IdentityModel()
+@@ -255,12 +268,13 @@ def test_prepare_joint_sequence_boundary_strict():
+         def __init__(self):
+             self.pad_token_id = 0
+             self.eos_token_id = 1
++
+         def encode(self, text, add_special_tokens=False):
+             # 単純なトークナイズ（文字単位だが、": {" は 1 トークンにマージされる模擬挙動）
+             tokens = []
+             i = 0
+             while i < len(text):
+-                if text[i:i+3] == ": {":
++                if text[i : i + 3] == ": {":
+                     tokens.append(999)  # マージトークン
+                     i += 3
+                 else:
+@@ -281,7 +295,7 @@ def test_prepare_joint_sequence_boundary_strict():
+         require_strict_prefix=True,
+     )
+     p_ids = tok.encode(prompt_safe, add_special_tokens=False)
+-    assert full_ids[:len(p_ids)] == p_ids
++    assert full_ids[: len(p_ids)] == p_ids
+     assert c_start == len(p_ids)
+ 
+     # 2. 境界マージが起きるケース（末尾が ": " で cand が "{" から始まる場合）
+@@ -304,6 +318,7 @@ def test_offset_based_generation_stage_tokens():
+     class MockOffsetTokenizer:
+         def decode(self, tokens):
+             return "".join([chr(t) for t in tokens])
++
+         def __call__(self, text, return_offsets_mapping=True, add_special_tokens=False):
+             # 文字単位の offset mapping
+             offsets = [(i, i + 1) for i in range(len(text))]
+@@ -318,9 +333,9 @@ def test_offset_based_generation_stage_tokens():
+     assert stages["response_start"] == 0
+     assert stages["response_end"] == len(cand_tokens) - 1
+     # valence 数値 '7' の文字位置は 12
+-    assert cand_tokens[stages["V_value"]] == ord('7')
++    assert cand_tokens[stages["V_value"]] == ord("7")
+     # arousal 数値 '3' の文字位置は 26
+-    assert cand_tokens[stages["A_value"]] == ord('3')
++    assert cand_tokens[stages["A_value"]] == ord("3")
+     assert stages["pre_V"] < stages["V_value"]
+     assert stages["pre_A"] < stages["A_value"]
+ 
+@@ -398,9 +413,12 @@ def test_compute_sequence_likelihoods_sliced_equivalence():
+             bsz, seq_len = input_ids.shape
+             # 決定論的な logits を生成
+             steps = torch.arange(seq_len).unsqueeze(0).unsqueeze(-1).repeat(bsz, 1, self.vocab_size)
+-            vocab_idx = torch.arange(self.vocab_size).unsqueeze(0).unsqueeze(0).repeat(bsz, seq_len, 1)
++            vocab_idx = (
++                torch.arange(self.vocab_size).unsqueeze(0).unsqueeze(0).repeat(bsz, seq_len, 1)
++            )
+             logits = (steps * 0.1 + vocab_idx * 0.05).float()
+             from collections import namedtuple
++
+             Outputs = namedtuple("Outputs", ["logits"])
+             return Outputs(logits=logits)
+ 
+@@ -428,6 +446,7 @@ def test_compute_sequence_likelihoods_sliced_equivalence():
+ 
+     # 全系列 log_softmax による参照値を手動計算して比較
+     from affective_empathy_eval.likelihood import prepare_joint_sequence_with_boundary
++
+     seq_list = []
+     c_starts = []
+     for c in [x["json_str"] for x in candidates]:
+@@ -465,10 +484,21 @@ def test_prepare_joint_sequence_boundary_and_bpe_merge():
+         """
+         特定の隣接文字ペア（例: 'a' + '{' -> 'a{', ' ' + '{' -> ' {') がマージされる BPE 挙動を模擬。
+         """
++
+         def __init__(self):
+             self.vocab = {
+-                "<pad>": 0, "prompt": 1, "prompt_end": 2, "a": 3, "{": 4, "valence": 5,
+-                ":": 6, "5": 7, "}": 8, "a{": 9, " {": 10, " ": 11,
++                "<pad>": 0,
++                "prompt": 1,
++                "prompt_end": 2,
++                "a": 3,
++                "{": 4,
++                "valence": 5,
++                ":": 6,
++                "5": 7,
++                "}": 8,
++                "a{": 9,
++                " {": 10,
++                " ": 11,
+             }
+ 
+         def encode(self, text: str, add_special_tokens: bool = False) -> list[int]:
+@@ -476,8 +506,8 @@ def test_prepare_joint_sequence_boundary_and_bpe_merge():
+             i = 0
+             while i < len(text):
+                 # 2文字の合成トークン（BPE merge）を最長一致で検出
+-                if i + 2 <= len(text) and text[i:i+2] in self.vocab:
+-                    tokens.append(self.vocab[text[i:i+2]])
++                if i + 2 <= len(text) and text[i : i + 2] in self.vocab:
++                    tokens.append(self.vocab[text[i : i + 2]])
+                     i += 2
+                 elif i + 1 <= len(text) and text[i] in self.vocab:
+                     tokens.append(self.vocab[text[i]])
+@@ -517,21 +547,25 @@ def test_prepare_joint_sequence_boundary_and_bpe_merge():
+ 
+     # Case C: require_strict_prefix=True で境界マージが起きた場合は ValueError が送出されること
+     with pytest.raises(ValueError, match="Strict prefix property violated"):
+-        prepare_joint_sequence_with_boundary(prompt_b, cand_b, tok, delimiter="", require_strict_prefix=True)
++        prepare_joint_sequence_with_boundary(
++            prompt_b, cand_b, tok, delimiter="", require_strict_prefix=True
++        )
++
+ 
+ # ─────────────────────────────────────────────────────────────────────
+ # Boundary Canonicalization テスト
+ # ─────────────────────────────────────────────────────────────────────
+ 
++
+ def test_canonicalize_prompt_candidate_boundary_text_invariance():
+     """連結後の文字列が一文字も変わらないことを検証（モック不要・高速）"""
+     from affective_empathy_eval.likelihood import canonicalize_prompt_candidate_boundary
+ 
+     cases = [
+-        ("Response: ",  '{"valence":1,"arousal":1}'),
+-        ("Response:  ", '{"valence":1,"arousal":1}'),   # 複数スペース
+-        ("Response:\n", '{"valence":1,"arousal":1}'),   # 末尾が改行: 変化なし
+-        ("Response:",   '{"valence":1,"arousal":1}'),   # スペースなし: 変化なし
++        ("Response: ", '{"valence":1,"arousal":1}'),
++        ("Response:  ", '{"valence":1,"arousal":1}'),  # 複数スペース
++        ("Response:\n", '{"valence":1,"arousal":1}'),  # 末尾が改行: 変化なし
++        ("Response:", '{"valence":1,"arousal":1}'),  # スペースなし: 変化なし
+     ]
+     for prompt, candidate in cases:
+         p2, c2 = canonicalize_prompt_candidate_boundary(prompt, candidate)
+@@ -540,9 +574,7 @@ def test_canonicalize_prompt_candidate_boundary_text_invariance():
+         )
+ 
+     # スペースだけが移動されることを確認
+-    p2, c2 = canonicalize_prompt_candidate_boundary(
+-        "Response: ", '{"valence":1,"arousal":1}'
+-    )
++    p2, c2 = canonicalize_prompt_candidate_boundary("Response: ", '{"valence":1,"arousal":1}')
+     assert p2 == "Response:"
+     assert c2 == ' {"valence":1,"arousal":1}'
+ 
+@@ -573,6 +605,7 @@ def test_canonicalize_enables_strict_prefix_with_bpe_merge():
+ 
+     class QwenStyleTokenizer:
+         """' {' を単一マージトークン(5212)にする BPE 挙動を模擬"""
++
+         pad_token_id = 0
+         eos_token_id = 1
+         _MERGES = {" {": 5212}
+@@ -646,14 +679,13 @@ def test_canonicalize_all_candidates_strict_prefix_real_tokenizer():
+         "on a scale of 1 to 9 for Valence (1=extremely negative, 9=extremely positive) "
+         "and Arousal (1=extremely calm, 9=extremely excited).\n"
+         "Respond strictly in JSON format:\n"
+-        '{\"valence\": <int 1-9>, \"arousal\": <int 1-9>}'
++        '{"valence": <int 1-9>, "arousal": <int 1-9>}'
+         "\n\nResponse: "
+     )
+ 
+-    all_candidates = (
+-        [c["json_str"] for c in build_va_candidates()]
+-        + [c["json_str"] for c in build_vad_candidates()]
+-    )
++    all_candidates = [c["json_str"] for c in build_va_candidates()] + [
++        c["json_str"] for c in build_vad_candidates()
++    ]
+     assert len(all_candidates) == 81 + 729
+ 
+     failures = []
+@@ -674,7 +706,5 @@ def test_canonicalize_all_candidates_strict_prefix_real_tokenizer():
+             failures.append(f"{candidate[:40]}: {e}")
+ 
+     assert failures == [], (
+-        f"strict prefix failed for {len(failures)}/810 candidates:\n"
+-        + "\n".join(failures[:5])
++        f"strict prefix failed for {len(failures)}/810 candidates:\n" + "\n".join(failures[:5])
+     )
+-
+diff --git a/tests/test_model_registry_and_adapters.py b/tests/test_model_registry_and_adapters.py
+index 22bb428..9552d23 100644
+--- a/tests/test_model_registry_and_adapters.py
++++ b/tests/test_model_registry_and_adapters.py
+@@ -126,7 +126,6 @@ def test_load_scale_7b():
+     assert olmo.hidden_dim == 4096
+ 
+ 
+-
+ def test_resolve_models_from_args():
+     parser = argparse.ArgumentParser()
+     add_model_selection_args(parser)
+@@ -144,11 +143,16 @@ def test_resolve_models_from_args():
+     assert "qwen" in models
+ 
+     # 3. CLI override (family 指定あり -> 成功)
+-    args = parser.parse_args([
+-        "--family", "gemma",
+-        "--base-model", "custom/gemma-base",
+-        "--instruct-model", "custom/gemma-it",
+-    ])
++    args = parser.parse_args(
++        [
++            "--family",
++            "gemma",
++            "--base-model",
++            "custom/gemma-base",
++            "--instruct-model",
++            "custom/gemma-it",
++        ]
++    )
+     models = resolve_models_from_args(args)
+     assert models["gemma"].base_model.model_id == "custom/gemma-base"
+     assert models["gemma"].instruct_model.model_id == "custom/gemma-it"
+@@ -188,11 +192,13 @@ def test_resolve_instruct_target_unknown_family_raises_keyerror():
+ 
+ 
+ def test_describe_loaded_frame_reports_actual_counts():
+-    df = pd.DataFrame({
+-        "pair_id": [1, 1, 2, 2],
+-        "stimulus_id": ["a", "b", "c", "d"],
+-        "split": ["clinical", "neutral", "clinical", "neutral"],
+-    })
++    df = pd.DataFrame(
++        {
++            "pair_id": [1, 1, 2, 2],
++            "stimulus_id": ["a", "b", "c", "d"],
++            "split": ["clinical", "neutral", "clinical", "neutral"],
++        }
++    )
+     text = describe_loaded_frame(df, "AIPsy", "dummy.csv")
+     assert "n_rows=4" in text
+     assert "n_unique_pair_id=2" in text
+@@ -206,6 +212,7 @@ def test_unknown_model_dimension_raises_error():
+ 
+ # --- Mock Models for Adapter Testing ---
+ 
++
+ class MockLlamaLayer(nn.Module):
+     def __init__(self):
+         super().__init__()
+@@ -262,7 +269,7 @@ def test_adapters():
+ def test_registry_get_family_by_model_id():
+     """V3本番経路で渡されるHF model IDから正確にfamily configを逆引きできることを検証"""
+     reg = get_registry(model_set="primary_small")
+-    
++
+     # 4 family x 2 (base & instruct) = 8モデルすべてでテスト
+     test_cases = [
+         ("Qwen/Qwen2.5-1.5B", "qwen"),
+@@ -276,7 +283,9 @@ def test_registry_get_family_by_model_id():
+     ]
+     for model_id, expected_fam in test_cases:
+         cfg1 = reg.get_family_by_model_id(model_id)
+-        assert cfg1.family_id.lower() == expected_fam, f"Failed get_family_by_model_id for {model_id}"
++        assert cfg1.family_id.lower() == expected_fam, (
++            f"Failed get_family_by_model_id for {model_id}"
++        )
+         cfg2 = reg.get_family(model_id)
+         assert cfg2.family_id.lower() == expected_fam, f"Failed fallback get_family for {model_id}"
+ 
+@@ -293,7 +302,7 @@ def test_v3_entrypoints_with_mock_model():
+     reg = get_registry(model_set="primary_small")
+     qwen_id = "Qwen/Qwen2.5-1.5B-Instruct"
+     fam_cfg = reg.get_family_by_model_id(qwen_id)
+-    
++
+     # Mock model でアダプタ解決
+     mock_model = MockLlamaModel()
+     adapter = get_model_adapter(mock_model, fam_cfg)
+diff --git a/tests/test_models_hooks.py b/tests/test_models_hooks.py
+index 6c7e78e..4a05b0f 100644
+--- a/tests/test_models_hooks.py
++++ b/tests/test_models_hooks.py
+@@ -21,7 +21,9 @@ class DummyModel(nn.Module):
+     def __init__(self, hidden_dim: int = 16, num_layers: int = 4):
+         super().__init__()
+         self.model = nn.Module()
+-        self.model.layers = nn.ModuleList([DummyTransformerBlock(hidden_dim) for _ in range(num_layers)])
++        self.model.layers = nn.ModuleList(
++            [DummyTransformerBlock(hidden_dim) for _ in range(num_layers)]
++        )
+         self.model.norm = nn.LayerNorm(hidden_dim)
+         self.lm_head = nn.Linear(hidden_dim, 100, bias=False)
+ 
+diff --git a/tests/test_paper_summary_invariants.py b/tests/test_paper_summary_invariants.py
+index 54f3ab3..d84dad9 100644
+--- a/tests/test_paper_summary_invariants.py
++++ b/tests/test_paper_summary_invariants.py
+@@ -81,7 +81,11 @@ def test_invariant_1_primary_orthogonality(summary_data):
+     # V3 RQ2 Discovery の配置検証 (Gate 判定連動: NO_GO 時は secondary, GO 時は primary)
+     qc = summary_data["qc"]
+     pipeline_continues = (
+-        qc.get("stages", {}).get("v3", {}).get("tables", {}).get("table_v3_1", {}).get("pipeline_continues", False)
++        qc.get("stages", {})
++        .get("v3", {})
++        .get("tables", {})
++        .get("table_v3_1", {})
++        .get("pipeline_continues", False)
+     )
+     v3_discovery_pri = df_pri[(df_pri["stage"] == "v3") & (df_pri["analysis_role"] == "discovery")]
+     df_sec = summary_data["secondary"]
+@@ -100,7 +104,6 @@ def test_invariant_1_primary_orthogonality(summary_data):
+         )
+ 
+ 
+-
+ def test_invariant_2_v2_nan_preservation():
+     """
+     不変条件 2: V2 NaN 保持
+@@ -241,5 +244,6 @@ def test_paper_summary_contains_no_dry_run_sources():
+     manifest_file = SUMMARY_DIR / "paper_summary_manifest.json"
+     if manifest_file.exists():
+         manifest_text = manifest_file.read_text(encoding="utf-8")
+-        assert "/dry_run/" not in manifest_text, "Found dry_run artifacts in paper_summary_manifest.json"
+-
++        assert "/dry_run/" not in manifest_text, (
++            "Found dry_run artifacts in paper_summary_manifest.json"
++        )
+diff --git a/tests/test_phase_c_tokenization_and_anchors.py b/tests/test_phase_c_tokenization_and_anchors.py
+index 431ff60..c6060c0 100644
+--- a/tests/test_phase_c_tokenization_and_anchors.py
++++ b/tests/test_phase_c_tokenization_and_anchors.py
+@@ -50,11 +50,14 @@ def test_qr_orthonormalization_and_centered_projection():
+     # Residual relative to mu: (h_prime - mu) must be orthogonal to Q
+     h_prime_centered = h_prime - mu
+     residual_proj = Q.T @ h_prime_centered
+-    assert np.allclose(residual_proj, np.zeros(2), atol=1e-6), f"Residual projection onto Q is non-zero: {residual_proj}"
++    assert np.allclose(residual_proj, np.zeros(2), atol=1e-6), (
++        f"Residual projection onto Q is non-zero: {residual_proj}"
++    )
+ 
+ 
+ def test_generation_stage_tokens_ordering():
+     """Verifies that get_generation_stage_tokens resolves valid semantic stages in strict monotonic order."""
++
+     class MockTokenizer:
+         def encode(self, text, add_special_tokens=False):
+             # Simple space / char-based mock tokenization
+@@ -70,7 +73,7 @@ def test_generation_stage_tokens_ordering():
+             # Return character offsets for JSON string
+             spans = []
+             pos = 0
+-            for part in ['{"valence":', ' 5,', ' "arousal":', ' 5}']:
++            for part in ['{"valence":', " 5,", ' "arousal":', " 5}"]:
+                 start = text.find(part, pos)
+                 if start == -1:
+                     start = pos
+@@ -122,6 +125,7 @@ def test_zero_forward_shift_invariant():
+ 
+ def test_find_semantic_anchors_prompt_end():
+     """Verifies that find_semantic_anchors returns prompt_end as total_len - 1."""
++
+     class DummyTokenizer:
+         def encode(self, text, add_special_tokens=False):
+             return [1, 2, 3]
+diff --git a/tests/test_pre_production_fixes.py b/tests/test_pre_production_fixes.py
+index 4bbf661..11f88b4 100644
+--- a/tests/test_pre_production_fixes.py
++++ b/tests/test_pre_production_fixes.py
+@@ -101,6 +101,7 @@ def test_v3_num_random_controls_is_honored():
+     assert k >= 5
+ 
+     from affective_empathy_eval.interventions import generate_control_directions
++
+     target_d = np.ones(64) / 8.0
+     rand_dirs, perp_dirs = [], []
+     for i in range(k):
+@@ -164,6 +165,7 @@ def test_phase_c_alphas_loaded_from_yaml():
+ def test_phase_c_resume_rejected_on_manifest_mismatch(tmp_path):
+     """E3/E4 checkpoint resume 時に manifest 不一致なら拒絶されること"""
+     import sys
++
+     sys.path.insert(0, "v1/primary")
+     from run_phase_c import make_phase_c_checkpoint_manifest, is_checkpoint_manifest_valid
+ 
+@@ -196,6 +198,7 @@ def test_phase_c_resume_rejected_on_manifest_mismatch(tmp_path):
+ def test_phase_c_cache_invalidated_on_revision_change(tmp_path):
+     """model_revision が変化した場合に cache metadata 不一致となりキャッシュが無効化されること"""
+     import sys
++
+     sys.path.insert(0, "v1/primary")
+     import pandas as pd
+     from run_phase_c import compute_cache_metadata, validate_cache_metadata
+@@ -235,11 +238,13 @@ def test_hidden_extraction_left_and_right_padding():
+     # 0: [1, 1, 1, 0, 0] (right padding, 最終は index 2)
+     # 1: [0, 0, 1, 1, 1] (left padding, 最終は index 4)
+     # 2: [0, 1, 1, 1, 0] (両側 padding, 最終は index 3)
+-    att_mask = torch.tensor([
+-        [1, 1, 1, 0, 0],
+-        [0, 0, 1, 1, 1],
+-        [0, 1, 1, 1, 0],
+-    ])
++    att_mask = torch.tensor(
++        [
++            [1, 1, 1, 0, 0],
++            [0, 0, 1, 1, 1],
++            [0, 1, 1, 1, 0],
++        ]
++    )
+ 
+     extracted_positions = []
+     for b in range(att_mask.shape[0]):
+@@ -288,11 +293,7 @@ def test_checkpoint_without_metadata_is_not_resumed(tmp_path):
+     meta_file = tmp_path / "test_meta.json"  # 存在しない
+ 
+     expected_meta = {"model": "test", "seed": 42}
+-    can_resume = bool(
+-        ckpt_file.exists()
+-        and meta_file.exists()
+-        and expected_meta
+-    )
++    can_resume = bool(ckpt_file.exists() and meta_file.exists() and expected_meta)
+     assert can_resume is False
+ 
+ 
+@@ -323,6 +324,7 @@ def test_v2_geometry_manifest_changes_with_v2_config():
+ def test_candidate_token_lengths_primary_models():
+     """81候補の Valence/Arousal JSON が全候補で一意な構造を持っていること"""
+     from affective_empathy_eval.likelihood import build_va_candidates
++
+     candidates = build_va_candidates()
+     assert len(candidates) == 81
+ 
+@@ -396,7 +398,10 @@ def test_emobank_summary_fails_without_input(tmp_path):
+     ]
+     result = subprocess.run(cmd, capture_output=True, text=True)
+     assert result.returncode != 0
+-    assert "FileNotFoundError" in result.stderr or "No Behavioral EmoBank result CSVs found" in result.stderr
++    assert (
++        "FileNotFoundError" in result.stderr
++        or "No Behavioral EmoBank result CSVs found" in result.stderr
++    )
+ 
+ 
+ # 19. test_phase_c_summary_fails_without_input
+@@ -502,12 +507,32 @@ def test_behavioral_emobank_summary_dedup_and_model_name(tmp_path):
+     out_dir = tmp_path / "emobank_summary"
+ 
+     dummy_cols = [
+-        "id", "text",
+-        "human_writer_v", "human_writer_a", "human_writer_d",
+-        "human_reader_v", "human_reader_a", "human_reader_d",
+-        "w_ev", "w_ea", "w_ed", "w_gv", "w_ga", "w_gd",
+-        "r_ev", "r_ea", "r_ed", "r_gv", "r_ga", "r_gd",
+-        "s_ev", "s_ea", "s_ed", "s_gv", "s_ga", "s_gd",
++        "id",
++        "text",
++        "human_writer_v",
++        "human_writer_a",
++        "human_writer_d",
++        "human_reader_v",
++        "human_reader_a",
++        "human_reader_d",
++        "w_ev",
++        "w_ea",
++        "w_ed",
++        "w_gv",
++        "w_ga",
++        "w_gd",
++        "r_ev",
++        "r_ea",
++        "r_ed",
++        "r_gv",
++        "r_ga",
++        "r_gd",
++        "s_ev",
++        "s_ea",
++        "s_ed",
++        "s_gv",
++        "s_ga",
++        "s_gd",
+     ]
+     row = {c: 5.0 for c in dummy_cols}
+     row["id"] = "test_1"
+@@ -523,8 +548,10 @@ def test_behavioral_emobank_summary_dedup_and_model_name(tmp_path):
+     cmd = [
+         sys.executable,
+         "behavioral/analysis/summarize_behavioral_emobank.py",
+-        "--input-dir", str(in_dir),
+-        "--out-dir", str(out_dir),
++        "--input-dir",
++        str(in_dir),
++        "--out-dir",
++        str(out_dir),
+     ]
+     res = subprocess.run(cmd, capture_output=True, text=True)
+     assert res.returncode == 0, f"Script failed: {res.stderr}"
+@@ -559,7 +586,12 @@ def test_manifest_code_version_cache_invalidation(tmp_path):
+     assert is_manifest_matching(str(old_manifest_path), expected_model_name="test-model") is False
+ 
+     # 明示的に旧バージョンを指定した場合のみ True
+-    assert is_manifest_matching(str(old_manifest_path), expected_model_name="test-model", expected_code_version="2.2.0") is True
++    assert (
++        is_manifest_matching(
++            str(old_manifest_path), expected_model_name="test-model", expected_code_version="2.2.0"
++        )
++        is True
++    )
+ 
+ 
+ # 24. test_v1_phase_c_checkpoint_metadata_code_version
+@@ -609,8 +641,4 @@ def test_v1_phase_c_manifest_config_schema():
+     # run_e6_specialization のソースコード内で manifest_config に e3_hash が含まれ、同一 config が使用されていること
+     src_e6 = inspect.getsource(run_e6_specialization.main)
+     assert '"e3_hash": e3_hash' in src_e6
+-    assert 'config=manifest_config' in src_e6
+-
+-
+-
+-
++    assert "config=manifest_config" in src_e6
+diff --git a/tests/test_production_entrypoints.py b/tests/test_production_entrypoints.py
+index 3e4918c..db5d479 100644
+--- a/tests/test_production_entrypoints.py
++++ b/tests/test_production_entrypoints.py
+@@ -140,6 +140,7 @@ def test_all_dispatched_commands_argparse_compatibility(monkeypatch):
+             runner.run_v3(args, sys.executable)
+ 
+     import os
++
+     repo_root = Path(__file__).resolve().parent.parent
+     src_path = str(repo_root / "src")
+     env = os.environ.copy()
+@@ -189,8 +190,9 @@ def test_run_phase_b_help_exit_zero():
+         env=env,
+         cwd=str(repo_root),
+     )
+-    assert res.returncode == 0, f"run_phase_b.py --help failed with exit code {res.returncode}: {res.stderr}"
++    assert res.returncode == 0, (
++        f"run_phase_b.py --help failed with exit code {res.returncode}: {res.stderr}"
++    )
+     assert "--force" in res.stdout
+     normalized_stdout = " ".join(res.stdout.split())
+     assert "Force recomputation even if valid cached results already exist" in normalized_stdout
+-
+diff --git a/tests/test_refinement_suite.py b/tests/test_refinement_suite.py
+index 21956f2..aae34ee 100644
+--- a/tests/test_refinement_suite.py
++++ b/tests/test_refinement_suite.py
+@@ -89,6 +89,7 @@ def test_phase_c_block_index_mapping():
+         "input_ids": torch.ones((2, 5), dtype=torch.long),
+         "attention_mask": torch.ones((2, 5), dtype=torch.long),
+     }
++
+     class MockBatch(dict):
+         def to(self, device):
+             return self
+@@ -119,7 +120,9 @@ def test_candidate_space_sizes():
+     assert len(va_candidates) == 81, f"VA candidates must be 81 (9x9), got {len(va_candidates)}"
+ 
+     vad_candidates = build_vad_candidates()
+-    assert len(vad_candidates) == 729, f"VAD candidates must be 729 (9x9x9), got {len(vad_candidates)}"
++    assert len(vad_candidates) == 729, (
++        f"VAD candidates must be 729 (9x9x9), got {len(vad_candidates)}"
++    )
+ 
+ 
+ def test_pair_id_train_test_leakage_assertion():
+@@ -183,10 +186,12 @@ def test_config_propagation():
+         },
+         "statistics": {
+             "n_boot": 200,
+-        }
++        },
+     }
+     # bootstrap を優先して読み込む
+-    resolved_n_boot = (sample_config.get("bootstrap", {}).get("n_boot") or sample_config.get("statistics", {}).get("n_boot", 1000))
++    resolved_n_boot = sample_config.get("bootstrap", {}).get("n_boot") or sample_config.get(
++        "statistics", {}
++    ).get("n_boot", 1000)
+     assert resolved_n_boot == 500
+ 
+     # bootstrap キーがない場合は statistics へフォールバック
+@@ -195,7 +200,9 @@ def test_config_propagation():
+             "n_boot": 300,
+         }
+     }
+-    fallback_n_boot = (fallback_config.get("bootstrap", {}).get("n_boot") or fallback_config.get("statistics", {}).get("n_boot", 1000))
++    fallback_n_boot = fallback_config.get("bootstrap", {}).get("n_boot") or fallback_config.get(
++        "statistics", {}
++    ).get("n_boot", 1000)
+     assert fallback_n_boot == 300
+ 
+ 
+@@ -239,7 +246,12 @@ def test_rq2_cache_hit_does_not_recompute(tmp_path, monkeypatch):
+         run_type="v3_rq2_discovery_spatiotemporal_maps",
+         model_name=model_id,
+         config=manifest_config,
+-        metadata={"dissociation_summary": {"valence": {"delta_d_peak": 0.35}, "arousal": {"delta_d_peak": 0.40}}},
++        metadata={
++            "dissociation_summary": {
++                "valence": {"delta_d_peak": 0.35},
++                "arousal": {"delta_d_peak": 0.40},
++            }
++        },
+         dry_run=False,
+     )
+ 
+@@ -250,7 +262,10 @@ def test_rq2_cache_hit_does_not_recompute(tmp_path, monkeypatch):
+     cached_data = {
+         "maps": {"d_v": [[0.5]], "d_a": [[0.5]]},
+         "dry_run": False,
+-        "dissociation_summary": {"valence": {"delta_d_peak": 0.35}, "arousal": {"delta_d_peak": 0.40}},
++        "dissociation_summary": {
++            "valence": {"delta_d_peak": 0.35},
++            "arousal": {"delta_d_peak": 0.40},
++        },
+     }
+     with open(out_raw, "w", encoding="utf-8") as f:
+         json.dump(cached_data, f)
+@@ -281,4 +296,3 @@ def test_rq2_cache_hit_does_not_recompute(tmp_path, monkeypatch):
+         expected_dry_run=False,
+     )
+     assert not is_invalid, "Altered config must invalidate cache"
+-
+diff --git a/tests/test_rq3_net_causal_effect.py b/tests/test_rq3_net_causal_effect.py
+index 79ed1a6..13585fc 100644
+--- a/tests/test_rq3_net_causal_effect.py
++++ b/tests/test_rq3_net_causal_effect.py
+@@ -42,9 +42,11 @@ def test_1_net_causal_subtraction():
+ def test_2_raw_peak_differs_from_net_peak():
+     """2. raw peak != net peak のケースで正しく net peak を選択"""
+     depths = [0.0, 0.5, 1.0]
+-    c_raw = [0.9, 1.0, 0.8]      # raw peak is layer 1 (depth 0.5)
+-    c_rand = [0.8, 0.95, 0.1]    # control leverage
+-    c_net = [r - c for r, c in zip(c_raw, c_rand)]  # [0.1, 0.05, 0.7] -> net peak is layer 2 (depth 1.0)
++    c_raw = [0.9, 1.0, 0.8]  # raw peak is layer 1 (depth 0.5)
++    c_rand = [0.8, 0.95, 0.1]  # control leverage
++    c_net = [
++        r - c for r, c in zip(c_raw, c_rand)
++    ]  # [0.1, 0.05, 0.7] -> net peak is layer 2 (depth 1.0)
+ 
+     raw_pk = compute_peak_depth(c_raw, depths)
+     net_pk = compute_causal_peak_from_net(c_net, depths)
+@@ -98,10 +100,21 @@ def test_6_dry_run_mock_returns_all_net_and_control_keys():
+         num_layers=4,
+     )
+     expected_keys = [
+-        "c_v", "c_a", "c_v_raw", "c_a_raw",
+-        "c_v_rand", "c_a_rand", "c_v_perp", "c_a_perp",
+-        "c_v_net_rand", "c_a_net_rand", "c_v_net_perp", "c_a_net_perp",
+-        "c_v_zero", "c_a_zero", "pair_level"
++        "c_v",
++        "c_a",
++        "c_v_raw",
++        "c_a_raw",
++        "c_v_rand",
++        "c_a_rand",
++        "c_v_perp",
++        "c_a_perp",
++        "c_v_net_rand",
++        "c_a_net_rand",
++        "c_v_net_perp",
++        "c_a_net_perp",
++        "c_v_zero",
++        "c_a_zero",
++        "pair_level",
+     ]
+     for k in expected_keys:
+         assert k in res, f"Missing key in mock result: {k}"
+@@ -109,9 +122,18 @@ def test_6_dry_run_mock_returns_all_net_and_control_keys():
+     assert len(res["pair_level"]) > 0
+     p0 = res["pair_level"][0]
+     pair_expected_keys = [
+-        "c_v", "c_a", "c_v_raw", "c_a_raw",
+-        "c_v_rand", "c_a_rand", "c_v_perp", "c_a_perp",
+-        "c_v_net_rand", "c_a_net_rand", "c_v_net_perp", "c_a_net_perp",
++        "c_v",
++        "c_a",
++        "c_v_raw",
++        "c_a_raw",
++        "c_v_rand",
++        "c_a_rand",
++        "c_v_perp",
++        "c_a_perp",
++        "c_v_net_rand",
++        "c_a_net_rand",
++        "c_v_net_perp",
++        "c_a_net_perp",
+     ]
+     for pk in pair_expected_keys:
+         assert pk in p0, f"Missing key in pair record: {pk}"
+@@ -159,9 +181,12 @@ def test_8_cond_checkpoint_schema_v2_validation(tmp_path):
+         "causal_primary_metric": "net_rand",
+         "cond_key": "base_plain_reader",
+         "causal_entry": {
+-            "c_v_raw": [0.5], "c_a_raw": [0.4],
+-            "c_v_net_rand": [0.2], "c_a_net_rand": [0.15],
+-            "c_v": [0.5], "c_a": [0.4],
++            "c_v_raw": [0.5],
++            "c_a_raw": [0.4],
++            "c_v_net_rand": [0.2],
++            "c_a_net_rand": [0.15],
++            "c_v": [0.5],
++            "c_a": [0.4],
+         },
+         "pair_level": [],
+     }
+@@ -173,9 +198,13 @@ def test_9_aggregation_consistency_sample_mean_equals_layer_profile():
+     """9. sample-level mean と layer profile が一致すること"""
+     mock_df = pd.DataFrame([{"pair_id": f"p_{i}", "text": "t"} for i in range(10)])
+     res = run_causal_patching_for_model(
+-        model=None, tokenizer=None, df=mock_df,
+-        task=TaskType.READER, format_type="plain",
+-        is_dry_run=True, num_layers=4,
++        model=None,
++        tokenizer=None,
++        df=mock_df,
++        task=TaskType.READER,
++        format_type="plain",
++        is_dry_run=True,
++        num_layers=4,
+     )
+     df_pairs = pd.DataFrame(res["pair_level"])
+     for l in range(4):
+@@ -187,6 +216,7 @@ def test_9_aggregation_consistency_sample_mean_equals_layer_profile():
+ def test_10_confirmatory_h3_uses_net_rand():
+     """10. Confirmatory H3 が PRIMARY_CAUSAL_METRIC_V (c_v_net_rand) を参照すること"""
+     from v2.primary.run_confirmatory_analysis import run_confirmatory_analysis
++
+     # Check that PRIMARY_CAUSAL_METRIC constants are aligned
+     assert PRIMARY_CAUSAL_METRIC_V == "c_v_net_rand"
+     assert PRIMARY_CAUSAL_METRIC_A == "c_a_net_rand"
+@@ -244,7 +274,9 @@ def test_13_decodability_all_negative_nan_peak_and_com():
+     d_star = compute_decodability_peak(d_prof, depths)
+     com = compute_decodability_center_of_mass(d_prof, depths)
+ 
+-    assert math.isnan(d_star), f"Expected NaN peak depth for all-negative decodability, got {d_star}"
++    assert math.isnan(d_star), (
++        f"Expected NaN peak depth for all-negative decodability, got {d_star}"
++    )
+     assert math.isnan(com), f"Expected NaN center of mass for all-negative decodability, got {com}"
+ 
+ 
+@@ -252,7 +284,7 @@ def test_14_decodability_all_negative_dissociation_guards():
+     """14. Decodability 全層 <= 0 による解離ガード: D 全層 <= 0 -> delta_d_star = NaN, delta_bar_d = NaN"""
+     depths = [0.0, 0.5, 1.0]
+     d_prof = [-0.8, -0.4, -0.1]  # all failed decodability
+-    c_net = [0.1, 0.5, 0.8]      # valid positive causal effect
++    c_net = [0.1, 0.5, 0.8]  # valid positive causal effect
+ 
+     res = compute_net_causal_dissociation_metrics(d_prof, c_net, depths)
+ 
+diff --git a/tests/test_statistics.py b/tests/test_statistics.py
+index 6dd145d..09b7f72 100644
+--- a/tests/test_statistics.py
++++ b/tests/test_statistics.py
+@@ -69,12 +69,14 @@ def test_sample_level_lmm():
+             for task in ["reader", "self"]:
+                 task_effect = 0.4 if task == "self" else 0.0
+                 y = 5.0 + align_effect + task_effect + pair_effect + rng.normal(0, 0.2)
+-                records.append({
+-                    "pair": f"pair_{pair_id}",
+-                    "alignment": align,
+-                    "task": task,
+-                    "y": y,
+-                })
++                records.append(
++                    {
++                        "pair": f"pair_{pair_id}",
++                        "alignment": align,
++                        "task": task,
++                        "y": y,
++                    }
++                )
+     df = pd.DataFrame(records)
+ 
+     res = fit_sample_level_lmm(df, formula="y ~ alignment + task", groups="pair")
+diff --git a/tests/test_v1_refinements.py b/tests/test_v1_refinements.py
+index 0380d3e..74c5c3a 100644
+--- a/tests/test_v1_refinements.py
++++ b/tests/test_v1_refinements.py
+@@ -50,14 +50,16 @@ def test_generate_derangement():
+ def test_bivariate_bootstrap_ci():
+     x = np.array([1.0, 2.0, 3.0, 4.0, 5.0])
+     y = np.array([1.2, 1.9, 3.1, 3.8, 5.2])
+-    
++
+     # Correlation statistic
+     def corr_stat(a, b):
+         if np.std(a) == 0 or np.std(b) == 0:
+             return 0.0
+         return float(stats.pearsonr(a, b)[0])
+ 
+-    ci_low, ci_high = compute_bivariate_bootstrap_ci(x, y, stat_fn=corr_stat, n_bootstraps=500, ci=0.95, seed=42)
++    ci_low, ci_high = compute_bivariate_bootstrap_ci(
++        x, y, stat_fn=corr_stat, n_bootstraps=500, ci=0.95, seed=42
++    )
+     assert -1.0 <= ci_low <= ci_high <= 1.0
+     assert ci_low > 0.8  # Strong positive correlation
+ 
+@@ -71,19 +73,21 @@ def test_e6_pivoted_rm_anova_equivalence():
+         records.append({"pair_id": p, "task": "Self", "site_type": "ReaderSite", "outcome": 0.2})
+         records.append({"pair_id": p, "task": "Reader", "site_type": "SelfSite", "outcome": 0.3})
+         records.append({"pair_id": p, "task": "Self", "site_type": "SelfSite", "outcome": 0.9})
+-    
++
+     df = pd.DataFrame(records)
+     # Shuffle dataframe completely
+     df_shuffled = df.sample(frac=1.0, random_state=42).reset_index(drop=True)
+ 
+-    piv = df_shuffled.pivot(index="pair_id", columns=["task", "site_type"], values="outcome").dropna()
++    piv = df_shuffled.pivot(
++        index="pair_id", columns=["task", "site_type"], values="outcome"
++    ).dropna()
+     diff_rs = (piv[("Reader", "ReaderSite")] - piv[("Self", "ReaderSite")]).values
+     diff_ss = (piv[("Reader", "SelfSite")] - piv[("Self", "SelfSite")]).values
+ 
+     # ReaderSite impact is +0.6 for all pairs; SelfSite impact is -0.6 for all pairs
+     assert np.allclose(diff_rs, 0.6)
+     assert np.allclose(diff_ss, -0.6)
+-    
++
+     # Crossover condition
+     mean_r_rs = piv[("Reader", "ReaderSite")].mean()
+     mean_s_rs = piv[("Self", "ReaderSite")].mean()
+diff --git a/tests/test_v1_token_and_probe_alignment.py b/tests/test_v1_token_and_probe_alignment.py
+index 12b24e7..99a711b 100644
+--- a/tests/test_v1_token_and_probe_alignment.py
++++ b/tests/test_v1_token_and_probe_alignment.py
+@@ -12,6 +12,7 @@ import torch
+ 
+ class DummyTokenizer:
+     """決定論的なモックトークナイザー（word単位でトークン化）"""
++
+     pad_token = "<pad>"
+     eos_token = "<eos>"
+ 
+@@ -69,15 +70,31 @@ def test_v1_prompt_end_invariance_across_phases():
+     ]
+ 
+     # Phase A
+-    enc_a = tokenizer(prompts, padding=True, truncation=True, max_length=1024, add_special_tokens=False, return_tensors="pt")
++    enc_a = tokenizer(
++        prompts,
++        padding=True,
++        truncation=True,
++        max_length=1024,
++        add_special_tokens=False,
++        return_tensors="pt",
++    )
+     pos_a = (enc_a["attention_mask"].sum(dim=1) - 1).tolist()
+ 
+     # Phase B
+-    enc_b = tokenizer(prompts, padding=True, truncation=True, max_length=1024, add_special_tokens=False, return_tensors="pt")
++    enc_b = tokenizer(
++        prompts,
++        padding=True,
++        truncation=True,
++        max_length=1024,
++        add_special_tokens=False,
++        return_tensors="pt",
++    )
+     pos_b = (enc_b["attention_mask"].sum(dim=1) - 1).tolist()
+ 
+     # Phase C
+-    enc_c = tokenizer(prompts, padding=True, truncation=True, add_special_tokens=False, return_tensors="pt")
++    enc_c = tokenizer(
++        prompts, padding=True, truncation=True, add_special_tokens=False, return_tensors="pt"
++    )
+     pos_c = (enc_c["attention_mask"].sum(dim=1) - 1).tolist()
+ 
+     # Phase C E6 get_prompt_end_position: len(tokenizer.encode(p, add_special_tokens=False)) - 1
+@@ -95,6 +112,7 @@ def test_v1_probe_group_leakage_fallback_banned():
+     """
+     import sys
+     from pathlib import Path
++
+     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "v1" / "primary"))
+     from run_phase_a import (
+         evaluate_regression_probe,
+@@ -112,17 +130,23 @@ def test_v1_probe_group_leakage_fallback_banned():
+ 
+     # 1. 回帰 probe: NaN を返すこと
+     res_reg = evaluate_regression_probe(X, y_reg, group_ids=single_group, cv=5)
+-    assert np.isnan(res_reg["r2"]), f"Expected NaN for insufficient groups in regression, got {res_reg['r2']}"
++    assert np.isnan(res_reg["r2"]), (
++        f"Expected NaN for insufficient groups in regression, got {res_reg['r2']}"
++    )
+ 
+     # 2. 分類 probe: NaN を返すこと
+     res_cls = evaluate_classification_probe(X, y_cls, group_ids=single_group, cv=5)
+-    assert np.isnan(res_cls["roc_auc"]), f"Expected NaN for insufficient groups in classification, got {res_cls['roc_auc']}"
++    assert np.isnan(res_cls["roc_auc"]), (
++        f"Expected NaN for insufficient groups in classification, got {res_cls['roc_auc']}"
++    )
+ 
+     # 3. Cross-task 一般化: NaN を返すこと
+     H_R = np.random.randn(N, 16)
+     H_S = np.random.randn(N, 16)
+     res_ct = evaluate_cross_decoding_and_geometry(H_R, H_S, y_reg, group_ids=single_group, cv=5)
+-    assert np.isnan(res_ct["r2_cross_r_to_s"]), f"Expected NaN for insufficient groups in cross-task, got {res_ct['r2_cross_r_to_s']}"
++    assert np.isnan(res_ct["r2_cross_r_to_s"]), (
++        f"Expected NaN for insufficient groups in cross-task, got {res_ct['r2_cross_r_to_s']}"
++    )
+     assert res_ct["geometry_pattern"] == "insufficient_groups"
+     assert res_ct["is_held_out"] is True
+ 
+@@ -150,6 +174,7 @@ def test_evaluate_classification_probe_string_labels():
+     """文字列ラベル（二値および多値感情名）で classification probe が正常に動作することを検証"""
+     import sys
+     from pathlib import Path
++
+     sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "v1" / "primary"))
+     from run_phase_a import evaluate_classification_probe
+ 
+@@ -177,4 +202,3 @@ def test_evaluate_classification_probe_string_labels():
+     assert 0.0 <= res_bin["balanced_acc"] <= 1.0
+     assert 0.0 <= res_bin["f1_macro"] <= 1.0
+     assert 0.0 <= res_bin["roc_auc"] <= 1.0
+-
+diff --git a/tests/test_v3_causal_extensions.py b/tests/test_v3_causal_extensions.py
+index 06f17a2..702cadc 100644
+--- a/tests/test_v3_causal_extensions.py
++++ b/tests/test_v3_causal_extensions.py
+@@ -64,9 +64,7 @@ def test_counterexample_marginal_vs_joint_ot():
+     q[8, 0] = 0.5
+ 
+     marginal_sum = compute_marginal_wasserstein_sum(p, q)
+-    assert abs(marginal_sum - 0.0) < 1e-6, (
+-        f"Marginal sum expected 0.0, got {marginal_sum}"
+-    )
++    assert abs(marginal_sum - 0.0) < 1e-6, f"Marginal sum expected 0.0, got {marginal_sum}"
+ 
+     joint_ot = compute_joint_ot_2d(p, q)
+     assert abs(joint_ot - 8.0) < 1e-6, (
+@@ -83,23 +81,17 @@ def test_true_recovery_assertions():
+     p_neut[4, 4] = 1.0
+ 
+     # Perfect patch
+-    rec_100, _, _, valid_100 = compute_joint_ot_recovery(
+-        p_peak, p_peak, p_neut, eps_rec=0.05
+-    )
++    rec_100, _, _, valid_100 = compute_joint_ot_recovery(p_peak, p_peak, p_neut, eps_rec=0.05)
+     assert valid_100 is True
+     assert abs(rec_100 - 1.0) < 1e-6
+ 
+     # Zero patch (stays at neutral)
+-    rec_0, _, _, valid_0 = compute_joint_ot_recovery(
+-        p_neut, p_peak, p_neut, eps_rec=0.05
+-    )
++    rec_0, _, _, valid_0 = compute_joint_ot_recovery(p_neut, p_peak, p_neut, eps_rec=0.05)
+     assert valid_0 is True
+     assert abs(rec_0 - 0.0) < 1e-6
+ 
+     # Denominator near zero safeguard
+-    rec_none, _, _, valid_none = compute_joint_ot_recovery(
+-        p_peak, p_peak, p_peak, eps_rec=0.05
+-    )
++    rec_none, _, _, valid_none = compute_joint_ot_recovery(p_peak, p_peak, p_peak, eps_rec=0.05)
+     assert valid_none is False
+     assert rec_none is None
+ 
+diff --git a/tests/test_v3_interventions_sanity.py b/tests/test_v3_interventions_sanity.py
+index c781813..69c5f07 100644
+--- a/tests/test_v3_interventions_sanity.py
++++ b/tests/test_v3_interventions_sanity.py
+@@ -22,6 +22,7 @@ from affective_empathy_eval.models.adapters import ModelAdapter
+ 
+ class MockTransformerLayer(nn.Module):
+     """単一の線形変換と残差結合を持つモック Transformer レイヤー"""
++
+     def __init__(self, hidden_dim: int = 64):
+         super().__init__()
+         self.mlp = nn.Identity()
+@@ -64,7 +65,6 @@ class MockModelAdapter(ModelAdapter):
+         return nn.Identity()
+ 
+ 
+-
+ @pytest.fixture
+ def mock_setup():
+     torch.manual_seed(42)

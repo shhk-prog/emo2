@@ -1,0 +1,885 @@
+\documentclass{article} % For LaTeX2e
+\usepackage{iclr2027_conference,times}
+
+% Optional math commands from https://github.com/goodfeli/dlbook_notation.
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+% 2026-11-17 06:53 追記（Step 12、著者の指示 4。リンクの色付き枠を隠す。hidelinks は枠の表示だけを消し、リンク（\ref、\cite、\url）は残す）
+\hypersetup{hidelinks}
+\usepackage{url}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{arrows.meta,calc}
+% Japanese text under Overleaf's default pdfLaTeX compiler.
+\usepackage[utf8]{inputenc}
+\usepackage{CJKutf8}
+
+
+
+\title{大規模言語モデルにおける内部情動表現は自己報告とどのように関係するのか}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+\author{
+Saki Hiromi \\
+NTT \\
+Tokyo, Japan \\
+\texttt{saki.hiromi@ntt.com}
+\And
+Hiroki Kinoshita \\
+NTT \\
+Tokyo, Japan \\
+\texttt{hiroki.kinoshita@ntt.com}
+\And
+Akira Morikawa \\
+NTT \\
+Tokyo, Japan \\
+\texttt{a.morikawa@ntt.com}
+}
+% \author{Antiquus S.~Hippocampus, Natalia Cerebro \& Amelie P. Amygdale \thanks{ Use footnote for providing further information
+% about author (webpage, alternative address)---\emph{not} for acknowledging
+% funding agencies.  Funding acknowledgements go at the end of the paper.} \\
+% Department of Computer Science\\
+% Cranberry-Lemon University\\
+% Pittsburgh, PA 15213, USA \\
+% \texttt{\{hippo,brain,jen\}@cs.cranberry-lemon.edu} \\
+% \And
+% Ji Q. Ren \& Yevgeny LeNet \\
+% Department of Computational Neuroscience \\
+% University of the Witwatersrand \\
+% Joburg, South Africa \\
+% \texttt{\{robot,net\}@wits.ac.za} \\
+% \AND
+% Coauthor \\
+% Affiliation \\
+% Address \\
+% \texttt{email}
+% }
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to \LaTeX{} to determine where to break
+% the lines. Using \AND forces a linebreak at that point. So, if \LaTeX{}
+% puts 3 of 4 authors names on the first line, and the last on the second
+% line, try using \AND instead of \And before the third author name.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+\begin{CJK*}{UTF8}{min}
+% 2026-11-17 04:12 追記（FR5.6、Step 11）: フォント警告（C70/min の m/it、m/sc、b/n の 3 件。凍結版と同じ）に、同じ族の書体を割り当てる試みを行ったが、組版が不安定（TFM 未検出、ログの肥大）になったため採らなかった。3 件は未解決（font_trial.md の 6 節）。
+
+
+
+\maketitle
+
+\begin{abstract}
+大規模言語モデル（LLM）は心理的支援などの情動に関わる場面でますます利用されており、そこでは人間の情動に対する感受性を維持しつつ、誤解を招き得る自己言及的な情動表現を選択的に制御することが求められる。本研究では、あるテキストが人間の読者に喚起しそうな情動反応を予測する能力（Reader Prediction）と、同一テキストに対して自身の情動的自己報告を生成する能力（Self-Report）という二つの能力が、共通の内部表現および因果的機構に依存しているかを検証する。4つのモデルファミリーにわたる刺激対照設計（matched-stimulus design）を用い、行動的対応（behavioral correspondence）、表現（representation）、および因果的利用（causal utilization）の各レベルで両タスクを比較するとともに、BaseモデルとInstructモデルの間、および生成段階（generation stages）にわたる差異を検討した。
+{\color{red}
+% 修正日時: 2026-11-14 20:36
+% 根拠: review.md 修正08（Writer統制後に相関が低下し、課題非特異的な成分を含む）。統制後の数値はリポジトリ内で未確認
+% 対応: Reviewer 56jh W3、Vt8r Q1（review.md 修正08：Reader–Self 結合の解釈）。2026-11-17 04:03 追記: 対応の行を補った（書式の修正のみ。本文の内容は変えていない）
+% 修正前: Reader PredictionとSelf-Reportは強い行動的連動（behavioral coupling）を示し、双方のタスクから情動関連情報をデコード可能であった。
+Reader PredictionとSelf-Reportは、課題非特異的な成分を含む記述的な行動的共変動（behavioral covariation）を示し、双方のタスクから情動関連情報をデコード可能であった。
+}
+しかし、共有された表現やタスク間の因果的利用に関する証拠は限定的であり、行動的対応やデコード可能性が共通の機構を意味しないことが示された。さらにBase--Instruct間の比較では、表現構造および因果的利用における差異が明らかになり、層および生成段階にわたる解析では、デコード可能な情動関連情報がSelf-Reportに対して頑健な内因的制御（endogenous control）を及ぼすという証拠は限定的であった。{\color{red}
+% 修正日時: 2026-11-17 07:04
+% 対応: 作業指示 7 回目 節 2（R2）。要旨の第 2 段落の重複（第 1 段落で挙げた 3 つの証拠レベルの列挙の繰り返し）を整理。査読者への対応は変えていない
+% 修正前: 総じて本研究の結果は、行動的対応、表現の共有、および因果的利用をそれぞれ独立した証拠レベルとして区別し、情動関連タスクが構造化された情報を共有していても、それを同じ方法で利用しているとは限らないことを示唆する。
+総じて本研究の結果は、これらの証拠レベルを独立して区別すべきであり、情動関連タスクが構造化された情報を共有していても、それを同じ方法で利用しているとは限らないことを示唆する。}{\color{red}
+% 修正日時: 2026-11-14 20:02
+% 対応: Reviewer 56jh W7（review.md 修正01：Abstract のガードレールの機構的基盤を撤回）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: この区別は、人間の情動予測能力を維持しつつ自己言及的な情動表現を制御する選択的介入のための機構的基盤を与える。
+この区別は、人間の情動予測能力を維持しつつ自己言及的な情動表現を制御する選択的介入の将来の検討を動機づける。本研究は、そのような介入やその機構的基盤を確立したものではない。
+}
+\end{abstract}
+
+\section{はじめに}
+\label{sec:introduction}
+
+大規模言語モデル（LLM）は、心理的支援や対人関係の助言をはじめとする、情動に関わる文脈でますます利用されている~\citep{li2023systematic,luo2025seeking}。こうした場面では、モデルは状況やテキストが人間の読者に喚起するであろう情動反応を予測する一方で、自身の見かけ上の情動反応に関する自己言及的な記述も生成し得る。このような表現は、とりわけモデル自身が感情を持っている証拠として解釈された場合、利用者がAIシステムをどのように認識し相互作用するかに影響を与え得る~\citep{weidinger2022taxonomy,laestadius2024too,fang2025ai}。
+
+{\color{red}
+% 修正日時: 2026-11-17 06:12
+% 対応: 作業指示 節 A 1・5（序論の重複の整理。作業指示 節 A-5 の冗長な背景説明の短縮）。問いと区別の内容は変えていない
+% 修正前: ここから一つの機構的な問いが生じる。すなわち、LLMが同一の刺激に対して人間の読者の情動反応を予測するときと、自身の反応を報告するときとで、どの程度同じ内部表現に依存しているのかという問いである。類似した出力は必ずしも同一の機構を意味しない。二つのタスクは、情動関連表現を共有しつつも、その表現の利用方法において異なっている可能性がある。この区別は、情動的行動の選択的な制御において重要となる。心理的支援のような応用では、人間の情動に対する感受性を維持しつつ、誤解を招き得る自己言及的な情動表現を制限する必要がある。もし二つの能力が共通の機構に依存しているならば、一方を抑制することで他方も損なわれる恐れがあるが、部分的にしか共有されていないのであれば、より選択的な介入が可能となるかもしれない。
+ここから一つの機構的な問いが生じる。LLMは同一の刺激に対して、人間の読者の情動反応を予測するときと自身の反応を報告するときとで、どの程度同じ内部表現に依存しているのか。類似した出力は同一の機構を意味せず、二つのタスクは情動関連表現を共有しつつ、その利用方法が異なる可能性がある。心理的支援のような応用では、人間の情動への感受性を保ちつつ誤解を招き得る自己言及的な情動表現を制限する必要がある。二つの能力が部分的にしか共有されていないならば、より選択的な介入が可能かもしれない。
+}
+
+{\color{red}
+% 修正日時: 2026-11-17 06:53
+% 対応: 作業指示 節 A 5・節 C（R6。序論の先行研究の列挙を、付録の関連研究への参照 1 文へ）。MV-57。ncUV Q1。機構的な主張（行動的類似性は共有表現を意味しない、デコード可能性は因果的利用を意味しない、Self-Report は内部表現を忠実に反映しているとは限らない）は残す
+% 移動先: 付録の「関連研究」節の冒頭の赤字段落（全文を保存）
+% 修正前（先行研究の列挙。全文は付録の赤字段落に移動）: 先行研究では、LLMが共感的と受け止められる応答を生成できること~\citep{ayers2023comparing,elyoseph2023chatgpt,huang2023emotionally,yu2025can}、およびその隠れ表現（hidden representations）から感情極性（sentiment）や情動（emotion）に関連する情報をデコードできることが示されている~\citep{di2025llamas,tak2025mechanistic,wu2026decoding}。しかし、これらの知見は情動予測と情動的Self-Reportの間の機構的関係を確立するものではない。行動的な類似性は共有された内部表現を意味せず、デコード可能性（decodability）は因果的利用（causal utilization）を意味せず~\citep{hewitt2019designing}、明示的なSelf-Reportは生成に関与する内部表現を忠実に反映しているとは限らない~\citep{burns2022discovering,turpin2023language}。そこで本研究では、行動的対応、表現の共有、および因果的利用を明確に区別する。
+先行研究（共感的応答の生成、情動関連の隠れ表現、Self-Reportと内部情報の関係）は付録の関連研究に記載する。行動的な類似性は共有された内部表現を意味せず、デコード可能性は因果的利用を意味しない~\citep{hewitt2019designing}。明示的なSelf-Reportも、生成に関与する内部表現を忠実に反映しているとは限らない~\citep{burns2022discovering,turpin2023language}。そこで本研究では、行動的対応、表現の共有、および因果的利用を明確に区別する。
+}
+
+本研究では、刺激対照設計（matched-stimulus design）を用いてこの関係を検討する。\textbf{Reader Prediction}では、テキストが平均的な人間の読者に喚起しそうな情動反応をモデルが推定する。\textbf{Self-Report}では、同一のテキストに対する自身の反応を情動次元に沿って数値的に特徴づけるようモデルに求める。本研究では\textit{Self-Report}を、主観的な感情、意識、あるいは感覚（sentience）を仮定することなく、誘発されたモデル出力を指す操作的な用語として用いる。同一の刺激に対して二つのタスクを独立に適用することで、行動的対応が表現の共有や因果的利用にまで及ぶかを検証することができる。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:13
+% 対応: Reviewer ncUV W3（review.md 修正02：Base–Instruct 比較の動機）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 修正前: （新規挿入）
+本研究の動機は、一部のInstructモデルでSelf-Report評定が完全な中立値（5, 5, 5）に集中したという観察にある。EmoBankでは、Qwen Instructで41.4\%、OLMo Instructで76.9\%の出力が（5, 5, 5）であったのに対し、Baseモデルでは約0〜1.5\%であった。LlamaおよびGemmaのInstructでは0\%であった。この現象はInstructモデル全般に共通するものではない。こうした出力上の変化は、感情関連情報が失われたことによるのか、情報は残っているものの、その表現、読み出し、あるいは利用の仕方が変わったことによるのかを区別できない。そこで本研究では、これら競合する説明を、表現水準および因果介入水準の解析によって検討する。
+}
+
+本研究の中心的なリサーチクエスチョンは以下の通りである。
+
+\textbf{Reader PredictionとSelf-Reportはどの程度共通の情動関連表現に依存しており、それらの表現は二つのタスク間でどのように因果的に利用され、またこれらの関係は事後学習（post-training）および計算段階を通じてどのように変化するのか？}
+
+本研究ではこの問いを、段階的により機構的になる以下の4つの問いとして操作化する。
+
+\begin{enumerate}
+    \item \textbf{Reader PredictionとSelf-Reportは行動的に共変するか？}
+
+    \item \textbf{二つのタスクは情動関連表現および因果的機構を共有するか？}
+
+    \item \textbf{この関係はBaseモデルとInstructモデルの間でどのように異なるか？}
+
+    \item \textbf{Self-Reportにおいて情動関連情報はいつ・どこで因果的に利用されるか？}
+    層（layers）および生成段階（generation stages）にわたって因果効果を追跡し、デコード可能性と内因的な因果的関連性（endogenous causal relevance）を区別する。
+\end{enumerate}
+
+本研究の主な貢献は以下の通りである。
+\begin{enumerate}
+    \item {\color{red}
+% 修正日時: 2026-11-14 20:13
+% 対応: Reviewer ncUV Q1（review.md 修正03：研究の新規性の具体化）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: Reader PredictionとSelf-Reportの間の行動的対応を機構的な共有から区別するための刺激対照フレームワークを導入する。
+同一の刺激に対して、指示された視点のみが異なる二つの感情評定課題を独立に誘発し、その関係を行動的対応、情動関連情報の表現、および因果的利用の三つの水準で区別して評価する刺激対照フレームワークを導入する。本研究は、行動的対応やデコード可能性が共有機構を示すに足るかを、そう仮定せずに検討する。
+}
+
+    \item 表現解析、意味的統制（semantic controls）、および因果介入を組み合わせ、デコード可能性、表現の共有、および因果的利用を区別する。
+
+    \item これらの関係がBaseモデルとInstructモデルの間、ならびに層および生成段階にわたってどのように異なるかを特徴づける。
+\end{enumerate}
+
+
+% 修正日時: 2026-11-17 07:24
+% 対応: Reviewer ncUV Q1（review.md 修正03：研究の新規性と先行研究との違い。review2.md の回答「the differences from related work and this more limited contribution in the Introduction and Related Work」）。作業指示 節 2 c（R9）。MV-66。本文の「関連研究」節（見出しと概観の段落）を付録の関連研究へ移動し、本文には主要な先行研究との違いと限定された貢献を残した
+% 修正前（節と概観の段落。全文は付録の関連研究の赤字段落に保存）: \section{関連研究} \paragraph{関連研究の概観.} 本研究は、LLMの共感的・情動的行動の評価、情動関連の内部表現と因果介入、内部情報と自己報告の関係、および事後学習による表現の再編成に関する研究と関係する。これらの研究の詳細は付録の関連研究に記載する。本研究の位置づけは、行動的対応、表現の情報、因果的利用を、同一刺激に対する指示の視点だけが異なる二つの課題で区別して評価する点にある。
+{\color{red}
+既存研究は、共感的応答の行動評価、情動関連の隠れ表現の解読、内部情報と自己報告の関係をそれぞれ検討してきた。本研究は、他者の情動の予測と自己報告の対応、および課題間の因果的交換可能性を、同一刺激に対して指示の視点のみが異なる二課題で直接扱う点で異なる。本研究の貢献は、行動的対応、表現、因果的利用が互いに同一視できない別個の証拠であることを示す点にあり、両課題が同一の情動的機構を共有することを示すものではない。
+}
+
+
+% 2026-11-17 06:30 移動（MV-37。作業指示 節 A 5。関連研究の詳細は付録へ。本文には、関連研究の概観の段落と、貢献の一覧が残る）。移動先: 付録の関連研究の冒頭（節の先頭の段落）。移動元の文は、付録の赤字段落に全文を残す
+
+
+
+\section{実験設定}
+\label{sec:main-methods}
+
+% 修正日時: 2026-11-17 06:39
+% 対応: 作業指示 節 B（MV-20 の赤字化。原編集は 2026-11-17 05:23–05:45 JST の作業範囲（時刻は個別に未記録）。本赤字化の時刻を修正日時とする）。参照の差し替え（表 1 の要約 → 付録の表と図）。結論は変えていない
+% 修正前: 次に4つの実験段階を表~\ref{tab:main-stage-overview}に要約する。
+本実験では、同一のテキストに対してReader PredictionとSelf-Reportを独立に誘発する刺激対照設計（matched-stimulus design）を用いる。以下ではまず共通のタスク、データセット、モデル、および出力測定手順を述べ、次に4つの実験段階を{\color{red}図~\ref{fig:overall_framework_main}と本節末尾の段落}で要約する。完全な実験仕様、プロンプト、統制条件、統計手順、およびモデルファミリー固有の詳細は対応するAppendixに記載する。
+
+\subsection{タスクと刺激対照設計}
+
+同一のテキスト刺激に対して二つのタスクを適用する。Reader Predictionでは、モデルはテキストが平均的な人間の読者に喚起しそうな情動反応を推定する。Self-Reportでは、同一のテキストに対する自身の反応を情動次元に沿って数値的に特徴づけるようモデルに促す。本研究では、主観的な情動体験を仮定することなく、この誘発された出力に対する操作的ラベルとしてSelf-Reportを用いる。
+{\color{red}
+% 修正日時: 2026-11-14 20:14
+% 対応: Reviewer ncUV Q2（review.md 修正04：Self-Report の用語とロールプレイとの差異）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: （新規挿入）
+% 2026-11-17 05:23–05:45 追記（MV-08。round2 の短縮。原編集の時刻は範囲のみ記録。赤字化の時刻は 2026-11-17 06:40。修正前の全文は scratch/jp_paper_review_build/pre_step10_rev_c493d423.tex の backup 行 183）
+Self-Reportは、同一の刺激に対してモデル自身の情動状態を評定させる操作的な課題であり、主観的経験や特権的な内省的アクセスを仮定しない。Reader、Self、Writerは同一の刺激と回答形式を用い、指示文の視点のみを変えている（指示文は付録\ref{app:prompt_design}）。Selfの指示は特定のペルソナを明示的に与えるものではないが、指示文による条件付けを通常の予測やロールプレイから区別する検証は行っておらず、ロールプレイを指示する独立した対照条件も実施していない。
+}
+
+重要な点として、二つのタスクは独立に誘発される。すなわち、別個のプロンプトと別個の順伝播（forward passes）を用い、一方のタスクが他方の出力を受け取ることはない。この設計により、タスク間の直接的な情報伝達を排除した上でReader PredictionとSelf-Reportを比較することができる。
+
+\subsection{データセット}
+
+相補的な二つのデータセット、EmoBankとAIPsy-Affectを使用する。
+
+\textbf{EmoBank}~\citep{buechel2017emobank}は、Reader（読者）およびWriter（書き手）の視点からの連続的な人間Valence--Arousal--Dominance（VAD）アノテーションを提供する。本研究ではこれらのアノテーションを、モデル出力および情動関連隠れ表現を評価するための外部の人間参照基準（human reference）として用いる。
+
+{\color{red}
+% 修正日時: 2026-11-17 06:12
+% 対応: 作業指示 節 A 3・5（重複の整理）。刺激の構成と数は変えていない
+% 修正前: AIPsy-Affect~\citep{keeman2026aipsy,keido_labs_2026}は、情動内容の統制された操作のために設計された刺激を提供する。Clinical、Neutral、Moderate、およびComplex Neutralの刺激を含み、192組のClinical--Neutral対照ペア（matched pairs）と48組の対照トリプレット（matched triplets）から構成される。これらの対照刺激により、刺激内容の統制された変化がモデルの行動や内部表現にどのような影響を与えるかを検証できる。
+\textbf{AIPsy-Affect}~\citep{keeman2026aipsy,keido_labs_2026}は、情動内容を統制するために設計された刺激（Clinical、Neutral、Moderate、Complex Neutral）を提供し、192組のClinical--Neutral対照ペア（matched pairs）と48組の対照トリプレット（matched triplets）を含む。刺激レベルの人間Valence/Arousalアノテーションは存在しないため、これらの刺激を人間のV/A正解ラベル（ground truth）を持つものとして扱わない。}
+
+\subsection{モデル}
+
+4つのモデルファミリー、すなわちQwen 2.5~\citep{qwen2025qwen25technicalreport}、Llama 3.2~\citep{grattafiori2024llama}、Gemma 3~\citep{team2025gemma}、およびOLMo 2~\citep{olmo20242,olmo20242olmo2furious}を対象とする。Behavioral、V1、およびV2の各段階ではBaseとInstructの双方を含む計8モデルを使用し、V3では4つのInstructモデルを使用する。完全なモデル仕様はAppendix~\ref{app:overall_methods}に示す。
+
+\subsection{出力測定}
+
+両タスクとも、単一の貪欲生成（greedy generation）ではなく、有限なJSON候補空間（candidate space）上のモデルの分布を測定する。各候補について、候補トークン数で平均した条件付き対数尤度（token-mean conditional log-likelihood。候補トークンの対数確率の合計を、採点対象の候補トークン数で割った値）を計算し、長さ正規化（\texttt{normalize\_length: true}）を有効にした上で、温度1.0（\texttt{temperature: 1.0}）のSoftmaxで候補分布を求める。得られた分布から、Valence、Arousalなどの期待値（$E[V]$、$E[A]$）を算出する。候補空間の構成、トークン境界の扱い、および候補列の詳細は付録\ref{app:candidate_spaces}、\ref{app:tokenization_boundary}、\ref{app:sequence_likelihood}に示す。
+{\color{red}
+% 修正日時: 2026-11-17 07:41
+% 対応: 作業指示 節 1（S1）。候補空間とトークン化の説明（候補長の数値、平坦化の数値、Softmax の等価変換）を付録へ移し、定義（対数尤度、Softmax の期待値、プロトコル）は本文に残した。平坦化の科学的な注意と、候補長の同一性の確認状況（V1 は未了）は本文に残した。MV-70
+% 出典: 旧本文の数値は付録 app:sequence_likelihood（行 2316〜2328）に既に記載されている（6.590 nat、一様 6.592 nat、候補長 10〜17）
+% 修正前: 候補長はモデル系列と候補空間により10〜17と異なる。平均対数尤度に単位温度のSoftmaxを適用することは、全候補の長さが等しい場合に系列対数尤度の総和に温度T=mのSoftmaxを適用することと等価であり（mは候補長）、この変換は候補分布を大きく平坦化し（Qwen Baseの729状態空間では平均エントロピーが6.590natで、一様分布の6.592natに近い）、本研究の期待値はこの平坦化の影響を受けた測定値として解釈する必要がある。候補長の同一性は、Behavioral・V2・V3では記録上の確認にとどまり（一次データからの再検証は未実施）、V1では未了である（付録\ref{app:sequence_likelihood}）。
+この正規化は候補分布を大きく平坦化するため、本研究の期待値は平坦化の影響を受けた測定値として解釈する必要がある。候補長の同一性は、Behavioral・V2・V3では記録上の確認にとどまり（一次データからの再検証は未実施）、V1では未了である（付録\ref{app:sequence_likelihood}）。
+}
+
+Behavioral段階およびV1では729状態のVAD候補空間を、V2およびV3では81状態のVA候補空間を使用する。両者は異なる確率空間を定義するため、絶対的な期待スコアを段階間で直接比較することはできない。段階をまたぐ解釈では、各段階内のコントラストと、期待スコアの直接比較を必要としない表現的・因果的指標に焦点を当てる。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:20
+% 対応: Reviewer 56jh W1、ncUV W1（review.md 修正30：図の移動と追加）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 再修正日時: 2026-11-15 00:30（U-7。付録の重複図を削除したため、括弧内の説明を訂正）
+% 旧文（20:20 版）: 図~\ref{fig:overall_framework_main}に、実験フレームワーク全体の概要を示す（付録の既存図を本文に複写したもの。付録の原図は残している）。
+% 修正前: （新規挿入）
+図~\ref{fig:overall_framework_main}に、実験フレームワーク全体の概要を示す。
+
+% 2026-11-17 07:41–07:49 追記（範囲のみ記録。個別の時刻は未記録。MV-75。作業指示 節 9（枠組み図の寸法の見直し）。縦 1 列の図（scale 0.62、高さ約 330 pt）を、印刷幅の 2 行 2 列の配置へ変えた。段階の内容・問い・移行の文・結論の連鎖は変えていない。移行の文は 2 段の箱の間の矢印の下の一文から、図の下の一段の文へ移した。旧図の全文は scratch/jp_paper_review_build/round8_after_fixA_B.tex の該当行（図の環境）に保存）
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+    font=\footnotesize,
+    every node/.style={align=center},
+    stage/.style={
+        draw,
+        rounded corners=2pt,
+        text width=6.4cm,
+        minimum height=2.0cm,
+        inner sep=4pt,
+        align=left
+    },
+    flow/.style={
+        ->,
+        line width=0.7pt,
+        >=Stealth
+    }
+]
+
+\node[font=\bfseries\small] (title) at (7.0,0)
+{実験フレームワーク全体（OVERALL EXPERIMENTAL FRAMEWORK）};
+
+\node[font=\footnotesize, text width=13.6cm] (mainrq) at (7.0,-0.65)
+{情動関連内部表現はReader PredictionおよびSelf-Reportとどのように関係し、その関係はタスク、事後学習、および生成過程を通じてどのように変化するか？};
+
+\node[stage] (behavioral) at (3.2,-2.05)
+{\textbf{Behavioral：出力レベルの関係}\\
+同一の情動テキスト $\rightarrow$ Reader Prediction vs.\ Self-Report。人間VADターゲットとモデル出力を比較\\
+\textbf{問い：}ReaderとSelfの応答は行動的に共変するか？};
+
+\node[stage] (v1) at (10.8,-2.05)
+{\textbf{V1：内部表現と因果構造}\\
+ReaderとSelfの層ごとの隠れ状態。Decodability $\rightarrow$ Geometry $\rightarrow$ 妥当性統制 $\rightarrow$ 因果検証\\
+\textbf{問い：}情動関連情報は内部に表現されているか、また表現の重なりは因果的な重なりでもあるか？};
+
+\draw[flow] (behavioral.east) -- (v1.west);
+
+\node[stage] (v2) at (10.8,-4.75)
+{\textbf{V2：事後学習に関連する再編成}\\
+同一ファミリー内の Base $\leftrightarrow$ Instruct 比較。Geometry $\rightarrow$ Reader--Self共有 $\rightarrow$ 因果マップ $\rightarrow$ 分布回復\\
+\textbf{問い：}事後学習後に何が変化するか：表現、幾何構造、因果的影響力、それとも読み出し（readout）か？};
+
+\node[stage] (v3) at (3.2,-4.75)
+{\textbf{V3：因果的利用とGo/No-Goゲート}\\
+状態誘導 $\rightarrow$ 十分性 / 特異性 / 内因的関連性。Go/No-Go Gate $\rightarrow$ 時空間的因果解析 $\rightarrow$ 媒介減衰\\
+\textbf{問い：}情動関連情報はSelf-Report生成中に頑健かつ特異的な因果制御を及ぼすか？};
+
+\draw[flow] (v1.south) -- (v2.north);
+\draw[flow] (v2.west) -- (v3.east);
+
+\node[font=\footnotesize, text width=13.6cm, align=left] (transitions) at (7.0,-6.85)
+{\textit{段階間の移行。}
+Behavioral$\rightarrow$V1：行動のみからは、二つのタスクが同一の内部表現に依存しているかは判定できない。
+V1$\rightarrow$V2：情動関連情報が内部で利用可能であり続けるなら、なぜBaseとInstructの間でSelf-Reportが異なるのか？
+V2$\rightarrow$V3：デコード可能性と因果感受性だけでは、Self-Report生成に対する頑健で特異的な制御は示されない。};
+
+\node[
+    draw,
+    line width=0.9pt,
+    rounded corners=2pt,
+    text width=13.6cm,
+    minimum height=0.8cm,
+    inner sep=4pt,
+    font=\bfseries\footnotesize
+] (conclusion) at (7.0,-8.35)
+{行動的連動 $\rightarrow$ 内部表現 $\rightarrow$ 事後学習に伴う再編成 $\rightarrow$ 因果的利用};
+
+
+\end{tikzpicture}
+
+% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
+% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
+\caption{\textcolor{red}{
+実験フレームワーク全体の概要。
+Behavioral段階ではReader PredictionとSelf-Reportの出力レベルの関係を確立する。
+V1では情動関連情報が内部に表現されているか、また表現の重なりが因果的な重なりに対応するかを検証する。
+V2ではこれらの表現とモデル出力との関係がBaseからInstructへどのように変化するかを特徴づける。
+V3では情動関連表現がSelf-Report生成に対して頑健かつ特異的な因果的影響力を持つかを検証する。
+これら4段階により、行動的連動から内部表現、事後学習に関連する再編成、そして因果的利用へと段階的に検証を進める。
+}}
+\label{fig:overall_framework_main}
+
+\end{figure}
+}
+
+\subsection{4段階の実験フレームワーク}
+
+4つの実験段階の問い、データ、比較軸の一覧は付録の表~\ref{tab:four_stage_overview}に示す。以下の段落と図~\ref{fig:overall_framework_main}が本文での概要である。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:14
+% 対応: Reviewer ncUV W1（review.md 修正05：主要仮説と Causally Interchangeable Code の操作的定義）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: （新規挿入）
+% 2026-11-17 06:05 追記（FR4.2、Step 10。MV-24）: 四つの仮説の操作的定義と Causally Interchangeable Code の定義を、本文から付録の既存の節（app:v2-methods、app:v1-e4）へ移し、本文には名称と評価の方法だけを残した。
+% 移動前の本文（2026-11-14 20:14 版の文。移動先の付録に同じ定義を残す）: 本研究では、Base--Instruct間の差異を説明する四つの競合仮説を、次のように操作的に定義する。(1) Erasure：post-training後に、感情関連情報のデコード可能性が失われること。(2) Uniform Relocation：情報または因果効果のピークが、一様に深い層へ移動すること。(3) Reader--Self Separation：両課題の表現上の共有が減少すること。(4) Recoverable Bottleneck：Base由来の表現を移植することで、変化した評定分布が回復すること。これらの仮説は、対応する表現的または介入的な測定によって個別に評価する。また、Causally Interchangeable Codeは、あるタスクから得た差分表現を別のタスクに注入したときに、同一タスク内の注入と同程度の出力変化が生じることとして定義する。
+本研究では、Base--Instruct間の差異を説明する四つの競合仮説（Erasure、Uniform Relocation、Reader--Self Separation、Recoverable Bottleneck）を、表現的または介入的な測定によって個別に評価する。各仮説の操作的定義は付録\ref{app:v2-methods}、Causally Interchangeable Codeの定義は付録\ref{app:v1-e4}に記載する。
+}
+
+\paragraph{Behavioral段階：出力レベルの連動.}
+{\color{red}
+% 修正日時: 2026-11-17 06:06
+% 対応: 作業指示（節 4 b：Behavioral 段階の要約を短くし、詳細は付録へ）。MV-26。結論・数値は変えていない
+% 修正前: Behavioral段階では、Reader PredictionとSelf-Reportの出力レベルにおける関係を確立する。EmoBankを用いて各タスクが人間の情動アノテーションとどの程度対応するか、また二つのモデル出力が刺激間でどの程度強く共変するかを評価する。さらにAIPsy-Affectの対照刺激を用い、刺激内容の統制された変化がReader PredictionとSelf-Reportに対応する変化を誘発するかを検証する。この段階は行動的連動（behavioral coupling）を確立するが、それ自体で共有された内部機構を意味するものではない。
+Behavioral段階では、EmoBankを用いて各タスクの人間の情動アノテーションとの対応と、刺激間の共変動を評価する。AIPsy-Affectの対照刺激により、刺激内容の統制された変化が両タスクに対応する変化を誘発するかを検証する。この段階は行動的連動（behavioral coupling）を確立するが、それ自体で共有された内部機構を意味するものではない。
+}
+
+\paragraph{V1：共有表現と因果的利用.}
+{\color{red}
+% 修正日時: 2026-11-17 06:06
+% 対応: 作業指示（節 4 b：V1 の段落の短縮。詳細は付録の V1 節）。MV-26。結論・数値は変えていない
+% 修正前: V1では、行動的対応から内部機構へと分析を進める。各モデル内部において、隠れ状態から情動関連情報がデコード可能か、Reader PredictionとSelf-Reportが共通の表現幾何（representational geometry）を示すか、そして意味的情報を統制した後にも見かけの共有が残るかを検証する。続いて因果介入を用い、一方のタスクで同定された情動関連情報をタスク間で因果的に転移できるかをテストする。これらの解析を組み合わせることで、情動関連情報の存在とその共有された因果的利用とを区別する。
+V1では、各モデル内部で、隠れ状態からの情動関連情報のデコード可能性、両タスクの表現幾何、意味的統制後の見かけの共有を検証する。続いて因果介入により、一方のタスクで同定された情動関連情報をタスク間で転移できるかをテストする。これにより、情動関連情報の存在と共有された因果的利用とを区別する。
+}
+
+\paragraph{V2：事後学習に関連する差異（Post-Training-Associated Differences）.}
+{\color{red}
+% 修正日時: 2026-11-17 06:06
+% 対応: 作業指示（節 4 b：V2 の段落の短縮）。MV-26。Matched-Plain 条件の定義は変えていない
+% 修正前: V2では、比較軸をモデル内のタスク間比較から、同一モデルファミリー内のBaseモデルとInstructモデルの比較へと移す。情動関連表現、Reader--Self間の共有、因果的利用、および出力の読み出し（readout）についてBaseとInstructを比較する。BaseモデルとInstructモデルはプロンプト形式に対する感受性が異なり得るため、主比較（Primary comparison）ではプロンプト形式の差異を最小化するMatched-Plain条件を用いる。
+% 2026-11-17 06:38 追記（MV-32。作業指示 節 A 1。Matched-Plain 条件の定義は変えていない。文を短縮）
+V2では、同一モデルファミリー内のBaseとInstructを比較し、表現、Reader--Self間の共有、因果的利用、出力の読み出し（readout）の差異を検討する。主比較（Primary comparison）にはプロンプト形式の差異を最小化するMatched-Plain条件を用いる。
+}得られるコントラストは、事後学習そのものの因果効果としてではなく、\textit{事後学習に関連する差異（post-training-associated differences）}として解釈する。
+
+\paragraph{V3：時空間的な因果局在化.}
+V3ではInstructモデルに焦点を当て、生成過程のいつ・どこで情動関連情報が因果的に利用されるかを問う。Qwenを発見的解析（discovery analyses）に用い、Llama、Gemma、およびOLMoを事前規定された再現解析（prespecified replication analyses）に用いて、層および生成段階にわたる因果効果を検討する。
+
+{\color{red}
+% 修正日時: 2026-11-17 06:25
+% 対応: 作業指示 節 A 1・5（V3 段落の短縮）。MV-36。Gate の基準と「確証的／探索的」の区別は変えていない
+% 修正前: V3では、確証的（confirmatory）な因果マッピングに先立ち、事前規定されたゲートを設ける。まず、候補となる介入が十分性（Sufficiency）、特異性（Specificity）、および内因的関連性（Endogenous Relevance）の基準を満たすかを評価し、これらを総称して State Induction Gate と呼ぶ。後続の因果マッピング解析は、これらの基準が満たされた場合にのみ確証的として扱い、満たされない場合は探索的（exploratory）または記述的（descriptive）として解釈する。完全な定義、介入手順、判定基準、および段階固有の解析はAppendix~\ref{app:v3-methods}に記載する。
+V3では、確証的（confirmatory）な因果マッピングに先立ち、事前規定されたゲートを設ける。候補となる介入が\textit{十分性（Sufficiency）}、\textit{特異性（Specificity）}、および\textit{内因的関連性（Endogenous Relevance）}の基準を満たすかを評価し、これらを総称して\textbf{State Induction Gate}と呼ぶ。満たされない場合、後続の因果マッピングは探索的（exploratory）または記述的（descriptive）として解釈する。完全な定義、介入手順、判定基準は付録\ref{app:v3-methods}に記載する。
+}
+
+
+\section{結果}
+\label{sec:main-results}
+
+表~\ref{tab:main-key-results}に、4つの段階にわたる主要な結果を要約する。ここでは本研究の中心的な機構的結論に直接関わる知見のみを報告し、モデルファミリー別の完全な結果および統制解析はAppendix~\ref{sec:behavioral-results}、~\ref{sec:v1-results}、~\ref{sec:v2-results}、および~\ref{sec:v3-results}に示す。
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.10}
+\caption{4つの実験段階にわたる主要な知見の要約。}
+\label{tab:main-key-results}
+
+\begin{tabularx}{\linewidth}{
+@{}
+>{\raggedright\arraybackslash}p{2.8cm}
+>{\raggedright\arraybackslash}p{1.35cm}
+>{\raggedright\arraybackslash}X
+@{}
+}
+\toprule
+\textbf{問い} &
+\textbf{知見} &
+\textbf{主要な証拠} \\
+\midrule
+
+ReaderとSelfの出力は共変するか？ &
+Yes &
+% 修正日時: 2026-11-17 07:20
+% 対応: 作業指示 節 2 a（R1 残り、MV-64）。
+% 内容:数値（$r_{\Delta}=0.56$--$0.93$）、全 Primary 条件で正、判定は変えていない。文を短縮）
+% 修正前: Clinical--Neutralコントラストに対するReader--Selfの変化連動（change coupling）は全Primary条件で正であった（$r_{\Delta}=0.56$--$0.93$）。
+\textcolor{red}{Clinical--Neutral対照の変化連動は全Primary条件で正（$r_{\Delta}=0.56$--$0.93$）。} \\
+
+% 修正日時: 2026-11-14 20:03
+% 対応: Reviewer 56jh W4、Vt8r W2（review.md 修正09：Table 2 の共有機構の判定）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: ReaderとSelfは同一の内部機構に依存するか？
+\textcolor{red}{タスク間の因果的交換可能性は確立されたか？} &
+% 修正日時: 2026-11-14 20:03
+% 対応: Reviewer 56jh W4、Vt8r W2（review.md 修正09：Table 2 の共有機構の判定）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 部分的に
+\textcolor{red}{判定不能} &
+% 修正日時: 2026-11-14 20:07
+% 対応: Reviewer 56jh W4、Vt8r W2（review.md 修正09：Table 2 の共有機構の判定）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 双方のタスクから情動関連情報をデコード可能であったが、直接的な交差デコード（direct cross-decoding）およびReader$\rightarrow$Selfの因果転移は、機構的同一性に対して限定的な証拠しか与えなかった。
+% 2026-11-17 06:54 追記（R1、MV-58。作業指示 節 A 1。数値と判定は変えていない。文を短縮）
+% 修正前（06:54 より前）: 双方のタスクから情動関連情報をデコード可能であったが、タスク間の転移は安定して検出されなかった。同一タスク内の陽性対照効果（事後解析）が弱いため、機構的解釈は制限される。
+\textcolor{red}{情動関連情報は双方のタスクからデコード可能だが、タスク間の転移は安定して検出されず、陽性対照効果（事後解析）が弱いため機構的解釈は制限される。} \\
+
+Instructモデルで情動関連情報は失われるか？ &
+% 再修正日時: 2026-11-15 02:20（PDF 表示の修正。『知見』列が 1.35cm と狭く、赤字セルが隣の列にはみ出して文字が重なったため、改行位置を指定し footnotesize にした。文言は不変）
+% 旧文（20:17 版）: \textcolor{red}{概ねNo（Qwen Valenceを除く）}
+% 修正日時: 2026-11-14 20:17
+% 対応: Reviewer ncUV W1・W3（review.md 修正13：Base–Instruct の情報消失の記述）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: No
+\textcolor{red}{\footnotesize 概ねNo\newline（Qwen\newline Valence\newline を除く）} &
+% 修正日時: 2026-11-14 20:17
+% 対応: Reviewer ncUV W1・W3（review.md 修正13：Base–Instruct の情報消失の記述）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: Instructモデルでも情動関連情報はデコード可能であった一方、表現幾何および因果プロファイルの側面はBaseとInstructの間で異なっていた。
+% 2026-11-17 06:54 追記（R1、MV-58。文を短縮。数値・判定は変えていない）
+% 修正前（06:54 より前）: 検討したInstructモデルの多くでも情動関連情報はデコード可能であった（Qwen Valenceでは低下）一方、表現幾何および因果プロファイルの側面はBaseとInstructの間で異なっていた。
+\textcolor{red}{多くのInstructモデルでも情動関連情報はデコード可能だった（Qwen Valenceでは低下）が、表現幾何と因果プロファイルはBaseと異なっていた。} \\
+
+デコード可能な情報はSelf-Reportを因果的に制御するか？ &
+必ずしもそうではない &
+State-Induction GateはV/A双方で\texttt{NO\_GO}となった。後続解析は生成段階に依存した因果感受性について探索的な証拠のみを与えた。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+{\color{red}
+% 修正日時: 2026-11-14 20:36
+% 根拠: review.md 修正08（課題非特異的な成分を含む記述的共変動）
+% 対応: Reviewer 56jh W3、Vt8r Q1（review.md 修正08）。2026-11-17 04:03 追記: 対応の行を補った（書式の修正のみ）
+% 修正前: \subsection{Behavioral：ReaderとSelfは強く共変する}
+\subsection{Behavioral：ReaderとSelfの変化は、課題非特異的な成分を含む記述的な共変動を示す}
+}
+
+まず、統制された刺激操作のもとでReader PredictionとSelf-Reportが行動レベルで共変するかを検証した。AIPsy-Affectの192組のClinical--Neutral対照ペアについて、
+{\color{red}
+% 修正日時: 2026-11-17 06:24
+% 対応: 作業指示 節 A 1・5（表示数式の本文内へのインライン化による行数の削減）。MV-35。数値・範囲は変えていない
+% 修正前: 表示数式 \[\Delta R_i=R(x_i^C)-R(x_i^N),\ \qquad \Delta S_i=S(x_i^C)-S(x_i^N).\] を計算した。…その範囲は \[r_{\Delta}=0.56\text{--}0.93.\] であった。
+$\Delta R_i=R(x_i^C)-R(x_i^N)$、$\Delta S_i=S(x_i^C)-S(x_i^N)$を計算した。ValenceおよびArousalの全Primaryモデル条件にわたり、Pearson相関係数は正であり、その範囲は$r_{\Delta}=0.56$--$0.93$であった。
+}
+
+すなわち、Reader Predictionにより大きな変化を誘発した刺激はSelf-Reportにもより大きな変化を誘発する傾向があるというReader--Selfの行動的連動{\color{red}
+% 修正日時: 2026-11-14 20:15
+% 対応: Reviewer 56jh W3、Vt8r Q1（review.md 修正08：Reader–Self 結合の解釈）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 再修正日時: 2026-11-14 22:30（Reviewer 56jh W3。U-2・U-3 の照合で、入れ替え対照の記述が数値より強いと判明）
+% 旧文（20:15 版の一部）: Clinical--Neutralの対応関係をランダムに入れ替えても相関はほとんど変化しなかった。
+% 根拠: results/rebuttal/r2_behavioral_coupling の r2_long.csv（shuffle_null_mean 0.598–0.942、matched−shuffle −0.169〜+0.028、正は 16 条件中 4）。差の定義は、対応ありの Δ 相関 − 入れ替え後の相関の平均（r2_behavioral_coupling.py の matched_minus_shuffle_null_mean）で、正は入れ替えで相関が低下した条件。範囲は −0.169〜+0.028 で、2 つの記述（−0.17〜+0.03、最大差 0.03）は同じ量の下限と上限。生ログからの再計算は未実施
+% 修正前: が、モデルファミリーおよびBase/Instructの別を超えて一貫して観測された。
+が、主要なモデル条件において観測された。しかし、事後解析として行った統制は、その解釈を大きく限定した。% 2026-11-17 07:05 追記（MV-61。作業指示 7 回目 節 3（R5）。感情カテゴリーとドメインの統制の結果を付録へ移した。偏相関の範囲（−0.153〜0.432）、16 条件中 4 条件、課題非特異的な結論は本文に残した）
+% 修正前（MV-61 直前の文）: 感情カテゴリーとドメインを統制しても相関は正のまま残ったが、Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した。Clinical--Neutralの対応関係を入れ替えた後の相関が対応ありより低くなったのは16条件のうち4条件にとどまり、相関は一様には消失しなかった。したがって観測された結合は課題非特異的な応答成分を大きく含み、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである（統制の詳細は付録\ref{sec:behavioral-results}）。
+Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した。Clinical--Neutralの対応関係を入れ替えた後の相関が対応ありより低くなったのは16条件のうち4条件にとどまり、相関は一様には消失しなかった。したがって観測された結合は課題非特異的な応答成分を大きく含み、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである（感情カテゴリーとドメインの統制を含む統制の詳細は付録\ref{sec:behavioral-results}）。
+% 2026-11-17 05:23–05:45 追記（MV-09。round2 の短縮（backup 行 529）。赤字化は 2026-11-17 06:13 の本段落で併せて実施）
+% 2026-11-17 06:13 追記（MV-28。作業指示 節 A 1。主要な効果量、統制の数値、Writer 交絡の結論は変えていない。文を短縮）
+% 修正前（MV-28 直前の文）: が、主要なモデル条件において観測された。しかし、事後解析として行った統制は、その解釈を大きく限定した。感情カテゴリーとドメインを統制しても相関は正のまま残った一方、Writerの変化量を統制すると偏相関は−0.153〜0.432に低下した。Clinical--Neutralの対応関係をランダムに入れ替えた後の相関は、対応ありの相関より低くなったのが16条件のうち4条件にとどまり、相関は一様には消失しなかった。これらの結果は、観測された結合が課題非特異的な応答成分を大きく含むことを示しており、共有された情動特異的処理の直接的な証拠ではなく、記述的な共変動として解釈すべきである（数値と統制の詳細は付録\ref{sec:behavioral-results}）。
+}
+
+{\color{red}
+% 修正日時: 2026-11-14 20:15
+% 対応: Reviewer 56jh W2、Vt8r W1・Q1（review.md 修正07：スコアリングの感度分析）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 2026-11-17 04:03 追記（FR6.2。VS-07）: 「確認された」を「見られた」に改めた。4 モデルの値は保存済みの集計値との照合のみであることを本文に残した
+% 修正前: （新規挿入）
+% 2026-11-17 05:23–05:45 追記（MV-10。round2 の短縮（backup 行 538）。赤字化は本段落で実施）
+% 2026-11-17 06:38 追記（MV-39。作業指示 節 A 1。数値は変えていない。文を短縮。修正前の文は 2026-11-17 04:03 時点の本文の「事後解析として、Qwen Base の…」）
+% 2026-11-17 07:41–07:49 追記（範囲のみ記録。個別の時刻は未記録。MV-72。作業指示 節 3 S3。数値（0.809／0.866、0.880／0.911、0.441／0.442）、8 モデル中 4 モデル、頑健性の限界は変えていない。採点方式の説明を短縮）
+Qwen BaseのReader--Self変化量相関は、代替の採点方式でも正であったが大きさは採点方式に依存した（Valence／Arousal：主解析0.809／0.866、系列対数尤度の総和0.880／0.911、最頻値0.441／0.442）。代替採点の再解析は8モデル中4モデルでのみ実施したため、全モデルでの頑健性は確立されていない（詳細は付録\ref{sec:behavioral-results}）。
+}
+
+しかし、この連動は人間様の情動対応（human-like affective correspondence）を意味しなかった。EmoBankにおける人間VAD評価との対応、Clinical--Neutral感受性（Sensitivity）、厳格なNeutral--Moderate--Clinicalの用量反応（Dose--Response）、およびClinical対Complex Neutralの特異性（Specificity）は、モデル、タスク、および情動軸によって大きく異なり、厳格なDose--Response基準を満たしたのは一部の条件にとどまった。
+
+{\color{red}
+% 2026-11-17 06:36 追記（MV-38。作業指示 節 A 1。表示の数式の本文内への移動による行数の削減。結論の内容は変えていない）
+したがって、Behavioral段階が最も頑健に支持する結論は、$\text{Controlled Stimulus Change}\rightarrow\text{Coupled Reader--Self Change}$である一方、$\text{Reader--Self Coupling}\neq\text{Human-Affect Correspondence}$ということである。}{\color{red}
+% 修正日時: 2026-11-14 22:00
+% 対応: Reviewer 56jh W3（review.md 修正08）。数値を含まない
+% 修正前: 強い出力レベルの共変だけでは、
+出力レベルの共変だけでは、}共有された内部機構を確立するには不十分である。完全な結果はAppendix~\ref{sec:behavioral-results}に示す。
+
+
+{\color{red}
+% 修正日時: 2026-11-14 20:21
+% 対応: Reviewer 56jh W1、ncUV W1（review.md 修正30：図の移動と追加）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 再修正日時: 2026-11-15 00:50（図の対応づけ。Reviewer 56jh W1、review.md 修正30）
+% 旧文（20:21 版）: 【図（未作成）：Reader--Self変化量の散布図】 本図は未作成であり、完成した図として扱わない（未完了項目。code-summary.md を参照）。
+% 出典: results/rebuttal/r7_figures/20261112T082528Z_bb1560c_b9bc01dc_7db77b3b の fig1_reader_self_coupling_{valence,arousal}.pdf（scripts/rebuttal/r7_figures.py、保存済みの解析結果から作図。新しい実験・数値はない）。図の r は r2_long.csv の delta_coupling と一致（最大差 0）。PDF 表示は未確認
+% 修正前: （新規挿入）
+図~\ref{fig:reader_self_scatter}に、モデル別のReader--Self変化量の散布図を示す。
+\begin{figure}[t]
+\centering
+% 2026-11-17 07:41–07:49 追記（範囲のみ記録。個別の時刻は未記録。MV-74。作業指示 節 5（Fig.2）。代表図として Valence のみを本文に置き、Arousal の散布図は付録 sec:behavioral-results へ移した（MV-74b）。本文の図は印刷幅（5.5 in）で作り直した（新規ファイル r9_fig2_reader_self_valence_print.pdf。根拠: 元の図は 9.0 in で作られ、本文で約 0.3 倍に縮小されていた）。ファイルの作成元: scratch/jp_paper_review_build/r9_figures.py（入力: behavioral/results/raw/aipsy_4split、既存の結果のみ）
+% 修正前（Valence と Arousal を横に並べた 2 パネル。元の図は fig1_reader_self_coupling_{valence,arousal}.pdf のまま残す）: \begin{minipage}[t]{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig1_reader_self_coupling_valence.pdf}\end{minipage}\hfill\begin{minipage}[t]{0.49\textwidth}\includegraphics[width=\linewidth]{figures/fig1_reader_self_coupling_arousal.pdf}\end{minipage}
+\includegraphics[width=0.98\linewidth]{figures/r9_fig2_reader_self_valence_print.pdf}
+% 2026-11-17 07:55 追記（MV-74）。修正前のキャプション（左右の 2 パネルを前提とする文）は下の「修正前」に保存
+% 修正前（キャプション）: モデル別のReader--Self変化量の散布図（左：Valence、右：Arousal）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R$、縦軸はSelfの変化量$\Delta S$（1--9尺度、729候補空間の期待値）。$r$はPearson相関で、全モデル・両軸で$0.56$--$0.93$。軸は各パネルで独立。課題非特異的な成分を大きく含む（Writerの変化量の統制で大きく低下する）記述的な共変動である。
+\caption{\textcolor{red}{モデル別のReader--Self変化量の散布図（Valence）。各点は、AIPsy-Affectの192組のClinical--Neutral対照ペアである。横軸はReaderの変化量$\Delta R$、縦軸はSelfの変化量$\Delta S$（1--9尺度、729候補空間の期待値）。$r$はPearson相関で、Valenceでは$0.56$--$0.89$、Arousalを含む全モデル・両軸では$0.56$--$0.93$（Arousalの散布図は付録の図\ref{fig:reader_self_scatter_arousal}）。軸は各パネルで独立。課題非特異的な成分を大きく含む（Writerの変化量の統制で大きく低下する）記述的な共変動である。}}
+\label{fig:reader_self_scatter}
+\end{figure}
+}
+
+\subsection{V1：共有される情報は共有される因果コードを意味しない}
+V1では、ReaderとSelfの間の行動的連動が同一の内部表現または因果的機構によって支えられているかを検証した。EmoBankの人間Reader Valence/Arousalを外部ターゲットとして層ごとのプロービング（layer-wise probing）を行った結果、全4モデルファミリーのBaseおよびInstructの双方において、ReaderとSelfの両方の隠れ状態からホールドアウトデータ上で情動関連情報をデコードできることが示された。多くの条件において、ReaderとSelfのピーク深度（peak depths）も近接していた。
+
+しかし、同じ情報をデコードできることは、座標系（coordinate system）が共有されていることを意味しない。表現類似度解析（Representational Similarity Analysis; RSA）ではReaderとSelfの幾何構造の間に正の対応が示された一方、直接的な交差デコード（direct cross-decoding）は多くの条件で限定的であり、Procrustes整列（Procrustes alignment）後に改善した。{\color{red}
+% 修正日時: 2026-11-14 20:16
+% 対応: Reviewer 56jh W4、Vt8r Q3（review.md 修正10：直接 cross-decoding の失敗）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 2026-11-17 04:03 追記（Reviewer 56jh W4・Vt8r Q3、review.md 修正10。A4 の開示）: 比較に用いた層は整列の改善量に基づく事後選択であることを本文に明記した
+% 修正前: したがって、ReaderとSelfは関係的な幾何構造（relational geometry）を部分的に共有していても、情動関連情報をそのまま交換可能な生の座標系で表現しているわけではない。
+直接的な交差デコードは大きな負の性能を示したが、事後解析（post hoc）の正規化解析により、その低下の一部はタスク依存のオフセットおよびスケールに起因することが示された。Qwen BaseのValenceでは、ReaderからSelfへの直接的な決定係数R²は、タスクごとの標準化後に約−52.9から約−4.7へ改善した。したがって、負の直接転移性能を、情動の基盤となる機構の相違の証拠とみなすことには慎重であるべきである。ただし、この比較で用いた層は、整列の改善量に基づいて事後に選ばれたものである（付録の直接交差デコードの節で扱う）。
+}
+
+さらにAIPsy-Affectにおける意味的統制（semantic controls）では、語順シャッフル（Word Shuffle）のもとでデコード性能が一貫して低下し、V1のデコード可能性を単純なbag-of-wordsの語彙的ショートカットで説明する解釈は妥当性が低いことが示された。ただし、言い換え（Paraphrase）および結末反転（Outcome Reversal）の統制で利用可能な非フォールバック（nonfallback）標本数は小さかったため、これらの解析は補助的証拠として扱う。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:21
+% 対応: Reviewer 56jh W1、ncUV W1（review.md 修正30：図の移動と追加）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 再修正日時: 2026-11-15 00:50（図の対応づけ。Reviewer 56jh W1、ncUV W1、review.md 修正30）
+% 旧文（20:21 版）: 【図（未作成）：層別デコード可能性プロファイル】 本図は未作成であり、完成した図として扱わない（未完了項目。code-summary.md を参照）。
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 補足: 図の数値は保存済みの解析結果（results/rebuttal、V1 の図データ）と照合済みで、生ログからの再計算は未実施。results/rebuttal/r7_figures/20261112T082528Z_bb1560c_b9bc01dc_7db77b3b の fig2_v1_layer_profiles.pdf（scripts/rebuttal/r7_figures.py。入力は V1 の層別デコード結果と E3 の因果マップ。新しい実験・数値はない）。下段のピーク（Qwen Base の Reader で 2.56×10^-3、L16）は Table 21 の値と一致。PDF 表示は未確認
+% 修正前: （新規挿入）
+図~\ref{fig:v1_layer_profiles}の上段と中段に、層別のデコード可能性プロファイルを示す。
+\begin{figure*}[t]
+\centering
+% 2026-11-17 07:41–07:49 追記（範囲のみ記録。MV-76。作業指示 節 9（Fig.3 の判読性）。元の図は 13.0 in で作られ、本文の 0.84 倍の幅で約 0.35 倍に縮小されていたため、目盛りが約 2.5 pt で判読できなかった。印刷幅（5.5 in）で作り直した新規ファイル r9_fig3_v1_layer_profiles_print.pdf に差し替えた（作成元: scratch/jp_paper_review_build/r9_figures.py。入力は既存の figure_data の CSV のみ））
+% 修正前: \includegraphics[width=0.84\textwidth]{figures/fig2_v1_layer_profiles.pdf}
+% 2026-11-17 11:55 追記（MV-78。作業指示 第 9 回 節 1（図 3 の寸法を縮める）。幅を印刷幅の 1.00 倍から 0.84 倍（5.5 in → 4.62 in）へ。図の内容・数値・キャプションは変えていない。判読性への影響は round9_record.md §4 に記録。修正前: width=\textwidth）
+\includegraphics[width=0.84\textwidth]{figures/r9_fig3_v1_layer_profiles_print.pdf}
+% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
+% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
+% 2026-11-17 06:38 追記（MV-42。作業指示 節 A 1。キャプションの短縮。図の内容と数値は変えていない）
+\caption{\textcolor{red}{V1の層別プロファイル（各列は1モデル、横軸は相対深度、青：Reader、橙：Self）。上段・中段：held-outデコード可能性（$R^2$、Valence・Arousal）。下段：E3の層別介入によるVA出力のシフト（$\times10^{-3}$、付録の表と同じ量）。縦軸はパネルごとに独立。介入によるシフトは絶対値で$10^{-3}$のオーダーにとどまる。}}
+\label{fig:v1_layer_profiles}
+\end{figure*}
+}
+
+% 2026-11-17 06:16 削除（MV-30。作業指示 節 A 5。本文の参照の一文。図の下段に説明があるため、説明文を削除した。図の参照は残す）
+
+次に、隠れ状態への介入（hidden-state interventions）を用いて因果的関係を評価した。ReaderとSelfは正に相関する層ごとの因果プロファイルを示し、多くのモデルで因果ピークは同一または近傍の層に生じた。しかし、介入方向間のコサイン類似度はモデル依存であった。さらに重要な点として、Reader由来のClinical--Neutral隠れ状態差分をSelfへ転移するタスク間介入（cross-task interventions）は、FDR補正後においてランダム転移統制（random-transfer control）に対する頑健な特異性を示さなかった。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:05
+% 対応: Reviewer 56jh W4、Vt8r W2・Q3（review.md 修正11：E4 の因果転移失敗）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 再修正日時: 2026-11-14 22:30（Reviewer Vt8r W2・56jh W4。「10^-3 程度」の一律の表現を、中央値とモデル間の違いが分かる表現に訂正）
+% 2026-11-17 04:03 追記（Reviewer Vt8r W2・56jh W4、review.md 修正11・12）: 「特異性の不成立は共有機構の不存在の証拠ではない」「因果的交換可能性は判定不能」を本文に明記した
+% 旧文（20:05 版の一部）: 同一タスク内のSelf→Self陽性対照介入（事後解析）でも効果は$10^{-3}$程度にとどまり、
+% 根拠: results/rebuttal/r6_corrections の table22_e4_primary.csv の self_to_self（16 条件、|効果| 6e-5〜2.7e-3、中央値 5.4e-4（5.37e-4。8 番目 5.27e-4 と 9 番目 5.48e-4 の平均。初稿の 5.5e-4 は 9 番目の値を中央値と誤ったもので、訂正））。生ログからの再計算は未実施
+% 修正前: したがって、
+% \text{Shared / Alignable Information}
+% $\not\Rightarrow$
+% \text{Causally Interchangeable Code}.
+% である。
+% 2026-11-17 06:38 追記（MV-41。作業指示 節 A 1・3。E4 の判定不能、「不成立は共有機構の不存在の証拠ではない」、陽性対照の数値は変えていない。文を短縮）
+試験したReader→Self差分ベクトル介入は、ランダム転移統制に対して頑健な特異性を示さなかった。同一タスク内のSelf→Self陽性対照（事後解析）の効果も小さく、絶対値の中央値は$5.4\times10^{-4}$、16条件（8モデル×Valence・Arousal）の範囲は$6\times10^{-5}$〜$2.7\times10^{-3}$であり、モデル間で異なった（Qwen Baseでは$10^{-4}$以下）。介入と測定の感度が限られるため、因果的交換可能性は判定不能である。タスク間の特異性が得られなかったことは、共有された因果機構が存在しないことの証拠ではない。
+}
+
+{\color{red}
+% 修正日時: 2026-11-17 06:44
+% 対応: 作業指示 節 A 1・5（V1 の交互作用は、主要な結論と必要な数値だけを本文に残し、モデル別の補助解析は付録 \ref{app:v1-primary-secondary} に置く）。結論（完全に独立した二回路とは結論しない）は変えていない
+% 修正前: 一部のモデルではTask \(\times\) SiteTypeの交互作用も観測されたが、このパターンは全モデルファミリーには一般化しなかった。したがって、ReaderとSelfが二つの完全に独立した回路で実装されているとは結論しない。
+一部のモデルではTask \(\times\) SiteTypeの交互作用も観測されたが、全モデルファミリーには一般化しなかった。したがって、ReaderとSelfが二つの完全に独立した回路で実装されているとは結論しない。
+}{\color{red}
+% 修正日時: 2026-11-14 20:07
+% 対応: Reviewer 56jh W4、Vt8r W2（review.md 修正12：中間的メカニズムを支持する結論の撤回）。2026-11-15 04:09 再確認で一意に確定（以前は『要確認』）。根拠: 修正前の文『V1は…部分的に共有される…因果的交換可能性は確立されないという中間的な構造を支持する』が、review.md 修正12 の元の文章（intermediate structure…partially shared…not established）にほぼ一致。位置も §4.2（修正12: lines 299–303）
+% 修正前: 代わりにV1は、情動関連情報と層レベルの因果感受性は部分的に共有される一方で、直接的な因果的交換可能性（causal interchangeability）は確立されないという中間的な構造を支持する。
+V1は、情動関連情報のデコード可能性、表現幾何における記述的な類似性、および層ごとの因果感受性を示した。しかし、タスク間の介入は十分に強い同一タスク内の陽性対照（事後解析）を欠いていたため、現在の証拠は、ReaderとSelfが部分的に共有された、完全に共有された、あるいは別個の因果的実装のいずれに依拠しているかを決定しない。
+}完全な方法論的詳細および結果はAppendix~\ref{app:v1-methods}およびAppendix~\ref{sec:v1-results}に示す。
+
+
+{\color{red}
+% 修正日時: 2026-11-14 20:36
+% 根拠: review.md 修正13（一様な情報消失は支持されないが、機構は十分に特徴づけられていない）
+% 対応: Reviewer ncUV W1・W3（review.md 修正13）。2026-11-17 04:03 追記: 対応の行を補った（書式の修正のみ）
+% 修正前: \subsection{V2：事後学習に関連する差異は単純な情報消去では説明されない}
+\subsection{V2：事後学習に関連する差異は一様な情報消失を支持しないが、その機構は確定していない}
+}
+
+{\color{red}
+% 修正日時: 2026-11-17 07:41–07:49（範囲のみ記録。個別の時刻は未記録）
+% 対応: 作業指示 節 2 S2（V2 の Matched-Plain の文を短縮。Matched-Plain を主比較とする定義は変えていない。プロンプト形式の統制の詳細を付録 app:v2-prompt-control へ参照）。MV-71
+% 修正前: V2では、主たる比較軸をReader--SelfからBase--Instructへと移した。BaseモデルとInstructモデルは通常異なるプロンプト形式で評価されるため、Primary比較では両モデルにプレーンテキストのプロンプトを与えるMatched-Plain条件を用いた。
+V2では、主たる比較軸をBase--Instructへ移した。BaseとInstructは通常異なるプロンプト形式で評価されるため、主比較には両者に同一のプレーンテキスト形式を与えるMatched-Plain条件を用いた（付録\ref{app:v2-prompt-control}）。
+}
+
+{\color{red}
+% 修正日時: 2026-11-17 06:17
+% 対応: 作業指示 節 B（MV-11 の赤字化。V2 の表示数式をインライン化した文）、同 節 A 1（V2 の結果段落の短縮。MV-31）。主要な数値・信頼区間・結論は変えていない
+% 修正前: 表示数式（\[…\]）による Procrustes 歪み、ΔD、Recovery AUC、Reader--Self 回復非対称性の記述。全文は scratch/jp_paper_review_build/pre_step10_rev_c493d423.tex の backup 行 656、683、691、699
+まず表現幾何（representational geometry）を比較した。Base--Instruct間の平均Procrustes歪み（Procrustes distortion）は、Readerで$1.455$（95\%CI $[0.639,2.813]$）、Selfで$2.872$（95\%CI $[0.660,6.995]$）であり、両タスクで表現幾何上の隔たりが示された。これらはファミリー間の記述的要約であり、信頼区間が0を除外することを帰無仮説検定とは解釈しない。
+
+重要な点として、V1ではInstructモデルからも情動関連情報が引き続きデコード可能であることが示されていた。{\color{red}
+% 修正日時: 2026-11-14 20:17
+% 対応: Reviewer ncUV W1・W3（review.md 修正13：Base–Instruct の情報消失の記述）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: したがって、Base--Instruct間の差異は、
+% \text{Information Is Erased}
+% という単純な説明よりも、
+% \text{Information Remains Decodable}
+% +
+% \text{Its Organization Differs}
+% という説明とより整合する。
+検討したInstructモデルでは、情動関連情報は引き続きデコード可能であったが、そのデコード可能性の程度はモデルと軸によって異なり、Qwen Valenceでは低下が見られた。したがって、結果は、情動関連情報がモデル系列全体で一様に失われたという解釈（Erasure）を支持しない。ただし、観察されたBase--Instruct間の差異の機構を十分に特徴づけているわけではない。
+}
+
+しかし、この差異は単純な「より深い層への再配置（deeper relocation）」には対応しなかった。Valence Readerでは、デコード可能性のピークはむしろより浅い層へ移動し（$\Delta d_D^*=-0.119$、95\%CI $[-0.219,-0.033]$）、他のタスク／軸の組み合わせでは一貫したシフトは観測されなかった。Reader--Self間の共有度の変化も、両軸でファミリー間信頼区間が0を含み、一様なタスク分離は支持されなかった。
+
+因果プロファイルでは、ValenceにおけるPost-training \(\times\) Taskの交互作用のみがPrimary FDR補正後も支持された（$\beta=1.63\times10^{-4}$、$q=0.044$）。Post-training \(\times\) Depthおよび三者交互作用は支持されなかった。したがって、因果的再編成の証拠は、深度方向にわたるファミリー共通の再配置ではなく、Valenceのタスク依存的な成分に限定された。
+
+{\color{red}
+% 修正日時: 2026-11-17 06:43
+% 対応: 作業指示 節 A 1・5（V2 の Recovery AUC を、本文は主要な比較と解釈に限り、計算と補助結果は付録 \ref{app:v2-rq4} に残す）。Qwen の数値、Llama・Gemma・OLMo の方向、Self--Reader 非対称性の CI は変えていない
+% 修正前: 最後に、Base由来の表現をInstructモデルへパッチし、Base出力分布への回復を評価した。Matched-PlainプロンプトのもとでQwenのRecovery AUCはReaderで$0.189$、Selfで$0.181$であったが、Llamaはほぼ0、Gemmaの一部とOLMoは負であり、回復可能性は強くファミリー依存であった。Self--Reader間の回復非対称性は支持されなかった（$\Delta\mathrm{AUC}=0.011$、95\%CI $[-0.010,0.038]$）。
+最後に、Base由来の表現をInstructへパッチした回復（Recovery AUC）は、Qwenのみで正の値（Reader $0.189$、Self $0.181$）を示し、他のファミリーではほぼ0または負であった。回復可能性は強くファミリー依存であり、Self--Reader間の回復非対称性は支持されなかった（$\Delta\mathrm{AUC}=0.011$、95\%CI $[-0.010,0.038]$）。計算と補助結果は付録\ref{app:v2-rq4}に示す。
+}
+
+総じてV2は、Base--Instruct間の差異を、情報消去（Erasure）、一様な再配置（Uniform Relocation）、一様なReader--Self分離、単一の回復可能なボトルネック（Single Recoverable Bottleneck）のいずれか一つへ還元することを支持しない。結果は、表現幾何、タスク依存的な因果感受性、モデル固有の回復可能性にまたがる分散的な事後学習関連の再編成（distributed post-training-associated reorganization）と整合する。BaseモデルとInstructモデルは無作為化された介入の産物ではなく個別の成果物（artifacts）であるため、これらを事後学習そのものの因果効果とは解釈しない。完全な方法論的詳細および結果はAppendix~\ref{app:v2-methods}およびAppendix~\ref{sec:v2-results}に示す。
+% 2026-11-17 06:18 追記（MV-31。作業指示 節 A 1。主要な結論・区別は変えていない。文を短縮）
+% 修正前（MV-31 直前の文）: 総じてV2は、Base--Instruct間の差異を、情報消去（Erasure）、一様な再配置（Uniform Relocation）、一様なReader--Self分離（Uniform Reader--Self Separation）、あるいは単一の回復可能なボトルネック（Single Recoverable Bottleneck）のいずれか一つの説明へ還元することを支持しない。より限定的に、結果は表現幾何、タスク依存的な因果感受性、およびモデル固有の回復可能性にまたがる分散的な事後学習関連の再編成（distributed post-training-associated reorganization）と整合する。BaseモデルとInstructモデルは無作為化された事後学習介入によって生成された条件ではなく個別に得られた成果物（artifacts）であるため、これらの差異を事後学習そのものの因果効果として解釈すべきではない。完全な方法論的詳細および結果はAppendix~\ref{app:v2-methods}およびAppendix~\ref{sec:v2-results}に示す。
+}
+
+
+\subsection{V3：デコード可能性は頑健な因果制御を保証しない}
+
+V3では解析対象をInstructモデルに限定し、情動関連情報がSelf-Report生成に対して測定可能な因果的影響力（causal leverage）を持つかを検証した。Qwen 2.5 InstructをDiscoveryモデルとして用い、まずReaderに根拠づけられた情動方向（Reader-grounded affect directions）に対してState Induction Gateを適用した。このGateは、十分性（Sufficiency）、特異性（Specificity）、内因的関連性（Endogenous Relevance）、およびTopic Controlの各基準から構成される。
+
+
+主要な結果は、ValenceとArousalの双方において全体のGateが
+\texttt{NO\_GO}
+となったことである。Topic Controlは通過したものの、Sufficiency、Specificity、およびEndogenous Relevanceは事前規定された基準を満たさなかった。{\color{red}
+% 修正日時: 2026-11-14 20:07
+% 対応: Reviewer 56jh W5、Vt8r W1・Q2（review.md 修正15：Gate の NO_GO の限定）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った。2026-11-16 17:45 再訂正（人の指示 79026acb、照合結果の指摘 1）: Gate の方向推定法は RQ1 の符号化方向のみ。RQ2 の復号方向は Gate に使っていない後続の探索的解析
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）。方向推定法の根拠: v3/primary/run_rq1_state_induction.py（6ce8318）L382 extract_conditional_directions(method="ridge", alpha=1.0)（RQ1 の符号化方向）。RQ2 の復号方向は run_rq2_spatiotemporal_maps.py・run_rq3_path_mediation.py
+% 2026-11-16 17:45 版の訂正前の文（2026-11-14 の赤字の文）: したがって、指定した部位（L14、相対深度0.519、\texttt{prompt\_end}）、方向推定法（RQ1の符号化方向およびRQ2の復号方向）、介入手順、および判定閾値の下では、Reader-groundedな情動方向をSelf-Reportに対する頑健かつ特異的な因果コントローラとして確認できなかった。これは、情動関連情報が他の部位や他の介入手順の下で頑健な因果的影響力を持たないことを意味しない。
+% 修正前: したがって、
+% \[
+% \text{Decodable}
+% \not\Rightarrow
+% \text{Robustly Steerable},
+% \]
+% であり、ここで同定されたReader-groundedな情動方向を、Self-Reportに対する頑健かつ特異的な因果コントローラとみなすことはできない。
+したがって、GateのNO\_GOは、指定した部位（L14、相対深度0.519、\texttt{prompt\_end}）において、RQ1の符号化方向を用いた介入手順および判定基準に限定される。RQ2の復号方向を用いた後続解析は、これとは別の探索的解析である。この下では、Reader-groundedな情動方向をSelf-Reportに対する頑健かつ特異的な因果コントローラとして示されなかった。これは、情動関連情報が他の部位や他の介入手順の下で頑健な因果的影響力を持たないことを意味しない。
+% 2026-11-17 04:03 追記（FR6.2。VS-05）: 上の「確認できなかった」を「示されなかった」に改めた
+}
+
+{\color{red}
+% 修正日時: 2026-11-17 04:03
+% 対応: Reviewer 56jh W2・W5、Vt8r W1・Q1・Q2（review.md 修正15・16：Gate の閾値と代替スコア感度）
+% 根拠: results/rebuttal/r1_v3_gate/20261112T082041Z_bb1560c_b9bc01dc_6004e733/threshold_sensitivity.csv（閾値の組を変えた 96 行、2 回の実行 primary・replicate_1 × 2 軸、すべて NO_GO。自然変位は natural_shift 列）。results/rebuttal/g1_scoring/g1b_post_qwen_001/gate_decisions.csv（採点方式 12 通り、主解析の mean_softmax を含む。すべて NO_GO。方向は主解析のものに固定）
+% 修正前: （新規挿入）
+% 2026-11-17 05:23–05:45 追記（MV-12。round2 の短縮（backup 行 737）。数値（充足性・特異性の CI、96 件、12 通り、0.072／0.085）は本文に残し、詳細は付録 app:v3-rq1 へ。赤字化は本段落で実施）
+主解析（L14、相対深度0.519、\texttt{prompt\_end}、テスト刺激58件）では、Valenceの充足性の推定値は$0.00129$（95\%CI $[0.00043, 0.00212]$）、特異性は$-0.00147$（95\%CI $[-0.00248, -0.00044]$）であり、事前の基準（充足性のCI下限$>0.1$、特異性のCI下限$>0.05$）をいずれも満たさなかった（全表は付録\ref{app:v3-rq1}）。事後の感度分析として、充足性・媒介減衰の閾値を変えた96件の判定（2回の実行、両軸）と、採点方式12通りの評価は、いずれもNO\_GOであった（方向は主解析のものに固定）。一方、元の充足性閾値$0.1$は、対象モデルの自然なClinical--Neutral変位（Valence 0.072、Arousal 0.085）より大きく、測定尺度に対して較正されていなかった。したがって、このNO\_GOは指定条件における判定基準の不成立を示すものであり、一般的な因果制御の不可能性を示すものではない。
+}
+
+{\color{red}
+% 修正日時: 2026-11-14 20:05
+% 対応: Reviewer 56jh W5、Vt8r W1・Q2（review.md 修正15：Gate の NO_GO の限定）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った。2026-11-16 17:40 再訂正（人の指示 3f3c335b）: 96 ペア（方向推定）・16 件（注入。同じ 96 ペアの内側で in-sample）を明記。16 件を独立検証データと書かない
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）。96 ペア・16 件: rq3_id_derivation/README.md（導出）と run_rq3_path_mediation.py L382・L385。0.0055・L3: v3/results/raw/v3_rq3_path_mediation_qwen.json の discovery.c_joint_profile
+% 2026-11-16 17:40 版の訂正前の文（4.4 節の事後解析）: 事後の探索的解析（post hoc）として、Discoveryデータの一部を用いて全層に介入したところ、\texttt{prompt\_end}における最大効果は0.0055であった。
+% 修正前: （新規挿入）
+% 2026-11-17 05:23–05:45 追記（MV-13。round2 の短縮（backup 行 746）。介入位置の事前固定の注意と 16 件の in-sample 性は残した。赤字化は本段落で実施）
+Gateの介入位置（L14、相対深度0.519、\texttt{prompt\_end}）は、探索的な層マップに先立ってコード上の既定値として固定されたものであり、外部で事前登録されたものではない。RQ1の符号化方向とRQ2の復号方向が一致することは確認していない。事後の探索的解析（post hoc）として、Discoveryの96ペアで推定した方向を層化抽出した16件に全層で注入したところ（方向推定と評価は独立ではない）、\texttt{prompt\_end}の最大効果は0.0055（L3）であった。\texttt{pre\_V}および\texttt{pre\_A}では相対深度約0.74--0.78付近でより大きな効果が見られたが、これは探索データ上の結果（n=15、ランダム対照なし）である。
+}
+
+{\color{red}
+% 修正日時: 2026-11-16 15:56
+% 対応: Reviewer 56jh W5（review.md 修正15 の関連。V3 RQ3 の追加検証を元の実験と区別して記載。人の指示 6c90ec3d）。2026-11-16 16:10 再訂正（人の指示 04f3b2fc）: GPU 環境の記述を訂正
+% 出典: gpu_verification_runs/rq3_6ce8318_iag03_run2（正式な追加検証、NVIDIA H100 NVL、2026-11-16）および rq3_6ce8318_20261115（先行の 1 回、NVIDIA H100、2026-11-15）。0.0053 は max|c_joint_profile|=0.00526595（層 3）、28 層の最大絶対差 0.001865（層 5）。先行の 1 回は 0.005518698（層 6）、最大絶対差 0.001513（層 19）。元の実験は 0.005492694（層 3）。rq3_rerun_analysis.md 参照。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 注: 元の実験の実行 GPU は個別には確認できていない（著者確認: 研究全体では主に H200、一部に iag-02・iag-03 の H100 系 GPU も使用。元のログの OOM 警告の総メモリ 99,949,674,496 バイトは H100 系の報告値と一致するが、型番を確定する証拠ではない）。H200・H100 のいずれとも断定しない
+% 2026-11-16 15:56 版の追記文（訂正前。GPU の記述が不適切だったため置き換えた）: 事後解析（post hoc）として、実行時のコミット、モデルのrevision、乱数シード、および入力データを固定した同じ解析を、NVIDIA H100 NVLで1回だけ追加で実施した（元の実験の実行環境は、記録上はH200である）。その結果、\texttt{prompt\_end}における最大効果は0.0053（元の実験では0.0055）、最大を与える層はいずれもL3であり、効果量の概数と最大層は整合した。一方、層別の因果効果のプロファイルには差が残り（28層での最大絶対差は約0.0019）、完全には再現していない。この差の原因は特定できておらず、GPU環境の違いによるものと断定することはできない。
+% 2026-11-17 04:03 追記（FR6.2。VS-07 系）: 「確認できていない」を「特定できていない」に改めた
+% 修正前: （新規挿入）
+% 2026-11-17 05:23–05:45 追記（MV-14。round2 の統合・短縮（backup 行 757、880）。赤字化は本段落で実施）
+% 2026-11-17 06:38 追記（MV-45。作業指示 節 A 2。A・B・C の値（0.0055 L3、0.0055 L6、0.0053 L3）、C の事後の判断、B の保持は変えていない。28 層の差と実行環境の詳細は付録へ）
+% 2026-11-17 07:03 追記（MV-60。作業指示 7 回目 節 1。同一条件の固定の記述（コミット、revision、乱数シード、入力データ）と、28 層の比較の詳細を付録へ移した。A・B・C の値、最大層、28 層すべてを調べたこと、C の代表化が事後であること、層の局在化の非再現は本文に残した）
+% 修正前（MV-60 直前の文）: 事後解析として、同一のコミット、revision、乱数シード、入力データで、NVIDIA H100 NVL（正式な追加検証）とNVIDIA H100（先行の1回）を追加実施した。\texttt{prompt\_end}の最大効果は、元の実験、H100 NVL、H100でそれぞれ$0.0055$（L3）、$0.0053$（L3）、$0.0055$（L6）であり、大きさは近いが最大層は一致しなかった。代表としてH100 NVLの結果を用いた判断は、2回の結果を見た後の事後的なものである。層の局在化は再現しなかったため、層別の結果は探索的な記述として扱う（28層の差と実行環境の限界は付録\ref{app:v3-rq3}）。
+% 修正日時: 2026-11-17 07:26
+% 対応: 作業指示 節 5（B（L6）の評価。execution_conditions.md §7・§8、rerun_judgement.md §5）。
+% 内容:評価として「重要な再現性上の不一致」と書いた。著者の承認は記録されていないため、著者の判断とは書いていない（rerun_judgement.md §5、execution_conditions.md §7）。効果量が増大したと読めないよう、最大効果の大きさの近さを同じ文で併記した）
+% 修正前: （新規挿入。本文の B の評価は無かった）
+事後解析として、元の実験と同一の条件で、NVIDIA H100 NVL（正式な追加検証）とNVIDIA H100（先行の1回）を追加実施した。28層すべての層別の因果効果を調べた。\texttt{prompt\_end}の最大効果は、元の実験、H100 NVL、H100でそれぞれ$0.0055$（L3）、$0.0053$（L3）、$0.0055$（L6）であり、大きさは近いが最大層は一致しなかった。代表としてH100 NVLの結果を用いた判断は、2回の結果を見た後の事後的なものである。層の局在化は再現しなかったため、層別の結果は探索的な記述として扱う。% 2026-11-17 07:41–07:49 追記（範囲のみ記録。個別の時刻は未記録。MV-73。作業指示 節 4（B 文の短縮、承認済み）。意味は保持。B の最大層は A の L3 から L6 へ移り、各実行の最大効果はいずれも約 0.0055 である。0.0055 は各実行の最大効果であり、A と B の層別の差（最大 0.001513、層 19）ではない）
+% 修正前（2026-11-17 07:26 版の B の評価）: 評価として、最大を与える層が元の実験（A）と一致しなかった先行の1回の実行（B、NVIDIA H100、最大層L6）は、重要な再現性上の不一致と判断される。ただし、この不一致は層の局在化に関するものであり、介入の最大効果の大きさ（Aは$0.0055$、Bは約$0.0055$）は近く、効果量が増大または変化したことを示すものではない。
+評価として、Bでは最大層がAのL3からL6へ移り、層の局在化について重要な再現性上の不一致と判断される。一方、最大効果はいずれも約$0.0055$であり、この不一致は効果量の増大を示さない。28層の最大絶対差、同一条件の詳細、実行環境の記述は付録\ref{app:v3-rq3}に示す。
+}
+
+Gate不成立の後に実施された解析は、探索的および記述的な証拠として解釈する。後続解析では、Qwenにおけるteacher-forcedの層 $\times$ 生成段階マップにおいて、デコード可能性のピークは相対深度 $d_D^* \simeq 0.85$ に生じた一方、因果変位（causal-displacement）のピークはより前段の $d_C^* \simeq 0.74$--$0.78$ に生じた。{\color{red}
+% 修正日時: 2026-11-14 20:09
+% 対応: Reviewer Vt8r Q4（review.md 修正17：H1 の再現性の訂正（本文 2 か所））。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: Qwen Discoveryの後にこの空間的乖離（spatial dissociation）の方向を固定（freeze）したところ、ValenceではLlama 3.2とOLMo 2が方向性基準（directional criterion）を満たしたが、Gemma 3およびArousalではパターンは一貫しなかった。
+}
+
+さらに、固定された介入位置におけるSufficiencyも、情動関連部分空間の除去（affect-related subspace removal）による媒介減衰（mediated attenuation）も、3つの再現ファミリーにわたるファミリー間基準を満たさなかった。したがって、ファミリー共通のSufficiencyや、同定された部分空間が自然なSelf-Report変位の主要な内因的媒介因子（endogenous mediator）として機能するという強い主張は支持されなかった。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:09
+% 対応: Reviewer Vt8r Q4（review.md 修正17：H1 の再現性の訂正（本文 2 か所））。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: Qwen Discoveryの後、再現ファミリーでの結果を見る前にこの空間的乖離の方向を固定した。ValenceについてはLlama 3.2とOLMo 2が固定された方向性基準を満たしたが、Gemma 3およびArousalではパターンは一貫しなかった。
+% 2026-11-17 05:23–05:45 追記（MV-15。round2 の統合（backup 763–764 を削除し 773 に統合））。H1 の事後性と再現の限界は本文に残した
+Qwen Discoveryの後に固定した空間的乖離の方向に対し、他系列の再現結果を見た後で導入した符号付き方向性基準（sign-adjusted directional criterion）は事前に固定された基準ではない。この基準の下ではValenceについてLlama 3.2とOLMo 2が基準を満たしたが、元の符号なし基準ではいずれも満たさず、両モデルの因果ピークは第0層に位置していた（Qwenの相対深度約0.74--0.78とは質的に異なる）。Gemma 3およびArousalではパターンは一貫しなかった。したがって、Qwenの空間的乖離の再現とは主張せず、探索的な知見として扱う。
+}
+
+
+対照的に、Qwen Discoveryから固定されたターゲット生成段階と候補開始位置（candidate start）を比較する時間的コントラスト（temporal contrast）は、Llama、Gemma、およびOLMoの3つの再現ファミリーすべてにおいてValenceとArousalの双方で基準を満たした。これは、局所的な介入感受性（local interventional sensitivity）が生成系列全体にわたって一様であるとは限らず、生成段階に応じて変化し得ることを示す探索的な再現シグナルを与える。
+
+{\color{red}
+% 修正日時: 2026-11-14 20:21
+% 対応: Reviewer 56jh W1、ncUV W1（review.md 修正30：図の移動と追加）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 再修正日時: 2026-11-15 00:50（図の対応づけ。Reviewer 56jh W1・W6、review.md 修正19・修正30）
+% 旧文（20:21 版）: 【図（未作成）：生成段階と層の関係図】 本図は未作成であり、完成した図として扱わない（未完了項目。code-summary.md を参照）。
+% 出典: review.md（著者回答）。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 補足: 図の数値は保存済みの解析結果（v3/results/raw、r1 summary.json）と照合済みで、生ログからの再計算は未実施。results/rebuttal/r7_figures/20261112T082528Z_bb1560c_b9bc01dc_7db77b3b の fig3_v3_spatiotemporal_maps.pdf（scripts/rebuttal/r7_figures.py。入力は v3_discovery_spatiotemporal_maps_qwen.json。新しい実験・数値はない）。ピーク（Valence は L20・0.741・pre_V、Arousal は L21・0.778・pre_A、n=15）は保存結果と一致。PDF 表示は未確認
+% 修正前: （新規挿入）
+図~\ref{fig:v3_spatiotemporal_map}に、生成段階と層の関係を示す。
+\begin{figure*}[t]
+\centering
+% 2026-11-17 07:41–07:49 追記（範囲のみ記録。MV-77。作業指示 節 9（Fig.4）。本文には、全段階の最大値を層ごとに示す要約図（新規ファイル r9_fig4_v3_summary.pdf）を置いた。全セルの熱マップ（元の図と同じ値。印刷幅で作り直した r9_fig4_v3_spatiotemporal_full.pdf）は付録 app:v3-rq2 に移した（MV-77b）。既存の値のみを使う。作成元: scratch/jp_paper_review_build/r9_figures.py）
+% 修正前: \includegraphics[width=0.62\textwidth]{figures/fig3_v3_spatiotemporal_maps.pdf}
+% 2026-11-17 11:55 追記（MV-79。作業指示 第 9 回 節 1（図 4 の寸法を縮める）。要約図の幅を印刷幅の 1.00 倍から 0.75 倍（5.5 in → 4.13 in）へ。内容・数値・キャプションは変えていない。判読性への影響は round9_record.md §4 に記録。修正前: width=\textwidth）
+\includegraphics[width=0.75\textwidth]{figures/r9_fig4_v3_summary.pdf}
+% 再修正日時: 2026-11-15 02:52（PDF 検証で、図の環境が赤字ブロックの外で組版され、キャプションが黒で表示されたため、本文を \textcolor{red} で囲んだ。文言・ラベル・図番号は不変）
+% 修正前: キャプション本文に赤字の指定なし（\caption{…} のまま。文言は同一）
+% 2026-11-17 06:38 追記（MV-43。作業指示 節 A 4・5。キャプションの短縮。ピーク値（L20・0.741・pre_V、L21・0.778・pre_A）と Gate の層は変えていない）
+% 修正前（キャプション。全段階の熱マップの説明）: \caption{\textcolor{red}{Qwen2.5-1.5B-InstructのV3 Discoveryマップ（探索的。Gate不合格後の解析、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。因果変位$C_V(l,t)$（左）と$C_A(l,t)$（右）。横軸は生成段階、縦軸は相対深度。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。自然生成での因果構造を示すものではない。}}
+\caption{\textcolor{red}{V3の要約（探索的。Gate不合格後の解析、Qwen2.5-1.5B-Instruct、介入標本15件、ランダム対照なし、teacher forcingの固定標準応答上）。各相対深度について、全生成段階の因果変位の最大値$\max_t C_V(l,t)$（Valence、青）と$\max_t C_A(l,t)$（Arousal、緑）を示す。ピークはValenceがL20（0.741、pre\_V）、ArousalがL21（0.778、pre\_A）。破線はGateの層（L14、0.519。Gate自体はprompt endで評価し、このマップには含まれない）。全層・全段階の値は付録の図\ref{fig:v3_spatiotemporal_map_full}に示す。自然生成での因果構造を示すものではない。}}
+\label{fig:v3_spatiotemporal_map}
+\end{figure*}
+}
+
+ただし、この時間的結果はファミリー共通の単一の因果的機構を確立するものではない。第一に、State Induction Gateは\texttt{NO\_GO}であった。第二に、H1--H3の再現基準は一貫して満たされなかった。{\color{red}
+% 修正日時: 2026-11-14 20:19
+% 対応: Reviewer 56jh W6、Vt8r W2（review.md 修正19：Teacher forcing の限界）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 第三に、生成段階解析はモデルの自由生成軌跡（free-generation trajectory）ではなく、固定された標準候補（canonical candidate）によって定義されるteacher-forced軌跡に沿って実施されたものである。
+% 2026-11-17 06:38 追記（MV-44。作業指示 節 A 3。teacher-forcing の限界（pre_V までの接頭辞の共通性、stage-position invariance の意味）は変えていない。文を短縮）
+第三に、生成段階解析は自由生成の軌跡ではなく、固定された標準候補（canonical candidate）に沿うteacher-forced軌跡で実施された。\texttt{pre\_V}までは全候補で接頭辞が共通だが、\texttt{pre\_A}以降の表現は固定された先行トークンに依存する。\textit{stage-position invariance}の検証はトークン位置の一致を示すにすぎない。したがって、観察された段階依存の影響は検討した軌跡に固有であり、自由生成への一般化は未検証である。
+}
+
+したがってV3は、デコード可能性、外部介入に対する局所的感受性、および自然な計算過程における内因的関連性を区別しなければならないという、より限定的な結論を支持する。完全な方法論的詳細および結果はAppendix~\ref{app:v3-methods}およびAppendix~\ref{sec:v3-results}に示す。
+
+
+\section{考察}
+\label{sec:main-discussion}
+
+本研究の結果は、行動的対応、表現の共有、および因果的利用の間の段階的な乖離（progressive dissociation）を明らかにしている。{\color{red}
+% 修正日時: 2026-11-14 22:00
+% 対応: Reviewer 56jh W3、Vt8r W1、ncUV Q1（review.md 修正08・修正20・修正23）。数値を含まない
+% 修正前: Reader PredictionとSelf-Reportは行動的に強く連動し、情動関連情報は双方のタスクからデコード可能であった。
+Reader PredictionとSelf-Reportの変化は正に共変し、情動関連情報は双方のタスクからデコード可能であった。ただし、この行動的共変動は課題非特異的な成分を大きく含み、共有された情動特異的処理の直接的な証拠ではない。
+}しかし、表現上の共通性は部分的であり、タスク間の因果的交換可能性は頑健には確立されなかった。したがって、行動的連動やデコード可能な情動関連情報の存在だけでは、二つのタスクが同一の内部機構に依存していることを意味しない。
+
+Base--Instruct間および生成段階にわたる解析は、情動関連情報の存在と、その情報がどのように編成・利用されるかとの区別をさらに強化する。{\color{red}
+% 修正日時: 2026-11-14 20:17
+% 対応: Reviewer ncUV W1・W3（review.md 修正13：Base–Instruct の情報消失の記述）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 表現編成や因果的利用の側面に差異があるにもかかわらず、Instructモデルにおいても情動関連情報はデコード可能であり続け、Base--Instruct間の差異が情動関連情報の消失を反映しているという単純な説明とは相容れない結果となった。
+}{\color{red}
+% 修正日時: 2026-11-17 06:19
+% 対応: 作業指示 節 A 3（考察の重複の整理）。MV-46。Vt8r W2・56jh W4・ncUV W3 の区別（相関、デコード可能性、因果的利用）は残す。数値は含まない
+% 修正前: 同様に、Self-Report生成中に情動関連情報はデコード可能であったものの、本研究の介入は、その情報がSelf-Reportに対して安定的かつ特異的な内因的因果制御を及ぼすという頑健な証拠を与えなかった。探索的解析は介入感受性が層や生成段階によって変化し得ることを示唆したが、ファミリー共通の単一の因果的機構を確立するには至らなかった。Base--Instruct比較は観察的（observational）な比較であるため、これらの差異は事後学習そのものの因果効果としてではなく、事後学習に関連する差異として解釈されるべきである。
+% 修正日時: 2026-11-17 07:24
+% 対応: 作業指示 節 2 d（MV-67）。
+% 内容:考察と限界の重複。「Base--Instruct比較は観察的であるため、…」の文を、限界の段落（同じ解釈の限定を残す）に一本化して考察から削除。残りの文は変えていない）
+% 修正前（削除した文）: Base--Instruct比較は観察的であるため、事後学習関連の差異として解釈されるべきである。
+同様に、Self-Report生成中に情動関連情報はデコード可能であったが、本研究の介入は、それがSelf-Reportに対して安定的かつ特異的な内因的因果制御を及ぼすという頑健な証拠を与えなかった。探索的解析は介入感受性が層や生成段階で変化し得ることを示唆したが、単一の因果的機構を確立するには至らなかった。
+}
+
+{\color{red}
+% 修正日時: 2026-11-14 20:12
+% 対応: Reviewer 56jh W4・W7、Vt8r W2（review.md 修正20：考察の「中間的メカニズム」）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 総じて、本研究の知見はReader PredictionとSelf-Reportの関係について次の中間的な説明を支持する。
+% \textbf{
+% 二つのタスクは情動関連情報を部分的に共有する一方で、この情報が表現され因果的に利用される仕方は必ずしも同一ではない。
+% }
+% この説明は、単一の情動表現が両タスクによって同一に読み出されるという単純な完全共有機構とも、完全に独立した機構という説明とも一致しない。むしろ本研究の結果は、
+% 2026-11-17 05:23–05:45 追記（MV-18。round2 の短縮（backup 834–839）。2026-11-17 06:07 の記録（MV-25）と同じ段落の結論は変えていない）
+総じて、行動的な共変動、情動関連情報のデコード可能性、因果的利用は、それぞれ異なる証拠であり、相互に同一視することはできない。本研究は両タスクが共有型、独立型、中間型のいずれの機構を持つかを確立するものではない。したがって、情動関連行動に関する機構的主張は、行動的対応やデコード可能性のみから推論されるべきではない。}
+
+% 修正日時: 2026-11-17 07:22
+% 対応: 作業指示 節 2 b（R4 残り、MV-65）。
+% 内容:考察の小節を、見出しを外して考察の段落に統合した。含意と「確立していない」の限定は残す）
+% 修正前（見出し）: \subsection{心理的ガードレールへの含意}
+{\color{red}
+% 2026-11-17 06:07 追記（MV-25。作業指示 節 4 d）: 心理的ガードレールの含意を一段落に統合した。旧 2 段落（plain の段落と下の赤字段落）の文は下の「修正前」に残す。結論の内容は変えていない。
+% 修正前（plain の段落。2026-11-14 20:11 版以前の本文）: この区別は、心理的支援などの情動に関わる場面で利用されるLLMに対して重要な含意を持つ。そのようなシステムでは、人間の情動反応の予測に関わる能力を維持しつつ、モデル自身が感情を持っているかのように示唆したりシステムへの利用者の情動的愛着を過度に強めたりし得る自己言及的な情動表現を制限する必要があるかもしれない。したがって、情動関連の内部情報の一部がReader PredictionとSelf-Reportの双方を支えているのであれば、情動関連内部情報を一律に抑制することは望ましくない可能性がある。
+% 修正日時: 2026-11-14 20:11
+% 対応: Reviewer 56jh W7（review.md 修正21：Psychological Guardrails）。2026-11-15 04:09 再確認で一意に確定（以前は『要確認』）。根拠: 修正前の文『…より選択的な介入の可能性を残している』が review.md 修正21 の元の文章（This leaves open the possibility of more selective interventions…）に一致。位置も §5.1（修正21）
+% 修正前: 同時に、本研究の結果は、二つのタスクが情動関連情報を同一の機構を通じて利用しているという強い主張を支持しない。このことは、人間の情動反応の予測に関わる情報を維持しながら、その情報が情動的Self-Reportにどのように利用されるかを制御する、より選択的な介入の可能性を残している。本研究はそのようなガードレール自体を確立するものではないが、その設計においては
+% 2026-11-17 06:55 追記（R4、MV-59。作業指示 節 A 3。含意は変えていない。文を短縮）
+% 修正前（06:55 より前の段落の後半）: 心理的支援などの情動に関わる場面で利用されるLLMでは、人間の情動反応の予測能力を維持しつつ、自己言及的な情動表現を制限する必要があるかもしれない。本研究の結果は、二つのタスクが情動関連情報を同一の機構で利用するという強い主張を支持しない。したがって、情動関連の内部情報を一律に抑制することは望ましくない可能性があり、選択的な介入では、\textbf{情動関連情報が存在するか}ではなく、\textbf{その情報がどのように利用されるか}を標的にする必要があることを示唆する。ただし、本研究の実験はそのような選択的制御を実証しておらず、実装または検証された心理的ガードレールの証拠ではなく、今後の評価のための枠組みを提供するものである。
+心理的支援などの場面では、人間の情動反応の予測能力を保ちつつ自己言及的な情動表現を制限する必要があるかもしれない。本研究の結果は、二つのタスクが同一の機構で情動関連情報を利用するという強い主張を支持しない。したがって、情動関連情報を一律に抑制することは望ましくなく、選択的な介入では、\textbf{情動関連情報が存在するか}ではなく\textbf{その情報がどのように利用されるか}を標的にする必要がある。ただし、本研究はそのような制御を実証しておらず、心理的ガードレールを確立していない。
+}
+
+
+\section{限界}
+\label{sec:limitations}
+
+{\color{red}
+% 修正日時: 2026-11-17 06:20
+% 対応: 作業指示 節 A 3（限界の段落の重複の整理）。MV-47。限界の項目は削除していない（大規模モデル・閉重みモデルへの一般化、Base--Instruct の観察性、Self-Report の操作的定義、Reader Prediction と認知的共感の区別）
+% 修正前: 本研究には、知見の適用範囲および解釈に関して複数の限界がある。Self-Reportは誘発された数値的なモデル出力として操作化されており、主観的な情動体験の証拠として解釈されるべきではない。同様に、Reader Predictionも人間の認知的共感と同一視されるべきではない。また、本実験は1--1.5Bパラメータ規模の4つの公開重み（open-weight）モデルファミリーに限定されているため、本研究の知見がより大規模なモデルや非公開重み（closed-weight）モデルにそのまま一般化されるとは限らない。加えて、Base--Instruct比較は無作為化された事後学習介入ではなく観察的な比較であるため、事後学習そのものの因果効果ではなく、事後学習に関連する差異（post-training-associated differences）を同定するものとして解釈されるべきである。
+本研究には、知見の適用範囲および解釈に関して複数の限界がある。Self-Reportは誘発された数値的なモデル出力として操作化されており、主観的な情動体験の証拠として解釈されるべきではない。Reader Predictionも人間の認知的共感と同一視されるべきではない。本実験は1--1.5Bパラメータ規模の4つの公開重み（open-weight）モデルファミリーに限定され、大規模モデルや非公開重み（closed-weight）モデルへの一般化は保証されない。Base--Instruct比較は無作為化された介入ではなく観察的な比較であり、事後学習そのものの因果効果ではなく、事後学習に関連する差異（post-training-associated differences）を同定するものとして解釈すべきである。
+}
+
+いくつかの方法論的限界も証拠の範囲を制約する。Behavioral/V1とV2/V3では異なる候補空間を使用しているため、絶対的な情動スコアをこれらの段階間で直接比較すべきではない。V3は自由生成（unconstrained free generation）ではなく固定された標準応答（canonical response）を用いたteacher-forced軌跡に沿って内部計算を解析しており、自然な生成過程において同じ時空間的パターンが生じるかは今後の課題として残されている。
+{\color{red}
+% 修正日時: 2026-11-14 20:19
+% 対応: Reviewer ncUV W2、56jh W6・W7、Vt8r W2（review.md 修正22：Limitations）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 2026-11-17 04:03 追記（Reviewer Vt8r C1・Q2、保留事項の開示。review_correspondence.md の Vt8r-C1）: 陽性対照の効果量と閾値の較正の未解決を、本段落の末尾に追記した
+% 修正前: （新規挿入）
+% 2026-11-17 06:38 追記（MV-48。作業指示 節 A 3。陽性対照の効果量、閾値の較正、再推定の未実施は残した。文を短縮）
+本研究の評価は、EmoBankとAIPsy-Affectの2つのデータセット、数値評定課題、1--1.5Bパラメータのモデルに限定され、自然対話、他の情動的状況、代替的な課題形式は検証されていない。Valenceの\texttt{pre\_V}までの接頭辞は全候補で共通だが、Arousalおよび後続の段階は固定された先行トークンに依存する。採点手続き（平均対数尤度に基づくSoftmax）と限定的な介入の検出力も、機構的解釈を制約する。同一タスク内の陽性対照（Self→Self）の効果量は小さく（中央値 $5.4\times10^{-4}$、範囲 $6\times10^{-5}$〜$2.7\times10^{-3}$）、Gate の充足閾値 $0.1$ の較正も未解決である。これらへの対応（陽性対照の効果量の再推定、閾値の再設定）は新たな解析と実験を要し、本研究では実施していない。
+}最後に、一部の解析は限られた標本数と大きなファミリー間不均一性（cross-family heterogeneity）を伴う。{\color{red}
+% 修正日時: 2026-11-14 20:19
+% 対応: Reviewer ncUV W2、56jh W6・W7、Vt8r W2（review.md 修正22：Limitations）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: したがって、統計的に頑健な効果が見られないことをもって、情動関連情報が存在しないことや、Reader PredictionとSelf-Reportが完全に独立した機構に依存していることの証拠として解釈すべきではない。
+したがって、失敗した介入や統計的に頑健でない効果は、情動関連情報の不在や、共有された機構の不在の証拠として解釈すべきではない。
+}
+
+{\color{red}
+% 修正日時: 2026-11-16 15:58
+% 対応: Reviewer 56jh W5・W7、Vt8r W2（review.md 修正22：Limitations の追加。V3 RQ3 の層別結果の再現性。人の指示 6c90ec3d）。2026-11-16 16:10 再訂正（人の指示 04f3b2fc）: GPU 環境の記述を訂正（元の実験の GPU を H200 と確定して書かない）。2026-11-16 17:00 追記（人の指示 34161e80）: 代表結果の採用理由の限定（元の実験に近いことは正しさの根拠ではない）を追記（追記前は baseline_20261116/backup_manuscript_adoption_note/）
+% 出典: gpu_verification_runs/rq3_6ce8318_iag03_run2（正式な追加検証、NVIDIA H100 NVL、2026-11-16）および rq3_6ce8318_20261115（先行の 1 回、NVIDIA H100、2026-11-15）。0.0053 は max|c_joint_profile|=0.00526595（層 3）、28 層の最大絶対差 0.001865（層 5）。先行の 1 回は 0.005518698（層 6）、最大絶対差 0.001513（層 19）。元の実験は 0.005492694（層 3）。rq3_rerun_analysis.md 参照。リポジトリ内の .tex / tables/ では未確認（最終提出前に検証）
+% 注: 元の実験の実行 GPU は個別には確認できていない（著者確認: 研究全体では主に H200、一部に iag-02・iag-03 の H100 系 GPU も使用。元のログの OOM 警告の総メモリ 99,949,674,496 バイトは H100 系の報告値と一致するが、型番を確定する証拠ではない）。H200・H100 のいずれとも断定しない
+% 2026-11-16 15:58 版の追記文（訂正前。GPU の記述が不適切だったため置き換えた）: V3 RQ3の層別結果の再現性には限界がある。元の実験（記録上はH200）と、同一のコミット、モデルのrevision、乱数シード、および入力データで1回だけ実施した追加検証（NVIDIA H100 NVL）とでは、介入の最大効果（0.0055と0.0053）と最大を与える層（いずれもL3）は整合したが、28層の因果効果のプロファイルの層別の値には差が残り（最大絶対差は約0.0019で、元の最大効果の約34\%）、完全には再現しなかった。追加検証は1回のみであり、同一環境での実行間変動を評価できていない。また、元の実験と追加検証とで、GPUの種類、ドライバ、ライブラリの版などの実行環境が同一である保証はなく、差の原因は特定できていない。さらに、同じ手順で別のGPUノード（NVIDIA H100）において先に実施した1回の実行では、最大を与える層はL6であった（この実行は採用しなかったが、採否の判断は両者の結果を見た後に行われた）。最大層の選択は、実行環境や数値の小さな差に対して不安定でありうるため、特定の層を安定した因果媒介部位とみなすことは避け、層別の結果は探索的な記述として扱う。
+% 2026-11-17 04:03 追記（FR6.2）: 「2回の結果を確認した後に」を「見た後に」に改めた
+% 修正前: （新規挿入）
+% 2026-11-17 06:08 追記（MV-27。作業指示 節 4 c の詳細の付録化）: 2 つの文を重複のない一段落に短縮した。
+% 修正前（2026-11-16 17:00 版の文）: V3 RQ3の層別結果の再現性には限界がある。同一のコミット、モデルのrevision、乱数シード、入力データで追加した2回の実行（NVIDIA H100 NVLとH100）では、最大効果の大きさは元の実験と近かったが（0.0055、0.0053、0.0055）、最大を与える層（L3、L3、L6）と28層のプロファイルは一致しなかった。代表としたH100 NVLの結果は2回の結果を見た後に選んだものであり、この結果が元の実験に近いことは、それが正しいことの根拠ではない。先行の1回の結果も保持している。層の選択は実行環境や小さな数値の差に対して不安定でありうるため、特定の層を安定した因果媒介部位とはみなさず、層別の結果は探索的な記述として扱う（付録\ref{app:v3-rq3}）。
+% 2026-11-17 05:23–05:45 追記（MV-19。round2 の短縮（backup 880）。GPU 型番の断定は入れていない。詳細は付録 app:v3-rq3。赤字化は本段落で実施）
+% 2026-11-17 07:03 追記（MV-60。作業指示 7 回目 節 1。実行間のばらつきと環境差を分けられないこと、差の原因が特定できていないことを限界として明記した。A・B・C の値は変えていない）
+V3 RQ3の層別結果の再現性には限界がある。同一条件で追加した2回の実行（NVIDIA H100 NVLとH100）では、最大効果は元の実験と近かった（0.0055、0.0053、0.0055）が、最大を与える層（L3、L3、L6）と28層のプロファイルは一致しなかった。代表としたH100 NVLの結果は2回の結果を見た後に選んだ事後の判断であり、元の実験に近いことは正しさの根拠ではない。元の実験の実行GPUは個別には確認できていない。追加の実行はいずれも各1回のみであるため、実行間のばらつきと、GPU環境などの違いによる差とは分離できず、差の原因は特定できていない。したがって特定の層を安定した因果媒介部位とはみなさず、層別の結果は探索的な記述として扱う（付録\ref{app:v3-rq3}）。
+}
+
+
+\section{結論}
+\label{sec:conclusion}
+
+{\color{red}
+% 修正日時: 2026-11-14 22:00
+% 対応: Reviewer 56jh W3・W7、Vt8r W1（review.md 修正08・修正23）。数値を含まない
+% 修正前: Reader PredictionとSelf-Reportは強い行動的連動を示し、
+Reader PredictionとSelf-Reportは、課題非特異的な成分を大きく含む記述的な行動的共変動を示し、}双方のタスクから情動関連情報をデコード可能であったが、共有された表現およびタスク間の因果的利用に関する証拠はより限定的であった。さらにBase--Instruct間および生成段階にわたる解析から、デコード可能性は不変の表現編成や頑健な内因的因果制御を意味しないことが示された。{\color{red}
+% 修正日時: 2026-11-14 20:11
+% 対応: Reviewer 56jh W4・W7、Vt8r W2（review.md 修正23：結論の中間的メカニズム）。2026-11-15 03:56 追記: 修正日時・修正前の記録のみで対応づけが無かったため、本文の内容と review.md の修正一覧を照合し、該当する修正項目が一意に定まるものを補った
+% 修正前: 総じてこれらの知見は、Reader PredictionとSelf-Reportが一部の情動関連情報を共有しつつも、必ずしもその情報を同じ方法で表現・利用しているわけではないという中間的な説明を支持する。この区別は、人間の情動反応の予測に関わる能力を維持しながら、自己言及的な情動表現のために情動関連情報がどのように利用されるかを制御する選択的介入の動機づけを与える。
+これらの結果は、行動的対応、情動関連情報のデコード可能性、および因果的利用を別個に評価すべき理由を示している。観察された相関と表現上の類似性は、情動に特異的な共有機構を確立するものではなく、試みた介入はタスク間の因果的交換可能性を判定するには不十分であった。したがって本研究は、確定的な因果的構造や実証された選択的介入を特定するものではなく、これら異なる種類の証拠を評価するための枠組みを提供するものである。
+}
+
+
+\subsection*{Reproducibility Statement}
+Appendixに、データセット、モデルリビジョン、プロンプト、候補空間、Sequence-Likelihood測定、隠れ状態の測定位置、乱数シード、統計手順、およびPrimary/Secondary解析の定義を記載する。Matched-Plain条件をBase--Instruct比較のPrimary条件とし、V3ではDiscoveryとファミリー間再現（cross-family replication）を分離するとともに、State Induction Gateが\texttt{NO\_GO}となった後の解析を探索的／記述的（exploratory/descriptive）として扱う。
+
+
+\subsection*{AI Use Statement}
+
+{\color{red}
+% 修正日時: 2026-11-17 06:52
+% 対応: 作業指示 節 A 7（AI 利用声明の最終文言。著者の指示により、確認できる利用は「原稿の構成・表現の検討」と「査読への応答の検討」のみとし、利用範囲の全体は未確定と明記する）。Reproducibility Statement と矛盾しない（未検証の数値を検証済みとしない）
+% 修正前（2026-11-17 06:42 版）: 生成AIを原稿の推敲、関連研究の整理、実験コードの検討などに利用した。AIが提案した内容について、著者は原資料や実験記録との照合を進めている。未検証事項は検証済みとして扱わず、研究上の判断と最終的な記述の責任は著者が負う。
+% 修正前（06:42 より前の文）: 本研究では、原稿の構成整理と文章推敲、関連研究資料の整理、実験コードのレビューとデバッグ、およびリサーチクエスチョンや実験設計に関する補助的なブレインストーミングのために生成AIツールを使用した。
+% 修正前: 実験データの生成・改変、実験結果や統計結果の決定、あるいは著者による検証を伴わない研究上の主張の採用には生成AIを使用していない。AIが補助したすべての文章、主張、コード、および関連研究情報は、原著論文、実験結果、および実装と照合して確認し、必要に応じて修正した。実験コードについては、実行結果、テスト、および出力ファイルとの整合性も確認した。最終的なすべての内容について、著者が全面的に責任を負う。
+生成AIを、原稿の構成・表現の検討と、査読への応答の検討に利用した。AIの利用範囲の全体は未確定であり、確定した内容は改めて記載する。AIが提案した内容のうち、原資料や実験記録との照合が済んでいない事項は、検証済みとして扱わない。研究上の判断と最終的な記述の責任は著者が負う。
+}
+
+\bibliography{iclr2027_conference}
+\bibliographystyle{iclr2027_conference}
+
+

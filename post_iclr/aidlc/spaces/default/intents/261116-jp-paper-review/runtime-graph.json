@@ -1,0 +1,673 @@
+{
+  "workflow_id": "2026-11-16T15:37:58Z",
+  "scope": "bugfix",
+  "started_at": "2026-11-16T15:37:58Z",
+  "stages": [
+    {
+      "stage_slug": "workspace-scaffold",
+      "started_at": "2026-11-16T15:37:58Z",
+      "completed_at": "2026-11-16T15:37:58Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/initialization/workspace-scaffold/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "workspace-detection",
+      "started_at": "2026-11-16T15:37:58Z",
+      "completed_at": "2026-11-16T15:37:58Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/initialization/workspace-detection/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "state-init",
+      "started_at": "2026-11-16T15:37:58Z",
+      "completed_at": "2026-11-16T15:37:58Z",
+      "agent": "orchestrator",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/initialization/state-init/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "intent-capture",
+      "started_at": "2026-11-16T15:37:58Z",
+      "completed_at": "2026-11-16T16:09:23Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/ideation/intent-capture/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "claim-sources",
+          "fire_id": "92c2c769",
+          "result": "passed",
+          "ts": "2026-11-16T15:46:20Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f86b3194",
+          "result": "passed",
+          "ts": "2026-11-16T15:46:21Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "19e63d9d",
+          "result": "passed",
+          "ts": "2026-11-16T15:46:21Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bd707287",
+          "result": "passed",
+          "ts": "2026-11-16T15:46:21Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1a6ddded",
+          "result": "passed",
+          "ts": "2026-11-16T15:46:21Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "15735b98",
+          "result": "passed",
+          "ts": "2026-11-16T15:47:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c015e349",
+          "result": "passed",
+          "ts": "2026-11-16T15:47:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6b4f5ffa",
+          "result": "passed",
+          "ts": "2026-11-16T15:47:50Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "88747de1",
+          "result": "passed",
+          "ts": "2026-11-16T15:47:50Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ee3ec221",
+          "result": "passed",
+          "ts": "2026-11-16T15:47:51Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "63049bf9",
+          "result": "passed",
+          "ts": "2026-11-16T16:04:04Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "35fb2dba",
+          "result": "passed",
+          "ts": "2026-11-16T16:04:04Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c99180c4",
+          "result": "passed",
+          "ts": "2026-11-16T16:04:04Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "a979a640",
+          "result": "passed",
+          "ts": "2026-11-16T16:04:04Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "d79ca918",
+          "result": "passed",
+          "ts": "2026-11-16T16:04:04Z"
+        },
+        {
+          "id": "claim-sources",
+          "fire_id": "02759414",
+          "result": "passed",
+          "ts": "2026-11-16T16:07:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2b12c0a7",
+          "result": "passed",
+          "ts": "2026-11-16T16:07:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "16a0662c",
+          "result": "passed",
+          "ts": "2026-11-16T16:07:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "740a9372",
+          "result": "passed",
+          "ts": "2026-11-16T16:07:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "3c6d001e",
+          "result": "passed",
+          "ts": "2026-11-16T16:07:50Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 2
+      }
+    },
+    {
+      "stage_slug": "scope-definition",
+      "started_at": "2026-11-16T16:09:23Z",
+      "completed_at": "2026-11-16T16:16:36Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/ideation/scope-definition/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "3576104d",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "32dbe8ca",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "bdac53c4",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "9138ed99",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9d894c4b",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "1a652d2b",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:49Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "dc209823",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:49Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "68bd6688",
+          "result": "passed",
+          "ts": "2026-11-16T16:15:50Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "approval-handoff",
+      "started_at": "2026-11-16T16:16:36Z",
+      "completed_at": "2026-11-16T16:27:05Z",
+      "agent": "aidlc-delivery-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/ideation/approval-handoff/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "c45e18a5",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d6857d9d",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:47Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b4b9d9be",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "88f2b40d",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e9ac1a84",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8935ba4f",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9708b569",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1096bbcf",
+          "result": "passed",
+          "ts": "2026-11-16T16:26:48Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "reverse-engineering",
+      "started_at": "2026-11-16T16:27:05Z",
+      "completed_at": "2026-11-16T17:32:53Z",
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/inception/reverse-engineering/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "9eee789e",
+          "result": "passed",
+          "ts": "2026-11-16T16:48:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ce975d99",
+          "result": "passed",
+          "ts": "2026-11-16T16:48:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3bfeba37",
+          "result": "passed",
+          "ts": "2026-11-16T16:48:11Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "ff4adbaf",
+          "result": "passed",
+          "ts": "2026-11-16T16:48:11Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "7e600870",
+          "result": "passed",
+          "ts": "2026-11-16T17:28:12Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "422cfe1c",
+          "result": "passed",
+          "ts": "2026-11-16T17:28:12Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "37523118",
+          "result": "passed",
+          "ts": "2026-11-16T17:28:12Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "075c0117",
+          "result": "passed",
+          "ts": "2026-11-16T17:28:12Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 0,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "requirements-analysis",
+      "started_at": "2026-11-16T17:32:53Z",
+      "completed_at": "2026-11-16T18:09:29Z",
+      "agent": "aidlc-product-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/inception/requirements-analysis/memory.md",
+      "memory_entries": 0,
+      "memory_breakdown": {
+        "interpretations": 0,
+        "deviations": 0,
+        "tradeoffs": 0,
+        "open_questions": 0
+      },
+      "sensor_firings": [
+        {
+          "id": "required-sections",
+          "fire_id": "fbe50ebc",
+          "result": "passed",
+          "ts": "2026-11-16T17:39:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "dd347ae4",
+          "result": "passed",
+          "ts": "2026-11-16T17:39:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2f51443e",
+          "result": "passed",
+          "ts": "2026-11-16T17:39:17Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "07bedca8",
+          "result": "passed",
+          "ts": "2026-11-16T17:39:17Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b53423fc",
+          "result": "passed",
+          "ts": "2026-11-16T17:41:09Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "229f6616",
+          "result": "passed",
+          "ts": "2026-11-16T17:41:10Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5125d774",
+          "result": "passed",
+          "ts": "2026-11-16T17:41:10Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "2013862c",
+          "result": "passed",
+          "ts": "2026-11-16T17:41:10Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "fdea3500",
+          "result": "passed",
+          "ts": "2026-11-16T17:45:53Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "9f549363",
+          "result": "passed",
+          "ts": "2026-11-16T17:45:53Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "885295e9",
+          "result": "passed",
+          "ts": "2026-11-16T17:45:53Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "740f7e74",
+          "result": "passed",
+          "ts": "2026-11-16T17:45:54Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "ef8fbe36",
+          "result": "passed",
+          "ts": "2026-11-16T17:49:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "e838225f",
+          "result": "passed",
+          "ts": "2026-11-16T17:49:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "dd45a364",
+          "result": "passed",
+          "ts": "2026-11-16T17:49:28Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "705ce83b",
+          "result": "passed",
+          "ts": "2026-11-16T17:49:28Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "84838f7a",
+          "result": "passed",
+          "ts": "2026-11-16T17:52:13Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "4e57ea02",
+          "result": "passed",
+          "ts": "2026-11-16T17:52:14Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "c2b088b3",
+          "result": "passed",
+          "ts": "2026-11-16T17:52:14Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "8b6c15d3",
+          "result": "passed",
+          "ts": "2026-11-16T17:52:14Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "2c34736a",
+          "result": "passed",
+          "ts": "2026-11-16T17:54:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "6d029a55",
+          "result": "passed",
+          "ts": "2026-11-16T17:54:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "34d2b764",
+          "result": "passed",
+          "ts": "2026-11-16T17:54:41Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "1ba2b104",
+          "result": "passed",
+          "ts": "2026-11-16T17:54:41Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "d01d4168",
+          "result": "passed",
+          "ts": "2026-11-16T17:59:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f3271fd6",
+          "result": "passed",
+          "ts": "2026-11-16T17:59:00Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "674d0fa8",
+          "result": "passed",
+          "ts": "2026-11-16T17:59:00Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "6eb1fb1b",
+          "result": "passed",
+          "ts": "2026-11-16T17:59:01Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "740463a4",
+          "result": "passed",
+          "ts": "2026-11-16T18:01:20Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "3981260d",
+          "result": "passed",
+          "ts": "2026-11-16T18:01:21Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "0bf05317",
+          "result": "passed",
+          "ts": "2026-11-16T18:01:21Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "960689f2",
+          "result": "passed",
+          "ts": "2026-11-16T18:01:21Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "8ad68f3a",
+          "result": "passed",
+          "ts": "2026-11-16T18:05:53Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "5eff72d9",
+          "result": "passed",
+          "ts": "2026-11-16T18:05:54Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "b23e8249",
+          "result": "passed",
+          "ts": "2026-11-16T18:05:54Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "4b43b54f",
+          "result": "passed",
+          "ts": "2026-11-16T18:05:54Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "f13e89a8",
+          "result": "passed",
+          "ts": "2026-11-16T18:08:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "82d7c542",
+          "result": "passed",
+          "ts": "2026-11-16T18:08:16Z"
+        },
+        {
+          "id": "required-sections",
+          "fire_id": "09c49294",
+          "result": "passed",
+          "ts": "2026-11-16T18:08:16Z"
+        },
+        {
+          "id": "upstream-coverage",
+          "fire_id": "342cf48f",
+          "result": "passed",
+          "ts": "2026-11-16T18:08:16Z"
+        }
+      ],
+      "outcome": "approved",
+      "learnings_captured": {
+        "from_orchestrator": 2,
+        "from_user_addition": 0
+      }
+    },
+    {
+      "stage_slug": "code-generation",
+      "started_at": "2026-11-16T18:09:31Z",
+      "completed_at": null,
+      "agent": "aidlc-developer-agent",
+      "memory_path": "aidlc/spaces/default/intents/261116-jp-paper-review/construction/code-generation/memory.md",
+      "memory_entries": null,
+      "memory_breakdown": null,
+      "sensor_firings": [],
+      "outcome": "pending",
+      "learnings_captured": null
+    }
+  ]
+}

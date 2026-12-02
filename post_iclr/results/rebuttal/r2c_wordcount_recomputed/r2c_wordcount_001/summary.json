@@ -1,0 +1,596 @@
+{
+  "kind": "r2c_wordcount_recomputed",
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "status": "事後的な感度分析（主解析・R2b の保存結果を置き換えない）。調整後も正の相関が残ることは語数交絡の排除を意味しない",
+  "delta_r_mark": "Δr ≥ 0.05 は記述的な目安（同等性・交絡の不存在の基準ではない）",
+  "metrics": {
+    "words": {
+      "role": "primary_alternative",
+      "definition": "空白区切りの語数。"
+    },
+    "chars": {
+      "role": "auxiliary",
+      "definition": "前後の空白を除いた文字数（内部の空白・改行は 1 文字として数える）。"
+    },
+    "sentences": {
+      "role": "auxiliary",
+      "definition": "文数。. ! ? 。！？ の直後に空白が続く位置で区切る。空でなければ最低 1。"
+    },
+    "stored_word_count": {
+      "role": "reproduction_of_r2b",
+      "definition": "保存済み word_count 列"
+    }
+  },
+  "fdr": "指標ごと・条件 C0〜C4 ごとに 1 族（8 モデル × V/A の 16 検定、BH-FDR）。D・探索的分析・記述統計・Δr は族に入れない",
+  "by_metric_condition_VA": {
+    "words": {
+      "C0": {
+        "n_tests": 16,
+        "estimate_min": 0.5592606909316156,
+        "estimate_max": 0.9313556120077181,
+        "estimate_median": 0.7956534557944632,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16
+      },
+      "C1": {
+        "n_tests": 16,
+        "estimate_min": 0.5499051137977475,
+        "estimate_max": 0.9326781291773925,
+        "estimate_median": 0.8046086610048695,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.026029541589935534,
+        "delta_r_max": 0.009355577133868032,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 2
+      },
+      "C2": {
+        "n_tests": 16,
+        "estimate_min": 0.5438118991754212,
+        "estimate_max": 0.9291732052622241,
+        "estimate_median": 0.7883867748376334,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.033265616276696,
+        "delta_r_max": 0.03264140533441229,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 1
+      },
+      "C3": {
+        "n_tests": 16,
+        "estimate_min": -0.1318652829654609,
+        "estimate_max": 0.43764093041749436,
+        "estimate_median": 0.30381523631623697,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.22388162854087884,
+        "delta_r_max": 0.8809834053014014,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      },
+      "C4": {
+        "n_tests": 16,
+        "estimate_min": -0.14360969848621338,
+        "estimate_max": 0.46004374031921363,
+        "estimate_median": 0.31857330581667687,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.20147881863915956,
+        "delta_r_max": 0.8826476994419581,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      }
+    },
+    "chars": {
+      "C0": {
+        "n_tests": 16,
+        "estimate_min": 0.5592606909316156,
+        "estimate_max": 0.9313556120077181,
+        "estimate_median": 0.7956534557944632,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16
+      },
+      "C1": {
+        "n_tests": 16,
+        "estimate_min": 0.5492761797988392,
+        "estimate_max": 0.9318381563835075,
+        "estimate_median": 0.7993786628010753,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.009152800062054323,
+        "delta_r_max": 0.01420860868931717,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 1
+      },
+      "C2": {
+        "n_tests": 16,
+        "estimate_min": 0.5403331817408633,
+        "estimate_max": 0.9278576868220079,
+        "estimate_median": 0.7848693481362532,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.0168563018222625,
+        "delta_r_max": 0.026654614598609072,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 1
+      },
+      "C3": {
+        "n_tests": 16,
+        "estimate_min": -0.13580819076302056,
+        "estimate_max": 0.43253183523169575,
+        "estimate_median": 0.2930493078125561,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.22899072372667745,
+        "delta_r_max": 0.8902330684507125,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      },
+      "C4": {
+        "n_tests": 16,
+        "estimate_min": -0.1458790438138031,
+        "estimate_max": 0.4505235926348057,
+        "estimate_median": 0.31018478925619497,
+        "n_ci_low_gt_0": 12,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.21099896632356752,
+        "delta_r_max": 0.9003039215014951,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      }
+    },
+    "sentences": {
+      "C0": {
+        "n_tests": 16,
+        "estimate_min": 0.5592606909316156,
+        "estimate_max": 0.9313556120077181,
+        "estimate_median": 0.7956534557944632,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16
+      },
+      "C1": {
+        "n_tests": 16,
+        "estimate_min": 0.557112896132172,
+        "estimate_max": 0.9347103407358754,
+        "estimate_median": 0.7964982515491261,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.014587641766405257,
+        "delta_r_max": 0.018892282437005248,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 1
+      },
+      "C2": {
+        "n_tests": 16,
+        "estimate_min": 0.537123798853249,
+        "estimate_max": 0.929840339087186,
+        "estimate_median": 0.7928190403983957,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.0329585890400208,
+        "delta_r_max": 0.04220927753000059,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 3
+      },
+      "C3": {
+        "n_tests": 16,
+        "estimate_min": -0.14764264993877746,
+        "estimate_max": 0.4554490405220706,
+        "estimate_median": 0.2858265036163312,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 15,
+        "delta_r_min": 0.21016870957389355,
+        "delta_r_max": 0.9020675276264694,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      },
+      "C4": {
+        "n_tests": 16,
+        "estimate_min": -0.15126321512980373,
+        "estimate_max": 0.478660022668024,
+        "estimate_median": 0.2747771662086496,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 15,
+        "delta_r_min": 0.1941794851717788,
+        "delta_r_max": 0.9056880928174957,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      }
+    },
+    "stored_word_count": {
+      "C0": {
+        "n_tests": 16,
+        "estimate_min": 0.5592606909316156,
+        "estimate_max": 0.9313556120077181,
+        "estimate_median": 0.7956534557944632,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16
+      },
+      "C1": {
+        "n_tests": 16,
+        "estimate_min": 0.5496699235431062,
+        "estimate_max": 0.93428396427468,
+        "estimate_median": 0.8067025832765373,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.036447395849073194,
+        "delta_r_max": 0.01928495221075799,
+        "n_delta_r_ge_0p05": 0,
+        "delta_r_ge_0p05_model_axis": [],
+        "n_delta_r_ci_excludes_0": 3
+      },
+      "C2": {
+        "n_tests": 16,
+        "estimate_min": 0.5480144014210341,
+        "estimate_max": 0.9311976667526486,
+        "estimate_median": 0.7928784365927218,
+        "n_ci_low_gt_0": 16,
+        "n_q_lt_0_05": 16,
+        "delta_r_min": -0.041495902736883195,
+        "delta_r_max": 0.05237429694049289,
+        "n_delta_r_ge_0p05": 1,
+        "delta_r_ge_0p05_model_axis": [
+          "olmo_base/A"
+        ],
+        "n_delta_r_ci_excludes_0": 3
+      },
+      "C3": {
+        "n_tests": 16,
+        "estimate_min": -0.11834575813094574,
+        "estimate_max": 0.43631095948012916,
+        "estimate_median": 0.3019886033546952,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.2280666795769502,
+        "delta_r_max": 0.8727706358186377,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      },
+      "C4": {
+        "n_tests": 16,
+        "estimate_min": -0.13099847551019203,
+        "estimate_max": 0.4603664110427013,
+        "estimate_median": 0.3071848489959417,
+        "n_ci_low_gt_0": 14,
+        "n_q_lt_0_05": 14,
+        "delta_r_min": 0.20115614791567188,
+        "delta_r_max": 0.885423353197884,
+        "n_delta_r_ge_0p05": 16,
+        "delta_r_ge_0p05_model_axis": [
+          "qwen_base/V",
+          "qwen_base/A",
+          "qwen_instruct/V",
+          "qwen_instruct/A",
+          "llama_base/V",
+          "llama_base/A",
+          "llama_instruct/V",
+          "llama_instruct/A",
+          "gemma_base/V",
+          "gemma_base/A",
+          "gemma_instruct/V",
+          "gemma_instruct/A",
+          "olmo_base/V",
+          "olmo_base/A",
+          "olmo_instruct/V",
+          "olmo_instruct/A"
+        ],
+        "n_delta_r_ci_excludes_0": 16
+      }
+    }
+  },
+  "vs_stored_r2b": {
+    "words": {
+      "C0": {
+        "max_abs_diff_estimate": 1.1102230246251565e-16,
+        "max_abs_diff_ci_low": 1.1102230246251565e-16,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16
+      },
+      "C1": {
+        "max_abs_diff_estimate": 0.01041785425913766,
+        "max_abs_diff_ci_low": 0.012987653083645911,
+        "max_abs_diff_ci_high": 0.01143132309363315,
+        "max_abs_diff_delta_r": 0.010417854259137563
+      },
+      "C2": {
+        "max_abs_diff_estimate": 0.019732891606080605,
+        "max_abs_diff_ci_low": 0.028386552058693226,
+        "max_abs_diff_ci_high": 0.0130320624230853,
+        "max_abs_diff_delta_r": 0.019732891606080515
+      },
+      "C3": {
+        "max_abs_diff_estimate": 0.023448385037831004,
+        "max_abs_diff_ci_low": 0.032062711138785505,
+        "max_abs_diff_ci_high": 0.021630381167505562,
+        "max_abs_diff_delta_r": 0.023448385037830977
+      },
+      "C4": {
+        "max_abs_diff_estimate": 0.020054265132836188,
+        "max_abs_diff_ci_low": 0.020432827238915652,
+        "max_abs_diff_ci_high": 0.01898160995259017,
+        "max_abs_diff_delta_r": 0.020054265132836147
+      }
+    },
+    "chars": {
+      "C0": {
+        "max_abs_diff_estimate": 1.1102230246251565e-16,
+        "max_abs_diff_ci_low": 1.1102230246251565e-16,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16
+      },
+      "C1": {
+        "max_abs_diff_estimate": 0.027603182624642564,
+        "max_abs_diff_ci_low": 0.04119113778548761,
+        "max_abs_diff_ci_high": 0.026834248629604818,
+        "max_abs_diff_delta_r": 0.027603182624642467
+      },
+      "C2": {
+        "max_abs_diff_estimate": 0.03209758031045784,
+        "max_abs_diff_ci_low": 0.049457468299578033,
+        "max_abs_diff_ci_high": 0.02684233989252527,
+        "max_abs_diff_delta_r": 0.03209758031045775
+      },
+      "C3": {
+        "max_abs_diff_estimate": 0.026838105635131893,
+        "max_abs_diff_ci_low": 0.031411033437446584,
+        "max_abs_diff_ci_high": 0.03080053283818862,
+        "max_abs_diff_delta_r": 0.026838105635131893
+      },
+      "C4": {
+        "max_abs_diff_estimate": 0.0315887910883893,
+        "max_abs_diff_ci_low": 0.039538905029889326,
+        "max_abs_diff_ci_high": 0.030105707117270675,
+        "max_abs_diff_delta_r": 0.03158879108838941
+      }
+    },
+    "sentences": {
+      "C0": {
+        "max_abs_diff_estimate": 1.1102230246251565e-16,
+        "max_abs_diff_ci_low": 1.1102230246251565e-16,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16
+      },
+      "C1": {
+        "max_abs_diff_estimate": 0.027723670323933525,
+        "max_abs_diff_ci_low": 0.02865506984093813,
+        "max_abs_diff_ci_high": 0.024794467472605386,
+        "max_abs_diff_delta_r": 0.027723670323933428
+      },
+      "C2": {
+        "max_abs_diff_estimate": 0.024581906229980355,
+        "max_abs_diff_ci_low": 0.0303271159008347,
+        "max_abs_diff_ci_high": 0.02265801276543422,
+        "max_abs_diff_delta_r": 0.024581906229980258
+      },
+      "C3": {
+        "max_abs_diff_estimate": 0.08358960351159514,
+        "max_abs_diff_ci_low": 0.0822274859762297,
+        "max_abs_diff_ci_high": 0.07943123148409209,
+        "max_abs_diff_delta_r": 0.08358960351159517
+      },
+      "C4": {
+        "max_abs_diff_estimate": 0.059977790552525445,
+        "max_abs_diff_ci_low": 0.05121134591990216,
+        "max_abs_diff_ci_high": 0.057805081339684816,
+        "max_abs_diff_delta_r": 0.0599777905525255
+      }
+    },
+    "stored_word_count": {
+      "C0": {
+        "max_abs_diff_estimate": 1.1102230246251565e-16,
+        "max_abs_diff_ci_low": 1.1102230246251565e-16,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16
+      },
+      "C1": {
+        "max_abs_diff_estimate": 1.1102230246251565e-16,
+        "max_abs_diff_ci_low": 5.551115123125783e-17,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16,
+        "max_abs_diff_delta_r": 9.904186845655083e-17
+      },
+      "C2": {
+        "max_abs_diff_estimate": 0.0,
+        "max_abs_diff_ci_low": 0.0,
+        "max_abs_diff_ci_high": 1.1102230246251565e-16,
+        "max_abs_diff_delta_r": 9.71445146547012e-17
+      },
+      "C3": {
+        "max_abs_diff_estimate": 5.551115123125783e-17,
+        "max_abs_diff_ci_low": 6.938893903907228e-17,
+        "max_abs_diff_ci_high": 6.938893903907228e-17,
+        "max_abs_diff_delta_r": 5.551115123125783e-17
+      },
+      "C4": {
+        "max_abs_diff_estimate": 8.326672684688674e-17,
+        "max_abs_diff_ci_low": 9.020562075079397e-17,
+        "max_abs_diff_ci_high": 7.979727989493313e-17,
+        "max_abs_diff_delta_r": 8.326672684688674e-17
+      }
+    }
+  },
+  "stored_word_count_column_agreement": {
+    "words": {
+      "exact_match_rate_mean_over_models": 0.6015625,
+      "pearson_min_over_models": 0.8455674468796136
+    },
+    "chars": {
+      "exact_match_rate_mean_over_models": 0.0,
+      "pearson_min_over_models": 0.7273432118337859
+    },
+    "sentences": {
+      "exact_match_rate_mean_over_models": 0.0,
+      "pearson_min_over_models": 0.20414332812246455
+    }
+  },
+  "method": {
+    "pairs": "pair_clinical_neutral（R2・R2b と同じ関数、192 組）",
+    "bootstrap": {
+      "seed": 42,
+      "n": 1000,
+      "ci_level": 0.95,
+      "scheme": "R2b と同じ（ペア再標本、添字は全条件・全指標で共有、再標本ごとに調整を再推定）"
+    },
+    "conditions": {
+      "C0": [],
+      "C1": [
+        "wc"
+      ],
+      "C2": [
+        "wc",
+        "emo"
+      ],
+      "C3": [
+        "wc",
+        "w"
+      ],
+      "C4": [
+        "wc",
+        "emo",
+        "w"
+      ]
+    },
+    "exploratory": {
+      "E1_quadratic_wc": [
+        "wc",
+        "wc2",
+        "emo",
+        "w"
+      ],
+      "E2_log_ratio_wc": [
+        "lr",
+        "emo",
+        "w"
+      ]
+    },
+    "analysis_code": "r2b_wordcount_control.analyze_model を呼ぶ（解析式は複製しない）"
+  }
+}

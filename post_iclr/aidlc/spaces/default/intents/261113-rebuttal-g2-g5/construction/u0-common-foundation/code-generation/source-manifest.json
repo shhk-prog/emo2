@@ -1,0 +1,28 @@
+{
+  "stage": "code-generation",
+  "unit": "u0-common-foundation",
+  "version": 1,
+  "writes": [
+    { "path": "configs/rebuttal_u0.yaml" },
+    { "path": "scripts/rebuttal/u0_config.py" },
+    { "path": "scripts/rebuttal/u0_records.py" },
+    { "path": "scripts/rebuttal/u0_runs.py" },
+    { "path": "scripts/rebuttal/u0_protection.py" },
+    { "path": "scripts/rebuttal/u0_split.py" },
+    { "path": "scripts/rebuttal/u0_gates.py" },
+    { "path": "scripts/rebuttal/u0_stats.py" },
+    { "path": "scripts/rebuttal/u0_model.py" },
+    { "path": "scripts/rebuttal/u0_synthetic.py" },
+    { "path": "tests/conftest.py" },
+    { "path": "tests/u0_fixtures.py" },
+    { "path": "tests/test_u0_config.py" },
+    { "path": "tests/test_u0_gates.py" },
+    { "path": "tests/test_u0_model.py" },
+    { "path": "tests/test_u0_protection.py" },
+    { "path": "tests/test_u0_records.py" },
+    { "path": "tests/test_u0_runs.py" },
+    { "path": "tests/test_u0_split.py" },
+    { "path": "tests/test_u0_stats.py" },
+    { "path": "docs/rebuttal_g2_g5_implementation/" }
+  ]
+}

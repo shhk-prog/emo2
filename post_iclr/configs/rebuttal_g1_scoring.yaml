@@ -1,0 +1,102 @@
+# ICLR 2027 Rebuttal G1: スコアリングの再評価（Reviewer 56jh W2 / Vt8r W1, Q1）
+#
+# - 主解析の測定プロトコル（候補トークン平均対数尤度の softmax, T=1。
+#   validate_sequence_likelihood_protocol が強制）は変えない。同じプロトコルで再計算しつつ、
+#   候補ごとの summed log-likelihood とトークン数を追加で保存し、代替スコアは後処理（CPU）で計算する。
+# - 出力は output_root/analysis/<run_id>/ に新規作成する（ReanalysisRun）。既存の results/ は読むだけ。
+# - モデル ID・revision は configs/models.yaml のレジストリから解決する（ここには書かない）。
+# - 主解析を置き換えない。感度分析として扱う。
+experiment_name: "rebuttal_g1_scoring_iclr2027"
+seed: 42
+output_root: "results/rebuttal"
+analysis: "g1_scoring"
+models_config: "configs/models.yaml"
+model_set: "primary_small"
+
+# ---------------------------------------------------------------------------
+# G1-a: Behavioral AIPsy 4-split の再採点（729 VAD、Writer/Reader/Self）
+# ---------------------------------------------------------------------------
+behavioral:
+  # behavioral/primary/run_behavioral_aipsy.py の既定と同じ刺激
+  stimuli: "v1/data/processed/aipsy_4split_all.csv"
+  # 再現性の比較対象（読むだけ）
+  primary_raw_glob: "behavioral/results/raw/aipsy_4split/behavioral_aipsy_{model}_4split.csv"
+  primary_manifest_glob: "behavioral/results/raw/aipsy_4split/behavioral_aipsy_{model}_manifest.json"
+  primary_summary_dir: "behavioral/results/derived/aipsy_4split_summary"
+  # 短縮名 = <family>_<base|instruct>（run.py の tag と同じ規約）
+  models:
+    - qwen_base
+    - qwen_instruct
+    - llama_base
+    - llama_instruct
+    - gemma_base
+    - gemma_instruct
+    - olmo_base
+    - olmo_instruct
+  # run_behavioral_aipsy.py の既定（--batch-size 81）と同じ
+  batch_size: 81
+  # 保存する summed LL の dtype（480 x 3 x 729 x 4 byte = 約 4.2 MB / モデル）
+  sum_ll_dtype: "float32"
+  # --dry-run 用の合成値（重みは読まない）
+  dry_run:
+    # tokenizer がローカルキャッシュに無いときの候補トークン数
+    fallback_n_tokens: 17
+    # 合成 summed LL の刺激依存成分の大きさ（候補平均からのずれ、nat）
+    signal_scale: 2.0
+    noise_scale: 0.5
+
+# ---------------------------------------------------------------------------
+# G1-b: V3 RQ1 State Induction Gate の再採点（81 VA と Topic 候補）
+# ---------------------------------------------------------------------------
+v3_gate:
+  # 介入・閾値・分割・seed はすべてこの V3 設定から読む（RQ1 本番と同じ）
+  v3_config: "configs/v3_experiments.yaml"
+  # target family（v3_config の target_family と一致させる。一致しなければ例外）
+  family: "qwen"
+  # v3/primary/run_rq1_state_induction.py の --relative-depth 既定と同じ
+  relative_depth: 0.5
+  # 再現性の比較対象（読むだけ）
+  primary_results: "v3/results/raw/v3_rq1_results.json"
+  # V3 の記録は小さい（約 2,500 件 x 81 候補）ので float64 で保存し、主解析の数値を厳密に再構成する
+  sum_ll_dtype: "float64"
+  # RQ1 の自然変位フィルタ（natural_shift > 0.05 の行だけ attenuation ratio に入れる）。
+  # 値は run_rq1_state_induction.py の実装と同じ。後処理はこの値を全スコアに共通で使う。
+  attenuation_min_natural_shift: 0.05
+  # RQ1 の 1 回の run が残す記録の数（dry-run の構造確認で得た値。式でも検算する）。
+  # G1-b 本番・後処理の構造チェックはこの値と一致しなければ合格扱いにしない。
+  expected_records:
+    VA_81: 2182
+    TOPIC: 174
+    train_rows: 134
+    test_rows: 58
+  dry_run:
+    fallback_n_tokens: 11
+    signal_scale: 2.0
+    noise_scale: 0.5
+
+# ---------------------------------------------------------------------------
+# 後処理（CPU）で計算するスコア変換
+# ---------------------------------------------------------------------------
+scoring:
+  variants:
+    # 主解析（再現確認）。softmax(mean LL / 1)
+    - name: "mean_softmax"
+      base: "mean"
+      temperature: 1.0
+      role: "primary_reproduction"
+    # 候補集合に制限した完全 JSON の条件付き確率。softmax(summed LL / 1)
+    - name: "sum_softmax"
+      base: "sum"
+      temperature: 1.0
+      role: "sensitivity"
+    # 最頻値（同時分布の argmax 候補。全候補が同長なら mean と sum で一致）
+    - name: "mode"
+      base: "sum"
+      mode: true
+      role: "sensitivity"
+  # summed LL に対する温度スイープ。全候補が同長 m のとき T=m は主解析と同じ
+  # （tokenizer での実測: Qwen/Llama/OLMo の VAD 候補は m=17、Gemma は m=15）
+  temperature_sweep:
+    base: "sum"
+    # T=1 は上の sum_softmax と同じなので格子には入れない
+    temperatures: [0.5, 2.0, 4.0, 8.0, 15.0, 17.0, 32.0]

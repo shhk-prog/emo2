@@ -1,0 +1,111 @@
+{
+  "n_pairs": 4,
+  "n_calls": 748,
+  "cells": [
+    "prompt_end:V",
+    "prompt_end:A",
+    "pre_V:V",
+    "pre_A:A"
+  ],
+  "numerics": {
+    "capture_mode": "batch_aligned",
+    "pad_to": 320,
+    "max_joint_length": 295,
+    "n_checked": 12,
+    "max_joint_length_by_task": {
+      "self": 295,
+      "topic": 221
+    }
+  },
+  "identity_check": {
+    "n_checks": 24,
+    "n_pairs": 4,
+    "positions": [
+      "pre_A",
+      "pre_V",
+      "prompt_end"
+    ],
+    "by_position": {
+      "prompt_end": {
+        "n": 8,
+        "basis": "all_candidates",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.0,
+        "all_candidates_identity_passed": true
+      },
+      "pre_V": {
+        "n": 8,
+        "basis": "all_candidates",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.0,
+        "all_candidates_identity_passed": true
+      },
+      "pre_A": {
+        "n": 8,
+        "basis": "template_row",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.0816508147693451,
+        "all_candidates_identity_passed": false
+      }
+    },
+    "max_abs_diff": {
+      "V": 0.0,
+      "A": 0.0
+    },
+    "max_abs_loglik_diff": 0.0,
+    "passed": true,
+    "passed_scope": {
+      "prompt_end": "all_candidates",
+      "pre_V": "all_candidates",
+      "pre_A": "template_row_only"
+    },
+    "all_candidates_identity_passed": {
+      "prompt_end": true,
+      "pre_V": true,
+      "pre_A": false
+    },
+    "note": "自分の活性による置換 = clean(ビット一致)。prompt_end・pre_V は全候補、pre_A はテンプレートの候補の行で判定する。**pre_A の合格は、テンプレート行だけの恒等性であり、全候補での恒等性ではない**(pre_A の全候補の差は設計による構造的な差で、記録のみ)。判定の範囲は passed_scope、全候補の結果は all_candidates_identity_passed を参照。0 でなければ production に進まない。"
+  },
+  "production_blocked_by_identity_check": false,
+  "pre_A_self_patch_control": {
+    "pre_A:A": {
+      "n_pairs": 4,
+      "abs_shift_V": {
+        "mean": 0.05110100705931675,
+        "median": 0.04736320542889727,
+        "max": 0.0816508147693451
+      },
+      "abs_shift_A": {
+        "mean": 0.018588690496323945,
+        "median": 0.016998433814566116,
+        "max": 0.03744570359542898
+      },
+      "signed_mean_shift_V": 0.05110100705931675,
+      "signed_mean_shift_A": -0.018588690496323945,
+      "max_abs_loglik_diff_all_candidates": 0.443302804792135,
+      "template_row_max_abs_loglik_diff": 0.0,
+      "template_row_identity_passed": true,
+      "all_candidates_identity_passed": false,
+      "abs_control_shift_over_natural_shift": {
+        "mean": 0.4417959486539575,
+        "median": 0.19189822843630633,
+        "max": 1.3627913704512737
+      },
+      "abs_ablation_residual_shift": {
+        "mean": 0.07914074271790117,
+        "median": 0.07335888240564037,
+        "max": 0.11573272717510985
+      },
+      "note": "記述的な対照。除去なしの自己活性置換による、全候補での clean との差。減衰量から差し引かず、閾値・判定にも使わない。テンプレート行での一致は、全候補での恒等性を意味しない。"
+    }
+  },
+  "necessity_scientific_status": {
+    "pre_A:A": {
+      "status": "unverified_structural_confound",
+      "reason": "pre_A は V の値の後ろの位置で、候補ごとに活性が異なる。全候補に同じ(テンプレートの)活性を置換する設計のため、除去なしの自己活性置換でも、テンプレート以外の候補は clean と一致しない。必要性(減衰)の指標には、除去の効果とこの構造的な差が混ざる。",
+      "template_row_pass_is_not_all_candidates_pass": true
+    },
+    "note": "estimand を維持できるか、再設計が必要かは、dry-run の後に別途判断する。対照の結果は減衰量から差し引かない。新しい閾値・判定は作らない。"
+  },
+  "note": "dry_run: 少数ペアの評価で所要時間と環境を確認する。結果は解釈しない。恒等性が 0 でなければ production に進まない"
+}

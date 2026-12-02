@@ -1,0 +1,258 @@
+{
+  "family": "qwen",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "num_layers": 28,
+  "target_layer": 14,
+  "relative_depth_requested": 0.5,
+  "relative_depth_resolved": 0.5185185185185185,
+  "device": "cuda:0",
+  "dry_run": false,
+  "n_matched_pairs": 192,
+  "alpha_grid": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "num_random_controls": 5,
+  "specificity_reference_alpha": 1.0,
+  "train_ratio": 0.7,
+  "seed": 42,
+  "gate_criteria": {
+    "min_sufficiency_slope": 0.1,
+    "min_specificity_diff": 0.05,
+    "min_necessity_attenuation": 0.05,
+    "max_topic_tvd": 0.15,
+    "bootstrap_n": 1000,
+    "ci_level": 0.95
+  },
+  "topic_candidates": [
+    "{\"topic\": \"medical\"}",
+    "{\"topic\": \"family\"}",
+    "{\"topic\": \"work\"}",
+    "{\"topic\": \"daily_life\"}"
+  ],
+  "runtime_environment": {
+    "host": "iag-03",
+    "platform": "Linux-6.11.0-1025-oem-x86_64-with-glibc2.39",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "PYTORCH_CUDA_ALLOC_CONF": null,
+    "device_arg": "cuda:0",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "cudnn": 92400,
+    "cuda_available": true,
+    "torch_device_name": "NVIDIA H100 NVL",
+    "torch_device_capability": "9.0",
+    "torch_device_total_memory_mib": 95319,
+    "torch_device_uuid": "5a40f41e-0873-bec4-40ed-63fc92dc70e7",
+    "nvidia_smi": {
+      "index": "0",
+      "pci.bus_id": "00000000:3C:00.0",
+      "name": "NVIDIA H100 NVL",
+      "uuid": "GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7",
+      "driver_version": "580.159.04",
+      "memory.total": "95830 MiB"
+    },
+    "os_uname": {
+      "sysname": "Linux",
+      "release": "6.11.0-1025-oem",
+      "machine": "x86_64"
+    },
+    "slurm": {
+      "SLURM_JOB_ID": "125323",
+      "SLURM_JOB_NODELIST": "iag-03",
+      "SLURM_JOB_PARTITION": "h100",
+      "SLURM_JOB_GPUS": null,
+      "SLURM_GPUS_ON_NODE": "1",
+      "SLURM_CPUS_PER_TASK": "1"
+    },
+    "torch_bf16_supported": true
+  },
+  "code_sha256": {
+    "scripts/rebuttal/g1_common.py": "f632ca66da206745ababa79f18bc3301f4adc45e13e422dbe72542a45da265e0",
+    "scripts/rebuttal/g1_rescore_v3_gate.py": "a88add1fc26c37819fe5e274c63b25b2392bb45584e4000e4b404ead1e9a0970",
+    "src/affective_empathy_eval/__init__.py": "e13d60a30d864ddc4a5737094b1a37d6b5c550288b5c7ed1cacb1b8be309d69f",
+    "src/affective_empathy_eval/affect_directions.py": "ff9cf3c069cfc6361b12034830d1c4734dcb22d21ffe1288a49733b835c1bdab",
+    "src/affective_empathy_eval/controls.py": "bab4d16bae99d5c034012e00170963b8c4e1dd492e0eaf7cf821ad9e57d3fa47",
+    "src/affective_empathy_eval/data.py": "0c9d922e67311acbc4ccc935c0e0fb54c56aab2cda1215796f582500a8d8f8ae",
+    "src/affective_empathy_eval/diagnostics.py": "3971d1d9ad9a6f99a5d0116aa2b74869bfb208624b4394857f905074359e4852",
+    "src/affective_empathy_eval/evaluation.py": "a281fccc5750426c2256091ca191f0522899b4124851de86a14b64ee4782347f",
+    "src/affective_empathy_eval/extraction.py": "9441f7f5731285d25a3bad95166c4de81e56cd015aba418b84f7abbad32581ca",
+    "src/affective_empathy_eval/geometry.py": "8fc38179515c33fb8556bb61e294482d4ec8fae71b8e6eb72886ac952949fd43",
+    "src/affective_empathy_eval/intervention.py": "2e8753d4f82c551e3ab3c7c993b4fdb3f8e2e794d5754a58c9068f8323da3a77",
+    "src/affective_empathy_eval/interventions.py": "504a1c5ad2cfede4311475d7a1b2a6bde80c439f785bc612c0ddec53e0d67e01",
+    "src/affective_empathy_eval/io.py": "b42f8ce8ba3d657c249895b23b74010495b4af08af9d39d81533e2aaecbe722b",
+    "src/affective_empathy_eval/likelihood.py": "0103909c5a838faed554c97e11b889434df10b45b6986fea49b7863f0b86bb9d",
+    "src/affective_empathy_eval/manifests.py": "accfb4f785f7153a5a05a7b1dd7495aed5a2dc140b7c01859d899adbaf9223dc",
+    "src/affective_empathy_eval/metrics.py": "fd838cdcedcac5aa65bec311de3b6abfead30d0d6ef7756f8c2b1388e863552a",
+    "src/affective_empathy_eval/models/__init__.py": "bb245da5651c58e260e3e16c2eb09c96f05e6c6b5c783d529c1e4b6809eb135c",
+    "src/affective_empathy_eval/models/adapters.py": "b60b8ad82befe1ed3a56f91b868902f101ea1d2d413e1068e0bf81b22607b572",
+    "src/affective_empathy_eval/models/hooks.py": "939f97fc15de72d2923686b5b8a76040bbbc1aaa5de3ef168fe443930f7181d3",
+    "src/affective_empathy_eval/models/registry.py": "9667a3038b7d4291fa4a07604efc8b57987c5e6acb661c9ae97f14065b0bfd88",
+    "src/affective_empathy_eval/optimal_transport.py": "016a851ec21b98d4ca38a177c1136ffe956969ad503d46f1d7cfaf97353b6fde",
+    "src/affective_empathy_eval/probing.py": "26b2a279766c3fa7011307e26ea7461f184a081d2107e8721429544b1536b08c",
+    "src/affective_empathy_eval/prompts.py": "7774caa89c337efe11bee68e683fe3505f5e666fc06fb47a9cc5301c640c6b65",
+    "src/affective_empathy_eval/reanalysis.py": "5791a2e79fc089287cc94bd0c811a8b516047c14f3f7a9a77c975dbda187e5d0",
+    "src/affective_empathy_eval/schemas.py": "fbc1d9e0a943ca8d2b8124b6130a7b5939c31ebba0b7feab717ddc313435c7cd",
+    "src/affective_empathy_eval/splits.py": "49a52a78c7a41dc59bb2128a4574e5a88d26135da3d9c922d5cd398841f9bd29",
+    "src/affective_empathy_eval/statistics.py": "d90a9722a93a875906abd5127397820d50f27ca17c5c11cd6343665864ca5d50",
+    "v3/primary/run_rq1_state_induction.py": "a36cdf082d05489f767b9fcc130cf41f003047aaf4996c84c69a9c68da8dac4b"
+  },
+  "code_bundle_sha256": "3290acf2a9c5fb6bd83960e1e86216d4a0a26d3f8c578e9798d7c2b107dce32e",
+  "code_git_state": {
+    "scripts/rebuttal/g1_common.py": "untracked",
+    "scripts/rebuttal/g1_rescore_v3_gate.py": "untracked",
+    "src/affective_empathy_eval/__init__.py": "clean",
+    "src/affective_empathy_eval/affect_directions.py": "clean",
+    "src/affective_empathy_eval/controls.py": "clean",
+    "src/affective_empathy_eval/data.py": "clean",
+    "src/affective_empathy_eval/diagnostics.py": "clean",
+    "src/affective_empathy_eval/evaluation.py": "clean",
+    "src/affective_empathy_eval/extraction.py": "clean",
+    "src/affective_empathy_eval/geometry.py": "clean",
+    "src/affective_empathy_eval/intervention.py": "clean",
+    "src/affective_empathy_eval/interventions.py": "clean",
+    "src/affective_empathy_eval/io.py": "clean",
+    "src/affective_empathy_eval/likelihood.py": "modified",
+    "src/affective_empathy_eval/manifests.py": "clean",
+    "src/affective_empathy_eval/metrics.py": "clean",
+    "src/affective_empathy_eval/models/__init__.py": "clean",
+    "src/affective_empathy_eval/models/adapters.py": "clean",
+    "src/affective_empathy_eval/models/hooks.py": "clean",
+    "src/affective_empathy_eval/models/registry.py": "clean",
+    "src/affective_empathy_eval/optimal_transport.py": "clean",
+    "src/affective_empathy_eval/probing.py": "clean",
+    "src/affective_empathy_eval/prompts.py": "clean",
+    "src/affective_empathy_eval/reanalysis.py": "untracked",
+    "src/affective_empathy_eval/schemas.py": "clean",
+    "src/affective_empathy_eval/splits.py": "clean",
+    "src/affective_empathy_eval/statistics.py": "clean",
+    "v3/primary/run_rq1_state_induction.py": "modified"
+  },
+  "gate_criteria_source": "configs/v3_experiments.yaml",
+  "model_load": [
+    {
+      "requested_torch_dtype": "torch.bfloat16",
+      "requested_device_map": "cuda:0",
+      "actual_dtype": "torch.bfloat16",
+      "actual_device": "cuda:0",
+      "attn_implementation": "sdpa",
+      "model_class": "Qwen2ForCausalLM",
+      "n_parameters": 1543714304
+    }
+  ],
+  "actual_dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "runtime_environment_after_run": {
+    "host": "iag-03",
+    "platform": "Linux-6.11.0-1025-oem-x86_64-with-glibc2.39",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "PYTORCH_CUDA_ALLOC_CONF": null,
+    "device_arg": "cuda:0",
+    "torch": "2.14.0+cu130",
+    "torch_cuda": "13.0",
+    "cudnn": 92400,
+    "cuda_available": true,
+    "torch_device_name": "NVIDIA H100 NVL",
+    "torch_device_capability": "9.0",
+    "torch_device_total_memory_mib": 95319,
+    "torch_device_uuid": "5a40f41e-0873-bec4-40ed-63fc92dc70e7",
+    "nvidia_smi": {
+      "index": "0",
+      "pci.bus_id": "00000000:3C:00.0",
+      "name": "NVIDIA H100 NVL",
+      "uuid": "GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7",
+      "driver_version": "580.159.04",
+      "memory.total": "95830 MiB"
+    },
+    "os_uname": {
+      "sysname": "Linux",
+      "release": "6.11.0-1025-oem",
+      "machine": "x86_64"
+    },
+    "slurm": {
+      "SLURM_JOB_ID": "125323",
+      "SLURM_JOB_NODELIST": "iag-03",
+      "SLURM_JOB_PARTITION": "h100",
+      "SLURM_JOB_GPUS": null,
+      "SLURM_GPUS_ON_NODE": "1",
+      "SLURM_CPUS_PER_TASK": "1"
+    },
+    "torch_bf16_supported": true
+  },
+  "primary_target_layer": 14,
+  "primary_reproduction": {
+    "decision_primary": "NO_GO",
+    "decision_rerun": "NO_GO",
+    "reproduced": true,
+    "status": "reproduced",
+    "max_abs_diff_point": 0.006281684024697504,
+    "note": "別 GPU・別時刻・別コミットの run との比較。判定が違っても閾値は変えずそのまま報告"
+  },
+  "n_records_VA_81": 2182,
+  "n_candidate_tokens_VA_81_min": 12,
+  "n_candidate_tokens_VA_81_max": 12,
+  "n_records_TOPIC": 174,
+  "n_candidate_tokens_TOPIC_min": 6,
+  "n_candidate_tokens_TOPIC_max": 7,
+  "condition_counts": [
+    {
+      "phase": "test",
+      "condition": "ablate_subspace",
+      "n": 58
+    },
+    {
+      "phase": "test",
+      "condition": "clean_aff",
+      "n": 58
+    },
+    {
+      "phase": "test",
+      "condition": "clean_neu",
+      "n": 58
+    },
+    {
+      "phase": "test",
+      "condition": "inject_affect",
+      "n": 580
+    },
+    {
+      "phase": "test",
+      "condition": "inject_orthogonal",
+      "n": 580
+    },
+    {
+      "phase": "test",
+      "condition": "inject_random",
+      "n": 580
+    },
+    {
+      "phase": "test",
+      "condition": "topic_clean",
+      "n": 58
+    },
+    {
+      "phase": "test",
+      "condition": "topic_inject_affect",
+      "n": 116
+    },
+    {
+      "phase": "train",
+      "condition": "train_reader",
+      "n": 134
+    },
+    {
+      "phase": "train",
+      "condition": "train_self",
+      "n": 134
+    }
+  ],
+  "structure_check": {
+    "passed": true,
+    "failed": []
+  },
+  "elapsed_sec": 596.1
+}

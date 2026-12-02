@@ -1,0 +1,37 @@
+{
+  "analysis": "e1_positive_control",
+  "experiment_id": "e1",
+  "finished_at": "2026-11-24T11:27:39Z",
+  "protection_check": {
+    "added": [],
+    "changed": [],
+    "removed": [],
+    "unchanged": true
+  },
+  "run_id": "e1_calbase_002",
+  "run_kind": "production",
+  "status": "completed",
+  "summary": {
+    "beta_matched_secondary": {
+      "A": -0.006712496693643304,
+      "V": -0.00913609434123746
+    },
+    "calibration_status": "exploratory",
+    "gate_claim": "none",
+    "max_identity_abs_diff": 0.0,
+    "measurement": {
+      "basis": "gpu_run",
+      "elapsed_sec": 373.86579036712646,
+      "gpu_peak_memory_gb": 33.502446592,
+      "n_pairs": 96,
+      "seconds_per_pair": 3.894435316324234
+    },
+    "n_pairs": 96,
+    "phase": "calibration",
+    "sigma_summary": {
+      "max": 1.4080939292907715,
+      "min": 0.48851555585861206
+    },
+    "slope_spec_hash": "2dac4e690770da5b04d075e89e5bdc690edd8cb072ae7694f3503bda606216dc"
+  }
+}

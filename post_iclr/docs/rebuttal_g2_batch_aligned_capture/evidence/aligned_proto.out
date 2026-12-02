@@ -1,0 +1,34 @@
+L_fix = 274 natural lengths: [238, 218, 274, 267, 238, 224]
+
+P_rage-d3-v1  S2 logit 最大差(clean 比)
+  自然長 + バッチ内 capture : 0.000e+00
+  L_fix + バッチ内 capture  : 0.000e+00   <- 案 C の S2
+  自然長 + 単独 capture     : 4.551e-01   <- 現行実装
+  L_fix + 単独 capture      : 5.625e-01
+  clean の自然長 vs L_fix   : 7.246e-01  (パディング長だけの違い)
+  P1: donor 活性の差 |d_fix-d_single|max=2.500e-01, |d_fix-d_nat|max=1.250e-01
+  P1 logit 差 案C vs 現行      : 7.246e-01
+  P1 logit 差 案C vs L_fix+単独 : 5.000e-01
+  P1 の効果(clean 比、案 C)    : 8.750e-01
+
+P_admiration-d4-v1  S2 logit 最大差(clean 比)
+  自然長 + バッチ内 capture : 0.000e+00
+  L_fix + バッチ内 capture  : 0.000e+00   <- 案 C の S2
+  自然長 + 単独 capture     : 5.000e-01   <- 現行実装
+  L_fix + 単独 capture      : 5.000e-01
+  clean の自然長 vs L_fix   : 8.125e-01  (パディング長だけの違い)
+  P1: donor 活性の差 |d_fix-d_single|max=1.250e-01, |d_fix-d_nat|max=0.000e+00
+  P1 logit 差 案C vs 現行      : 8.125e-01
+  P1 logit 差 案C vs L_fix+単独 : 5.625e-01
+  P1 の効果(clean 比、案 C)    : 6.250e-01
+
+P_rage-d1-v2  S2 logit 最大差(clean 比)
+  自然長 + バッチ内 capture : 0.000e+00
+  L_fix + バッチ内 capture  : 0.000e+00   <- 案 C の S2
+  自然長 + 単独 capture     : 4.688e-01   <- 現行実装
+  L_fix + 単独 capture      : 5.000e-01
+  clean の自然長 vs L_fix   : 7.812e-01  (パディング長だけの違い)
+  P1: donor 活性の差 |d_fix-d_single|max=1.250e-01, |d_fix-d_nat|max=5.469e-02
+  P1 logit 差 案C vs 現行      : 1.000e+00
+  P1 logit 差 案C vs L_fix+単独 : 5.000e-01
+  P1 の効果(clean 比、案 C)    : 9.297e-01

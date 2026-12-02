@@ -1,0 +1,87 @@
+{
+  "prespecified_criteria": {
+    "min_sufficiency_slope": 0.1,
+    "min_specificity_diff": 0.05,
+    "min_necessity_attenuation": 0.05,
+    "max_topic_tvd": 0.15,
+    "bootstrap_n": 1000,
+    "ci_level": 0.95
+  },
+  "decision_checks": {
+    "primary": {
+      "recomputed": {
+        "valence": "NO_GO",
+        "arousal": "NO_GO",
+        "overall": "NO_GO"
+      },
+      "saved": {
+        "valence": "NO_GO",
+        "arousal": "NO_GO",
+        "overall": "NO_GO"
+      },
+      "match": true,
+      "target_layer": 14,
+      "completed_at": null
+    },
+    "replicate_1": {
+      "recomputed": {
+        "valence": "NO_GO",
+        "arousal": "NO_GO",
+        "overall": "NO_GO"
+      },
+      "saved": {
+        "valence": "NO_GO",
+        "arousal": "NO_GO",
+        "overall": "NO_GO"
+      },
+      "match": true,
+      "target_layer": 14,
+      "completed_at": "2026-09-21T03:42:48.240985+00:00"
+    }
+  },
+  "natural_self_shift_confirmation": {
+    "valence": 0.07217953879789267,
+    "arousal": 0.08510306232038241
+  },
+  "relative_to_natural_shift": {
+    "valence": {
+      "sufficiency_point_over_natural_shift": 0.01783844686270081,
+      "prespecified_sufficiency_threshold_over_natural_shift": 1.3854341779601336
+    },
+    "arousal": {
+      "sufficiency_point_over_natural_shift": 0.0019846174410338823,
+      "prespecified_sufficiency_threshold_over_natural_shift": 1.1750458476280912
+    }
+  },
+  "sensitivity": {
+    "n_settings": 96,
+    "n_settings_GO": 0,
+    "GO_settings": [],
+    "note": "post-hoc sensitivity analysis; the pre-specified decision is unchanged"
+  },
+  "alpha_grid": [
+    -1.0,
+    -0.5,
+    0.0,
+    0.5,
+    1.0
+  ],
+  "dose_response_v": [
+    -0.0029002944237772,
+    -0.0009399210211238274,
+    0.0,
+    -0.00018543911949077158,
+    -5.860820604257786e-05
+  ],
+  "dose_response_a": [
+    -0.0002333806672360437,
+    2.548308622229223e-05,
+    0.0,
+    0.00023003774845907726,
+    8.658455606162461e-05
+  ],
+  "reader_vs_self_direction_cosine": {
+    "valence": 0.8456367958796766,
+    "arousal": 0.9485187049735435
+  }
+}

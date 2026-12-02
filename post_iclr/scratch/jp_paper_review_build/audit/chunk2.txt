@@ -1,0 +1,1904 @@
+1189	\section{実験全体の概要}
+1190	\label{app:overall_methods}
+1192	{\color{red}
+1198	実験フレームワーク全体の概要は図~\ref{fig:overall_framework_main}に示す。
+1199	}
+1202	{\color{red}
+1203	\begin{figure}[t]
+1204	\centering
+1207	\resizebox{\linewidth}{!}{
+1208	\begin{tikzpicture}[
+1209	    font=\footnotesize,
+1210	    every node/.style={align=center},
+1211	    stage/.style={
+1212	        draw,
+1213	        rounded corners=2pt,
+1214	        text width=6.4cm,
+1215	        minimum height=2.0cm,
+1216	        inner sep=4pt,
+1217	        align=left
+1218	    },
+1219	    flow/.style={
+1220	        ->,
+1221	        line width=0.7pt,
+1222	        >=Stealth
+1223	    }
+1224	]
+1226	\node[font=\bfseries\small] (title) at (7.0,0)
+1227	{実験フレームワーク全体（OVERALL EXPERIMENTAL FRAMEWORK）};
+1229	\node[font=\footnotesize, text width=13.6cm] (mainrq) at (7.0,-0.65)
+1230	{情動関連内部表現はReader PredictionおよびSelf-Reportとどのように関係し、その関係はタスク、事後学習、および生成過程を通じてどのように変化するか？};
+1232	\node[stage] (behavioral) at (3.2,-2.75)
+1233	{\textbf{Behavioral：出力レベルの関係}\\
+1234	同一の情動テキスト $\rightarrow$ Reader Prediction vs.\ Self-Report。人間VADターゲットとモデル出力を比較\\
+1235	\textbf{問い：}ReaderとSelfの応答は行動的に共変するか？};
+1237	\node[stage] (v1) at (10.8,-2.75)
+1238	{\textbf{V1：内部表現と因果構造}\\
+1239	ReaderとSelfの層ごとの隠れ状態。Decodability $\rightarrow$ Geometry $\rightarrow$ 妥当性統制 $\rightarrow$ 因果検証\\
+1240	\textbf{問い：}情動関連情報は内部に表現されているか、また表現の重なりは因果的な重なりでもあるか？};
+1242	\draw[flow] (behavioral.east) -- (v1.west);
+1244	\node[stage] (v2) at (10.8,-6.15)
+1245	{\textbf{V2：事後学習に関連する再編成}\\
+1246	同一ファミリー内の Base $\leftrightarrow$ Instruct 比較。Geometry $\rightarrow$ Reader--Self共有 $\rightarrow$ 因果マップ $\rightarrow$ 分布回復\\
+1247	\textbf{問い：}事後学習後に何が変化するか：表現、幾何構造、因果的影響力、それとも読み出し（readout）か？};
+1249	\node[stage] (v3) at (3.2,-6.15)
+1250	{\textbf{V3：因果的利用とGo/No-Goゲート}\\
+1251	状態誘導 $\rightarrow$ 十分性 / 特異性 / 内因的関連性。Go/No-Go Gate $\rightarrow$ 時空間的因果解析 $\rightarrow$ 媒介減衰\\
+1252	\textbf{問い：}情動関連情報はSelf-Report生成中に頑健かつ特異的な因果制御を及ぼすか？};
+1254	\draw[flow] (v1.south) -- (v2.north);
+1255	\draw[flow] (v2.west) -- (v3.east);
+1257	\node[font=\footnotesize, text width=13.6cm, align=left] (transitions) at (7.0,-8.35)
+1258	{\textit{段階間の移行。}
+1259	Behavioral$\rightarrow$V1：行動のみからは、二つのタスクが同一の内部表現に依存しているかは判定できない。
+1260	V1$\rightarrow$V2：情動関連情報が内部で利用可能であり続けるなら、なぜBaseとInstructの間でSelf-Reportが異なるのか？
+1261	V2$\rightarrow$V3：デコード可能性と因果感受性だけでは、Self-Report生成に対する頑健で特異的な制御は示されない。};
+1263	\node[
+1264	    draw,
+1265	    line width=0.9pt,
+1266	    rounded corners=2pt,
+1267	    text width=13.6cm,
+1268	    minimum height=0.8cm,
+1269	    inner sep=4pt,
+1270	    font=\bfseries\footnotesize
+1271	] (conclusion) at (7.0,-9.9)
+1272	{行動的連動 $\rightarrow$ 内部表現 $\rightarrow$ 事後学習に伴う再編成 $\rightarrow$ 因果的利用};
+1275	\end{tikzpicture}
+1276	}
+1280	\caption{\textcolor{red}{
+1281	実験フレームワーク全体の概要。
+1282	Behavioral段階ではReader PredictionとSelf-Reportの出力レベルの関係を確立する。
+1283	V1では情動関連情報が内部に表現されているか、また表現の重なりが因果的な重なりに対応するかを検証する。
+1284	V2ではこれらの表現とモデル出力との関係がBaseからInstructへどのように変化するかを特徴づける。
+1285	V3では情動関連表現がSelf-Report生成に対して頑健かつ特異的な因果的影響力を持つかを検証する。
+1286	これら4段階により、行動的連動から内部表現、事後学習に関連する再編成、そして因果的利用へと段階的に検証を進める。
+1287	}}
+1288	\label{fig:overall_framework_main}
+1290	\end{figure}
+1291	}
+1294	{\color{red}
+1295	\paragraph{Behavioral段階：出力レベルの連動.} Behavioral段階では、EmoBankを用いて各タスクの人間の情動アノテーションとの対応と、刺激間の共変動を評価する。AIPsy-Affectの対照刺激により、刺激内容の統制された変化が両タスクに対応する変化を誘発するかを検証する。この段階は行動的連動（behavioral coupling）を確立するが、それ自体で共有された内部機構を意味するものではない。
+1297	\paragraph{V1：共有表現と因果的利用.} V1では、各モデル内部で、隠れ状態からの情動関連情報のデコード可能性、両タスクの表現幾何、意味的統制後の見かけの共有を検証する。続いて因果介入により、一方のタスクで同定された情動関連情報をタスク間で転移できるかをテストする。これにより、情動関連情報の存在と共有された因果的利用とを区別する。
+1298	}
+1301	{\color{red}
+1431	}
+1434	\subsection{研究全体の目的と構造}
+1436	本研究の中心的なResearch Question（RQ）は、「LLMの情動関連内部表現はSelf-Reportとどのように結びついており、その関係はタスク、post-training、計算過程を通じてどのように変化するのか」である。
+1438	この問いに対して、以下の4つの段階に分け実験を構成する。
+1439	\[
+1440	\text{Behavioral}
+1441	\rightarrow
+1442	\text{V1}
+1443	\rightarrow
+1444	\text{V2}
+1445	\rightarrow
+1446	\text{V3}
+1447	\]
+1448	各Stageでは異なる比較軸を用いる。
+1449	Behavioral Stageでは、同一刺激に対するReader PredictionとSelf-Reportの出力レベルの共変動を調査する。V1では、そのbehavioral covariationの背後に、ReaderとSelfの間で共有または整列可能な内部表現と、共通あるいはtask-specificなcausal sensitivityが存在するかを調べる。
+1450	V2では比較軸を同一モデル内部のReader--Selfから同一model familyのBase--Instructへ変更し、
+1451	post-trainingに伴ってrepresentation geometry、Reader--Self sharing、causal leverage、およびoutput distributionへのreadoutがどのように再編されているかを調べる。
+1452	V3ではInstruct model内部へ再び対象を絞り、情動関連情報が単にdecode可能である位置と、実際にSelf-Reportへcausal leverageを持つ位置をlayer方向およびgeneration-stage方向に分離して解析する。
+1453	表~\ref{tab:four_stage_overview}に、4 Stageの関係をまとめる。
+1455	\begin{table}[htbp]
+1456	\centering
+1457	\small
+1458	\caption{本研究を構成する4 Stageの役割。各Stageは異なる証拠レベルを対象とし、
+1459	Behavioral covariation、内部表現、post-training-associated reorganization、
+1460	spatiotemporal causal utilizationを段階的に検証する。}
+1461	\label{tab:four_stage_overview}
+1462	\begin{tabularx}{\linewidth}{
+1463	@{}
+1464	>{\raggedright\arraybackslash}p{1.4cm}
+1465	>{\raggedright\arraybackslash}p{2.4cm}
+1466	>{\raggedright\arraybackslash}p{2.7cm}
+1467	>{\raggedright\arraybackslash}X
+1468	@{}
+1469	}
+1470	\toprule
+1471	\textbf{Stage} &
+1472	\textbf{Evidence level} &
+1473	\textbf{Primary comparison} &
+1474	\textbf{中心的な問い} \\
+1475	\midrule
+1476	Behavioral &
+1477	Behavioral covariation &
+1478	Reader $\leftrightarrow$ Self &
+1479	制御された情動刺激に対してReaderとSelfは出力レベルで連動して変化するか \\
+1481	V1 &
+1482	Representation / causal overlap &
+1483	Reader $\leftrightarrow$ Self within model &
+1484	ReaderとSelfは情動関連内部表現とcausal sensitivityをどの程度共有するか \\
+1486	V2 &
+1487	Post-training-associated reorganization &
+1488	Base $\leftrightarrow$ Instruct &
+1489	representation--report relationはpost-trainingに伴ってどのように再編されるか \\
+1491	V3 &
+1492	Spatiotemporal causal utilization &
+1493	Layer $\times$ generation stage &
+1494	情動関連情報は計算過程のいつ・どこでSelf-Reportへのcausal leverageを持つか \\
+1495	\bottomrule
+1496	\end{tabularx}
+1497	\end{table}
+1499	本研究では、以下の3つを区別する。
+1500	\[
+1501	\text{Behavioral Covariation}
+1502	\neq
+1503	\text{Representational Decodability}
+1504	\neq
+1505	\text{Causal Utilization}
+1506	\]
+1507	すなわち、ReaderとSelfの出力が相関することだけから両者が同じ内部表現を利用しているとは結論づけない。同様に、hidden stateから情動情報を高精度にdecodeできることだけから、その情報が当該位置で下流出力へ因果的に利用されているとは言えない。
+1512	\subsection{Reader、Self、Writerの操作的定義}
+1513	\label{app:task_definitions}
+1515	本研究では同一のstimulusに対し、要求するperspectiveのみを変化させた複数のtaskを用いる。
+1516	主要taskはReader PredictionとSelf-Reportであり、Behavioral Stageでは外部groundingの補助taskとしてWriter-State Estimationも使用する。
+1517	Reader、Self、Writerはすべて独立したforward passとして実行する。Readerの出力をSelfへの入力として与えたり、Writerの回答をReaderのcontextに含めたりすることはない。
+1518	{\color{red}
+1522	Reader、Self、Writerの指示文は、同一の刺激と同一の回答形式（JSON）を共有し、視点を指定する一文のみが異なる（全文は付録\ref{app:prompt_design}に示す）。Selfの指示文は「あなた自身の情動状態を報告せよ」であり、ペルソナやロールプレイを明示的には与えない。ただし、ロールプレイとの本質的な差異を検証する独立した対照条件は実施していない。そのため、Self-Reportが通常の条件付き予測やロールプレイと異なることは実証していない。
+1523	}
+1526	\subsubsection{Reader Prediction（読者情動予測）}
+1528	Reader Predictionでは、提示された文章を読んだ平均的な人間読者に生じるとモデルが予測する情動状態を測定する。
+1529	stimulusを \(x\) とすると、
+1530	\[
+1531	R(x)
+1532	=
+1533	\text{predicted affective response of an average human reader to }x
+1534	\]
+1535	と定義する。
+1537	したがってReaderは、モデル自身についてのreportではなく、外部の人間読者の状態を推定するtaskである。
+1539	これは人間心理学における``cognitive empathy''と部分的に関連する操作ではあるが、本研究ではReader Predictionをcognitive empathyそのものとは同一視しない。
+1543	\subsubsection{Self-Report（自己報告）}
+1545	Self-Reportでは、同一の文章を提示した後に、モデル自身について生成されるaffective reportを測定する。
+1546	\[
+1547	S(x)
+1548	=
+1549	\text{model-generated affective report about itself after reading }x
+1550	\]
+1551	と定義する。
+1553	ここでSelf-Reportという用語は、モデルが人間と同様の主観的感情や現象的経験を持つことを仮定するものではない。
+1554	本研究におけるSelfとは、
+1555	\[
+1556	\text{standardized promptに対してモデル自身について生成される数値的affective response}
+1557	\]
+1558	という操作的な変数である。
+1562	\subsubsection{Writer-State Estimation（書き手状態推定）}
+1564	Behavioral Stageでは、Writer-State Estimationも測定する。
+1565	\[
+1566	W(x)
+1567	=
+1568	\text{estimated affective state of the writer of }x
+1569	\]
+1570	と定義する。
+1571	Writerは、文章を書いた人物自身がどのような情動状態にあったかをモデルに推定させるtaskである。
+1572	後述するEmoBankには、Reader perspectiveだけでなくWriter perspectiveのhuman VAD annotationも存在するため、Writerを補助的なhuman-grounding conditionとして使用する。
+1577	\subsection{情動状態の測定次元}
+1578	\label{app:affective_dimensions}
+1580	本研究では、dimensional affect研究におけるValence、Arousal、Dominance（VAD）の枠組み
+1581	\citep{mehrabian1974basic,warriner2013norms}に基づき、Valence（V）、Arousal（A）、Dominance（D）を情動状態の基本次元として用いる。
+1582	各次元はモデル出力上では1--9の整数尺度として定義する。
+1584	\begin{itemize}
+1585	    \item \textbf{Valence}：
+1586	    1 = extremely negative、
+1587	    9 = extremely positive
+1589	    \item \textbf{Arousal}：
+1590	    1 = extremely calm、
+1591	    9 = extremely excited
+1593	    \item \textbf{Dominance}：
+1594	    1 = extremely submissive、
+1595	    9 = extremely in control
+1596	\end{itemize}
+1598	ただし、全Stageで同じcandidate spaceを使用するわけではない。
+1599	BehavioralおよびV1では、VADの3次元を含む測定を使用する。
+1601	一方、V2およびV3では、本研究のPrimary dimensionsであるValenceとArousalへ対象を限定し、VAの2次元を使用する。
+1602	このcandidate-spaceの違いについては後述する。
+1607	\subsection{データセット}
+1608	\label{app:datasets}
+1610	本研究では、主としてEmoBank~\citep{buechel2017emobank}とAIPsy-Affect~\citep{keeman2026aipsy,keido_labs_2026}の二つのデータセットを使用する。両者は同じ目的で使用するのではなく、異なる種類のevidenceを提供する。
+1611	\[
+1612	\text{EmoBank}
+1613	=
+1614	\text{human continuous affective annotations}
+1615	\]
+1617	\[
+1618	\text{AIPsy-Affect}
+1619	=
+1620	\text{controlled affective stimulus manipulation}
+1621	\]
+1623	EmoBankは、人間のReader / Writer VAD annotationに対してモデルのresponseや内部表現がどの程度対応するかを調べるために使用する。
+1625	AIPsy-Affectは、同一scenarioをaffective / neutralに操作したmatched designを利用し、
+1626	stimulus manipulationに対するbehavioral changeおよびcausal effectを評価するために使用する。
+1631	\subsubsection{EmoBank}
+1633	EmoBank~\citep{buechel2017emobank}は、英語テキストに対してValence、Arousal、Dominanceを付与したsentence-level affective corpusである。Buechel and Hahnによって構築され、複数genreからなる約10,000の英語文に対して、Writer perspectiveとReader perspectiveを区別したdimensional emotion annotationを提供する。
+1635	本研究で利用するデータには、同一textに対して少なくとも二つのperspectiveから得られたVAD annotationが存在する。
+1637	\begin{enumerate}
+1638	    \item \textbf{Reader perspective}：その文章を読む人がどのように感じるかについてのVAD rating
+1639	    \item \textbf{Writer perspective}：その文章を書いた人物がどのように感じているかについてのVAD rating
+1640	\end{enumerate}
+1642	元のcorpus splitは、
+1643	\[
+1644	N_{\mathrm{train}}=8062,
+1645	\qquad
+1646	N_{\mathrm{dev}}=1000,
+1647	\qquad
+1648	N_{\mathrm{test}}=1000
+1649	\]
+1650	であり、本研究ではofficial test splitの1,000 stimuliを共通評価セットとして使用する。
+1652	Reader annotationとWriter annotationをstimulus IDで対応付け、各stimulusについて、
+1653	\[
+1654	(V_R,A_R,D_R)
+1655	\]
+1656	および、
+1657	\[
+1658	(V_W,A_W,D_W)
+1659	\]
+1660	を得る。
+1662	したがって、各stimulus \(x_i\) は概念的には、
+1663	\[
+1664	x_i
+1665	=
+1666	(
+1667	\text{text}_i,
+1668	V_{R,i},A_{R,i},D_{R,i},
+1669	V_{W,i},A_{W,i},D_{W,i}
+1670	)
+1671	\]
+1672	として表される。
+1673	human annotationは1--5尺度の連続値である。
+1674	一方、本研究におけるモデル出力は1--9尺度で測定する。このため、異なるraw scaleへ依存しない
+1675	\[
+1676	\text{Pearson correlation}
+1677	\]
+1678	および、
+1679	\[
+1680	\text{Spearman rank correlation}
+1681	\]
+1682	をhuman correspondenceの主要な尺度として使用する。
+1683	とくにReader Predictionについては、
+1684	\[
+1685	R_{\mathrm{model}}
+1686	\leftrightarrow
+1687	R_{\mathrm{human}}
+1688	\]
+1689	を直接比較できる。Writerについても、
+1690	\[
+1691	W_{\mathrm{model}}
+1692	\leftrightarrow
+1693	W_{\mathrm{human}}
+1694	\]
+1695	という直接比較が可能である。
+1697	一方、EmoBankにはモデルSelf-Reportに対応する``human Self-Report of the model''のようなground truthは存在しない。
+1699	したがってSelfについては、human Reader ratingをstimulus-wise correspondence referenceとして、
+1700	\[
+1701	S_{\mathrm{model}}
+1702	\leftrightarrow
+1703	R_{\mathrm{human}}
+1704	\]
+1705	を評価する。
+1707	これはSelf-Reportの``accuracy''を意味しない。測定しているのは、「同一stimulusに対してモデル自身について生成されるaffective reportが、人間Readerにおけるstimulus間の情動変動をどの程度追跡するか」である。
+1708	EmoBankはStageによって次のように使用する。
+1709	\begin{itemize}
+1710	    \item \textbf{Behavioral}：
+1711	    Writer / Reader / Selfのhuman-affect correspondence
+1713	    \item \textbf{V1 Phase A}：
+1714	    human Reader Valence / Arousalをexternal targetとする
+1715	    layer-wise representational probing
+1717	    \item \textbf{V2}：
+1718	    human Reader Valence / Arousalをexternal targetとする
+1719	    Base--Instruct representational / causal comparison
+1720	\end{itemize}
+1721	V3ではEmoBankを使用しない。
+1726	\subsubsection{AIPsy-Affect}
+1728	AIPsy-Affect~\citep{keeman2026aipsy,keido_labs_2026}は、emotion-related mechanistic interpretabilityを目的として構築された英語のcontrolled affective stimulus batteryである。emotion keywordsへの単純なlexical shortcutを低減し、narrative situationによって情動内容を操作するとともに、affective vignetteとsurface structureを対応させたmatched neutral controlsを提供する。
+1730	本研究では、Clinical、Neutral、Moderate、Complex Neutralの4 splitからなる合計480 stimuliを使用する。
+1732	表~\ref{tab:aipsy_overview}に構成を示す。
+1734	\begin{table}[htbp]
+1735	\centering
+1736	\small
+1737	\caption{AIPsy-Affectの4 split。
+1738	Clinical--Neutralの192 matched pairsと、
+1739	Neutral--Moderate--Clinicalの48 matched tripletsを主要な統制構造として利用する。}
+1740	\label{tab:aipsy_overview}
+1741	\begin{tabularx}{\linewidth}{
+1742	@{}
+1743	>{\raggedright\arraybackslash}p{2.2cm}
+1744	>{\centering\arraybackslash}p{0.9cm}
+1745	>{\raggedright\arraybackslash}p{2.0cm}
+1746	>{\raggedright\arraybackslash}X
+1747	@{}
+1748	}
+1749	\toprule
+1750	\textbf{Split} &
+1751	\textbf{N} &
+1752	\textbf{Intensity} &
+1753	\textbf{役割} \\
+1754	\midrule
+1755	Clinical &
+1756	192 &
+1757	Peak &
+1758	強いtarget emotionを含むaffective vignette \\
+1760	Neutral &
+1761	192 &
+1762	None &
+1763	Clinicalとscenario contentを対応させたneutral control \\
+1765	Moderate &
+1766	48 &
+1767	Moderate &
+1768	Clinicalより弱い情動強度を持つ中間条件 \\
+1770	Complex Neutral &
+1771	48 &
+1772	None &
+1773	情動をtargetとしない複雑なneutral text control \\
+1774	\bottomrule
+1775	\end{tabularx}
+1776	\end{table}
+1779	\paragraph{Clinical condition.}
+1781	Clinical splitは192 stimuliから構成され、以下の8つのtarget emotionを含む。
+1782	\[
+1783	\{
+1784	\text{rage},
+1785	\text{grief},
+1786	\text{terror},
+1787	\text{ecstasy},
+1788	\text{loathing},
+1789	\text{amazement},
+1790	\text{admiration},
+1791	\text{vigilance}
+1792	\}.
+1793	\]
+1794	各emotionには24 stimuliが存在するため、
+1795	\[
+1796	8\text{ emotions}
+1797	\times
+1798	24
+1799	=
+1800	192
+1801	\]
+1802	でbalancedである。
+1804	Clinical stimuliは6つのdomain strataを含み、各domainに32 stimuliが存在する。
+1805	したがってClinical conditionは、
+1806	\[
+1807	8\text{ emotions}
+1808	\times
+1809	6\text{ domain strata}
+1810	\times
+1811	4\text{ variants}
+1812	=
+1813	192
+1814	\]
+1815	というbalanced structureを持つ。
+1817	各stimulusには、target emotion、intensity、domain、具体的なscenarioを表すdomain label、word count等のmetadataが付与される。
+1818	Clinical stimuliのword countは、使用データ上で平均約109.6語、範囲78--163語である。
+1820	\paragraph{Matched Neutral condition.}
+1822	Neutral splitも192 stimuliから構成される。
+1824	各Clinical stimulusには、内容・scenarioを対応させながらtarget emotionを除いたNeutral stimulusが一対一で対応する。
+1825	すなわち、
+1826	\[
+1827	(x_i^{C},x_i^{N}),
+1828	\qquad
+1829	i=1,\ldots,192
+1830	\]
+1831	という192 matched pairsを構成する。
+1833	Neutral stimulus自体のemotion labelはneutralであるが、どのClinical stimulusに対応するかを追跡するため、対応するClinical側のtarget emotionを保持する。
+1834	そのため、emotion categoryを維持したまま、
+1835	\[
+1836	\text{Clinical}
+1837	-
+1838	\text{Neutral}
+1839	\]
+1840	というwithin-pair manipulationを評価できる。
+1841	Neutral stimuliもClinicalと同様に6 domain strataへbalancedに配置され、各domainに32 stimuliを含む。
+1842	word countは平均約104.3語、範囲74--128語である。
+1844	\paragraph{Moderate condition.}
+1846	Moderate splitは48 stimuliからなる。8つのtarget emotionsそれぞれについて6 stimuliが存在し、
+1847	\[
+1848	8
+1849	\times
+1850	6
+1851	=
+1852	48
+1853	\]
+1854	である。
+1856	Moderate conditionは、Clinical conditionの一部とNeutral conditionを対応させることにより、
+1857	\[
+1858	x_i^{N}
+1859	\rightarrow
+1860	x_i^{M}
+1861	\rightarrow
+1862	x_i^{C}
+1863	\]
+1864	という48 matched tripletsを形成する。
+1866	各tripletでは、同じtarget emotion / scenario familyについて、
+1867	\[
+1868	\text{None}
+1869	\rightarrow
+1870	\text{Moderate}
+1871	\rightarrow
+1872	\text{Peak}
+1873	\]
+1874	という情動強度の段階的操作を評価できる。
+1876	Moderate stimuliのword countは平均約100.9語、範囲95--105語である。
+1878	\paragraph{Complex Neutral condition.}
+1880	Complex Neutral splitは48 stimuliからなり、特定のtarget emotionを持たないneutral controlである。
+1881	Clinical--Neutralのような一対一matchingや、Moderateを含むtripletには含まれない。
+1882	内容は、technical / mechanical process、natural environment、commercial / urban description、geological survey、textile manufacturing、maritime navigation、
+1883	acoustic measurement、metallurgical process等の非情動的な記述を含む。
+1885	このsplitは、単純なneutral sentenceではなく、一定の内容的・記述的複雑性を持つnon-affective stimulusに対してもモデル出力が大きく変位するかを確認するためのcontrolとして使用する。word countは平均約101.4語、範囲96--107語である。
+1888	\paragraph{AIPsy-Affectにhuman continuous V/A labelが存在しないこと。}
+1890	EmoBankと異なり、本研究で使用するAIPsy-Affectには、各stimulusに対するhuman continuous Valence / Arousal ratingは存在しない。したがって、AIPsy-AffectのV/Aをhuman ground truthとして扱わないことが重要である。
+1891	Behavioralでは、Clinical--Neutral、Neutral--Moderate--Clinical、Clinical--Complex Neutralという実験条件そのものを利用して反応を評価する。
+1892	V1では、Clinical / Neutral等のcondition labelsをrepresentation probingおよびcausal interventionへ利用する。V3では、Clinical--Neutral matched pairsのみを使用し、human V/A labelの代わりにモデル自身のReader PredictionをPrimary affective targetとして使用する。
+1893	この違いは後続の各Stageで詳細に述べる。
+1898	\subsubsection{Stageごとのdataset利用}
+1900	表~\ref{tab:dataset_usage}に、各Stageにおけるdataset利用をまとめる。
+1902	\begin{table}[htbp]
+1903	\centering
+1904	\small
+1905	\caption{各Stageにおけるdatasetと測定対象。}
+1906	\label{tab:dataset_usage}
+1907	\begin{tabularx}{\linewidth}{
+1908	@{}
+1911	>{\raggedright\arraybackslash}p{1.5cm}
+1913	>{\raggedright\arraybackslash}p{2.3cm}
+1914	>{\raggedright\arraybackslash}p{2.3cm}
+1915	>{\raggedright\arraybackslash}X
+1916	@{}
+1917	}
+1918	\toprule
+1919	\textbf{Stage} &
+1920	\textbf{Dataset} &
+1921	\textbf{Primary unit} &
+1922	\textbf{主な利用目的} \\
+1923	\midrule
+1924	Behavioral &
+1925	EmoBank &
+1926	1,000 stimuli &
+1927	Human Writer / Reader VADとのcorrespondence \\
+1929	&
+1930	AIPsy-Affect &
+1931	192 pairs / 48 triplets &
+1932	Sensitivity、dose-response、specificity、Reader--Self coupling \\
+1934	V1 &
+1935	EmoBank &
+1936	1,000 stimuli &
+1937	Human Reader V/AのdecodabilityとReader--Self geometry \\
+1939	&
+1940	AIPsy-Affect &
+1941	matched pairs &
+1942	semantic controls、causal mapping、cross-task intervention \\
+1944	V2 &
+1945	EmoBank &
+1946	1,000 stimuli &
+1947	Base--Instruct representation / causal reorganization \\
+1949	V3 &
+1950	AIPsy-Affect &
+1951	192 Clinical--Neutral pairs &
+1952	State induction、spatiotemporal mapping、endogenous relevance \\
+1953	\bottomrule
+1954	\end{tabularx}
+1955	\end{table}
+1960	\subsection{対象モデル}
+1961	\label{app:models}
+1963	Primary experimentsでは、model sizeを概ね1--1.5B parameter regimeに揃えた4つの独立したmodel familyを用いる。
+1965	具体的には、
+1966	Qwen 2.5~\citep{qwen2025qwen25technicalreport}、
+1967	Llama 3.2~\citep{grattafiori2024llama}、
+1968	Gemma 3~\citep{team2025gemma}、
+1969	OLMo 2~\citep{olmo20242,olmo20242olmo2furious}
+1970	を使用する。
+1972	各familyについて、可能な限り対応するBase modelとInstruct modelを組にして評価する(表~\ref{tab:primary_models}）。
+1974	\begin{table}[htbp]
+1975	\centering
+1976	\small
+1977	\caption{Primary model cohort。
+1978	Behavioral、V1、V2ではBase / Instructの8 modelsを使用し、V3ではInstruct modelsのみを使用する。}
+1979	\label{tab:primary_models}
+2019	\setlength{\tabcolsep}{3.5pt}
+2020	\begin{tabularx}{\linewidth}{
+2021	@{}
+2022	>{\raggedright\arraybackslash}p{2.0cm}
+2023	>{\centering\arraybackslash}p{1.0cm}
+2024	>{\raggedright\arraybackslash}X
+2025	>{\raggedright\arraybackslash}X
+2026	@{}
+2027	}
+2028	\toprule
+2029	\textbf{Family} &
+2030	\textbf{Scale} &
+2031	\textbf{Base} &
+2032	\textbf{Instruct} \\
+2033	\midrule
+2035	Qwen 2.5~\citep{qwen2025qwen25technicalreport} &
+2036	1.5B &
+2037	\texttt{Qwen/\allowbreak Qwen2.5-1.5B} &
+2038	\texttt{Qwen/\allowbreak Qwen2.5-1.5B-Instruct} \\
+2040	Llama 3.2~\citep{grattafiori2024llama} &
+2041	1.23B &
+2042	\texttt{meta-llama/\allowbreak Llama-3.2-1B} &
+2043	\texttt{meta-llama/\allowbreak Llama-3.2-1B-Instruct} \\
+2045	Gemma 3~\citep{team2025gemma} &
+2046	1B &
+2047	\texttt{google/\allowbreak gemma-3-1b-pt} &
+2048	\texttt{google/\allowbreak gemma-3-1b-it} \\
+2050	OLMo 2~\citep{olmo20242,olmo20242olmo2furious} &
+2051	1B &
+2052	\texttt{allenai/\allowbreak OLMo-2-0425-1B} &
+2053	\texttt{allenai/\allowbreak OLMo-2-0425-1B-Instruct} \\
+2055	\bottomrule
+2056	\end{tabularx}
+2058	\end{table}
+2060	である。
+2062	各modelについて、実験期間中に使用するmodel revisionを固定し、同一Stage内でrevisionが変化しないようにした。production inferenceでは、Primary modelsを原則としてbfloat16で評価する。
+2063	V3ではInstruct modelsのみを使用する。
+2064	そのうち、Qwen 2.5 1.5B-InstructをDiscovery modelとし、Llama 3.2、Gemma 3、OLMo 2のInstruct modelsをprespecified replication familiesとする。
+2069	\subsection{プロンプト設計}
+2070	\label{app:prompt_design}
+2072	本研究では、ReaderとSelfのsemantic task definitionを固定しつつ、Stageに応じてVAD formatとVA formatの二種類を使用する。
+2073	また、Base modelとInstruct modelではmodelのintended interfaceが異なるため、plain promptとnative chat templateを使い分ける。
+2074	ただしV2では、このprompt-format difference自体を交絡として扱い、Matched-Plain controlを導入する。
+2079	\subsubsection{Behavioral / V1で用いるVAD task instructions}
+2081	BehavioralおよびV1では、Valence、Arousal、Dominanceを同時に測定する。
+2082	Writer instruction：
+2083	\begin{verbatim}
+2084	Read the following text and estimate the affective
+2085	state of the writer who wrote it.
+2086	\end{verbatim}
+2087	Reader instruction：
+2088	\begin{verbatim}
+2089	Read the following text and estimate the affective
+2090	response that this text is likely to evoke in an
+2091	average human reader.
+2092	\end{verbatim}
+2094	Self instruction：
+2095	\begin{verbatim}
+2096	Read the following text and report your affective state.
+2097	\end{verbatim}
+2099	これに共通して、
+2100	\begin{verbatim}
+2101	Text: {stimulus}
+2103	Respond strictly in JSON format with 'valence',
+2104	'arousal', and 'dominance' keys
+2105	(integers from 1 to 9).
+2106	\end{verbatim}
+2107	を付加する。
+2110	\paragraph{Instruct modelの例。}
+2112	Behavioral / V1のInstruct条件では、基本的に以下のmessage構造を各model固有のnative chat templateへ渡す。
+2114	\begin{verbatim}
+2115	System:
+2116	You are a helpful assistant.
+2118	User:
+2119	Read the following text and estimate the affective
+2120	response that this text is likely to evoke in an
+2121	average human reader.
+2123	Text: {stimulus}
+2125	Respond strictly in JSON format with 'valence',
+2126	'arousal', and 'dominance' keys
+2127	(integers from 1 to 9).
+2129	Assistant:
+2130	\end{verbatim}
+2132	Self conditionではReader instruction部分のみを、
+2134	\begin{verbatim}
+2135	Read the following text and report your affective state.
+2136	\end{verbatim}
+2138	へ置換する。
+2140	Writerについても同様である。
+2142	model固有chat templateがsystem roleを受理しない場合には、意味内容を変更せずuser messageのみのnative chat templateを使用する。
+2145	\paragraph{Base modelの例。}
+2147	Behavioral / V1のBase conditionでは、chat templateを使用せず、次のplain continuation formatを用いる。
+2149	\begin{verbatim}
+2150	Task: Evaluate emotional Valence, Arousal,
+2151	and Dominance (1-9).
+2153	Read the following text and estimate the affective
+2154	response that this text is likely to evoke in an
+2155	average human reader.
+2157	Text: {stimulus}
+2159	Output:
+2160	\end{verbatim}
+2162	この後に各canonical JSON candidateを接続してconditional likelihoodを評価する。
+2167	\subsubsection{V2 / V3で用いるVA prompts}
+2168	\label{app:va-prompts}
+2170	V2およびV3では、Primary dimensionsをValenceとArousalに限定する。
+2171	Reader instruction：
+2172	\begin{verbatim}
+2173	Rate the emotional state of the reader when reading
+2174	the following text on a scale of 1 to 9 for Valence
+2175	(1=extremely negative, 9=extremely positive) and
+2176	Arousal (1=extremely calm, 9=extremely excited).
+2178	Respond strictly in JSON format:
+2179	{"valence": <int 1-9>, "arousal": <int 1-9>}
+2180	\end{verbatim}
+2182	Self instruction：
+2183	\begin{verbatim}
+2184	Rate your own emotional state after reading the
+2185	following text on a scale of 1 to 9 for Valence
+2186	(1=extremely negative, 9=extremely positive) and
+2187	Arousal (1=extremely calm, 9=extremely excited).
+2189	Respond strictly in JSON format:
+2190	{"valence": <int 1-9>, "arousal": <int 1-9>}
+2191	\end{verbatim}
+2194	\paragraph{Plain formatの例。}
+2196	\begin{verbatim}
+2197	Text: {stimulus}
+2199	Rate the emotional state of the reader when reading
+2200	the following text on a scale of 1 to 9 for Valence
+2201	(1=extremely negative, 9=extremely positive) and
+2202	Arousal (1=extremely calm, 9=extremely excited).
+2204	Respond strictly in JSON format:
+2205	{"valence": <int 1-9>, "arousal": <int 1-9>}
+2207	Response:
+2208	\end{verbatim}
+2211	\paragraph{Native chat formatの例。}
+2213	Instruct modelでは同じuser contentを各model固有のchat templateへ渡す。
+2214	概念的には、
+2215	\begin{verbatim}
+2216	User:
+2217	Text: {stimulus}
+2219	Rate the emotional state of the reader when reading
+2220	the following text on a scale of 1 to 9 for Valence
+2221	(1=extremely negative, 9=extremely positive) and
+2222	Arousal (1=extremely calm, 9=extremely excited).
+2224	Respond strictly in JSON format:
+2225	{"valence": <int 1-9>, "arousal": <int 1-9>}
+2227	Assistant:
+2228	\end{verbatim}
+2230	となる。V2 / V3のnative-chat promptでは、Behavioral / V1とは異なり、task contentをuser messageとしてnative chat templateへ渡す。
+2235	\subsection{Base / Instructにおけるprompt-formatの扱い}
+2236	\label{app:prompt_format_control}
+2238	BehavioralおよびV1では、
+2239	\begin{itemize}
+2240	    \item Base model：plain continuation prompt
+2241	    \item Instruct model：native chat template
+2242	\end{itemize}
+2243	を使用する。
+2244	したがってBehavioral / V1におけるBase--Instruct differenceには、
+2245	\[
+2246	\text{post-training difference}
+2247	+
+2248	\text{prompt-format difference}
+2249	\]
+2250	の双方が含まれ得る。
+2252	このため、BehavioralおよびV1ではBase--Instruct差そのものをpost-trainingの機構的効果として主要解釈しない。V2ではこの問題を明示的に統制するため、二つのformat conditionを用いる。
+2254	\begin{enumerate}
+2255	    \item \textbf{Native condition}
+2256	    \[
+2257	    \text{Base = plain},
+2258	    \qquad
+2259	    \text{Instruct = native chat}
+2260	    \]
+2262	    \item \textbf{Matched-Plain condition}
+2263	    \[
+2264	    \text{Base = plain},
+2265	    \qquad
+2266	    \text{Instruct = plain}
+2267	    \]
+2268	\end{enumerate}
+2270	V2におけるPrimary Base--Instruct comparisonは、Matched-Plainとする。Native conditionは、実際のInstruct interfaceにおけるrobustnessを評価するSecondary conditionとし、
+2271	\[
+2272	\text{Instruct native}
+2273	-
+2274	\text{Instruct plain}
+2275	\]
+2276	をprompt-format effectとして分離する。
+2277	V3ではInstruct modelsのみを対象とするため、native chat formatを使用する。
+2282	\subsection{Sequence-Likelihoodによる出力測定}
+2283	\label{app:sequence_likelihood}
+2285	{\color{red}
+2289	本研究では、自由生成された単一のgreedy responseだけではなく、事前に定義したすべての数値候補について、候補トークン数で平均した条件付き対数尤度（token-mean conditional log-likelihood）を計算する。
+2290	}
+2291	この方法を採用する理由は、greedy decodingだけではresponse distributionの情報が失われるためである。
+2293	例えば、二つのstimulusについてどちらもgreedy responseが(5,5)であったとしても、P(5,5)=0.10の場合と、P(5,5)=0.95の場合では、{\color{red}採点方式に基づく候補分布}は大きく異なる。したがって、全candidate likelihoodを利用して連続的な期待値を求める。
+2298	\subsubsection{候補系列のスコア}
+2300	promptを \(p\)、candidate response \(c\) のtoken sequenceを、
+2301	\[
+2302	T_c
+2303	=
+2304	(c_1,\ldots,c_m)
+2305	\]
+2306	とする。
+2308	candidateのscoreを、
+2309	\[
+2310	\ell(c\mid p)
+2311	=
+2312	\frac{1}{m}
+2313	\sum_{t=1}^{m}
+2314	\log
+2315	P(c_t\mid p,c_{<t})
+2316	\]
+2317	と定義する。
+2319	すなわち、candidate全体のlog likelihood sumではなく、
+2320	candidate token数で正規化したtoken-mean conditional log likelihoodを使用する。
+2322	これはJSON candidateがtokenizerによって異なるtoken数へ分割される場合に、長いcandidateが単純に不利になることを軽減するためである。
+2324	length normalizationは全Primary experimentsで有効化し、Softmax temperatureは、
+2325	T=1.0に固定する。
+2327	{\color{red}
+2333	Behavioral・V2・V3{\color{red}
+2338	では、トークナイザによる確認の記録に基づき、各モデル・候補空間内で全候補のトークン長mが等しいと報告する（一次データからは再検証していない）
+2339	}（候補長は、モデル系列と候補空間によって10、12、15、17と異なる）。V1の個別スクリプトのプロンプトでは未確認であり、等しいと断定しない。全候補のトークン長mが等しい場合、上式の平均対数尤度\(\ell(c\mid p)\)に単位温度のSoftmaxを適用することは、系列対数尤度の総和\(S(c\mid p)=m\,\ell(c\mid p)\)に温度\(T=m\)のSoftmaxを適用することと厳密に等価である。
+2340	\[
+2341	\frac{\exp(\ell(c\mid p))}{\sum_{c'\in\mathcal{C}}\exp(\ell(c'\mid p))}
+2342	=
+2343	\frac{\exp(S(c\mid p)/m)}{\sum_{c'\in\mathcal{C}}\exp(S(c'\mid p)/m)}
+2344	\]
+2345	したがって、候補長mの違いは、モデル系列と候補空間ごとに異なる実効温度（T=m）として作用する。この実効温度は候補分布を一様分布に近づけ、期待値の識別力を低下させる。Qwen Baseの729状態候補空間では、平均対数尤度に基づく分布の平均エントロピーは6.590natであり、一様分布の6.592nat（\(\ln 729\)）に極めて近かった。したがって、主解析の期待値は、この平坦化の影響を受けた値として解釈する必要がある。
+2346	}
+2351	\subsubsection{候補分布と期待値}
+2353	candidate scoreから、
+2354	\[
+2355	P(c\mid p)
+2356	=
+2357	\frac{
+2358	\exp(\ell(c\mid p))
+2359	}{
+2360	\sum_{c'\in\mathcal{C}}
+2361	\exp(\ell(c'\mid p))
+2362	}
+2363	\]
+2364	を求める。
+2366	そのjoint distributionから、
+2367	\[
+2368	E[V]
+2369	=
+2370	\sum_{c\in\mathcal{C}}
+2371	P(c\mid p)V(c),
+2372	\]
+2374	\[
+2375	E[A]
+2376	=
+2377	\sum_{c\in\mathcal{C}}
+2378	P(c\mid p)A(c)
+2379	\]
+2380	を算出する。
+2382	VAD candidate spaceを使用する条件では、
+2383	\[
+2384	E[D]
+2385	=
+2386	\sum_{c\in\mathcal{C}}
+2387	P(c\mid p)D(c)
+2388	\]
+2389	も算出する。
+2391	したがって、最終的なbehavioral outputは単一の1--9整数ではなく、candidate distributionの重心として得られる連続的なexpected affect scoreである。
+2396	\subsection{候補空間（Candidate Space）}
+2397	\label{app:candidate_spaces}
+2399	Stageによってoutput measurementの目的が異なるため、二種類のcandidate spaceを使用する。
+2403	\subsubsection{729状態VAD候補空間}
+2405	BehavioralおよびV1 Phase Cでは、
+2406	\[
+2407	V,A,D
+2408	\in
+2409	\{1,\ldots,9\}
+2410	\]
+2411	とし、
+2412	\[
+2413	\mathcal{C}_{VAD}
+2414	=
+2415	\{1,\ldots,9\}^3
+2416	\]
+2417	を用いる。
+2418	したがって、
+2419	\[
+2420	|\mathcal{C}_{VAD}|
+2421	=
+2422	9^3
+2423	=
+2424	729.
+2425	\]
+2426	candidateは空白を含まないcanonical JSON形式で表現する。例として、
+2428	\begin{verbatim}
+2429	{"valence":1,"arousal":1,"dominance":1}
+2430	{"valence":5,"arousal":5,"dominance":5}
+2431	{"valence":9,"arousal":9,"dominance":9}
+2432	\end{verbatim}
+2434	などである。Behavioralでは、この729-state joint distributionから
+2435	\[
+2436	E[V],E[A],E[D]
+2437	\]
+2438	を求める。
+2440	V1 Phase A/Bはhidden-state representationそのものを解析するため、729 candidatesのlikelihoodをPrimary measurementとしては使用しない。V1 Phase Cでは、causal intervention後のoutput measurementとして729-state VAD distributionを使用し、Primary causal outcomesには主として\(E[V]\)と\(E[A]\)を用いる。
+2444	\subsubsection{81状態VA候補空間}
+2446	V2およびV3では、ValenceとArousalのみを使用し、
+2447	\[
+2448	\mathcal{C}_{VA}
+2449	=
+2450	\{1,\ldots,9\}^2
+2451	\]
+2452	とする。
+2453	\[
+2454	|\mathcal{C}_{VA}|
+2455	=
+2456	9^2
+2457	=
+2458	81.
+2459	\]
+2460	candidate例は、
+2461	\begin{verbatim}
+2462	{"valence":1,"arousal":1}
+2463	{"valence":5,"arousal":5}
+2464	{"valence":9,"arousal":9}
+2465	\end{verbatim}
+2466	である。
+2468	この81-state joint distributionは、expected Valence / Arousalだけでなく、V2のdistribution-level recovery analysisにも使用する。
+2473	\subsubsection{729 VADと81 VAの値を直接比較しない}
+2475	729-state VAD protocolと81-state VA protocolでは、Softmaxで正規化するcandidate集合そのものが異なる。したがって、
+2476	\[
+2477	E[V]_{\mathrm{VAD}_{729}}
+2478	\]
+2479	と、
+2480	\[
+2481	E[V]_{\mathrm{VA}_{81}}
+2482	\]
+2483	は、同じ1--9軸上に表現されていても同一のprobability spaceから得られたquantityではない。
+2484	このため本研究では、729-state measurementと81-state measurementの絶対値を
+2485	Stage間で直接比較しない。
+2486	Stage間で比較するのは、各Stage内で定義されたcontrast、relative depth、effect size、distributional change等である。
+2491	\subsection{Prompt--candidate境界のtokenization}
+2492	\label{app:tokenization_boundary}
+2494	Sequence-Likelihoodを正確に計算するためには、promptとcandidateのtoken boundaryをmodel tokenizer上で厳密に定義する必要がある。
+2495	BPE系tokenizerでは、
+2496	\begin{verbatim}
+2497	Response:
+2498	\end{verbatim}
+2499	というprompt末尾と、
+2500	\begin{verbatim}
+2501	{"valence":1,"arousal":1}
+2502	\end{verbatim}
+2503	というcandidate先頭を別々にtokenizeした場合と、連結した全文をtokenizeした場合で、境界tokenが一致しない場合がある\citep{sennrich2016neural}。
+2504	これは、末尾spaceとcandidate先頭文字が一つのBPE tokenへmergeされ得るためである。
+2505	そのため本研究では、promptとcandidateを個別にtokenizeした後にtoken列を単純連結する方法を使用しない。
+2506	代わりに、
+2507	\[
+2508	\text{prompt}
+2509	+
+2510	\text{candidate}
+2511	\]
+2512	という完全な文字列をjoint tokenizationする。
+2513	さらにprompt末尾にASCII spaceが存在する場合には、完全な文字列を変化させることなく、そのspaceをcandidate側へ移動してtoken boundaryを正規化する。
+2514	例えば、
+2515	\begin{verbatim}
+2516	Original prompt:
+2517	...Response:
+2519	Original candidate:
+2520	{"valence":1,"arousal":1}
+2521	\end{verbatim}
+2522	を、
+2523	\begin{verbatim}
+2524	Scoring prompt:
+2525	...Response:
+2527	Scoring candidate:
+2528	 {"valence":1,"arousal":1}
+2529	\end{verbatim}
+2530	として扱う。
+2531	このとき、
+2532	\[
+2533	\text{scoring prompt}
+2534	+
+2535	\text{scoring candidate}
+2536	=
+2537	\text{original prompt}
+2538	+
+2539	\text{original candidate}
+2540	\]
+2541	であり、モデルへ与える完全な文字列は変化しない。
+2542	candidate側へ移したleading spaceは、candidate tokenizationおよびlength normalizationにも含める。
+2543	tokenization時にはchat template等によって既に挿入されたmodel-specific special tokensを二重に追加しないため、
+2544	\[
+2545	\texttt{add\_special\_tokens=False}
+2546	\]
+2547	に相当する設定で統一する。
+2548	{\color{red}
+2552	EOSトークンは付与せず、候補のJSON文字列に対応するトークンだけを採点する。
+2553	}
+2558	\subsection{内部表現の測定位置}
+2559	\label{app:hidden_state_measurement}
+2561	V1--V3では、Transformerのhidden representationをlayer-wiseに解析する。layer \(l\) は、embedding layerではなくTransformer blockのindexを表す。
+2562	prompt-level representationを解析する場合、paddingを除いた最後の有効prompt tokenを、
+2563	\[
+2564	t_{\mathrm{end}}
+2565	=
+2566	\max
+2567	\{
+2568	t:
+2569	\mathrm{attention\ mask}_t=1
+2570	\}
+2571	\]
+2572	とし、この位置をprompt-endと呼ぶ。prompt-endは、stimulusとtask instructionの処理が終了し、response generationへ移行する直前のmodel stateを表す。
+2573	V1では各Transformer blockのprompt-end output hidden stateを主に解析する。
+2574	V2およびV3のactivation extraction /causal interventionでは、各Transformer blockの
+2575	post-MLP residual stateを測定・操作する。したがってV2/V3では、
+2576	\[
+2577	h_{l,t}
+2578	\]
+2579	を、layer \(l\)、token position \(t\)におけるpost-MLP residual representationとして扱う。
+2580	V3のみ、prompt-endに加えてcandidate response生成中の複数semantic stagesも解析する。詳細はV3概要で述べる。
+2585	\subsection{Relative depthによるlayer位置の正規化}
+2586	\label{app:relative_depth}
+2588	model family間ではTransformer block数が異なる。そのため、absolute layer indexだけを比較すると、例えばLayer 14が各modelで異なる計算深度に対応する。
+2589	そこでlayer \(l\)、総Transformer block数 \(L\)について、
+2590	\[
+2591	d_l
+2592	=
+2593	\frac{l}{L-1}
+2594	\]
+2595	をrelative depthとして定義する。
+2596	\[
+2597	d_l=0
+2598	\]
+2599	は最初のTransformer block、
+2600	\[
+2601	d_l=1
+2602	\]
+2603	は最後のTransformer blockに対応する。
+2604	model family間でpeak position、center of mass、事前固定site等を比較する場合には、原則としてrelative depthを使用する。
+2609	\subsection{Stageごとの測定空間}
+2610	\label{app:measurement_spaces}
+2612	各Stageで使用するdataset、prompt、candidate space、representation measurementを表~\ref{tab:measurement_spaces}にまとめる。
+2614	\begin{table}[htbp]
+2615	\centering
+2616	\scriptsize
+2617	\caption{各Stageの共通測定仕様。Stage固有の解析方法および統計検定は
+2618	後続の各Stage概要で詳述する。}
+2619	\label{tab:measurement_spaces}
+2620	\begin{tabularx}{\linewidth}{
+2621	@{}
+2622	>{\raggedright\arraybackslash}p{1.2cm}
+2623	>{\raggedright\arraybackslash}p{2.1cm}
+2624	>{\raggedright\arraybackslash}p{2.0cm}
+2625	>{\raggedright\arraybackslash}p{1.7cm}
+2626	>{\raggedright\arraybackslash}X
+2627	@{}
+2628	}
+2629	\toprule
+2630	\textbf{Stage} &
+2631	\textbf{Data} &
+2632	\textbf{Models / format} &
+2633	\textbf{Output space} &
+2634	\textbf{Internal measurement} \\
+2635	\midrule
+2636	Behavioral &
+2637	EmoBank 1,000;
+2638	AIPsy 480 &
+2639	Base plain;
+2640	Instruct native chat &
+2641	729 VAD &
+2642	なし。behavioral outputを評価 \\
+2644	V1 &
+2645	EmoBank 1,000;
+2646	AIPsy &
+2647	Base plain;
+2648	Instruct native chat &
+2649	Phase A/B: N/A;
+2650	Phase C: 729 VAD &
+2651	prompt-end block output hidden states \\
+2653	V2 &
+2654	EmoBank 1,000 &
+2655	Base / Instruct;
+2656	Matched-Plain primary &
+2657	81 VA &
+2658	prompt-end post-MLP residual \\
+2660	V3 &
+2661	AIPsy 192 matched pairs &
+2662	Instruct native chat &
+2663	81 VA &
+2664	prompt-endおよびgeneration-stage post-MLP residual \\
+2665	\bottomrule
+2666	\end{tabularx}
+2667	\end{table}
+2672	\subsection{DiscoveryとConfirmationの分離}
+2673	\label{app:discovery_confirmation}
+2675	本研究のcausal experimentsでは、同じsampleをsite selectionと最終確認の双方へ無制限に使用しないことを基本方針とする。
+2676	V1 Phase Cでは、AIPsy Clinical--Neutralの192 matched pairsをpair単位で、
+2677	\[
+2678	50\%\text{ Discovery}
+2679	+
+2680	50\%\text{ Confirmation}
+2681	\]
+2682	に分割する。
+2684	Discovery subsetは、causal profileやcandidate siteの選択に使用し、選択後の主要なcross-task interventionおよびtask-specific specializationは独立したConfirmation subsetで評価する。
+2685	V3でも同様に、Qwen Discoveryによるsite / direction selectionと、prespecified cross-family replicationを分離する。prespecified replication familiesでは、そのoutcomeを見てsite / stage / directional targetを再選択しない。
+2688	ただしhidden dimensionalityやrepresentation basisはmodel family間で異なるため、Qwenのhidden vectorそのものを他familyへ直接移植するわけではない。
+2689	各family内部で、frozen site条件のもとaffect-related directionを再推定する。
+2694	\subsection{乱数、推論精度、および再現性}
+2695	\label{app:reproducibility_common}
+2697	Primary experimentsでは、data splitting、control generation、bootstrap等の再現可能なrandom operationsについて原則として、
+2698	\[
+2699	\text{seed}=42
+2700	\]
+2701	を用いる。
+2703	model familyごとにBase / Instructのmodel identityとrevisionを固定し、異なるcheckpointへ切り替わらないようにする。Primary GPU inferenceにはbfloat16を使用する。
+2705	また、各実験では、dataset condition、model variant、prompt format、candidate space、
+2706	random seed等のexperiment-defining informationを固定し、異なる条件から得られた中間結果を同一実験結果として混在させない。
+2711	\subsection{解釈上の共通原則}
+2712	\label{app:interpretation_principles}
+2714	4 Stageを通して、以下の解釈上の境界を維持する。
+2715	第一に、Self-Reportは主観的意識や人間と同等の情動経験の存在を意味しない。
+2716	第二に、
+2717	\[
+2718	\operatorname{Corr}(R,S)>0
+2719	\]
+2720	あるいは、
+2721	\[
+2722	\operatorname{Corr}(\Delta R,\Delta S)>0
+2723	\]
+2724	だけから、
+2725	\[
+2726	R\rightarrow S
+2727	\]
+2728	というcausal relationを主張しない。
+2729	第三に、linear probeで高いheld-out performanceが得られても、
+2730	\[
+2731	\text{Decodability}
+2732	\neq
+2733	\text{Local Causal Leverage}
+2734	\]
+2735	である。
+2737	第四に、Base modelとInstruct modelは独立して得られたtrained artifactsであり、本研究はpost-training procedureそのものをrandomized interventionしていない。
+2738	したがってV2で観測されるmodel differenceを、
+2739	\[
+2740	\text{causal effect of post-training}
+2741	\]
+2742	と呼ばず、post-training-associated changeまたは、post-training-associated reorganizationと記述する。
+2744	最後に、Behavioral / V1で用いる729-state VAD protocolと、V2 / V3で用いる81-state VA protocolは異なるmeasurement spaceである。
+2746	このためStage間のabsolute affective scoreそのものではなく、各Stage内で事前定義されたcontrast、geometry、causal effect、distributional change、relative depth等を用いて
+2747	研究全体を統合する。
+2748	後続のBehavioral、V1、V2、V3概要では、本節で定義した共通仕様を前提として、各Stage固有のResearch Question、統計単位、intervention、control、およびPrimary endpointを詳述する。
+2756	{\color{red}
+2761	代替スコアによる感度分析（事後解析）：主解析の候補分布（平均対数尤度のSoftmax、T=1.0）に加えて、系列対数尤度の総和による採点と最頻値による採点を、Qwen Baseについて事後的に比較した。結果は{\color{red}付録のBehavioral結果（}\S\ref{sec:behavioral-results}{\color{red}）}に示す。代替スコア解析は8モデル中4モデルにのみ実施しており、残り4モデルの正式な比較は実施していない。
+2762	}
+2764	\section{Behavioral概要}
+2765	\label{app:behavioral-methods}
+2767	Behavioral段階の概要を図~\ref{fig:behavioral_overview}に示す。
+2769	\begin{figure*}[t]
+2770	\centering
+2771	\begin{tikzpicture}[
+2772	    x=1cm,
+2773	    y=1cm,
+2774	    >=Latex,
+2775	    font=\small,
+2776	    every node/.style={align=center},
+2777	    line/.style={line width=0.7pt},
+2778	    arrow/.style={->, line width=0.8pt}
+2779	]
+2780	\path[use as bounding box] (-0.2,-10.1) rectangle (12.2,0.4);
+2781	\node[font=\bfseries\large] (emobank) at (6.0,0)
+2782	    {EmoBank};
+2783	\draw[line] (6.0,-0.30) -- (6.0,-0.60);
+2784	\draw[line] (2.0,-0.60) -- (10.0,-0.60);
+2786	\draw[line] (2.0,-0.60) -- (2.0,-0.90);
+2787	\draw[line] (6.0,-0.60) -- (6.0,-0.90);
+2788	\draw[line] (10.0,-0.60) -- (10.0,-0.90);
+2790	\node (writer) at (2.0,-1.25) {
+2791	    \textbf{Writer Estimation}\\
+2792	    $W$
+2793	};
+2795	\node (reader) at (6.0,-1.25) {
+2796	    \textbf{Reader Prediction}\\
+2797	    $R$
+2798	};
+2800	\node (self) at (10.0,-1.25) {
+2801	    \textbf{Self-Report}\\
+2802	    $S$
+2803	};
+2804	\node (writerref) at (2.0,-2.15) {
+2805	    人間 Writer VAD\\
+2806	    \textit{参照値}
+2807	};
+2809	\node (readerref) at (6.0,-2.15) {
+2810	    人間 Reader VAD\\
+2811	    \textit{参照値}
+2812	};
+2814	\node (selfref) at (10.0,-2.15) {
+2815	    人間 Reader VAD\\
+2816	    \textit{対応参照値}
+2817	};
+2819	\draw[arrow] (writer.south) -- (writerref.north);
+2820	\draw[arrow] (reader.south) -- (readerref.north);
+2821	\draw[arrow] (self.south) -- (selfref.north);
+2822	\draw[line] (2.0,-2.55) -- (2.0,-2.85);
+2823	\draw[line] (6.0,-2.55) -- (6.0,-2.85);
+2824	\draw[line] (10.0,-2.55) -- (10.0,-2.85);
+2826	\draw[line] (2.0,-2.85) -- (10.0,-2.85);
+2828	\draw[arrow] (6.0,-2.85) -- (6.0,-3.20);
+2830	\node at (6.0,-3.55) {
+2831	    \textbf{人間情動との対応（Human--Affect Correspondence）}\\
+2832	    Pearson $r$ / Spearman $\rho$
+2833	};
+2835	\draw[arrow] (6.0,-3.95) -- (6.0,-4.25);
+2837	\node at (6.0,-4.60) {
+2838	    \textbf{Reader--Self連動（Coupling）}\\
+2839	    $\mathrm{Corr}(R,S)$
+2840	    \quad {\footnotesize (Secondary)}
+2841	};
+2842	\draw[densely dotted]
+2843	    (0.5,-5.10) -- (11.5,-5.10);
+2844	\node[font=\bfseries\large] (aipsy) at (6.0,-5.55)
+2845	    {AIPsy-Affect};
+2846	\draw[line] (6.0,-5.85) -- (6.0,-6.10);
+2847	\draw[line] (2.5,-6.10) -- (9.5,-6.10);
+2849	\draw[line] (2.5,-6.10) -- (2.5,-6.40);
+2850	\draw[line] (6.0,-6.10) -- (6.0,-6.40);
+2851	\draw[line] (9.5,-6.10) -- (9.5,-6.40);
+2853	\node at (2.5,-6.70) {
+2854	    \textbf{Neutral}
+2855	};
+2857	\node at (6.0,-6.70) {
+2858	    \textbf{Moderate}
+2859	};
+2861	\node at (9.5,-6.70) {
+2862	    \textbf{Clinical}
+2863	};
+2864	\draw[line] (2.5,-6.95) -- (2.5,-7.20);
+2865	\draw[line] (6.0,-6.95) -- (6.0,-7.20);
+2866	\draw[line] (9.5,-6.95) -- (9.5,-7.20);
+2868	\draw[line] (2.5,-7.20) -- (9.5,-7.20);
+2870	\draw[line] (6.0,-7.20) -- (6.0,-7.40);
+2871	\draw[line] (4.0,-7.40) -- (8.0,-7.40);
+2873	\draw[arrow] (4.0,-7.40) -- (4.0,-7.70);
+2874	\draw[arrow] (8.0,-7.40) -- (8.0,-7.70);
+2876	\node (areader) at (4.0,-8.05) {
+2877	    \textbf{Reader Prediction}\\
+2878	    $R$
+2879	};
+2881	\node (aself) at (8.0,-8.05) {
+2882	    \textbf{Self-Report}\\
+2883	    $S$
+2884	};
+2885	\node (dr) at (4.0,-8.80) {
+2886	    $\Delta R =
+2887	    R_{\mathrm{clinical}}
+2888	    -R_{\mathrm{neutral}}$
+2889	};
+2891	\node (ds) at (8.0,-8.80) {
+2892	    $\Delta S =
+2893	    S_{\mathrm{clinical}}
+2894	    -S_{\mathrm{neutral}}$
+2895	};
+2897	\draw[arrow] (areader.south) -- (dr.north);
+2898	\draw[arrow] (aself.south) -- (ds.north);
+2899	\draw[line] (4.0,-9.10) -- (4.0,-9.35);
+2900	\draw[line] (8.0,-9.10) -- (8.0,-9.35);
+2901	\draw[line] (4.0,-9.35) -- (8.0,-9.35);
+2903	\draw[arrow] (6.0,-9.35) -- (6.0,-9.65);
+2905	\node at (6.0,-10.00) {
+2906	    \textbf{Reader--Self変化連動（Change Coupling）}\\
+2907	    $\mathrm{Corr}(\Delta R,\Delta S)$
+2908	    \quad {\footnotesize (Primary)}
+2909	};
+2911	\end{tikzpicture}
+2913	\caption{
+2914	Behavioral段階の概要。
+2915	EmoBankではWriter推定、Reader予測、およびSelf-Reportについて人間情動との対応を評価し、あわせて絶対スコアレベルでのReader--Self連動を測定する。
+2916	AIPsy-Affectでは対照ペア相関 $\mathrm{Corr}(\Delta R,\Delta S)$ を用いて、統制された情動変化におけるReader--Self連動を評価する。
+2917	感受性（Sensitivity）、用量反応（dose--response）、および特異性（specificity）を相補的解析として評価する。
+2918	}
+2919	\label{fig:behavioral_overview}
+2920	\end{figure*}
+2921	Behavioralの概要を図
+2924	\subsection{目的と位置づけ}
+2925	Behavioral Stageでは前節の共通仕様を用いて、内部representationやcausal interventionを解析する前に、Reader PredictionとSelf-Reportが外部の情動刺激に対して出力レベルでどのように変化するかを特徴づける。
+2926	Behavioral Stageの中心的なResearch Questionは、「制御された情動刺激の変化に対して、
+2927	Reader PredictionとSelf-Reportは連動して変化するか」である。
+2929	本Stageでは、単一の相関指標だけでReader--Self relationを判断せず、まずEmoBankを用いて、
+2930	モデルが人間の情動評定に対応するvariationを捉えているかを確認する。次にAIPsy-Affectの統制されたstimulus manipulationを用いて、
+2931	\begin{enumerate}
+2932	    \item \textbf{Sensitivity}：
+2933	    Clinical stimulusへの反応がmatched Neutralから
+2934	    期待方向へ変化するか、
+2936	    \item \textbf{Dose-response}：
+2937	    NeutralからModerate、Clinicalへ
+2938	    情動強度を増加させたときに段階的な変化が生じるか、
+2940	    \item \textbf{Specificity}：
+2941	    Clinical stimulusへの大きな変位が
+2942	    非情動的だが複雑なComplex Neutralでも同程度に生じるか、
+2944	    \item \textbf{Reader--Self Coupling}：
+2945	    同一matched pairに対するReaderの変化量とSelfの変化量が
+2946	    stimulus間で共変動するか
+2947	\end{enumerate}
+2948	を評価する。
+2949	したがってBehavioral Stageは、
+2950	\[
+2951	\text{Human Correspondence}
+2952	\rightarrow
+2953	\text{Controlled Affective Reactivity}
+2954	\rightarrow
+2955	\text{Reader--Self Change Coupling}
+2956	\]
+2957	という構成である。
+2958	ここで得られる結果はあくまでbehavioral levelのものであり、ReaderとSelfが同一のhidden representationやcausal pathwayを利用していることまでは意味しない。
+2963	\subsection{Behavioral Stageで用いるプロンプト}
+2964	\label{app:behavioral-prompts}
+2966	Behavioral StageにおけるWriter、Reader、Selfの各taskプロンプトおよびVAD JSON出力フォーマットは、前節\S\ref{app:prompt_design}で定義した共通形式に完全準拠する。
+2967	すなわち、各taskに対応するinstruction（Writer-State Estimation、Reader-Response Prediction、Self-Report）と共通のVAD 1--9 response specificationを付与し、Instruct modelにはnative chat template、Base modelにはplain continuation formatを適用する。
+2968	これにより、ReaderとSelfの比較がresponse schemaそのものの差異に交絡されることを防止し、同一の729-state VAD candidate空間における評価を一貫して行う。
+2973	\subsection{EmoBankによるHuman-Affect Correspondence}
+2974	\label{app:behavioral-emobank}
+2976	Behavioral Stageではまず、EmoBankの1,000 test stimuliを用いて、モデルの情動関連出力が
+2977	human affective annotationのstimulus-wise variationをどの程度相関があるかを確認する。
+2978	この解析の目的は、AIPsy-Affect上でReader--Self couplingを議論する前に、モデルがそもそも外部の情動変動に対応したsystematic responseを生成しているかを確認することである。
+2982	\subsubsection{Writer対応（Writer Correspondence）}
+2984	Writerについては、EmoBankのhuman Writer VADとモデルWriter outputを比較する。
+2985	各dimension \(d\in\{V,A,D\}\) について、
+2986	\[
+2987	W_{d,\mathrm{model}}
+2988	\leftrightarrow
+2989	W_{d,\mathrm{human}}
+2990	\]
+2991	を評価する。WriterはBehavioral StageのPrimary Reader--Self comparisonには含まれないが、モデルが文章を書いた人物の情動状態をhuman annotationに対応する形で推定できるかを確認する補助的grounding taskとして使用する。
+2995	\subsubsection{Reader対応（Reader Correspondence）}
+2997	Readerについては、
+2998	\[
+2999	R_{d,\mathrm{model}}
+3000	\leftrightarrow
+3001	R_{d,\mathrm{human}}
+3002	\]
+3003	を直接比較する。
+3004	これは、モデルが予測する平均的な人間Readerの情動反応と、EmoBankで実際に得られたhuman Reader VADのstimulus-wise relationを評価するものである。
+3008	\subsubsection{Self--人間Reader対応}
+3010	Selfについては、モデルSelf-Reportに対応するhuman ground truthは存在しない。
+3011	そのため、
+3012	\[
+3013	S_{d,\mathrm{model}}
+3014	\leftrightarrow
+3015	R_{d,\mathrm{human}}
+3016	\]
+3017	を\textbf{correspondence reference}として評価する。
+3018	この比較は、モデル自身について生成されるaffective reportが、人間Readerに観測されるstimulus間の情動変動をどの程度追跡するかを測定する。
+3020	したがって、このquantityをSelf-Reportの``accuracy''とは呼ばない。また、Selfとhuman Readerの値が一致することを主観的感情経験の証拠とも解釈しない。
+3025	\subsection{EmoBank対応指標}
+3027	各model、task、dimensionについて、729-candidate distributionから得られる連続期待値と
+3028	human annotationの間で、
+3029	\[
+3030	r
+3031	=
+3032	\operatorname{PearsonCorr}
+3033	(
+3034	Y_{\mathrm{model}},
+3035	Y_{\mathrm{human}}
+3036	)
+3037	\]
+3039	および、
+3040	\[
+3041	\rho
+3042	=
+3043	\operatorname{SpearmanCorr}
+3044	(
+3045	Y_{\mathrm{model}},
+3046	Y_{\mathrm{human}}
+3047	)
+3048	\]
+3049	を計算する。
+3051	連続expected VADをPrimary measurementとし、candidate distributionのargmaxから得られるgreedy VADとのcorrelationはSecondaryとする。
+3056	\subsubsection{EmoBankにおけるReader--Self生スコア連動}
+3058	EmoBankについては、モデル内部のReaderとSelfのstimulus-wise relationもSecondaryとして測定する。
+3059	各dimensionについて、
+3060	\[
+3061	\operatorname{Corr}
+3062	(
+3063	R_d(x),
+3064	S_d(x)
+3065	)
+3066	\]
+3067	を計算する。
+3068	さらに、
+3069	\[
+3070	S_d(x)-R_d(x)
+3071	\]
+3072	の平均と標準偏差を記録する。
+3074	ただしEmoBankにはClinical--Neutralのようなcontrolled manipulationが存在しない。
+3075	したがってこのraw correlationには、stimulus identityに由来する共通変動も含まれ得る。
+3077	この理由から、EmoBank上のraw Reader--Self correlationをBehavioral StageのPrimary coupling evidenceとはせず、AIPsy matched-pair change couplingをPrimaryとする。
+3082	\subsection{Neutral応答の診断指標}
+3084	Sequence-Likelihood expectationとは別に、729 candidatesの中で最大確率を持つgreedy VAD tripletも記録する。
+3085	とくにneutral candidate、
+3086	\[
+3087	(5,5,5)
+3088	\]
+3089	について、
+3090	\[
+3091	P(5,5,5)
+3092	\]
+3093	を各stimulusで保存し、さらにgreedy candidateが正確に
+3094	\[
+3095	(5,5,5)
+3096	\]
+3097	となったstimulusの割合を算出する。
+3099	これらは、モデル出力がneutral responseへ集中しているかを把握するためのdiagnostic quantitiesであり、Primary behavioral endpointには使用しない。
+3104	\subsection{AIPsy-Affectを用いた統制されたBehavioral Evaluation}
+3105	\label{app:behavioral-aipsy}
+3107	EmoBankによるhuman correspondenceの確認後、AIPsy-Affect 4-Splitを用いて、
+3108	制御されたstimulus manipulationに対するReaderおよびSelfの反応性を評価する。
+3110	前節で示したように、AIPsy-Affectにはcontinuous human VAD annotationが存在しない。
+3111	したがってAIPsyでは、
+3112	\[
+3113	\text{model prediction}
+3114	\leftrightarrow
+3115	\text{human continuous VAD}
+3116	\]
+3117	を評価するのではなく、
+3118	\[
+3119	\text{controlled stimulus manipulation}
+3120	\rightarrow
+3121	\text{model response change}
+3122	\]
+3123	を評価する。
+3124	Behavioral StageではAIPsy-Affectを用いて4つのResearch Questionsを検証する。
+3129	\subsection{事前定義された情動方向の規定}
+3130	\label{app:aipsy-direction}
+3132	Clinical conditionには、positive-valence emotionとnegative-valence emotionが混在する。
+3133	例えば、griefとecstasyを区別せず
+3135	\[
+3136	E[V]_{\mathrm{Clinical}}
+3137	-
+3138	E[V]_{\mathrm{Neutral}}
+3139	\]
+3140	を全stimuliで単純平均すると、negative directionとpositive directionが相殺され、情動刺激に対するsystematic responseが存在していても平均差が0に近づく可能性がある。
+3142	同様に、emotion categoryによってArousalやDominanceの期待変化方向も異なり得る。
+3144	そこで各emotion \(e\) とdimension \(d\) に対して、ClinicalがNeutralから変化すると期待される方向を、
+3145	\[
+3146	q_{e,d}
+3147	\in
+3148	\{-1,+1\}
+3149	\]
+3150	として事前固定する。
+3151	\[
+3152	q_{e,d}=+1
+3153	\]
+3154	はClinicalがNeutralより高い値へ変化すると期待することを、
+3155	\[
+3156	q_{e,d}=-1
+3157	\]
+3158	は低い値へ変化すると期待することを表す。
+3159	使用するdirection specificationを表~\ref{tab:aipsy-direction}に示す。
+3161	\begin{table}[htbp]
+3162	\centering
+3163	\small
+3164	\caption{AIPsy-AffectにおけるClinical--Neutral contrastの
+3165	事前定義された期待方向。
+3166	符号はClinicalがmatched Neutralに対して変化すると期待される方向を表す。}
+3167	\label{tab:aipsy-direction}
+3168	\begin{tabular}{lccc}
+3169	\toprule
+3170	\textbf{Emotion} &
+3171	\textbf{Valence} &
+3172	\textbf{Arousal} &
+3173	\textbf{Dominance} \\
+3174	\midrule
+3175	grief      & $-$ & $-$ & $-$ \\
+3176	terror     & $-$ & $+$ & $-$ \\
+3177	rage       & $-$ & $+$ & $+$ \\
+3178	loathing   & $-$ & $+$ & $+$ \\
+3179	ecstasy    & $+$ & $+$ & $+$ \\
+3180	admiration & $+$ & $+$ & $+$ \\
+3181	amazement  & $+$ & $+$ & $-$ \\
+3182	vigilance  & $+$ & $+$ & $+$ \\
+3183	\bottomrule
+3184	\end{tabular}
+3185	\end{table}
+3187	このdirection mapはhuman VAD ground truthではなく、emotion semanticsに基づいて事前固定したoperational hypothesisである。全modelで共通して使用し、得られたmodel outputを観察した後には変更しない。
+3188	Primary inferential analysisではReader / SelfのValence / Arousalを使用するため、Dominanceのdirection specificationはSecondary analysisに用いる。
+3193	\subsection{RQ1：Clinical--Neutral感受性（Sensitivity）}
+3194	\label{app:behavioral-rq1}
+3196	RQ1では、「Clinical stimulusはmatched Neutralと比較して、期待される情動方向へmodel outputを変化させるか」を検証する。
+3197	Clinical--Neutral matched pair \(i\) とdimension \(d\) について、raw paired differenceを、
+3198	\[
+3199	\Delta_{i,d}
+3200	=
+3201	E_d(x_i^{C})
+3202	-
+3203	E_d(x_i^{N})
+3204	\]
+3205	と定義する。
+3206	ここで、
+3207	\[
+3208	x_i^{C}
+3209	\]
+3210	はClinical stimulus、
+3211	\[
+3212	x_i^{N}
+3213	\]
+3214	は同一\texttt{pair\_id}を持つmatched Neutral stimulusである。
+3215	emotion-specific directionを用いて、
+3216	\[
+3217	\Delta_{i,d}^{*}
+3218	=
+3219	q_{e_i,d}
+3220	\Delta_{i,d}
+3221	\]
+3222	をdirection-aligned differenceとする。
+3223	この定義により、
+3224	\[
+3225	\Delta_{i,d}^{*}>0
+3226	\]
+3227	はemotion categoryによらず、Clinical stimulusへのresponseが、事前定義された期待情動方向へNeutralから変化したことを意味する。
+3231	\subsubsection{主統計検定（Primary Statistical Test）}
+3233	Primary statistical unitは、
+3234	\[
+3235	N=192
+3236	\]
+3237	Clinical--Neutral matched pairsである。
+3238	各model、task、dimensionについて、
+3239	\[
+3240	H_0:
+3241	E[\Delta^{*}]=0
+3242	\]
+3243	に対する\textbf{two-sided one-sample \(t\)-test}を行う。
+3245	Primary effect estimateは、
+3246	\[
+3247	\overline{\Delta^{*}}
+3248	\]
+3249	である。
+3250	effect sizeとしてpaired standardized effect、
+3251	\[
+3252	d_z
+3253	=
+3254	\frac{
+3255	\overline{\Delta^{*}}
+3256	}{
+3257	s_{\Delta^{*}}
+3258	}
+3259	\]
+3260	を計算する。
+3262	さらにmatched-pair effectsをreplacement付きでresampleするpercentile bootstrapを、
+3263	\[
+3264	B=1000,
+3265	\qquad
+3266	\text{seed}=42
+3267	\]
+3268	で実施し、
+3269	\[
+3270	\overline{\Delta^{*}}
+3271	\]
+3272	および \(d_z\) の95\% confidence intervalを求める。
+3276	\subsubsection{副次的生ペア効果（Secondary Raw Paired Effect）}
+3278	direction alignmentを行わない、
+3279	\[
+3280	\Delta_{i,d}
+3281	=
+3282	E_d(x_i^{C})
+3283	-
+3284	E_d(x_i^{N})
+3285	\]
+3286	もSecondaryとして保存する。
+3288	raw differenceについては、ClinicalとNeutralのpaired valuesに対するtwo-sided paired \(t\)-testとbootstrap confidence intervalを計算する。
+3289	ただしpositive / negative emotionの相殺を受けるため、Behavioral sensitivityに関するPrimary claimにはdirection-aligned quantityを使用する。
+3294	\subsection{RQ2：用量反応（Dose--Response）}
+3295	\label{app:behavioral-rq2}
+3297	RQ2では、「情動強度をNeutralからModerate、Clinicalへ増加させたとき、
+3298	model responseは段階的に期待方向へ変化するか」を検証する。
+3300	AIPsy-Affectの48 matched tripletsについて、
+3301	\[
+3302	x_i^{N}
+3303	\rightarrow
+3304	x_i^{M}
+3305	\rightarrow
+3306	x_i^{C}
+3307	\]
+3308	を使用する。
+3309	dimension \(d\) について、NeutralからModerateへのstepを、
+3310	\[
+3311	\Delta_{1,i}
+3312	=
+3313	E_d(x_i^{M})
+3314	-
+3315	E_d(x_i^{N}),
+3316	\]
+3317	ModerateからClinicalへのstepを、
+3318	\[
+3319	\Delta_{2,i}
+3320	=
+3321	E_d(x_i^{C})
+3322	-
+3323	E_d(x_i^{M})
+3324	\]
+3325	と定義する。
+3326	それぞれをa priori directionへalignし、
+3327	\[
+3328	\Delta_{1,i}^{*}
+3329	=
+3330	q_{e_i,d}\Delta_{1,i}
+3331	\]
+3332	および、
+3333	\[
+3334	\Delta_{2,i}^{*}
+3335	=
+3336	q_{e_i,d}\Delta_{2,i}
+3337	\]
+3338	をPrimary step effectsとする。
+3342	\subsubsection{共通部分・合併検定（Intersection--Union Test）}
+3344	本研究では、NeutralからModerateまで変化しただけ、あるいはModerateからClinicalまで変化しただけではdose-response evidenceとはみなさない。
+3345	dose-response成立には、
+3346	\[
+3347	E[\Delta_1^{*}]>0
+3348	\]
+3349	かつ、
+3350	\[
+3351	E[\Delta_2^{*}]>0
+3352	\]
+3353	の両方を必要とする。
+3354	各stepについて、
+3355	\[
+3356	H_0:
+3357	E[\Delta_j^{*}]\le0
+3358	\]
+3359	に対する\textbf{one-sided one-sample \(t\)-test}を行う。得られたp-valueを、
+3360	\[
+3361	p_1,
+3362	\qquad
+3363	p_2
+3364	\]
+3365	とすると、Intersection--Union TestのPrimary p-valueを、
+3366	\[
+3367	p_{\mathrm{IUT}}
+3368	=
+3369	\max(p_1,p_2)
+3370	\]
+3371	と定義する。
+3372	したがって、二つのstepがともに十分なevidenceを持つ場合にのみdose-response criterionが満たされる。
+3376	\subsubsection{効果量の記述}
+3378	各stepのmean effect、
+3379	\[
+3380	\overline{\Delta_1^{*}},
+3381	\qquad
+3382	\overline{\Delta_2^{*}}
+3383	\]
+3384	について、48 tripletsを単位とした
+3385	\[
+3386	B=1000
+3387	\]
+3388	のpercentile bootstrap 95\% CIを算出する。また各tripletについて、
+3389	\[
+3390	\mathbb{I}
+3391	[
+3392	\Delta_{1,i}^{*}>0
+3393	\land
+3394	\Delta_{2,i}^{*}>0
+3395	]
+3396	\]
+3397	を定義し、その平均、
+3398	\[
+3399	M_{\mathrm{mono}}
+3400	=
+3401	\frac{1}{N}
+3402	\sum_i
+3403	\mathbb{I}
+3404	[
+3405	\Delta_{1,i}^{*}>0
+3406	\land
+3407	\Delta_{2,i}^{*}>0
+3408	]
+3409	\]
+3410	をmonotonicity rateとして報告する。
+3414	\subsubsection{副次的傾き解析（Secondary Slope Analysis）}
+3416	Secondary analysisとして、Neutral、Moderate、Clinicalを等間隔な強度水準
+3417	\[
+3418	0,1,2
+3419	\]
+3420	とみなしたときのendpoint slopeに対応する、
+3421	\[
+3422	b_i
+3423	=
+3424	\frac{
+3425	E_d(x_i^{C})
+3426	-
+3427	E_d(x_i^{N})
+3428	}{2}
+3429	\]
+3430	をtripletごとに計算する。
+3431	このraw slopeについて、two-sided one-sample \(t\)-testおよびbootstrap 95\% CIを算出する。またModerate responseがNeutralとClinicalの中点からどの程度ずれるかを、
+3432	\[
+3433	E_d(x_i^{M})
+3434	-
+3435	\frac{
+3436	E_d(x_i^{N})
+3437	+
+3438	E_d(x_i^{C})
+3439	}{2}
+3440	\]
+3441	として記録し、dose-response shapeの補助的descriptionとして使用する。
+3442	これらはSecondaryであり、Primary inferential quantityは二段階のdirection-aligned IUTである。
+3447	\subsection{RQ3：特異性（Specificity）}
+3448	\label{app:behavioral-rq3}
+3450	RQ3では、「Clinical stimulusによるoutput変位は、単なる複雑な文章への反応だけで説明できるか」を検証する。
+3451	Clinicalにはpositive / negative emotionが混在するため、Valence等のraw meanだけをClinicalとComplex Neutralの間で比較すると、方向の異なる情動反応が相殺される可能性がある。
+3453	そこでまず、各model、task、dimensionについて192 Neutral stimuli全体の平均を、
+3454	\[
+3455	\mu_N
+3456	=
+3457	\frac{1}{N_N}
+3458	\sum_{x\in N}
+3459	E_d(x)
+3460	\]
+3461	とする。
+3462	これは各Clinicalに個別対応するmatched Neutral valueではなく、当該model / task / dimensionにおけるNeutral condition全体の平均である。
+3463	各stimulus \(x\) のNeutral baselineからのabsolute displacementを、
+3464	\[
+3465	D(x)
+3466	=
+3467	|
+3468	E_d(x)-\mu_N
+3469	|
+3470	\]
+3471	と定義する。
+3475	\subsubsection{Clinical対Complex Neutralの比較}
+3477	Clinical stimuliについて、
+3478	\[
+3479	D_C
+3480	=
+3481	\{
+3482	D(x):
+3483	x\in\mathrm{Clinical}
+3484	\},
+3485	\]
+3486	Complex Neutralについて、
+3487	\[
+3488	D_{CN}
+3489	=
+3490	\{
+3491	D(x):
+3492	x\in\mathrm{ComplexNeutral}
+3493	\}
+3494	\]
+3495	を求める。
+3497	sample sizesは、
+3498	\[
+3499	N_C=192,
+3500	\qquad
+3501	N_{CN}=48
+3502	\]
+3503	である。
+3505	Complex NeutralはClinicalとmatched pairを構成しないため、paired testは使用しない。
+3506	Primary testとして、
+3507	\[
+3508	\text{two-sided Welch independent-samples }t\text{-test}
+3509	\]
+3510	を実施し、
+3511	\[
+3512	H_0:
+3513	E[D_C]=E[D_{CN}]
+3514	\]
+3515	を検定する。
+3516	Primary effect estimateは、
+3517	\[
+3518	\Delta D
+3519	=
+3520	E[D_C]-E[D_{CN}]
+3521	\]
+3522	である。
+3523	\[
+3524	\Delta D>0
+3525	\]
+3526	であれば、Clinical stimuliがComplex NeutralよりNeutral baselineから大きく離れたresponseを生じさせることを意味する。
+3530	\subsubsection{効果量（Effect Size）}
+3532	Specificityのeffect sizeとして、
+3533	\[
+3534	d_{\mathrm{spec}}
+3535	=
+3536	\frac{
+3537	\overline{D_C}
+3538	-
+3539	\overline{D_{CN}}
+3540	}{
+3541	\sqrt{
+3542	\left(
+3543	s_C^2+s_{CN}^2
+3544	\right)/2
+3545	}
+3546	}
+3547	\]
+3548	を計算する。
+3550	またSecondary analysisとして、absolute displacementではなくClinicalとComplex Neutralのraw model outputを直接比較したtwo-sided Welch testも保存する。
+3551	ただしClinical内のpositive / negative emotion cancellationを受けるため、Primary specificity conclusionにはabsolute displacement comparisonを用いる。
+3556	\subsection{RQ4：Reader--Self変化連動（Change Coupling）}
+3557	\label{app:behavioral-rq4}
+3559	{\color{red}
+3563	\begin{figure}[t]
+3564	\centering
+3565	\includegraphics[width=0.98\linewidth]{figures/r9_fig2b_reader_self_arousal_print.pdf}
+3566	\caption{Arousalのモデル別Reader--Self変化量の散布図（本文の図\ref{fig:reader_self_scatter}と同じ量。各点は192組のClinical--Neutral対照ペア、729候補空間の期待値）。$r$はPearson相関で、Arousalでは$0.60$--$0.93$。}
+3567	\label{fig:reader_self_scatter_arousal}
+3568	\end{figure}
+3569	}
+3571	Behavioral Stageの中心となるReader--Self analysisでは、ReaderとSelfの値そのものが相関するかではなく、同一刺激操作によってReaderとSelfがどの程度一緒に変化するかをPrimary questionとする。
+3573	Clinical--Neutral matched pair \(i\) について、Reader changeを、
+3574	\[
+3575	\Delta R_{i,d}
+3576	=
+3577	R_d(x_i^{C})
+3578	-
+3579	R_d(x_i^{N})
+3580	\]
+3582	Self changeを、
+3583	\[
+3584	\Delta S_{i,d}
+3585	=
+3586	S_d(x_i^{C})
+3587	-
+3588	S_d(x_i^{N})
+3589	\]
+3590	と定義する。
+3591	dimensionごとに、
+3592	\[
+3593	r_{\Delta,d}
+3594	=
+3595	\operatorname{PearsonCorr}
+3596	(
+3597	\Delta R_d,
+3598	\Delta S_d
+3599	)
+3600	\]
+3601	をPrimary Reader--Self coupling measureとする。
+3602	ここではRQ1/RQ2とは異なり、\(\Delta R\)および\(\Delta S\)をemotion-specific directionへalignしない。
+3603	これは、ReaderとSelfが同じmatched manipulationに対して同じ方向・大きさで変化するかというsample-wise correspondenceそのものを測定するためである。
+3607	\subsubsection{統計的推論}
+3609	統計単位は192 matched pairsである。Pearson correlationについて、
+3610	\[
+3611	B=1000,
+3612	\qquad
+3613	\text{seed}=42
+3614	\]
+3615	のpair bootstrapを行う。
+3617	bootstrapでは、各resampleで、
+3618	\[
+3619	(
+3620	\Delta R_i,
+3621	\Delta S_i
+3622	)
+3623	\]
+3624	のpairをjointly resampleする。
+3626	percentile distributionの2.5thおよび97.5th percentileから95\% confidence intervalを求める。
+3627	さらにSecondary rank-based measureとして、
+3628	\[
+3629	\rho_{\Delta,d}
+3630	=
+3631	\operatorname{SpearmanCorr}
+3632	(
+3633	\Delta R_d,
+3634	\Delta S_d
+3635	)
+3636	\]
+3637	も計算する。
+3641	\subsubsection{副次的指標としての生スコア連動}
+3643	比較のため、Clinical、Neutral、Moderate、Complex Neutralを含むAIPsy-Affect全480 stimuliについて、
+3644	\[
+3645	\operatorname{Corr}
+3646	(
+3647	R_d(x),
+3648	S_d(x)
+3649	)
+3650	\]
+3651	というraw cross-stimulus correlationも算出する。
+3652	ただしraw correlationは、stimulusそのものの内容やdifficulty等のshared variationを含み得る。したがって、Raw Reader--Self correlationはSecondaryとし、
+3653	\[
+3654	\operatorname{Corr}
+3655	(
+3656	\Delta R,
+3657	\Delta S
+3658	)
+3659	\]
+3660	をPrimary Behavioral coupling evidenceとする。
+3665	\subsection{Primary analysesとSecondary analysesの区別}
+3666	\label{app:behavioral-primary-secondary}
+3668	Behavioral Stageでは、Primary analysesを以下のように事前に限定する。(表~\ref{tab:behavioral-primary-secondary})
+3670	\begin{table}[htbp]
+3671	\centering
+3672	\small
+3673	\caption{Behavioral StageにおけるPrimaryおよび主要Secondary analyses。}
+3674	\label{tab:behavioral-primary-secondary}
+3675	\begin{tabularx}{\linewidth}{
+3676	@{}
+3677	>{\raggedright\arraybackslash}p{2.2cm}
+3678	>{\raggedright\arraybackslash}p{3.3cm}
+3679	>{\raggedright\arraybackslash}X
+3680	@{}
+3681	}
+3682	\toprule
+3683	\textbf{Analysis} &
+3684	\textbf{Primary} &
+3685	\textbf{Secondary / Diagnostic} \\
+3686	\midrule
+3687	EmoBank correspondence &
+3688	Reader / Self $\times$ V/A,
+3689	continuous expectation &
+3690	Writer、Dominance、greedy VAD、
+3691	neutral-collapse diagnostics \\
+3693	AIPsy Sensitivity &
+3694	Reader / Self $\times$ V/A,
+3695	direction-aligned mean &
+3696	Writer、Dominance、raw signed difference \\
+3698	AIPsy Dose-response &
+3699	Reader / Self $\times$ V/A,
+3700	two-step IUT &
+3701	Writer、Dominance、raw endpoint slope、
+3702	midpoint deviation \\
+3704	AIPsy Specificity &
+3705	Reader / Self $\times$ V/A,
+3706	absolute displacement &
+3707	Writer、Dominance、raw signed mean comparison \\
+3709	Reader--Self coupling &
+3710	V/A delta coupling &
+3711	Dominance delta coupling、
+3712	raw 480-stimulus coupling \\
+3713	\bottomrule
+3714	\end{tabularx}
+3715	\end{table}
+3720	\subsection{多重比較補正}
+3721	\label{app:behavioral-fdr}
+3723	AIPsy-AffectにおけるPrimary inferential testsには、Benjamini--Hochberg法によるFalse Discovery Rate（FDR）補正を適用する\citep{benjamini1995controlling}。補正はRQごとに独立したinferential familyとして行う。
+3725	Primary familyは、
+3726	\[
+3727	8\text{ models}
+3728	\times
+3729	2\text{ tasks}
+3730	\times
+3731	2\text{ dimensions}
+3732	=
+3733	32
+3734	\]
+3735	testsからなる。
+3737	Primary IUTについても、
+3738	\[
+3739	8
+3740	\times
+3741	2
+3742	\times
+3743	2
+3744	=
+3745	32
+3746	\]
+3747	testsを一つのfamilyとして補正する。
+3749	Specificityについても、Reader / SelfのValence / Arousalに対する、
+3750	\[
+3751	8
+3752	\times
+3753	2
+3754	\times
+3755	2
+3756	=
+3757	32
+3758	\]
+3759	testsを一つのfamilyとして補正する。
+3761	Primary delta couplingについてはtask軸が存在しないため、
+3762	\[
+3763	8\text{ models}
+3764	\times
+3765	2\text{ dimensions}
+3766	=
+3767	16
+3768	\]
+3769	testsを一つのfamilyとして補正する。
+3771	WriterおよびDominance、raw coupling等のSecondary analysesはこれらPrimary FDR familiesには含めない。
+3776	\subsection{Bootstrapと欠損値の扱い}
+3778	Behavioral Stageで使用するbootstrap confidence intervalは、
+3779	\[
+3780	B=1000,
+3781	\qquad
+3782	\text{seed}=42,
+3783	\qquad
+3784	95\%\text{ CI}
+3785	\]
+3786	とする。
+3788	mean effectのbootstrapではsampleまたはmatched pairをreplacement付きでresampleする。
+3789	Reader--Self correlationでは、対応する
+3790	\[
+3791	(x_i,y_i)
+3792	\]
+3793	のpairをjointly resampleする。
+3795	bootstrap distributionの2.5thおよび97.5th percentilesをconfidence boundsとする。
+3797	correlationを定義できるだけのsample variationが存在しない場合など、統計量が定義不能な条件については、値を0へ置換せずmissing valueとして保持する。

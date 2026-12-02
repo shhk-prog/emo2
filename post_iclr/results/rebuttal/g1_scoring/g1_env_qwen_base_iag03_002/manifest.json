@@ -1,0 +1,73 @@
+{
+  "analysis": "g1_scoring",
+  "run_id": "g1_env_qwen_base_iag03_002",
+  "status": "completed",
+  "error": null,
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-13T04:57:41.572369+00:00",
+  "finished_at": "2026-11-13T05:01:42.616645+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/g1_rescore_behavioral.py",
+    "--model",
+    "qwen_base",
+    "--device",
+    "cuda:0",
+    "--stimulus-ids-file",
+    "configs/rebuttal_g1_env_check_ids.txt",
+    "--run-id",
+    "g1_env_qwen_base_iag03_002"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    " M behavioral/primary/run_behavioral_aipsy.py",
+    " M docs/decision_log.md",
+    " M src/affective_empathy_eval/__pycache__/likelihood.cpython-312.pyc",
+    " M src/affective_empathy_eval/likelihood.py",
+    " M v3/primary/run_rq1_state_induction.py",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_g1_env_check_ids.txt",
+    "?? configs/rebuttal_g1_scoring.yaml",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? \"iclr2027/ICLR 2027_JP/\"",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py",
+    "?? src/affective_empathy_eval/scoring_variants.py",
+    "?? tests/test_reanalysis.py",
+    "?? tests/test_rebuttal_g1.py",
+    "?? tests/test_rebuttal_r2_r3.py",
+    "?? tests/test_rebuttal_r4_r5.py"
+  ],
+  "config_path": "configs/rebuttal_g1_scoring.yaml",
+  "config_sha256": "f2f58f2c83cc33666d0b21f8921314d9622536f2f53cd839595784a1e4badb5d",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "platform": "Linux-6.11.0-1025-oem-x86_64-with-glibc2.39",
+  "host": "iag-03",
+  "inputs_sha256": {
+    "v1/data/processed/aipsy_4split_all.csv": "192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce",
+    "configs/models.yaml": "603ba6cd2cc93059a7091cf445ddd06fd33184bb21dc8a58bbe0e74b68bff0f6",
+    "configs/rebuttal_g1_env_check_ids.txt": "0526587fbbf13aa6b714992977c5c82a0f874fc49a71f20c5a40e4d502620ea4",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_base_4split.csv": "22e72302e2ee1c4fe815ab23af8071587841a8588d77a14bf6873d370e770f7f",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_base_manifest.json": "c424bef699de2d58d9a43d71dcd6245419d9121b8703b45af81665da93a4a9bd"
+  },
+  "outputs_sha256": {
+    "stimuli_subset.csv": "b3e6947a2e310d40e61069b09d498f4e495ad3337c6f6f4bcb7a4f6a0577623b",
+    "behavioral/qwen_base/raw_scores.npz": "2463228b48696868945d8cd7233ef2bfcba847631252d86b7c98c215ecc2f0b6",
+    "behavioral/qwen_base/behavioral_aipsy_qwen_base_4split.csv": "cda8dc38ef1bbceb81c4b7f2fa3637649e0a0fccb37c8c0ea67b6c685cfc6a33",
+    "behavioral/qwen_base/stored_mean_softmax_reconstruction.csv": "079f15496779deb36caace01a7f400d21f71460463635ccc72221f4d72668779",
+    "behavioral/qwen_base/reproducibility_vs_primary.csv": "896cd4bdc3533f7bd7813ae70393d9b6b8dec53da0a66e71e3bd1d56d858f371",
+    "behavioral/qwen_base/model_info.json": "5ffbbc05d9779dfc3adf273596579b8382ecca7007cf412837ecac8579d5adad",
+    "run_info.json": "21964488635298f7c9824c64d4e8a990ed073949110b93efe895063794e9b323"
+  },
+  "notes": [
+    "dry_run=false",
+    "kind=g1a_behavioral_rescore（主解析を置き換えない感度分析用の記録）",
+    "stimulus_ids: 40 刺激（元データの順序）"
+  ]
+}

@@ -1,0 +1,14 @@
+start=2026-11-16T15:30:59+09:00 host=iag-03 job=125992 gpus= cvd=0
+commit=6ce8318 model=Qwen/Qwen2.5-1.5B-Instruct rev=989aa7980e4cf806f80c7fef2b1adb7bc71aa306 seed=42 data_sha256=192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce
+torch 2.14.0+cu130 cuda 13.0 transformers 5.17.0 numpy 2.5.3 pandas 3.0.5
+GPU 0: NVIDIA H100 NVL (UUID: GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7)
+name, driver_version, compute_cap, memory.total [MiB], pci.bus_id, uuid
+NVIDIA H100 NVL, 580.159.04, 9.0, 95830 MiB, 00000000:3C:00.0, GPU-5a40f41e-0873-bec4-40ed-63fc92dc70e7
+partition=h100 nodelist=iag-03 cpus=2
+Model name:                           INTEL(R) XEON(R) GOLD 6530
+6.11.0-1025-oem
+   Partition=h100 AllocNode:Sid=iag-02:231370
+   ReqNodeList=iag-03 ExcNodeList=(null)
+   NodeList=iag-03
+   AllocTRES=cpu=1,node=1,billing=31,gres/gpu=1
+end=2026-11-16T15:40:34+09:00 exit=0

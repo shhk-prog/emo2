@@ -1,0 +1,123 @@
+# G4(自由生成と固定候補の比較)の設定。4 つのセクション: spec / experiment / upstream / runtime。
+# 根拠: aidlc/spaces/default/intents/261113-rebuttal-g2-g5/construction/u3-g4-free-generation/
+#       functional-design/{functional-spec,rules}.md(BR1.1〜BR8.2)、契約 C8
+# U3 は仕様の承認までで、実装と GPU 実行は個別承認(G2・G3 の結果と残り時間の確認の後)。
+experiment_id: g4
+
+spec:
+  model:
+    models_config: configs/models.yaml
+    model_set: primary_small
+    family: qwen
+    variant: instruct
+    task: self
+  data:
+    dataset_path: v1/data/processed/aipsy_4split_all.csv
+    expected_n_pairs: 192
+    expected_n_inputs: 384        # 192 ペア × {Neutral, Clinical}。clean(介入なし)のみ
+    conditions: [neutral, clinical]
+  generation:
+    format: chat                  # V3 の測定と同じ(build_prompt、apply_chat_template)
+    do_sample: false              # greedy
+    max_new_tokens: 50
+    one_per_input: true
+    retries: 0
+  extraction:
+    rule_id: strict_v1
+    rule_text: >-
+      出力の最初の完全な JSON オブジェクトを抽出する。valence と arousal の両方を必須とし、値は
+      1〜9 の整数のみ許可する。bool、小数、範囲外、欠落、不正な JSON は失敗とする。
+      再試行と出力の自動修正は行わない。
+    retry_policy: none
+    evaluation_method: >-
+      成功例のみ、保守的(失敗を不一致として数える。分母は全件数)、欠測の感度分析
+      (比率は下限と上限、Spearman は事前固定の代入シナリオ)の 4 つを併記する。
+  # 代入規則の定義(Spearman の欠測の感度分析。事前固定。数学的な上下限ではない)。
+  #   対象: 生成の失敗(strict_v1 で抽出できない出力)の入力。失敗は V・A の両方が欠測として扱う。
+  #   適用する軸: 軸ごとに、その軸の値を置き換える(V は V の値、A は A の値)。
+  #   適用する指標: spearman|imputed:<name>、delta_corr_{pearson,spearman}|imputed:<name>。
+  #   一致率(完全一致・±1 一致・差の符号一致)には使わない(それらは、失敗をすべて不一致とした下限と、
+  #   すべて一致とした上限で報告する)。
+  #   どのシナリオも主結果ではない。すべての結果を併記する。
+  imputation_definitions:
+    min_value: "失敗した生成の軸の値を 1 で置き換える(worst_low)"
+    max_value: "失敗した生成の軸の値を 9 で置き換える(worst_high)"
+    midpoint: "失敗した生成の軸の値を 5 で置き換える(midpoint)"
+    fixed_mirror: >-
+      失敗した生成の軸の値を、同じ入力の固定候補の期待値の鏡像で置き換える(mirror_fixed)。
+      値 = 10 − clip(round(E_軸), 1, 9)。E_軸 は、同じ入力・同じ軸の固定候補の期待値(E_V か E_A)。
+      round は numpy の round(.5 は偶数へ)。固定候補と逆向きに置き換える、一致に最も不利な代入。
+      差(Clinical − Neutral)の相関では、Neutral 側と Clinical 側の失敗を、それぞれ自分の入力の
+      固定候補の期待値で置き換える。
+  fixed_candidate:
+    space: va81
+    normalize_length: true
+    temperature: 1.0
+  metrics:
+    - spearman_gen_vs_fixed_expectation
+    - argmax_exact_agreement
+    - argmax_within1_agreement
+    - delta_sign_agreement
+    - delta_correlation
+  stats:
+    bootstrap: {unit: pair_id, n_boot: 1000, seed: 42, level: 0.95}
+  success_threshold: null         # 数値の成功閾値は置かない(BR7.1)
+  holm: not_applied               # 確認的な比較がないため補正は適用しない
+  verdict:
+    allowed: [inconclusive, not_applicable]
+    primary_reason: method_unvalidated
+
+experiment:
+  analysis: g4_free_generation
+  output_root: results/rebuttal
+  cpu_test_output_root: scratch/rebuttal_cpu_test
+  u0_config: configs/rebuttal_u0.yaml
+  # 実行環境の固定(2026-11-17 の決定。G2・G3 と同じ)。dry_run と production は、このホスト・GPU 型番と
+  # 完全に一致する環境でだけ起動できる(不一致は出力先を作る前に拒否。cpu_test は対象外)。
+  # 数値規約: 従来方式(legacy_single)を維持する。G2・G3 の batch_aligned は適用しない
+  # (G4 には置換・注入がなく、固定候補の期待値は同一 run・同一環境・同一入力で再計算するため)。
+  environment_pin:
+    host: iag-03
+    gpu_name: NVIDIA H100 NVL
+  # dry-run で再生成して一致を確認する入力数(「少数の入力」。仕様に件数の指定がないため設定にする)
+  dry_run_n_inputs: 8
+
+upstream:
+  # U3-O1(2026-11-17 に固定。結果を見る前。変更しない): Spearman の欠測の代入シナリオ。4 つ全部を併記する。
+  # 定義は spec.imputation_definitions。どのシナリオも主結果ではない。
+  imputation_scenarios:
+    - {name: worst_low, rule: min_value}
+    - {name: worst_high, rule: max_value}
+    - {name: midpoint, rule: midpoint}
+    - {name: mirror_fixed, rule: fixed_mirror}
+  # U3-O2(2026-11-17 に固定): argmax は軸別の周辺分布の argmax(marginal)。同点は、同点のどれかと
+  # 一致すれば一致(any_match)。同点の入力数は summary の argmax_ties に記録し、一致率の解釈に反映する。
+  argmax_tie_rule: {definition: marginal, ties: any_match}
+  # U3-O3(2026-11-17 に固定): Neutral と Clinical を pair_id で対応づける。欠落・重複は停止する。
+  pairing_rule: {key: pair_id, on_missing: fail, on_duplicate: fail}
+  # 承認された抽出規則(strict_v1)の SHA-256(spec.extraction の正規化 JSON。config から再計算して照合した)。
+  # 実行時に照合する(BR3.2)。JSON の再試行・修復・不正値の丸めは認めない。変更は仕様の変更として再承認。
+  extraction_spec_sha256_approved: 7138c1f04f6efe863c1f9118483a328111c697ce0bd970cbdfebd8958c305079
+
+runtime:
+  device: null
+  batch_size: 81
+  run_id: null
+  run_kind: null
+  approval_ref: null
+
+required:
+  dry_run:
+    - runtime.device
+    - runtime.batch_size
+    - upstream.imputation_scenarios
+    - upstream.argmax_tie_rule
+    - upstream.pairing_rule
+    - upstream.extraction_spec_sha256_approved
+  production:
+    - runtime.device
+    - runtime.batch_size
+    - upstream.imputation_scenarios
+    - upstream.argmax_tie_rule
+    - upstream.pairing_rule
+    - upstream.extraction_spec_sha256_approved

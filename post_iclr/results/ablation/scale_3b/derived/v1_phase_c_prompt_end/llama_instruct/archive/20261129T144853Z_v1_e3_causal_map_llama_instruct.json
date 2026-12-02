@@ -1,0 +1,75 @@
+{
+  "execution_status": "in_progress",
+  "execution_success": false,
+  "stage": "v1",
+  "experiment_id": "v1_e3_causal_map",
+  "completed_at": "2026-11-29T14:23:39.711299+00:00",
+  "metadata": {
+    "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+    "model_prefix": "llama_instruct",
+    "completed_layers": [
+      0,
+      2,
+      4
+    ]
+  },
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "model_prefix": "llama_instruct",
+  "completed_layers": [
+    0,
+    2,
+    4
+  ],
+  "results": {
+    "causal_map": [
+      {
+        "layer": 0,
+        "relative_depth": 0.0,
+        "magnitude_self": 0.00022911394988969574,
+        "magnitude_reader": 0.00017248575918923033,
+        "shift_V_self": -0.00020166212096183836,
+        "shift_A_self": 0.00010874553325645557,
+        "shift_V_reader": 0.00013493592875002403,
+        "shift_A_reader": 0.00010744129678784409,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": -0.047412011613015455,
+        "discovery_mag_self": 0.003035773834750641,
+        "discovery_mag_reader": 0.0031971871310760816,
+        "confirmation_mag_self": 0.0033676327959731487,
+        "confirmation_mag_reader": 0.0030757367423314094
+      },
+      {
+        "layer": 2,
+        "relative_depth": 0.07407407407407407,
+        "magnitude_self": 0.0003239143152176039,
+        "magnitude_reader": 0.00020725705687183114,
+        "shift_V_self": -0.00030956037623707894,
+        "shift_A_self": 9.5356473649393e-05,
+        "shift_V_reader": 0.00019237277177760562,
+        "shift_A_reader": -7.712460244159909e-05,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": -0.03409512842891865,
+        "discovery_mag_self": 0.0029508568538903885,
+        "discovery_mag_reader": 0.002983680545763106,
+        "confirmation_mag_self": 0.0030487864682053087,
+        "confirmation_mag_reader": 0.0030520581875758414
+      },
+      {
+        "layer": 4,
+        "relative_depth": 0.14814814814814814,
+        "magnitude_self": 0.0004689725658829059,
+        "magnitude_reader": 0.0005525828565227061,
+        "shift_V_self": -0.0004455316346946431,
+        "shift_A_self": 0.00014641321674328336,
+        "shift_V_reader": 0.000496095003419697,
+        "shift_A_reader": 0.0002433876761563832,
+        "directional_cosine_similarity": 0.0,
+        "mean_pairwise_directional_cosine": 0.0413952421767978,
+        "discovery_mag_self": 0.0030255919305843103,
+        "discovery_mag_reader": 0.003238852824057161,
+        "confirmation_mag_self": 0.0031891686914540733,
+        "confirmation_mag_reader": 0.003168789603051534
+      }
+    ]
+  }
+}

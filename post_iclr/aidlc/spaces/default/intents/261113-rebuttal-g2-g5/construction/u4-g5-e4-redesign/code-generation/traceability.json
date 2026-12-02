@@ -1,0 +1,326 @@
+{
+  "stage": "code-generation",
+  "unit": "u4-g5-e4-redesign",
+  "upstream_ids": [
+    "FR4.1",
+    "FR4.2",
+    "FR4.3",
+    "FR5.6",
+    "FR5.8",
+    "NFR2.43",
+    "NFR4.41",
+    "NFR2.44",
+    "NFR3.42",
+    "NFR2.3",
+    "NFR2.7",
+    "NFR1.1",
+    "NFR1.6",
+    "NFR2.1",
+    "NFR2.6",
+    "NFR3.1",
+    "NFR3.5",
+    "NFR4.1",
+    "NFR4.6",
+    "NFR5.1",
+    "NFR5.5",
+    "NFR6.1",
+    "NFR6.2",
+    "NFR3.41",
+    "NFR2.41",
+    "NFR2.42",
+    "NFR2.8",
+    "NFR5.41",
+    "BR3.3",
+    "BR3.4",
+    "BR6.1",
+    "BR6.5",
+    "BR7.1",
+    "BR4.2",
+    "BR1.1",
+    "BR1.2",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR2.7",
+    "BR2.8",
+    "BR3.1",
+    "BR3.2",
+    "BR4.1",
+    "BR5.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR7.2",
+    "BR7.3"
+  ],
+  "coverage": [
+    {
+      "id": "FR4.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "FR4.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "FR4.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "FR5.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "FR5.8",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.43",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR4.41",
+      "status": "OK",
+      "target": "tests/test_g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.44",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR3.42",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "tests/test_g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "tests/test_g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "tests/test_g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "tests/test_g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR3.41",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.41",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.42",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "NFR5.41",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR3.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR7.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.7",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR2.8",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR7.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    },
+    {
+      "id": "BR7.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/g5_e4_redesign.py"
+    }
+  ]
+}

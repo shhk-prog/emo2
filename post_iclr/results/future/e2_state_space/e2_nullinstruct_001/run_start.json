@@ -1,0 +1,59 @@
+{
+  "analysis": "e2_state_space",
+  "approval_check": {
+    "approval_record_verified": false,
+    "format_validated": true,
+    "note": "形式の検査のみ。承認の記録そのもの（決定ログ・承認の発言）との照合はしていない。GPU 実行の承認は、run_id ごとに著者が確認する"
+  },
+  "approval_ref": "decision_log:future_prod_20261124",
+  "code_state": {
+    "files_sha256": {
+      "/mnt/nas/home/hiromi/src/emo2/scripts/future/e2_state_space.py": "0bea59f917e7cab24ebf444ac6e4750de5cb0d35dbb9c21f30ee7ef66b3e1d5e"
+    },
+    "git_dirty": true,
+    "git_head": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4"
+  },
+  "environment": {
+    "cuda_available": true,
+    "cuda_visible_devices": "0",
+    "gpu_name": "NVIDIA H100 NVL",
+    "python": "3.12.3",
+    "run_kind": "production",
+    "slurm_job_id": "128514",
+    "torch": "2.14.0+cu130"
+  },
+  "experiment_id": "e2",
+  "independence": null,
+  "inputs_sha256": {},
+  "protected_file_count": 60,
+  "run_id": "e2_nullinstruct_001",
+  "run_kind": "production",
+  "slurm_job_id": "128514",
+  "spec_hash": "26ba3f1c31dc1e5773b02706302aa430faad2d8d3e699406d686da55f7cf1f8d",
+  "started_at": "2026-11-24T04:14:28Z",
+  "stimuli_sha256": null,
+  "upstream_api_check": {
+    "files": {
+      "scripts/rebuttal/u0_model.py": {
+        "exists": true,
+        "pinned_sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "sha256": "9eae248d17fcc9fe876792476769e21913c3d7df20aba3b632a5ce8d4be71a9e",
+        "signatures": {
+          "load_pinned_model": [
+            "model_id",
+            "device",
+            "models_config"
+          ]
+        }
+      },
+      "scripts/rebuttal/u0_synthetic.py": {
+        "exists": true,
+        "pinned_sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "sha256": "34dde4a49d1188b68c9d1431d3ec1e17c37e56acafaeaa5970609afd97ce34d8",
+        "signatures": {}
+      }
+    },
+    "matches": true,
+    "mismatches": []
+  }
+}

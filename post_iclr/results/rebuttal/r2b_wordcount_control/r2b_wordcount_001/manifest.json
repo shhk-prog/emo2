@@ -1,0 +1,72 @@
+{
+  "analysis": "r2b_wordcount_control",
+  "run_id": "r2b_wordcount_001",
+  "status": "completed",
+  "error": null,
+  "role": "rebuttal_sensitivity_or_supplementary_analysis",
+  "replaces_primary_analysis": false,
+  "started_at": "2026-11-13T06:28:05.254895+00:00",
+  "finished_at": "2026-11-13T06:28:23.676221+00:00",
+  "command": [
+    "/mnt/nas/home/hiromi/src/emo2/.venv/bin/python",
+    "scripts/rebuttal/r2b_wordcount_control.py",
+    "--run-id",
+    "r2b_wordcount_001"
+  ],
+  "git_sha": "bb1560cd4d10a28b70b5c8057f5a6405da5b1cf4",
+  "git_dirty_paths": [
+    "M .gitignore",
+    " M behavioral/primary/run_behavioral_aipsy.py",
+    " M docs/decision_log.md",
+    " M src/affective_empathy_eval/__pycache__/likelihood.cpython-312.pyc",
+    " M src/affective_empathy_eval/likelihood.py",
+    " M v3/primary/run_rq1_state_induction.py",
+    "?? .claude/",
+    "?? aidlc.settings.json",
+    "?? aidlc/",
+    "?? configs/rebuttal_g1_env_check_ids.txt",
+    "?? configs/rebuttal_g1_scoring.yaml",
+    "?? configs/rebuttal_reanalysis.yaml",
+    "?? docs/rebuttal_iclr2027/",
+    "?? \"iclr2027/ICLR 2027_JP/\"",
+    "?? iclr2027/ICLR_2027/",
+    "?? results/rebuttal/",
+    "?? scripts/rebuttal/",
+    "?? src/affective_empathy_eval/reanalysis.py",
+    "?? src/affective_empathy_eval/scoring_variants.py",
+    "?? tests/test_reanalysis.py",
+    "?? tests/test_rebuttal_g1.py",
+    "?? tests/test_rebuttal_g1_postprocess.py",
+    "?? tests/test_rebuttal_r2_r3.py",
+    "?? tests/test_rebuttal_r2b.py",
+    "?? tests/test_rebuttal_r4_r5.py"
+  ],
+  "config_path": "configs/rebuttal_reanalysis.yaml",
+  "config_sha256": "b9bc01dc5786371ef3a09c5bca28732a72cd7f401723e96e85ea3fb6179c245e",
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.39",
+  "host": "h200-01",
+  "inputs_sha256": {
+    "results/rebuttal/r2_behavioral_coupling/20261112T083127Z_bb1560c_b9bc01dc_96110ab5/r2_long.csv": "76ae5923f62fdb034b532476036e86b53c5fbde151c84f7c3407f5ed9c8ee849",
+    "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv": "c91a55259002ffef39ef607f5837eecd4880dfc31922367888f1649e47effde3",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_base_4split.csv": "22e72302e2ee1c4fe815ab23af8071587841a8588d77a14bf6873d370e770f7f",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_qwen_instruct_4split.csv": "c84f2bd5f4701dd46d3521dfc9dddb6fa095542be8f37795180a04b428de7ecb",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_llama_base_4split.csv": "a1f53dc97634aeaf9ada0ee52cf79eddb4d1b3110092b2e0d376c475cdc5a96a",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_llama_instruct_4split.csv": "054bc421793345ed87acffceb0f80383746020aadbcd6779d46cdaa8d3543155",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_gemma_base_4split.csv": "adc2763322d7768b29b1d2a29a0c90882217ff44986b5215e2b51ed67ab43847",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_gemma_instruct_4split.csv": "0b911255417abe3798cc7c060f1ea820f7e86c4e9c03fbde16d861fca5709f74",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_olmo_base_4split.csv": "401598ae907f151cdeb6ea3d52ecf0f70f9fd7527e2ff5e3aeee9aaec018c96e",
+    "behavioral/results/raw/aipsy_4split/behavioral_aipsy_olmo_instruct_4split.csv": "86089caf59a0d559f2f40832fa9c839bbea809d6f5fd813098ab6f383ad7cb71"
+  },
+  "outputs_sha256": {
+    "r2b_long.csv": "e9d3d03b41062c178a4de3de71f6039d898730ec39bc6b38bdf6d6e0c1046bf7",
+    "r2b_wide.csv": "9a00269396dc8851fed67552744367838fb3f4c7a88297c5b737373d101377ad",
+    "r2b_wordcount_descriptives.csv": "06a6270b87bed51a673052ee696f1d78f78294c277ba583ad3928079f455e7f7",
+    "verification.csv": "0fa151dc397cbcc23f78fb403b174051d61c3bed1a47a7cfd24644c25dc2ea64",
+    "summary.json": "c7099f44111144b47a9c5255ea98ad8f692b96ba14927826e1807f8e4bf2e198"
+  },
+  "notes": [
+    "kind=r2b_wordcount_control（CPU のみ。モデル重み・GPU は使わない）",
+    "事後的な感度分析。主解析を置き換えない。仕様は docs/decision_log.md に実行前に記録"
+  ]
+}

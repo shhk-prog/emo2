@@ -1,0 +1,21 @@
+{
+  "n_total": 80,
+  "n_parsed": 40,
+  "failure_rate": 0.5,
+  "failure_by_reason": {
+    "no_json": 11,
+    "invalid_json": 9,
+    "missing_key": 9,
+    "non_integer": 11,
+    "bool_value": 0,
+    "out_of_range": 0
+  },
+  "failure_by_condition": {
+    "neutral": 22,
+    "clinical": 18
+  },
+  "n_pairs_with_failure": 31,
+  "evaluated_on_parsed": "parsed_only",
+  "sensitivity_exclude": "bound/imputed",
+  "sensitivity_worst_case": "conservative"
+}

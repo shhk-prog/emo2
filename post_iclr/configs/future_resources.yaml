@@ -1,0 +1,32 @@
+# E1〜E3 の GPU 時間・VRAM の見積もり。**すべて既存ログからの推定（basis: estimated_from_logs）**。
+# GPU の実測ではない。`measured` は、承認後の GPU run（dry_run 種別）で測った値を著者が記入する欄で、
+# 推定値を上書きしない（両方を並べて残す）。`--dry-run` と `cpu_test` は GPU 時間・VRAM を測れない。
+# 基準: H100 NVL。実行ノードは固定しないが、異なる GPU 環境の結果は原則プールせず環境別に集計する。
+basis_note:
+  g2_qwen_h100_nvl_minutes: 37            # docs: G2。records 6,358 件
+  g5_729_candidates_seconds_per_call: [2.6, 3.4]
+  va81_seconds_per_call: [0.3, 0.4]       # G6 計画書の見積もり（729 の約 1/9）
+  primary_small_behavioral_hours: 10.8    # results/logs の Elapsed 39,032 秒（対象モデル数は未特定）
+  primary_small_v1_hours: [25.2, 37.3]    # 90,638〜134,315 秒（対象の範囲は未特定）
+  scale_factor_params: {"3B": 2, "7B_8B": 5}   # パラメータ数比の仮定（実測なし）
+
+items:
+  - {id: e1_calibration, experiment: E1, hours_h100: [0.3, 0.5], vram_gb: [6, 8],
+     formula: "N pairs × ~7 calls × 0.35 s × 2 models (+ strong control)", measured: null}
+  - {id: e1_evaluation, experiment: E1, hours_h100: [0.3, 0.5], vram_gb: [6, 8],
+     formula: "same scale as calibration", measured: null}
+  - {id: e2_calibration, experiment: E2, hours_h100: [0.8, 0.8], vram_gb: [6, 8],
+     formula: "M=200 controls × 2 tasks × (3 s + 0.35 s) × 2 models", measured: null}
+  - {id: e2_evaluation_va81_only, experiment: E2, hours_h100: [0.2, 0.2], vram_gb: [6, 8],
+     formula: "192 pairs × 2 texts × 2 tasks × 0.35 s × 2 models (729 は G1 の保存値)", measured: null}
+  - {id: e2_evaluation_with_729, experiment: E2, hours_h100: [1.5, 1.5], vram_gb: [6, 8],
+     formula: "G1 の再利用が不可のとき: 192 × 2 × 2 × 3.35 s × 2 models（追加 GPU の承認が必要）",
+     measured: null}
+  - {id: e3_3b_behavioral, experiment: E3, hours_h100: [4.8, 4.8], vram_gb: [10, 14],
+     formula: "36 min/model(1B) × 2 × 4 models", measured: null}
+  - {id: e3_3b_v1, experiment: E3, hours_h100: [25, 40], vram_gb: [10, 14],
+     formula: "V1 の対象範囲が未特定のため確度が低い", measured: null}
+  - {id: e3_7b_behavioral, experiment: E3, hours_h100: [12, 12], vram_gb: [20, 28],
+     formula: "36 min/model(1B) × 5 × 4 models", measured: null}
+  - {id: e3_7b_v1, experiment: E3, hours_h100: [60, 100], vram_gb: [24, 36],
+     formula: "V1 の 1 モデル 3〜5 h × 5 × 4 models（管理者確認が必須）", measured: null}

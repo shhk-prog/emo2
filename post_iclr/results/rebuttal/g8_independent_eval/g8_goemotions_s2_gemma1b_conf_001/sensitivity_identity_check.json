@@ -1,0 +1,35 @@
+{
+  "n_pairs": 2,
+  "n_configs": 1,
+  "n_checks": 2,
+  "tolerance": 0.0,
+  "max_gated_abs_diff": 0.0,
+  "by_config": {
+    "single-token-pre_V": 0.0
+  },
+  "within_tolerance": true,
+  "all_candidates_identity_passed": {
+    "single-token-pre_V": true
+  },
+  "checks": [
+    {
+      "config_id": "single-token-pre_V",
+      "pair_id": "G8GE_admiration-02",
+      "basis": "all_candidates",
+      "gated_abs_diff": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0,
+      "info_abs_diff_V": 0.0,
+      "info_abs_diff_A": 0.0
+    },
+    {
+      "config_id": "single-token-pre_V",
+      "pair_id": "G8GE_admiration-04",
+      "basis": "all_candidates",
+      "gated_abs_diff": 0.0,
+      "info_all_candidates_max_abs_loglik_diff": 0.0,
+      "info_abs_diff_V": 0.0,
+      "info_abs_diff_A": 0.0
+    }
+  ],
+  "note": "恒等置換 = clean(ビット一致、許容誤差は厳密に 0.0)。v2.1 では pre_A もrow-wise 置換(候補ごとの行の活性で置換)を使い、全 81 候補で恒等性を検証する(basis=all_candidates)。prompt_end・pre_V も全候補で検証する。超えれば停止する(P-0b)。(旧仕様 template_row は row-wise でない入力のときだけ使う互換経路で、v2.1 の本番・dry-run では使わない)"
+}

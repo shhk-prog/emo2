@@ -1,0 +1,7 @@
+2026-11-16T22:22:27Z	allocate	run_id=g3_conf_prod_001 run_kind=production experiment_id=g3
+2026-11-16T22:22:34Z	begin	manifest.start.json を作成
+2026-11-16T22:22:34Z	config	phase=confirmation run_kind=production spec_sha256=3f1773983fdfd7fd9cfa5fd023add14ab650ff1535e91be7f55b3257ad2cceae
+2026-11-16T22:23:16Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 311, "n_checked": 288, "max_joint_length_by_task": {"self": 311, "topic": 267}}
+2026-11-16T22:23:29Z	identity_check	passed=True n_checks=12 max_abs_diff={'V': 0.0, 'A': 0.0}
+2026-11-17T00:10:30Z	evaluate	n_pairs=96 cells=4 calls=17952
+2026-11-17T00:10:50Z	finish	status=completed error=None

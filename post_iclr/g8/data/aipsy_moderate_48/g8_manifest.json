@@ -1,0 +1,23 @@
+{
+  "frozen": true,
+  "dataset_name": "g8_aipsy_moderate_48",
+  "data_source_kind": "existing_public_dataset",
+  "n_pairs": 48,
+  "n_discovery": 24,
+  "n_confirmation": 24,
+  "dataset_sha256": "8d62f1e8a6f64b4026733a30aa7d5f2b52c2471e852f1e9111d1b576d3508425",
+  "split_sha256": "03a312fed0427250343bed3c964e2e715f57ada22eb164c7d7e7d65e6814dd14",
+  "pairs_csv_sha256": "0cc257095e395ac363b56245a2ba55f4380bbae7ffdab41e9083b641a156d0c4",
+  "provenance": {
+    "source_file": "v1/data/processed/aipsy_4split_all.csv",
+    "source_file_sha256": "192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce",
+    "splits_used": [
+      "moderate",
+      "complex_neutral"
+    ],
+    "note": "既存 G2〜G7 が使用した clinical/neutral 192 ペアとは重複 0 件の未使用スプリット。ただし同一ベンチマーク由来・非 1 対 1 ミニマルペア(語数マッチ)・N=48 の補助検証。",
+    "pairing_method": "nearest_word_count_without_replacement"
+  },
+  "llm_assist_rows": 0,
+  "model_evaluation_done": false
+}

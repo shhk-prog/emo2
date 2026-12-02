@@ -1,0 +1,206 @@
+{
+  "verdict_schema_version": 1,
+  "experiment_id": "g2",
+  "verdict": "inconclusive",
+  "basis": {
+    "detection": {
+      "effect_size": {
+        "V": 0.012582731288091176,
+        "A": 0.004390050288730802
+      },
+      "ci_lower": {
+        "V": -0.0004940629027548732,
+        "A": -0.0011441026104397694
+      },
+      "ci_upper": {
+        "V": 0.027982173608230007,
+        "A": 0.010704815007596723
+      },
+      "expected_direction_ok": null,
+      "note": "Δβ = β(P1) − β(S1) の軸別の値。記述的で、判定には使わない。"
+    },
+    "recovery": {
+      "recovery_rate": {
+        "V": {
+          "estimate": 0.0021538456669055275,
+          "ci_lower": -0.014767357198673845,
+          "ci_upper": 0.015291145466990978
+        },
+        "A": {
+          "estimate": 0.0008975684872932845,
+          "ci_lower": -0.00421155849404644,
+          "ci_upper": 0.007503548076086243
+        }
+      },
+      "criterion_pass": null
+    },
+    "sham": {
+      "passed": true
+    }
+  },
+  "source_run_id": "g2_gemma_instruct_prod_001",
+  "source_manifest_sha256": "3a9a7517b10317c204d4d326b46ae44ed631ae28cf927877ad85cb28fb41908d",
+  "source_results": {
+    "results_table.csv": "0bd11b8a91cbb01be094ccc700307ca21b90e30e96ca75f2456d7b19b4033778",
+    "summary.json": "81dc1afd26a6261734b30722273ccff2b84742599176706aaa666e5aba230f24"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g2_gemma_instruct.yaml",
+    "sha256": "878666505e20baa5da0e50f504e155c5fc2b04c53ae8694208a3890639759556"
+  },
+  "interpretation_constraints": [
+    "介入は 14 層・prompt_end の 1 つの活性の置換で、ほかの層・位置・方法の結論は含まない。",
+    "自然な差の符号が期待方向と一致するかを軸ごとに記録した(sign_agreement)。自然差の大半が感情によらない一方向のシフトの場合、β は n 自身の符号を使うため、期待どおりの感情方向の変化の再現とは別である。",
+    "回復量の数値基準(θ)は置かない。有意差がない、または検出できないことを、効果不存在と解釈しない。",
+    "|α| > 2 の値は探索的で、既存の結果で妥当性が確認された値ではない。",
+    "Δβ > 0 は、このペアの donor が別ペアの donor より、このペアの自然差の方向に大きく動かすことを意味する。臨床状態(感情の内容)の転移量が実質的に大きいことは保証せず、感情の内容と話題・文脈の転移を区別できない。",
+    "確認的検定を採用していない(U0 の NFR2.3、NFR2.7)。探索的 p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。",
+    "Δβ の完全転移での値(合成検証での参考値 0.4〜0.5)は合成条件の下での参考値で、一般的な理論上限として扱わない。",
+    "G2 は常に inconclusive のため、G3 の NO_GO を効果不存在の証拠にしない。"
+  ],
+  "created_at": "2026-11-19T23:55:10Z",
+  "verdict_reasons": [
+    "method_unvalidated"
+  ],
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_matches_reference",
+        "passed": true
+      },
+      "E-2": {
+        "name": "s2_identity_within_tolerance",
+        "passed": true,
+        "detail": {
+          "max_abs_diff": {
+            "V": 0.0,
+            "A": 0.0
+          },
+          "max_abs_diff_all": 0.0,
+          "tolerance": 0.0,
+          "passed": true
+        }
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval",
+        "passed": true,
+        "note": "開始記録の検証に通っている。保護の前後比較は manifest.protection に記録する。"
+      },
+      "E-4": {
+        "name": "no_missing_results",
+        "passed": true
+      }
+    },
+    "evaluability": {
+      "V": {
+        "G-N1": {
+          "passed": true,
+          "n_mean_ci": [
+            -0.23399003311804784,
+            -0.09143180790537639
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 13.42326101590385,
+            "max_leverage": 0.19221626215406534,
+            "denominator_ratio_q025": 0.5932182404042047,
+            "denominator_ratio_q500": 0.9694329472839813,
+            "denominator_ratio_q975": 1.4582795212500625
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.6379310344827587
+        }
+      },
+      "A": {
+        "G-N1": {
+          "passed": true,
+          "n_mean_ci": [
+            -0.15501807951928298,
+            -0.04404056174186377
+          ]
+        },
+        "G-N2": {
+          "status": "evaluated",
+          "passed": true,
+          "checks": {
+            "n_eff": true,
+            "max_leverage": true,
+            "denominator_ratio_q025": true
+          },
+          "criteria": {
+            "min_n_eff": 12,
+            "max_leverage": 0.2,
+            "min_denominator_ratio_q025": 0.5
+          },
+          "values": {
+            "n_eff": 13.100758428828293,
+            "max_leverage": 0.17537034641884394,
+            "denominator_ratio_q025": 0.5937996983751334,
+            "denominator_ratio_q500": 0.9915844251457311,
+            "denominator_ratio_q975": 1.5585805237365116
+          }
+        },
+        "G-N3": {
+          "recorded_only": true,
+          "sign_agreement": 0.41379310344827586
+        }
+      }
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "p_exploratory": {
+    "V": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.042969570304296954,
+      "statistic_observed": 0.012582731288091176,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    },
+    "A": {
+      "p_type": "exploratory",
+      "method": "label_permutation_k_plus_1",
+      "value": 0.056099439005609944,
+      "statistic_observed": 0.004390050288730802,
+      "B_perm": 100000,
+      "seed": 42,
+      "design": {
+        "label_unit": "pair",
+        "own": "p1",
+        "others": "s1_donors",
+        "k": 5
+      },
+      "notes": [
+        "第一種の誤りの制御を主張しない。",
+        "交換可能性などの仮定はデータから確認できず、診断に合格しても仮定の証明にはならない。",
+        "Monte Carlo の反復回数を増やしても、検定そのものの妥当性は保証されない。"
+      ]
+    }
+  }
+}

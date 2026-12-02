@@ -1,0 +1,27 @@
+{
+  "frozen_at_utc": "2026-11-24T09:33:47Z",
+  "source_repo": "/mnt/nas/home/hiromi/src/emo2",
+  "git_commit_exported": "bb1560c",
+  "scope": "ICLR 2027 submitted paper, code, configs, primary results, and data (no post-ICLR rebuttal/future artifacts)",
+  "excluded_post_iclr": [
+    "scripts/rebuttal",
+    "scripts/future",
+    "configs/rebuttal_*",
+    "configs/future_*",
+    "results/rebuttal",
+    "results/future",
+    "results/ablation",
+    "g8",
+    "future",
+    "iclr2027/ICLR 2027_JP",
+    "iclr2027/overleaf_JP_rev_20261117*"
+  ],
+  "key_files_sha256": {
+    "iclr2027/ICLR_2027.pdf": "bc6119cdc87c9ea2930230642c03169e96ac32e102e9bba6e84afe15d1c0d495",
+    "ICLR_2027.pdf": "1fd6017d991a42a91dde588bd29e2a35d300a1333a3100ae4464e11f5b79bbfb",
+    "results/submission/supplementary_code.zip": "f92d9d3f5fea48d1a135689c0c5c6639e5cb11f610d907f043cc5728098651c0",
+    "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv": "c91a55259002ffef39ef607f5837eecd4880dfc31922367888f1649e47effde3",
+    "behavioral/results/derived/emobank_3way_summary/behavioral_emobank_metrics.csv": "94affdac03559dcfc49707097af9be21fe0c3bd016e3a7e5025abe4703f3750a"
+  },
+  "unlock_command": "chmod -R u+w /mnt/nas/home/hiromi/src/emo2_iclr2027_frozen"
+}

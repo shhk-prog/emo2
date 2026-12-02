@@ -1,0 +1,26 @@
+% [REVISION 2026-11-14 22 JST / F-3]
+% 赤字は Sufficiency・Specificity の列見出しの記号と Note 末尾の1文。数値・判定は不変
+% 修正前の見出し: Sufficiency ($\beta_1$) / Specificity ($\beta_1$)
+% 修正前の Note: 記号の対応の記述なし
+% 詳細: docs/jp_paper_revision/table_revision_log.md
+\begin{table}[htbp]
+\centering
+\small
+\caption{V3 State-Induction Gate 判定結果：因果介入パイプライン継続可否の評価規約。各判定軸の信頼区間下限／上限が 1--9 raw scale 閾値（Sufficiency: 0.10, Specificity: 0.05, Endogenous: 0.05）および TVD 上限（0.15）を満たすかを判定。}
+\label{tab:v3_gate_decision}
+\begin{tabular}{l cccc cccc c}
+\toprule
+\textbf{Axis} & \multicolumn{2}{c}{\textbf{Sufficiency ({\color{red}$\gamma$})}} & \multicolumn{2}{c}{\textbf{Specificity ({\color{red}$S$})}} & \multicolumn{2}{c}{\textbf{Endogenous ($M$)}} & \multicolumn{2}{c}{\textbf{Topic Control (TVD)}} & \textbf{Gate Decision} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+ & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI Low} & \textbf{Pass?} & \textbf{CI High} & \textbf{Pass?} & \\
+\midrule
+Valence    & 4.34e-04   & $\times$ & $-$0.0025  & $\times$ & $-$0.0366  & $\times$ & 0.0043     & \checkmark & \textbf{NO\_GO} \\
+Arousal    & -5.13e-05  & $\times$ & -4.18e-04  & $\times$ & 0.0013     & $\times$ & 0.0045     & \checkmark & \textbf{NO\_GO} \\
+\bottomrule
+\end{tabular}
+\vspace{1ex}
+\begin{minipage}{\linewidth}
+\footnotesize
+\textbf{Note:} State-Induction Gate 判定基準（Sufficiency: $\text{CI}_{\text{low}} > 0.10$, Specificity: $\text{CI}_{\text{low}} > 0.05$, Endogenous Relevance: $\text{CI}_{\text{low}} > 0.05$, Topic TVD: $\text{CI}_{\text{high}} < 0.15$）。全軸でSufficiency / Specificity / Endogenousの事前定義thresholdを満たさなかったため、パイプライン判定は \textbf{NO\_GO}（\texttt{pipeline\_continues = False}）となり、以降の分析は探索的・定性的分析として位置づけられる。{\color{red}Sufficiency列の$\gamma$は本文Criterion 1の介入傾き、Specificity列の$S$は本文Criterion 2の特異性スコアであり、いずれも列の値は信頼区間の下限である。}
+\end{minipage}
+\end{table}

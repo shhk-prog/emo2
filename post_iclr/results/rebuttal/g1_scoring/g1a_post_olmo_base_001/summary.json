@@ -1,0 +1,278 @@
+{
+  "kind": "g1a_behavioral_postprocess",
+  "model_tag": "olmo_base",
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "dry_run_input": false,
+  "g1_run": "results/rebuttal/g1_scoring/g1a_olmo_base_001",
+  "g1_model_info": {
+    "tag": "olmo_base",
+    "model_id": "allenai/OLMo-2-0425-1B",
+    "model_revision": "a1847dff35000b4271fa70afc5db10fd29fedbdf",
+    "is_instruct": false,
+    "actual_dtype": "bfloat16",
+    "n_stimuli": 480,
+    "device": "cuda:0",
+    "elapsed_sec": 2692.5,
+    "n_tokens_source": "measured_during_scoring",
+    "n_candidate_tokens_min": 17,
+    "n_candidate_tokens_max": 17,
+    "primary_manifest_consistency": {
+      "model_id": true,
+      "model_revision": true,
+      "candidate_hash": true,
+      "dataset_hash": true,
+      "is_instruct": true,
+      "primary_actual_dtype": "bfloat16"
+    }
+  },
+  "sign_and_significance": {
+    "score_sensitivity": {
+      "references": [
+        "mean_softmax"
+      ],
+      "n_rows": 81,
+      "n_evaluable": 81,
+      "n_not_evaluable": 0,
+      "not_evaluable": [],
+      "sign_reversed": [
+        {
+          "variant": "mode",
+          "axis": "V",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "sum_softmax_T0.5",
+          "axis": "V",
+          "metric": "partial_RS_given_W"
+        }
+      ],
+      "lost_significance": [
+        {
+          "variant": "sum_softmax",
+          "axis": "A",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "sum_softmax",
+          "axis": "D",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "mode",
+          "axis": "A",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "mode",
+          "axis": "D",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "sum_softmax_T0.5",
+          "axis": "A",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "sum_softmax_T0.5",
+          "axis": "D",
+          "metric": "partial_RS_given_W"
+        },
+        {
+          "variant": "sum_softmax_T2",
+          "axis": "D",
+          "metric": "partial_RS_given_W"
+        }
+      ],
+      "gained_significance": []
+    },
+    "primary_reproducibility": {
+      "references": [
+        "primary_raw_csv",
+        "primary_raw_csv_mode"
+      ],
+      "n_rows": 27,
+      "n_evaluable": 27,
+      "n_not_evaluable": 0,
+      "not_evaluable": [],
+      "sign_reversed": [],
+      "lost_significance": [],
+      "gained_significance": []
+    },
+    "note": "有意 = 95% CI が 0 を含まない（保存済み CI の読み取り。新しい検定ではない）。NaN・無限の値や CI は評価不能（NA）とし、符号逆転・消失・出現に数えない。score_sensitivity は同一 run の mean_softmax との比較、primary_reproducibility は同じ読み出し方式同士の run 間比較（mode は主解析の最頻値基準）。"
+  },
+  "mode_mismatch_vs_g1_stored": {
+    "n_total_original": 0,
+    "n_explained_by_float32_tie": 0,
+    "n_unexplained": 0,
+    "note": "同点の分類は丸めによる説明と整合的という意味で、保存前の真の順位を証明するものではない"
+  },
+  "separation_environment_vs_scoring": {
+    "environment_effect": {
+      "definition": "G1 保存 CSV（iag-02）− 主解析 CSV。同じ mean-softmax、環境のみ違う",
+      "max_abs_diff_r_RS": 0.003241345678719587,
+      "max_abs_diff_partial_RS_given_W": 0.006373459350007549,
+      "max_abs_diff_ci_bound": 0.004114793671593009
+    },
+    "scoring_effect": {
+      "definition": "各スコア変換 − 再計算 mean_softmax。同じ summed LL、変換のみ差",
+      "r_RS_diff_by_variant_and_axis": {
+        "sum_softmax": {
+          "V": 0.005728583615434268,
+          "A": 0.029242181111038046,
+          "D": -0.025699649817018
+        },
+        "mode": {
+          "V": -0.45244119147996126,
+          "A": -0.4937449887449404,
+          "D": -0.6006141706460055
+        },
+        "sum_softmax_T0.5": {
+          "V": 0.02231176748866437,
+          "A": -0.02571639595507058,
+          "D": -0.11527657567322824
+        },
+        "sum_softmax_T2": {
+          "V": 0.01959694510163834,
+          "A": 0.05066616054733586,
+          "D": 0.03942490697948431
+        },
+        "sum_softmax_T4": {
+          "V": 0.012675699877392144,
+          "A": 0.027917740466388064,
+          "D": 0.033419619149002155
+        },
+        "sum_softmax_T8": {
+          "V": 0.00485927765950378,
+          "A": 0.010251708653003067,
+          "D": 0.015312004346884844
+        },
+        "sum_softmax_T15": {
+          "V": 0.0005937715240389441,
+          "A": 0.0012334787980824435,
+          "D": 0.002030843201353716
+        },
+        "sum_softmax_T17": {
+          "V": 8.881784197001252e-16,
+          "A": -1.4432899320127035e-15,
+          "D": -4.107825191113079e-15
+        },
+        "sum_softmax_T32": {
+          "V": -0.002116743277687849,
+          "A": -0.004360175347873585,
+          "D": -0.007582860548307924
+        }
+      },
+      "max_abs_diff_r_RS_excluding_argmax": 0.11527657567322824,
+      "max_abs_diff_r_RS_argmax": 0.6006141706460055
+    }
+  },
+  "identity": {
+    "all_same_length": true,
+    "m": 17,
+    "max_abs_diff": 1.0842021724855044e-18,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "method": {
+    "status": "事後的な感度分析（主解析を置き換えない）",
+    "inputs": {
+      "raw_scores": "results/rebuttal/g1_scoring/g1a_olmo_base_001/behavioral/olmo_base/raw_scores.npz",
+      "g1_csv": "results/rebuttal/g1_scoring/g1a_olmo_base_001/behavioral/olmo_base/behavioral_aipsy_olmo_base_4split.csv",
+      "primary_raw_csv": "behavioral/results/raw/aipsy_4split/behavioral_aipsy_olmo_base_4split.csv",
+      "published_coupling": "behavioral/results/derived/aipsy_4split_summary/behavioral_aipsy_coupling_rq4.csv"
+    },
+    "variants": [
+      {
+        "name": "mean_softmax",
+        "base": "mean",
+        "temperature": 1.0,
+        "mode": false,
+        "role": "primary_reproduction"
+      },
+      {
+        "name": "sum_softmax",
+        "base": "sum",
+        "temperature": 1.0,
+        "mode": false,
+        "role": "sensitivity"
+      },
+      {
+        "name": "mode",
+        "base": "sum",
+        "temperature": 1.0,
+        "mode": true,
+        "role": "sensitivity"
+      },
+      {
+        "name": "sum_softmax_T0.5",
+        "base": "sum",
+        "temperature": 0.5,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T2",
+        "base": "sum",
+        "temperature": 2.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T4",
+        "base": "sum",
+        "temperature": 4.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T8",
+        "base": "sum",
+        "temperature": 8.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T15",
+        "base": "sum",
+        "temperature": 15.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T17",
+        "base": "sum",
+        "temperature": 17.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      },
+      {
+        "name": "sum_softmax_T32",
+        "base": "sum",
+        "temperature": 32.0,
+        "mode": false,
+        "role": "temperature_sweep"
+      }
+    ],
+    "pairing": "pair_clinical_neutral（pair_id で 1:1、192 ペア。R2 と同じ関数）",
+    "delta": "ΔX = X(clinical) − X(neutral)、方向揃えなし",
+    "bootstrap": {
+      "seed": 42,
+      "n": 1000,
+      "ci_level": 0.95,
+      "delta_coupling": "R2 と同じ compute_correlation_bootstrap_ci",
+      "partial": "bootstrap_corr_ci + stable_rng(seed, 'g1_post', 軸, キー)",
+      "partial_emotion": "target_emotion 層別の再抽出",
+      "partial_writer": "ΔW（切片込み）を再抽出ごとに引き直す"
+    },
+    "mode_basis": "mode は g 列（最頻値）、それ以外は E 列（期待値）で結合を計算",
+    "ties": "argmax の同点は先頭（np.argmax）",
+    "code": [
+      "scripts/rebuttal/g1_postprocess_behavioral.py",
+      "scripts/rebuttal/g1_common.py",
+      "scripts/rebuttal/r2_behavioral_coupling.py（ペア定義・乱数）",
+      "src/affective_empathy_eval/scoring_variants.py",
+      "src/affective_empathy_eval/reanalysis.py"
+    ]
+  }
+}

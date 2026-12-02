@@ -1,0 +1,68 @@
+{
+  "dataset_name": "g8_aipsy_moderate_48",
+  "n_pairs": 48,
+  "exact_duplicates_count": 0,
+  "neutral_emotion_lexicon_count": 0,
+  "word_count_summary": {
+    "clinical": {
+      "min": 95,
+      "mean": 110.47916666666667,
+      "max": 126
+    },
+    "neutral": {
+      "min": 97,
+      "mean": 108.47916666666667,
+      "max": 122
+    },
+    "diff_clinical_minus_neutral": {
+      "min": -4,
+      "mean": 2.0,
+      "max": 21,
+      "max_abs": 21
+    }
+  },
+  "per_emotion_split": {
+    "admiration": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "amazement": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "ecstasy": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "grief": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "loathing": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "rage": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "terror": {
+      "confirmation": 3,
+      "discovery": 3
+    },
+    "vigilance": {
+      "confirmation": 3,
+      "discovery": 3
+    }
+  },
+  "provenance": {
+    "source_file": "v1/data/processed/aipsy_4split_all.csv",
+    "source_file_sha256": "192b57bbb0dc27e55ac2263cbf6c1f902be59e692e278a98c2153d22a6e4f6ce",
+    "splits_used": [
+      "moderate",
+      "complex_neutral"
+    ],
+    "note": "既存 G2〜G7 が使用した clinical/neutral 192 ペアとは重複 0 件の未使用スプリット。ただし同一ベンチマーク由来・非 1 対 1 ミニマルペア(語数マッチ)・N=48 の補助検証。",
+    "pairing_method": "nearest_word_count_without_replacement"
+  }
+}

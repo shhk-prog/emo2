@@ -1,0 +1,41 @@
+{
+  "execution_status": "success",
+  "execution_success": true,
+  "stage": "v1",
+  "experiment_id": "v1_e5_semantic_controls",
+  "completed_at": "2026-11-24T18:58:37.947294+00:00",
+  "metadata": {
+    "model_id": "Qwen/Qwen2.5-3B",
+    "model_prefix": "qwen_base",
+    "task_type": "reader",
+    "target_layer": 18,
+    "relative_depth": 0.5,
+    "num_pairs": 192,
+    "dry_run": false
+  },
+  "model_id": "Qwen/Qwen2.5-3B",
+  "model_prefix": "qwen_base",
+  "task_type": "reader",
+  "target_layer": 18,
+  "relative_depth": 0.5,
+  "num_pairs": 192,
+  "dry_run": false,
+  "results": {
+    "acc_original_minimal_pair": 0.8958333333333334,
+    "acc_pair_aware_held_out_paraphrase": 1.0,
+    "pair_aware_held_out_reversal_drop": 0.041153788566589355,
+    "n_train_pairs": 134,
+    "n_test_pairs": 58,
+    "n_nonfallback_paraphrase_pairs": 8,
+    "n_nonfallback_reversal_pairs": 18,
+    "n_primary_test_paraphrase_pairs": 2,
+    "n_primary_test_reversal_pairs": 7,
+    "sensitivity_held_out_paraphrase": 0.8620689655172413,
+    "sensitivity_held_out_reversal_drop": -0.03174012899398804,
+    "acc_paraphrase_invariance_all": 0.9947916666666667,
+    "acc_word_shuffle": 0.7890625,
+    "mean_affective_prob_original": 0.9919062256813049,
+    "mean_affective_prob_outcome_reversed": 0.9812493324279785,
+    "outcome_reversal_prob_drop": 0.010656893253326416
+  }
+}

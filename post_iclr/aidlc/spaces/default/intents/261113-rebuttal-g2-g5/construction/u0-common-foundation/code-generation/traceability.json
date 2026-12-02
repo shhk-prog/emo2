@@ -1,0 +1,422 @@
+{
+  "stage": "code-generation",
+  "unit": "u0-common-foundation",
+  "upstream_ids": [
+    "BR1.1",
+    "BR1.2",
+    "BR1.3",
+    "BR1.4",
+    "BR1.5",
+    "BR2.1",
+    "BR2.2",
+    "BR2.3",
+    "BR2.4",
+    "BR2.5",
+    "BR2.6",
+    "BR3.1",
+    "BR3.2",
+    "BR3.3",
+    "BR4.1",
+    "BR4.2",
+    "BR4.3",
+    "BR4.4",
+    "BR5.1",
+    "BR5.2",
+    "BR5.3",
+    "BR5.4",
+    "BR6.1",
+    "BR6.2",
+    "BR6.3",
+    "BR6.4",
+    "BR6.5",
+    "FR2.1",
+    "FR5.1",
+    "FR5.2",
+    "FR5.3",
+    "FR5.4",
+    "FR5.5",
+    "FR5.6",
+    "FR5.7",
+    "FR5.8",
+    "NFR1.1",
+    "NFR1.2",
+    "NFR1.3",
+    "NFR1.4",
+    "NFR1.5",
+    "NFR1.6",
+    "NFR2.1",
+    "NFR2.7",
+    "NFR2.2",
+    "NFR2.3",
+    "NFR2.4",
+    "NFR2.5",
+    "NFR2.6",
+    "NFR2.8",
+    "NFR2.9",
+    "NFR3.1",
+    "NFR3.2",
+    "NFR3.3",
+    "NFR3.4",
+    "NFR3.5",
+    "NFR4.1",
+    "NFR4.2",
+    "NFR4.3",
+    "NFR4.4",
+    "NFR4.5",
+    "NFR4.6",
+    "NFR5.1",
+    "NFR5.2",
+    "NFR5.3",
+    "NFR5.4",
+    "NFR5.5",
+    "NFR6.1",
+    "NFR6.2"
+  ],
+  "coverage": [
+    {
+      "id": "BR1.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR1.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR1.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR1.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR1.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR2.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR2.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "BR2.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR2.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "BR2.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "BR2.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "BR3.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_split.py"
+    },
+    {
+      "id": "BR3.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_split.py"
+    },
+    {
+      "id": "BR3.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_split.py"
+    },
+    {
+      "id": "BR4.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "BR4.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "BR4.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "BR4.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "BR5.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "BR5.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "BR5.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "BR5.4",
+      "status": "OK",
+      "target": "tests/test_rebuttal_g1.py"
+    },
+    {
+      "id": "BR6.1",
+      "status": "OK",
+      "target": "docs/rebuttal_g2_g5_implementation/pending_and_approvals.md"
+    },
+    {
+      "id": "BR6.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_config.py"
+    },
+    {
+      "id": "BR6.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_config.py"
+    },
+    {
+      "id": "BR6.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "BR6.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "FR2.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_split.py"
+    },
+    {
+      "id": "FR5.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "FR5.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "FR5.3",
+      "status": "OK",
+      "target": "tests/test_rebuttal_g1.py"
+    },
+    {
+      "id": "FR5.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "FR5.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "FR5.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_config.py"
+    },
+    {
+      "id": "FR5.7",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_gates.py"
+    },
+    {
+      "id": "FR5.8",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR1.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR1.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR1.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR1.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR1.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR1.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_records.py"
+    },
+    {
+      "id": "NFR2.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.7",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.6",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.8",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR2.9",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_stats.py"
+    },
+    {
+      "id": "NFR3.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "NFR3.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "NFR3.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "NFR3.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "NFR3.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_protection.py"
+    },
+    {
+      "id": "NFR4.1",
+      "status": "OK",
+      "target": "tests/test_u0_runs.py"
+    },
+    {
+      "id": "NFR4.2",
+      "status": "OK",
+      "target": "tests/test_u0_runs.py"
+    },
+    {
+      "id": "NFR4.3",
+      "status": "OK",
+      "target": "tests/test_u0_runs.py"
+    },
+    {
+      "id": "NFR4.4",
+      "status": "OK",
+      "target": "tests/test_u0_stats.py"
+    },
+    {
+      "id": "NFR4.5",
+      "status": "OK",
+      "target": "tests/test_u0_runs.py"
+    },
+    {
+      "id": "NFR4.6",
+      "status": "OK",
+      "target": "tests/test_u0_config.py"
+    },
+    {
+      "id": "NFR5.1",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "NFR5.2",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "NFR5.3",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "NFR5.4",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "NFR5.5",
+      "status": "OK",
+      "target": "scripts/rebuttal/u0_runs.py"
+    },
+    {
+      "id": "NFR6.1",
+      "status": "OK",
+      "target": "tests/test_u0_gates.py"
+    },
+    {
+      "id": "NFR6.2",
+      "status": "OK",
+      "target": "tests/test_u0_gates.py"
+    }
+  ]
+}

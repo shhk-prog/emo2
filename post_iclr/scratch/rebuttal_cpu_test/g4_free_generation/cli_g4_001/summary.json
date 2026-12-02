@@ -1,0 +1,449 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g4",
+  "run_id": "cli_g4_001",
+  "model": "qwen_instruct",
+  "scientific_verdict": "inconclusive",
+  "verdict_reasons": [
+    "method_unvalidated"
+  ],
+  "verdict_basis": [
+    {
+      "criterion_id": "descriptive_only",
+      "pass": null,
+      "detail": "成功閾値は置かない。記述的に報告する"
+    }
+  ],
+  "negative_result": false,
+  "interpretation_constraints": [
+    "Qwen2.5-1.5B-Instruct、Self 課題、clean 条件のみの結果で、ほかのモデル・課題・介入条件には一般化しない。",
+    "固定候補の期待値はほぼ平坦な分布の期待値で、条件間の差が小さい。自由生成は 1〜9 の整数で、粒度が大きく異なる。一致率や相関の大きさは、この粒度の違いに強く影響される。",
+    "探索的な記述で、確認的な判定ではない。数値の基準に基づく「一致した / しなかった」の宣言はしない。",
+    "パース失敗を除外せず、4 つの報告(失敗率、成功例、感度分析、保守的評価)を併記する。",
+    "介入効果が自由生成にも現れるかは検証していない(一般化は主張しない)。",
+    "固定候補の既存の保存結果は参考値で、比較には使わない(環境差のため)。"
+  ],
+  "parse_summary": {
+    "n_total": 80,
+    "n_parsed": 40,
+    "failure_rate": 0.5,
+    "failure_by_reason": {
+      "no_json": 11,
+      "invalid_json": 9,
+      "missing_key": 9,
+      "non_integer": 11,
+      "bool_value": 0,
+      "out_of_range": 0
+    },
+    "failure_by_condition": {
+      "neutral": 22,
+      "clinical": 18
+    },
+    "n_pairs_with_failure": 31,
+    "evaluated_on_parsed": "parsed_only",
+    "sensitivity_exclude": "bound/imputed",
+    "sensitivity_worst_case": "conservative"
+  },
+  "metrics": {
+    "V": {
+      "spearman|parsed_only": {
+        "estimate": 0.008787299228959706,
+        "ci_lower": -0.2871194402005482,
+        "ci_upper": 0.2959028245256213,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_low": {
+        "estimate": 0.006267358783030468,
+        "ci_lower": -0.19968682077530317,
+        "ci_upper": 0.22127868796661496,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_high": {
+        "estimate": -0.009906470334467515,
+        "ci_lower": -0.2443985274636224,
+        "ci_upper": 0.20050248174636617,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|parsed_only": {
+        "estimate": 0.3,
+        "ci_lower": 0.1777083333333334,
+        "ci_upper": 0.4444444444444444,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|conservative": {
+        "estimate": 0.15,
+        "ci_lower": 0.0875,
+        "ci_upper": 0.225,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|bound_upper": {
+        "estimate": 0.65,
+        "ci_lower": 0.55,
+        "ci_upper": 0.75,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|parsed_only": {
+        "estimate": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|conservative": {
+        "estimate": 0.5,
+        "ci_lower": 0.4,
+        "ci_upper": 0.6,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|bound_upper": {
+        "estimate": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|parsed_only": {
+        "estimate": 0.2222222222222222,
+        "ci_lower": 0.0,
+        "ci_upper": 0.5714285714285714,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|conservative": {
+        "estimate": 0.05,
+        "ci_lower": 0.0,
+        "ci_upper": 0.125,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|bound_upper": {
+        "estimate": 0.825,
+        "ci_lower": 0.7,
+        "ci_upper": 0.925,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|parsed_only": {
+        "estimate": -0.3310715509623538,
+        "ci_lower": -0.945267528263199,
+        "ci_upper": 0.5679250806134362,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 3,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_low": {
+        "estimate": 0.02369364218928693,
+        "ci_lower": -0.2613676575233859,
+        "ci_upper": 0.2906249428305069,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_high": {
+        "estimate": -0.061709876169048175,
+        "ci_lower": -0.38770088390168034,
+        "ci_upper": 0.25727799274226093,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|parsed_only": {
+        "estimate": -0.23717082451262847,
+        "ci_lower": -0.9526676688986715,
+        "ci_upper": 0.6666781007918973,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 3,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_low": {
+        "estimate": 0.009954649320993767,
+        "ci_lower": -0.28675463023534076,
+        "ci_upper": 0.2962135642913061,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_high": {
+        "estimate": -0.05609062021252257,
+        "ci_lower": -0.3940990010607429,
+        "ci_upper": 0.2514311883956709,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    },
+    "A": {
+      "spearman|parsed_only": {
+        "estimate": -0.24235227625874806,
+        "ci_lower": -0.4915670098642994,
+        "ci_upper": 0.07689105751023807,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_low": {
+        "estimate": -0.06228343618817745,
+        "ci_lower": -0.2812933239294889,
+        "ci_upper": 0.1494692977504781,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "spearman|imputed:worst_high": {
+        "estimate": -0.05621440464730754,
+        "ci_lower": -0.2672001574178059,
+        "ci_upper": 0.18405837960224167,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|parsed_only": {
+        "estimate": 0.425,
+        "ci_lower": 0.26460997442455253,
+        "ci_upper": 0.5853868797308662,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|conservative": {
+        "estimate": 0.2125,
+        "ci_lower": 0.125,
+        "ci_upper": 0.3,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "exact|bound_upper": {
+        "estimate": 0.7125,
+        "ci_lower": 0.6125,
+        "ci_upper": 0.8125,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|parsed_only": {
+        "estimate": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|conservative": {
+        "estimate": 0.5,
+        "ci_lower": 0.4,
+        "ci_upper": 0.6,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "within1|bound_upper": {
+        "estimate": 1.0,
+        "ci_lower": 1.0,
+        "ci_upper": 1.0,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|parsed_only": {
+        "estimate": 0.1111111111111111,
+        "ci_lower": 0.0,
+        "ci_upper": 0.375,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|conservative": {
+        "estimate": 0.025,
+        "ci_lower": 0.0,
+        "ci_upper": 0.075,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_sign|bound_upper": {
+        "estimate": 0.8,
+        "ci_lower": 0.675,
+        "ci_upper": 0.925,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|parsed_only": {
+        "estimate": -0.43106144238875893,
+        "ci_lower": -0.9288185124555215,
+        "ci_upper": 0.8150338176553995,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 22,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_low": {
+        "estimate": -0.05411291631675773,
+        "ci_lower": -0.3417194145478017,
+        "ci_upper": 0.24498312308867762,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_pearson|imputed:worst_high": {
+        "estimate": 0.01332570831324546,
+        "ci_lower": -0.29084529014964783,
+        "ci_upper": 0.3152568178507935,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|parsed_only": {
+        "estimate": -0.2568915451961508,
+        "ci_lower": -0.9380583515277853,
+        "ci_upper": 0.9019355536344558,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 22,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_low": {
+        "estimate": -0.07930247889321748,
+        "ci_lower": -0.3992366458121076,
+        "ci_upper": 0.24474860323266212,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      },
+      "delta_corr_spearman|imputed:worst_high": {
+        "estimate": 0.030604597436945578,
+        "ci_lower": -0.2784987835731429,
+        "ci_upper": 0.36251966913262185,
+        "ci_level": 0.95,
+        "n_boot": 1000,
+        "n_undefined": 0,
+        "seed": null,
+        "unit": "pair_id"
+      }
+    }
+  },
+  "n_total_expected": 80,
+  "success_threshold": null,
+  "holm": "not_applied",
+  "extraction_spec_sha256": "7138c1f04f6efe863c1f9118483a328111c697ce0bd970cbdfebd8958c305079",
+  "model_info": {
+    "model_id": "synthetic",
+    "revision": "synthetic",
+    "dtype": "float64",
+    "tokenizer_class": "Synthetic",
+    "tokenizer_vocab_size": 0,
+    "chat_template_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2"
+  },
+  "imputation_scenarios": [
+    {
+      "name": "worst_low",
+      "rule": "min_value"
+    },
+    {
+      "name": "worst_high",
+      "rule": "max_value"
+    }
+  ],
+  "argmax_tie_rule": {
+    "definition": "marginal",
+    "ties": "first"
+  },
+  "gates": {
+    "execution_quality": {
+      "n_total_matches_inputs": true
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_g4.yaml",
+    "sha256": "0586ebb2004f8407ad04e4f5267a3590d4629baf3482ddaae906ae8b1131d1f2"
+  }
+}

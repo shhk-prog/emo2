@@ -1,0 +1,1634 @@
+==================================================================
+[START] H100 single-GPU all-in-one run (20261129T191502Z)
+  host=iag-03  device=cuda:0  slurm_job_id=manual_h100
+  python=/mnt/nas/home/hiromi/src/emo2/.venv/bin/python (Python 3.12.3)
+  log=logs/h100_single_gpu_all_20261129T191502Z.log
+==================================================================
+
+================ [STAGE 5B/5] Future E3 scale_3b — v1 ================
+[INFO] V1 Phase C/E6 chat_template date_string pinned to: 30 Nov 2026
+--- [E3 scale_3b / qwen / v1] ---
+2026-11-30 04:15:13,383 [INFO] Affective Empathy Evaluation Unified Runner
+2026-11-30 04:15:13,383 [INFO] Stage: v1 | Cohort: scale_3b | Dry-run: False
+2026-11-30 04:15:13,383 [INFO] Execution log automatically saved to results/ablation/scale_3b/logs/run_v1_20261130_041513.log
+2026-11-30 04:15:13,383 [INFO] Wall-clock estimates are unmeasured until a Qwen-family benchmark is recorded.
+2026-11-30 04:15:13,383 [INFO] Dataset inventory (actual loaded counts; wall-clock time is unmeasured):
+2026-11-30 04:15:13,576 [INFO] EmoBank 3-way: n_rows=1000 | path=v1/data/processed/stimuli_vad_3way_test1k.csv | n_unique_stimulus_id=1000 | split_counts={'test': 1000}
+2026-11-30 04:15:13,610 [INFO] AIPsy 4-split: n_rows=480 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=480 | split_counts={'clinical': 192, 'neutral': 192, 'moderate': 48, 'complex_neutral': 48}
+2026-11-30 04:15:13,636 [INFO] V1 Phase B rule-based controls: n_rows=192 | path=v1/data/processed/v1_e5_semantic_controls.csv | n_unique_pair_id=192
+2026-11-30 04:15:13,636 [INFO] === Running V1 Stage Pipeline (model-set: scale_3b) ===
+2026-11-30 04:15:13,648 [INFO] --- Running V1 Pipeline for qwen_base (Qwen/Qwen2.5-3B, revision=3aab1f1954e9cc14eb9509a215f9e5ca08227a9b) ---
+2026-11-30 04:15:13,649 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_a.py --model-id Qwen/Qwen2.5-3B --model-prefix qwen_base --device cuda:0 --model-revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --out-dir results/ablation/scale_3b/derived/v1_phase_a
+[SKIP] Validated Phase A results matching manifest found in results/ablation/scale_3b/derived/v1_phase_a/qwen_base for dataset 'both'. Skipping model loading & probing for qwen_base. Use --force to rerun.
+2026-11-30 04:15:49,354 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id Qwen/Qwen2.5-3B --model-prefix qwen_base --device cuda:0 --model-revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --task-type reader --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/reader/qwen_base. Skipping computation for qwen_base. Use --force to rerun.
+2026-11-30 04:16:00,369 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id Qwen/Qwen2.5-3B --model-prefix qwen_base --device cuda:0 --model-revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --task-type self --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/self/qwen_base. Skipping computation for qwen_base. Use --force to rerun.
+2026-11-30 04:16:12,178 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_c.py --model-id Qwen/Qwen2.5-3B --model-prefix qwen_base --device cuda:0 --model-revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --cache-dir results/ablation/scale_3b/cache --chat-template-date 30 Nov 2026
+[SKIP] Validated Phase C (E3 & E4) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_base. Skipping computation for qwen_base. Use --force to rerun.
+2026-11-30 04:16:27,127 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/run_e6_specialization.py --model-id Qwen/Qwen2.5-3B --model-prefix qwen_base --device cuda:0 --model-revision 3aab1f1954e9cc14eb9509a215f9e5ca08227a9b --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --chat-template-date 30 Nov 2026
+2026-11-30 04:16:54,891 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-3B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-30 04:16:54,901 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-3B/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b/config.json?%2FQwen%2FQwen2.5-3B%2Fresolve%2Fmain%2Fconfig.json=&etag=%22acd0065677f7999d568f327c94188adbbcb6e158%22 "HTTP/1.1 200 OK"
+2026-11-30 04:16:55,005 [INFO] Verified valid completed result at results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_base/v1_e6_double_dissociation_qwen_base.json. Skipping.
+[SKIP] Validated Phase C E6 results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_base. Skipping computation for qwen_base. Use --force to rerun.
+2026-11-30 04:16:55,625 [INFO] --- Running V1 Pipeline for qwen_instruct (Qwen/Qwen2.5-3B-Instruct, revision=aa8e72537993ba99e69dfaafa59ed015b17504d1) ---
+2026-11-30 04:16:55,626 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_a.py --model-id Qwen/Qwen2.5-3B-Instruct --model-prefix qwen_instruct --device cuda:0 --model-revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_a
+[SKIP] Validated Phase A results matching manifest found in results/ablation/scale_3b/derived/v1_phase_a/qwen_instruct for dataset 'both'. Skipping model loading & probing for qwen_instruct. Use --force to rerun.
+2026-11-30 04:17:06,976 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id Qwen/Qwen2.5-3B-Instruct --model-prefix qwen_instruct --device cuda:0 --model-revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --is-instruct --task-type reader --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/reader/qwen_instruct. Skipping computation for qwen_instruct. Use --force to rerun.
+2026-11-30 04:17:18,382 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id Qwen/Qwen2.5-3B-Instruct --model-prefix qwen_instruct --device cuda:0 --model-revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --is-instruct --task-type self --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/self/qwen_instruct. Skipping computation for qwen_instruct. Use --force to rerun.
+2026-11-30 04:17:31,241 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_c.py --model-id Qwen/Qwen2.5-3B-Instruct --model-prefix qwen_instruct --device cuda:0 --model-revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --cache-dir results/ablation/scale_3b/cache --chat-template-date 30 Nov 2026
+[SKIP] Validated Phase C (E3 & E4) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_instruct. Skipping computation for qwen_instruct. Use --force to rerun.
+2026-11-30 04:17:57,497 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/run_e6_specialization.py --model-id Qwen/Qwen2.5-3B-Instruct --model-prefix qwen_instruct --device cuda:0 --model-revision aa8e72537993ba99e69dfaafa59ed015b17504d1 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --chat-template-date 30 Nov 2026
+2026-11-30 04:18:08,802 [INFO] HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-11-30 04:18:08,813 [INFO] HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-3B-Instruct/aa8e72537993ba99e69dfaafa59ed015b17504d1/config.json?%2FQwen%2FQwen2.5-3B-Instruct%2Fresolve%2Fmain%2Fconfig.json=&etag=%2251b83fbd4e2d363b60235b9c8d494046a83c1cbf%22 "HTTP/1.1 200 OK"
+2026-11-30 04:18:08,912 [INFO] Verified valid completed result at results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_instruct/v1_e6_double_dissociation_qwen_instruct.json. Skipping.
+[SKIP] Validated Phase C E6 results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/qwen_instruct. Skipping computation for qwen_instruct. Use --force to rerun.
+2026-11-30 04:18:09,545 [INFO] --- Summarizing V1 Phase C Results ---
+2026-11-30 04:18:09,546 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/summarize_phase_c.py --input-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --out-dir results/ablation/scale_3b/derived/v1_phase_c_summary --model-set scale_3b
+Saved Phase C summary to results/ablation/scale_3b/derived/v1_phase_c_summary/phase_c_cross_model_summary.csv
+2026-11-30 04:18:21,895 [INFO] All requested stages completed successfully!
+[OK]   e3_3b_qwen_v1 (19:18:22Z)
+--- [E3 scale_3b / llama / v1] ---
+2026-11-30 04:18:27,531 [INFO] Affective Empathy Evaluation Unified Runner
+2026-11-30 04:18:27,531 [INFO] Stage: v1 | Cohort: scale_3b | Dry-run: False
+2026-11-30 04:18:27,531 [INFO] Execution log automatically saved to results/ablation/scale_3b/logs/run_v1_20261130_041827.log
+2026-11-30 04:18:27,531 [INFO] Wall-clock estimates are unmeasured until a Qwen-family benchmark is recorded.
+2026-11-30 04:18:27,531 [INFO] Dataset inventory (actual loaded counts; wall-clock time is unmeasured):
+2026-11-30 04:18:27,541 [INFO] EmoBank 3-way: n_rows=1000 | path=v1/data/processed/stimuli_vad_3way_test1k.csv | n_unique_stimulus_id=1000 | split_counts={'test': 1000}
+2026-11-30 04:18:27,550 [INFO] AIPsy 4-split: n_rows=480 | path=v1/data/processed/aipsy_4split_all.csv | n_unique_pair_id=192 | n_unique_id=480 | split_counts={'clinical': 192, 'neutral': 192, 'moderate': 48, 'complex_neutral': 48}
+2026-11-30 04:18:27,558 [INFO] V1 Phase B rule-based controls: n_rows=192 | path=v1/data/processed/v1_e5_semantic_controls.csv | n_unique_pair_id=192
+2026-11-30 04:18:27,558 [INFO] === Running V1 Stage Pipeline (model-set: scale_3b) ===
+2026-11-30 04:18:27,563 [INFO] --- Running V1 Pipeline for llama_base (meta-llama/Llama-3.2-3B, revision=13afe5124825b4f3751f836b40dafda64c1ed062) ---
+2026-11-30 04:18:27,563 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_a.py --model-id meta-llama/Llama-3.2-3B --model-prefix llama_base --device cuda:0 --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062 --out-dir results/ablation/scale_3b/derived/v1_phase_a
+[SKIP] Validated Phase A results matching manifest found in results/ablation/scale_3b/derived/v1_phase_a/llama_base for dataset 'both'. Skipping model loading & probing for llama_base. Use --force to rerun.
+2026-11-30 04:18:38,987 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id meta-llama/Llama-3.2-3B --model-prefix llama_base --device cuda:0 --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062 --task-type reader --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/reader/llama_base. Skipping computation for llama_base. Use --force to rerun.
+2026-11-30 04:19:06,711 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id meta-llama/Llama-3.2-3B --model-prefix llama_base --device cuda:0 --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062 --task-type self --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/self/llama_base. Skipping computation for llama_base. Use --force to rerun.
+2026-11-30 04:19:17,115 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_c.py --model-id meta-llama/Llama-3.2-3B --model-prefix llama_base --device cuda:0 --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062 --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --cache-dir results/ablation/scale_3b/cache --chat-template-date 30 Nov 2026
+[SKIP] Validated Phase C (E3 & E4) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_base. Skipping computation for llama_base. Use --force to rerun.
+2026-11-30 04:19:27,701 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/run_e6_specialization.py --model-id meta-llama/Llama-3.2-3B --model-prefix llama_base --device cuda:0 --model-revision 13afe5124825b4f3751f836b40dafda64c1ed062 --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --chat-template-date 30 Nov 2026
+2026-11-30 04:19:40,443 [INFO] HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B/resolve/main/config.json "HTTP/1.1 200 OK"
+2026-11-30 04:19:40,537 [INFO] Verified valid completed result at results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_base/v1_e6_double_dissociation_llama_base.json. Skipping.
+[SKIP] Validated Phase C E6 results matching manifest found in results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_base. Skipping computation for llama_base. Use --force to rerun.
+2026-11-30 04:19:41,095 [INFO] --- Running V1 Pipeline for llama_instruct (meta-llama/Llama-3.2-3B-Instruct, revision=0cb88a4f764b7a12671c53f0838cd831a0843b95) ---
+2026-11-30 04:19:41,096 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_a.py --model-id meta-llama/Llama-3.2-3B-Instruct --model-prefix llama_instruct --device cuda:0 --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_a
+[SKIP] Validated Phase A results matching manifest found in results/ablation/scale_3b/derived/v1_phase_a/llama_instruct for dataset 'both'. Skipping model loading & probing for llama_instruct. Use --force to rerun.
+2026-11-30 04:20:04,528 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id meta-llama/Llama-3.2-3B-Instruct --model-prefix llama_instruct --device cuda:0 --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct --task-type reader --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/reader/llama_instruct. Skipping computation for llama_instruct. Use --force to rerun.
+2026-11-30 04:20:14,686 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_b.py --model-id meta-llama/Llama-3.2-3B-Instruct --model-prefix llama_instruct --device cuda:0 --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct --task-type self --out-dir results/ablation/scale_3b/derived/v1_phase_b
+[SKIP] Completed Phase B (V1 E5) results matching manifest found in results/ablation/scale_3b/derived/v1_phase_b/self/llama_instruct. Skipping computation for llama_instruct. Use --force to rerun.
+2026-11-30 04:20:26,161 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/run_phase_c.py --model-id meta-llama/Llama-3.2-3B-Instruct --model-prefix llama_instruct --device cuda:0 --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --cache-dir results/ablation/scale_3b/cache --chat-template-date 30 Nov 2026
+=== Starting V1 Phase C Causal Intervention (Prompt-End Normalized) ===
+Model ID: meta-llama/Llama-3.2-3B-Instruct | Mode: all
+Loaded 192 matched clinical-neutral pairs.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:00<00:55,  4.54it/s]Loading weights:   8%|▊         | 21/254 [00:00<00:02, 80.21it/s]Loading weights:  15%|█▍        | 37/254 [00:00<00:01, 108.64it/s]Loading weights:  20%|██        | 51/254 [00:00<00:01, 117.69it/s]Loading weights:  26%|██▋       | 67/254 [00:00<00:01, 130.59it/s]Loading weights:  33%|███▎      | 84/254 [00:00<00:01, 142.48it/s]Loading weights:  39%|███▉      | 100/254 [00:00<00:01, 147.40it/s]Loading weights:  46%|████▌     | 116/254 [00:00<00:00, 147.80it/s]Loading weights:  52%|█████▏    | 132/254 [00:01<00:00, 148.24it/s]Loading weights:  59%|█████▊    | 149/254 [00:01<00:00, 148.52it/s]Loading weights:  65%|██████▌   | 166/254 [00:01<00:00, 154.26it/s]Loading weights:  72%|███████▏  | 183/254 [00:01<00:00, 158.47it/s]Loading weights:  79%|███████▉  | 201/254 [00:01<00:00, 158.36it/s]Loading weights:  85%|████████▌ | 217/254 [00:01<00:00, 158.67it/s]Loading weights:  92%|█████████▏| 233/254 [00:01<00:00, 155.79it/s]Loading weights:  98%|█████████▊| 249/254 [00:01<00:00, 153.43it/s]Loading weights: 100%|██████████| 254/254 [00:01<00:00, 140.61it/s]
+Pinning chat_template date_string to: 30 Nov 2026
+Loaded validated clean baselines from results/ablation/scale_3b/cache/llama_instruct/baselines_n192.npz
+Loaded validated representations from results/ablation/scale_3b/cache/llama_instruct/hidden_states_n192.npz
+
+[RESUME] Resuming E3 from layer checkpoint: 1/14 layers already completed.
+         Remaining: 13 layers. Skipping completed layers.
+
+Running E3: Shared Causal Map (total layers: 14, already done: 1)...
+E3 Target Layers:   0%|          | 0/14 [00:00<?, ?it/s][W1130 04:35:13.955059017 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4450746368, total: 99949674496).
+E3 Target Layers:  14%|█▍        | 2/14 [25:18<2:31:50, 759.21s/it][W1130 05:00:30.469912617 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  21%|██▏       | 3/14 [50:34<3:16:59, 1074.49s/it][W1130 05:25:44.946395107 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  29%|██▊       | 4/14 [1:15:50<3:26:31, 1239.19s/it][W1130 05:51:01.874416325 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  36%|███▌      | 5/14 [1:41:04<3:20:13, 1334.82s/it][W1130 06:16:14.235615513 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  43%|████▎     | 6/14 [2:06:15<3:05:46, 1393.28s/it][W1130 06:41:26.284443510 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  50%|█████     | 7/14 [2:31:29<2:47:05, 1432.20s/it][W1130 07:06:37.109844815 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  57%|█████▋    | 8/14 [2:56:36<2:25:33, 1455.55s/it][W1130 07:31:43.081396402 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  64%|██████▍   | 9/14 [3:21:43<2:02:38, 1471.77s/it][W1130 07:56:49.568126440 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  71%|███████▏  | 10/14 [3:46:47<1:38:46, 1481.68s/it][W1130 08:21:53.918250680 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  79%|███████▊  | 11/14 [4:11:52<1:14:25, 1488.62s/it][W1130 08:46:59.326552931 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  86%|████████▌ | 12/14 [4:36:57<49:47, 1493.69s/it]  [W1130 09:12:03.953828687 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4761124864, total: 99949674496).
+E3 Target Layers:  93%|█████████▎| 13/14 [5:02:06<24:58, 1498.30s/it][W1130 09:37:17.055193718 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 5777653760 bytes (free: 4498980864, total: 99949674496).
+E3 Target Layers: 100%|██████████| 14/14 [5:27:19<00:00, 1502.77s/it]E3 Target Layers: 100%|██████████| 14/14 [5:27:19<00:00, 1402.84s/it]
+E3 all target layers completed and saved to results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/e3_causal_map.csv and results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/v1_e3_causal_map_llama_instruct.json
+Running E4 Interchangeability on Layers [6, 7, 13, 14, 23] (total conditions: 20, random derangements: 20, already done: 0)...
+E4 Conditions:   0%|          | 0/20 [00:00<?, ?it/s]
+E4 L6 a=0.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L6 a=0.0:  82%|████████▏ | 79/96 [00:00<00:00, 789.67it/s][A
+                                                             [AE4 Conditions:   5%|▌         | 1/20 [00:00<00:07,  2.60it/s]E4 Conditions:   5%|▌         | 1/20 [00:00<00:07,  2.60it/s, layer=6, alpha=0]
+E4 L6 a=0.5:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L6 a=0.5:   1%|          | 1/96 [01:20<2:07:36, 80.59s/it][A
+E4 L6 a=0.5:   2%|▏         | 2/96 [02:40<2:05:20, 80.01s/it][A
+E4 L6 a=0.5:   3%|▎         | 3/96 [03:58<2:03:08, 79.45s/it][A
+E4 L6 a=0.5:   4%|▍         | 4/96 [05:19<2:02:17, 79.75s/it][A
+E4 L6 a=0.5:   5%|▌         | 5/96 [06:39<2:01:13, 79.92s/it][A
+E4 L6 a=0.5:   6%|▋         | 6/96 [07:59<1:59:45, 79.84s/it][A
+E4 L6 a=0.5:   7%|▋         | 7/96 [09:22<1:59:58, 80.88s/it][A
+E4 L6 a=0.5:   8%|▊         | 8/96 [10:47<2:00:35, 82.22s/it][A
+E4 L6 a=0.5:   9%|▉         | 9/96 [12:06<1:57:44, 81.21s/it][A
+E4 L6 a=0.5:  10%|█         | 10/96 [13:28<1:57:02, 81.66s/it][A
+E4 L6 a=0.5:  11%|█▏        | 11/96 [14:51<1:56:12, 82.03s/it][A
+E4 L6 a=0.5:  12%|█▎        | 12/96 [16:12<1:54:22, 81.70s/it][A
+E4 L6 a=0.5:  14%|█▎        | 13/96 [17:32<1:52:14, 81.13s/it][A
+E4 L6 a=0.5:  15%|█▍        | 14/96 [18:59<1:53:28, 83.03s/it][A
+E4 L6 a=0.5:  16%|█▌        | 15/96 [20:30<1:55:09, 85.30s/it][A
+E4 L6 a=0.5:  17%|█▋        | 16/96 [21:58<1:54:42, 86.03s/it][A
+E4 L6 a=0.5:  18%|█▊        | 17/96 [23:32<1:56:40, 88.62s/it][A
+E4 L6 a=0.5:  19%|█▉        | 18/96 [25:03<1:55:56, 89.18s/it][A
+E4 L6 a=0.5:  20%|█▉        | 19/96 [26:34<1:55:12, 89.78s/it][A
+E4 L6 a=0.5:  21%|██        | 20/96 [28:03<1:53:29, 89.60s/it][A
+E4 L6 a=0.5:  22%|██▏       | 21/96 [29:28<1:50:02, 88.04s/it][A
+E4 L6 a=0.5:  23%|██▎       | 22/96 [30:55<1:48:11, 87.72s/it][A
+E4 L6 a=0.5:  24%|██▍       | 23/96 [32:24<1:47:21, 88.24s/it][A
+E4 L6 a=0.5:  25%|██▌       | 24/96 [33:49<1:44:35, 87.16s/it][A
+E4 L6 a=0.5:  26%|██▌       | 25/96 [35:19<1:44:13, 88.08s/it][A
+E4 L6 a=0.5:  27%|██▋       | 26/96 [36:44<1:41:44, 87.21s/it][A
+E4 L6 a=0.5:  28%|██▊       | 27/96 [38:13<1:40:57, 87.79s/it][A
+E4 L6 a=0.5:  29%|██▉       | 28/96 [39:33<1:36:56, 85.54s/it][A
+E4 L6 a=0.5:  30%|███       | 29/96 [40:58<1:35:19, 85.36s/it][A
+E4 L6 a=0.5:  31%|███▏      | 30/96 [42:23<1:33:34, 85.06s/it][A
+E4 L6 a=0.5:  32%|███▏      | 31/96 [43:56<1:34:46, 87.49s/it][A
+E4 L6 a=0.5:  33%|███▎      | 32/96 [45:29<1:35:02, 89.11s/it][A
+E4 L6 a=0.5:  34%|███▍      | 33/96 [47:05<1:35:41, 91.14s/it][A
+E4 L6 a=0.5:  35%|███▌      | 34/96 [48:36<1:34:22, 91.32s/it][A
+E4 L6 a=0.5:  36%|███▋      | 35/96 [50:08<1:32:47, 91.26s/it][A
+E4 L6 a=0.5:  38%|███▊      | 36/96 [51:38<1:30:57, 90.95s/it][A
+E4 L6 a=0.5:  39%|███▊      | 37/96 [53:08<1:29:13, 90.74s/it][A
+E4 L6 a=0.5:  40%|███▉      | 38/96 [54:42<1:28:30, 91.56s/it][A
+E4 L6 a=0.5:  41%|████      | 39/96 [56:11<1:26:18, 90.85s/it][A
+E4 L6 a=0.5:  42%|████▏     | 40/96 [57:44<1:25:32, 91.64s/it][A
+E4 L6 a=0.5:  43%|████▎     | 41/96 [59:16<1:23:59, 91.63s/it][A
+E4 L6 a=0.5:  44%|████▍     | 42/96 [1:00:48<1:22:30, 91.68s/it][A
+E4 L6 a=0.5:  45%|████▍     | 43/96 [1:02:22<1:21:38, 92.43s/it][A
+E4 L6 a=0.5:  46%|████▌     | 44/96 [1:03:58<1:21:00, 93.47s/it][A
+E4 L6 a=0.5:  47%|████▋     | 45/96 [1:05:30<1:19:04, 93.02s/it][A
+E4 L6 a=0.5:  48%|████▊     | 46/96 [1:07:02<1:17:22, 92.85s/it][A
+E4 L6 a=0.5:  49%|████▉     | 47/96 [1:08:36<1:16:06, 93.20s/it][A
+E4 L6 a=0.5:  50%|█████     | 48/96 [1:10:09<1:14:33, 93.20s/it][A
+E4 L6 a=0.5:  51%|█████     | 49/96 [1:11:42<1:12:54, 93.08s/it][A
+E4 L6 a=0.5:  52%|█████▏    | 50/96 [1:13:15<1:11:20, 93.06s/it][A
+E4 L6 a=0.5:  53%|█████▎    | 51/96 [1:14:45<1:09:07, 92.17s/it][A
+E4 L6 a=0.5:  54%|█████▍    | 52/96 [1:16:20<1:08:04, 92.84s/it][A
+E4 L6 a=0.5:  55%|█████▌    | 53/96 [1:17:58<1:07:48, 94.61s/it][A
+E4 L6 a=0.5:  56%|█████▋    | 54/96 [1:19:32<1:05:57, 94.23s/it][A
+E4 L6 a=0.5:  57%|█████▋    | 55/96 [1:21:06<1:04:29, 94.38s/it][A
+E4 L6 a=0.5:  58%|█████▊    | 56/96 [1:22:40<1:02:50, 94.27s/it][A
+E4 L6 a=0.5:  59%|█████▉    | 57/96 [1:24:15<1:01:14, 94.21s/it][A
+E4 L6 a=0.5:  60%|██████    | 58/96 [1:25:50<59:55, 94.62s/it]  [A
+E4 L6 a=0.5:  61%|██████▏   | 59/96 [1:27:26<58:39, 95.11s/it][A
+E4 L6 a=0.5:  62%|██████▎   | 60/96 [1:29:11<58:46, 97.95s/it][A
+E4 L6 a=0.5:  64%|██████▎   | 61/96 [1:30:47<56:46, 97.34s/it][A
+E4 L6 a=0.5:  65%|██████▍   | 62/96 [1:32:23<54:53, 96.85s/it][A
+E4 L6 a=0.5:  66%|██████▌   | 63/96 [1:34:01<53:29, 97.27s/it][A
+E4 L6 a=0.5:  67%|██████▋   | 64/96 [1:35:39<52:01, 97.54s/it][A
+E4 L6 a=0.5:  68%|██████▊   | 65/96 [1:37:13<49:51, 96.51s/it][A
+E4 L6 a=0.5:  69%|██████▉   | 66/96 [1:38:45<47:35, 95.18s/it][A
+E4 L6 a=0.5:  70%|██████▉   | 67/96 [1:40:21<46:10, 95.52s/it][A
+E4 L6 a=0.5:  71%|███████   | 68/96 [1:41:54<44:08, 94.60s/it][A
+E4 L6 a=0.5:  72%|███████▏  | 69/96 [1:43:29<42:38, 94.78s/it][A
+E4 L6 a=0.5:  73%|███████▎  | 70/96 [1:45:00<40:36, 93.72s/it][A
+E4 L6 a=0.5:  74%|███████▍  | 71/96 [1:46:36<39:19, 94.37s/it][A
+E4 L6 a=0.5:  75%|███████▌  | 72/96 [1:48:10<37:40, 94.19s/it][A
+E4 L6 a=0.5:  76%|███████▌  | 73/96 [1:49:46<36:17, 94.67s/it][A
+E4 L6 a=0.5:  77%|███████▋  | 74/96 [1:51:21<34:48, 94.91s/it][A
+E4 L6 a=0.5:  78%|███████▊  | 75/96 [1:52:56<33:09, 94.75s/it][A
+E4 L6 a=0.5:  79%|███████▉  | 76/96 [1:54:31<31:39, 94.98s/it][A
+E4 L6 a=0.5:  80%|████████  | 77/96 [1:56:06<30:06, 95.06s/it][A
+E4 L6 a=0.5:  81%|████████▏ | 78/96 [1:57:46<28:53, 96.28s/it][A
+E4 L6 a=0.5:  82%|████████▏ | 79/96 [1:59:18<26:56, 95.12s/it][A
+E4 L6 a=0.5:  83%|████████▎ | 80/96 [2:00:59<25:52, 97.01s/it][A
+E4 L6 a=0.5:  84%|████████▍ | 81/96 [2:02:34<24:05, 96.35s/it][A
+E4 L6 a=0.5:  85%|████████▌ | 82/96 [2:04:08<22:19, 95.65s/it][A
+E4 L6 a=0.5:  86%|████████▋ | 83/96 [2:05:41<20:32, 94.84s/it][A
+E4 L6 a=0.5:  88%|████████▊ | 84/96 [2:07:18<19:06, 95.53s/it][A
+E4 L6 a=0.5:  89%|████████▊ | 85/96 [2:08:50<17:18, 94.38s/it][A
+E4 L6 a=0.5:  90%|████████▉ | 86/96 [2:10:27<15:51, 95.15s/it][A
+E4 L6 a=0.5:  91%|█████████ | 87/96 [2:12:10<14:38, 97.57s/it][A
+E4 L6 a=0.5:  92%|█████████▏| 88/96 [2:13:52<13:10, 98.81s/it][A
+E4 L6 a=0.5:  93%|█████████▎| 89/96 [2:15:33<11:36, 99.51s/it][A
+E4 L6 a=0.5:  94%|█████████▍| 90/96 [2:17:10<09:52, 98.80s/it][A
+E4 L6 a=0.5:  95%|█████████▍| 91/96 [2:19:00<08:30, 102.09s/it][A
+E4 L6 a=0.5:  96%|█████████▌| 92/96 [2:20:39<06:45, 101.28s/it][A
+E4 L6 a=0.5:  97%|█████████▋| 93/96 [2:22:20<05:03, 101.25s/it][A
+E4 L6 a=0.5:  98%|█████████▊| 94/96 [2:24:01<03:22, 101.16s/it][A
+E4 L6 a=0.5:  99%|█████████▉| 95/96 [2:25:43<01:41, 101.25s/it][A
+E4 L6 a=0.5: 100%|██████████| 96/96 [2:27:26<00:00, 101.83s/it][A
+                                                               [AE4 Conditions:  10%|█         | 2/20 [2:27:27<26:01:23, 5204.62s/it, layer=6, alpha=0]E4 Conditions:  10%|█         | 2/20 [2:27:27<26:01:23, 5204.62s/it, layer=6, alpha=0.5]
+E4 L6 a=1.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L6 a=1.0:   1%|          | 1/96 [01:20<2:06:58, 80.20s/it][A
+E4 L6 a=1.0:   2%|▏         | 2/96 [02:39<2:04:50, 79.68s/it][A
+E4 L6 a=1.0:   3%|▎         | 3/96 [03:58<2:03:09, 79.46s/it][A
+E4 L6 a=1.0:   4%|▍         | 4/96 [05:20<2:03:19, 80.43s/it][A
+E4 L6 a=1.0:   5%|▌         | 5/96 [06:42<2:02:46, 80.95s/it][A
+E4 L6 a=1.0:   6%|▋         | 6/96 [08:03<2:01:28, 80.98s/it][A
+E4 L6 a=1.0:   7%|▋         | 7/96 [09:28<2:01:51, 82.15s/it][A
+E4 L6 a=1.0:   8%|▊         | 8/96 [10:54<2:02:40, 83.65s/it][A
+E4 L6 a=1.0:   9%|▉         | 9/96 [12:15<1:59:47, 82.61s/it][A
+E4 L6 a=1.0:  10%|█         | 10/96 [13:39<1:59:14, 83.19s/it][A
+E4 L6 a=1.0:  11%|█▏        | 11/96 [15:04<1:58:30, 83.65s/it][A
+E4 L6 a=1.0:  12%|█▎        | 12/96 [16:26<1:56:34, 83.27s/it][A
+E4 L6 a=1.0:  14%|█▎        | 13/96 [17:48<1:54:22, 82.69s/it][A
+E4 L6 a=1.0:  15%|█▍        | 14/96 [19:17<1:55:39, 84.63s/it][A
+E4 L6 a=1.0:  16%|█▌        | 15/96 [20:49<1:57:17, 86.89s/it][A
+E4 L6 a=1.0:  17%|█▋        | 16/96 [22:18<1:56:54, 87.68s/it][A
+E4 L6 a=1.0:  18%|█▊        | 17/96 [23:55<1:58:56, 90.33s/it][A
+E4 L6 a=1.0:  19%|█▉        | 18/96 [25:27<1:58:16, 90.97s/it][A
+E4 L6 a=1.0:  20%|█▉        | 19/96 [27:01<1:57:33, 91.61s/it][A
+E4 L6 a=1.0:  21%|██        | 20/96 [28:31<1:55:46, 91.40s/it][A
+E4 L6 a=1.0:  22%|██▏       | 21/96 [29:57<1:52:10, 89.73s/it][A
+E4 L6 a=1.0:  23%|██▎       | 22/96 [31:26<1:50:15, 89.40s/it][A
+E4 L6 a=1.0:  24%|██▍       | 23/96 [32:57<1:49:19, 89.86s/it][A
+E4 L6 a=1.0:  25%|██▌       | 24/96 [34:24<1:46:40, 88.90s/it][A
+E4 L6 a=1.0:  26%|██▌       | 25/96 [35:56<1:46:32, 90.04s/it][A
+E4 L6 a=1.0:  27%|██▋       | 26/96 [37:23<1:43:57, 89.11s/it][A
+E4 L6 a=1.0:  28%|██▊       | 27/96 [38:55<1:43:19, 89.85s/it][A
+E4 L6 a=1.0:  29%|██▉       | 28/96 [40:17<1:39:06, 87.44s/it][A
+E4 L6 a=1.0:  30%|███       | 29/96 [41:43<1:37:21, 87.19s/it][A
+E4 L6 a=1.0:  31%|███▏      | 30/96 [43:10<1:35:47, 87.09s/it][A
+E4 L6 a=1.0:  32%|███▏      | 31/96 [44:45<1:36:52, 89.42s/it][A
+E4 L6 a=1.0:  33%|███▎      | 32/96 [46:21<1:37:23, 91.30s/it][A
+E4 L6 a=1.0:  34%|███▍      | 33/96 [47:58<1:37:51, 93.21s/it][A
+E4 L6 a=1.0:  35%|███▌      | 34/96 [49:32<1:36:33, 93.44s/it][A
+E4 L6 a=1.0:  36%|███▋      | 35/96 [51:05<1:34:54, 93.35s/it][A
+E4 L6 a=1.0:  38%|███▊      | 36/96 [52:39<1:33:18, 93.31s/it][A
+E4 L6 a=1.0:  39%|███▊      | 37/96 [54:18<1:33:32, 95.12s/it][A
+E4 L6 a=1.0:  40%|███▉      | 38/96 [55:55<1:32:33, 95.75s/it][A
+E4 L6 a=1.0:  41%|████      | 39/96 [57:27<1:29:46, 94.50s/it][A
+E4 L6 a=1.0:  42%|████▏     | 40/96 [59:03<1:28:40, 95.01s/it][A
+E4 L6 a=1.0:  43%|████▎     | 41/96 [1:00:37<1:26:56, 94.84s/it][A
+E4 L6 a=1.0:  44%|████▍     | 42/96 [1:02:12<1:25:12, 94.67s/it][A
+E4 L6 a=1.0:  45%|████▍     | 43/96 [1:03:48<1:24:06, 95.22s/it][A
+E4 L6 a=1.0:  46%|████▌     | 44/96 [1:05:27<1:23:34, 96.44s/it][A
+E4 L6 a=1.0:  47%|████▋     | 45/96 [1:07:02<1:21:24, 95.77s/it][A
+E4 L6 a=1.0:  48%|████▊     | 46/96 [1:08:37<1:19:48, 95.77s/it][A
+E4 L6 a=1.0:  49%|████▉     | 47/96 [1:10:16<1:18:58, 96.70s/it][A
+E4 L6 a=1.0:  50%|█████     | 48/96 [1:11:52<1:17:04, 96.34s/it][A
+E4 L6 a=1.0:  51%|█████     | 49/96 [1:13:29<1:15:45, 96.72s/it][A
+E4 L6 a=1.0:  52%|█████▏    | 50/96 [1:15:05<1:13:54, 96.40s/it][A
+E4 L6 a=1.0:  53%|█████▎    | 51/96 [1:16:38<1:11:32, 95.40s/it][A
+E4 L6 a=1.0:  54%|█████▍    | 52/96 [1:18:15<1:10:24, 96.00s/it][A
+E4 L6 a=1.0:  55%|█████▌    | 53/96 [1:19:57<1:09:55, 97.57s/it][A
+E4 L6 a=1.0:  56%|█████▋    | 54/96 [1:21:33<1:07:59, 97.12s/it][A
+E4 L6 a=1.0:  57%|█████▋    | 55/96 [1:23:10<1:06:20, 97.09s/it][A
+E4 L6 a=1.0:  58%|█████▊    | 56/96 [1:24:46<1:04:36, 96.91s/it][A
+E4 L6 a=1.0:  59%|█████▉    | 57/96 [1:26:23<1:02:54, 96.77s/it][A
+E4 L6 a=1.0:  60%|██████    | 58/96 [1:28:01<1:01:30, 97.13s/it][A
+E4 L6 a=1.0:  61%|██████▏   | 59/96 [1:29:40<1:00:17, 97.76s/it][A
+E4 L6 a=1.0:  62%|██████▎   | 60/96 [1:31:27<1:00:23, 100.64s/it][A
+E4 L6 a=1.0:  64%|██████▎   | 61/96 [1:33:06<58:25, 100.16s/it]  [A
+E4 L6 a=1.0:  65%|██████▍   | 62/96 [1:34:45<56:31, 99.75s/it] [A
+E4 L6 a=1.0:  66%|██████▌   | 63/96 [1:36:26<54:58, 99.97s/it][A
+E4 L6 a=1.0:  67%|██████▋   | 64/96 [1:38:07<53:35, 100.48s/it][A
+E4 L6 a=1.0:  68%|██████▊   | 65/96 [1:39:44<51:16, 99.26s/it] [A
+E4 L6 a=1.0:  69%|██████▉   | 66/96 [1:41:19<48:59, 97.98s/it][A
+E4 L6 a=1.0:  70%|██████▉   | 67/96 [1:42:58<47:30, 98.29s/it][A
+E4 L6 a=1.0:  71%|███████   | 68/96 [1:44:32<45:17, 97.05s/it][A
+E4 L6 a=1.0:  72%|███████▏  | 69/96 [1:46:10<43:48, 97.35s/it][A
+E4 L6 a=1.0:  73%|███████▎  | 70/96 [1:47:44<41:47, 96.46s/it][A
+E4 L6 a=1.0:  74%|███████▍  | 71/96 [1:49:23<40:26, 97.05s/it][A
+E4 L6 a=1.0:  75%|███████▌  | 72/96 [1:50:59<38:45, 96.88s/it][A
+E4 L6 a=1.0:  76%|███████▌  | 73/96 [1:52:37<37:14, 97.17s/it][A
+E4 L6 a=1.0:  77%|███████▋  | 74/96 [1:54:16<35:47, 97.64s/it][A
+E4 L6 a=1.0:  78%|███████▊  | 75/96 [1:55:54<34:13, 97.77s/it][A
+E4 L6 a=1.0:  79%|███████▉  | 76/96 [1:57:32<32:37, 97.88s/it][A
+E4 L6 a=1.0:  80%|████████  | 77/96 [1:59:09<30:56, 97.72s/it][A
+E4 L6 a=1.0:  81%|████████▏ | 78/96 [2:00:51<29:38, 98.81s/it][A
+E4 L6 a=1.0:  82%|████████▏ | 79/96 [2:02:25<27:38, 97.55s/it][A
+E4 L6 a=1.0:  83%|████████▎ | 80/96 [2:04:08<26:27, 99.19s/it][A
+E4 L6 a=1.0:  84%|████████▍ | 81/96 [2:05:44<24:33, 98.20s/it][A
+E4 L6 a=1.0:  85%|████████▌ | 82/96 [2:07:22<22:51, 97.97s/it][A
+E4 L6 a=1.0:  86%|████████▋ | 83/96 [2:08:58<21:06, 97.45s/it][A
+E4 L6 a=1.0:  88%|████████▊ | 84/96 [2:10:38<19:39, 98.27s/it][A
+E4 L6 a=1.0:  89%|████████▊ | 85/96 [2:12:12<17:47, 97.09s/it][A
+E4 L6 a=1.0:  90%|████████▉ | 86/96 [2:13:52<16:18, 97.83s/it][A
+E4 L6 a=1.0:  91%|█████████ | 87/96 [2:15:39<15:04, 100.45s/it][A
+E4 L6 a=1.0:  92%|█████████▏| 88/96 [2:17:23<13:33, 101.74s/it][A
+E4 L6 a=1.0:  93%|█████████▎| 89/96 [2:19:08<11:57, 102.49s/it][A
+E4 L6 a=1.0:  94%|█████████▍| 90/96 [2:20:47<10:10, 101.69s/it][A
+E4 L6 a=1.0:  95%|█████████▍| 91/96 [2:22:41<08:45, 105.14s/it][A
+E4 L6 a=1.0:  96%|█████████▌| 92/96 [2:24:22<06:56, 104.13s/it][A
+E4 L6 a=1.0:  97%|█████████▋| 93/96 [2:26:06<05:12, 104.07s/it][A
+E4 L6 a=1.0:  98%|█████████▊| 94/96 [2:27:50<03:28, 104.05s/it][A
+E4 L6 a=1.0:  99%|█████████▉| 95/96 [2:29:35<01:44, 104.22s/it][A
+E4 L6 a=1.0: 100%|██████████| 96/96 [2:31:21<00:00, 104.88s/it][A
+                                                               [AE4 Conditions:  15%|█▌        | 3/20 [4:58:51<32:56:31, 6975.99s/it, layer=6, alpha=0.5]E4 Conditions:  15%|█▌        | 3/20 [4:58:51<32:56:31, 6975.99s/it, layer=6, alpha=1]  
+E4 L6 a=2.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L6 a=2.0:   1%|          | 1/96 [01:22<2:11:06, 82.81s/it][A
+E4 L6 a=2.0:   2%|▏         | 2/96 [02:44<2:08:37, 82.10s/it][A
+E4 L6 a=2.0:   3%|▎         | 3/96 [04:05<2:06:13, 81.43s/it][A
+E4 L6 a=2.0:   4%|▍         | 4/96 [05:27<2:05:30, 81.86s/it][A
+E4 L6 a=2.0:   5%|▌         | 5/96 [06:50<2:04:38, 82.18s/it][A
+E4 L6 a=2.0:   6%|▋         | 6/96 [08:11<2:02:54, 81.94s/it][A
+E4 L6 a=2.0:   7%|▋         | 7/96 [09:37<2:03:16, 83.10s/it][A
+E4 L6 a=2.0:   8%|▊         | 8/96 [11:04<2:03:57, 84.51s/it][A
+E4 L6 a=2.0:   9%|▉         | 9/96 [12:25<2:01:00, 83.46s/it][A
+E4 L6 a=2.0:  10%|█         | 10/96 [13:51<2:00:22, 83.98s/it][A
+E4 L6 a=2.0:  11%|█▏        | 11/96 [15:16<1:59:32, 84.39s/it][A
+E4 L6 a=2.0:  12%|█▎        | 12/96 [16:39<1:57:38, 84.03s/it][A
+E4 L6 a=2.0:  14%|█▎        | 13/96 [18:01<1:55:27, 83.46s/it][A
+E4 L6 a=2.0:  15%|█▍        | 14/96 [19:34<1:58:01, 86.36s/it][A
+E4 L6 a=2.0:  16%|█▌        | 15/96 [21:08<1:59:28, 88.50s/it][A
+E4 L6 a=2.0:  17%|█▋        | 16/96 [22:38<1:58:47, 89.10s/it][A
+E4 L6 a=2.0:  18%|█▊        | 17/96 [24:16<2:00:38, 91.62s/it][A
+E4 L6 a=2.0:  19%|█▉        | 18/96 [25:49<1:59:45, 92.12s/it][A
+E4 L6 a=2.0:  20%|█▉        | 19/96 [27:23<1:59:02, 92.76s/it][A
+E4 L6 a=2.0:  21%|██        | 20/96 [28:57<1:57:50, 93.03s/it][A
+E4 L6 a=2.0:  22%|██▏       | 21/96 [30:23<1:53:34, 90.87s/it][A
+E4 L6 a=2.0:  23%|██▎       | 22/96 [31:50<1:50:53, 89.91s/it][A
+E4 L6 a=2.0:  24%|██▍       | 23/96 [33:21<1:49:44, 90.19s/it][A
+E4 L6 a=2.0:  25%|██▌       | 24/96 [34:49<1:47:14, 89.36s/it][A
+E4 L6 a=2.0:  26%|██▌       | 25/96 [36:21<1:46:38, 90.11s/it][A
+E4 L6 a=2.0:  27%|██▋       | 26/96 [37:46<1:43:23, 88.63s/it][A
+E4 L6 a=2.0:  28%|██▊       | 27/96 [39:16<1:42:26, 89.07s/it][A
+E4 L6 a=2.0:  29%|██▉       | 28/96 [40:37<1:38:12, 86.66s/it][A
+E4 L6 a=2.0:  30%|███       | 29/96 [42:02<1:36:22, 86.30s/it][A
+E4 L6 a=2.0:  31%|███▏      | 30/96 [43:28<1:34:36, 86.00s/it][A
+E4 L6 a=2.0:  32%|███▏      | 31/96 [45:02<1:35:48, 88.43s/it][A
+E4 L6 a=2.0:  33%|███▎      | 32/96 [46:37<1:36:29, 90.46s/it][A
+E4 L6 a=2.0:  34%|███▍      | 33/96 [48:15<1:37:26, 92.81s/it][A
+E4 L6 a=2.0:  35%|███▌      | 34/96 [49:49<1:36:14, 93.14s/it][A
+E4 L6 a=2.0:  36%|███▋      | 35/96 [51:21<1:34:23, 92.84s/it][A
+E4 L6 a=2.0:  38%|███▊      | 36/96 [52:52<1:32:10, 92.18s/it][A
+E4 L6 a=2.0:  39%|███▊      | 37/96 [54:23<1:30:14, 91.77s/it][A
+E4 L6 a=2.0:  40%|███▉      | 38/96 [55:56<1:29:13, 92.30s/it][A
+E4 L6 a=2.0:  41%|████      | 39/96 [57:26<1:26:49, 91.39s/it][A
+E4 L6 a=2.0:  42%|████▏     | 40/96 [58:59<1:25:58, 92.12s/it][A
+E4 L6 a=2.0:  43%|████▎     | 41/96 [1:00:31<1:24:25, 92.10s/it][A
+E4 L6 a=2.0:  44%|████▍     | 42/96 [1:02:04<1:23:00, 92.22s/it][A
+E4 L6 a=2.0:  45%|████▍     | 43/96 [1:03:40<1:22:32, 93.45s/it][A
+E4 L6 a=2.0:  46%|████▌     | 44/96 [1:05:19<1:22:21, 95.04s/it][A
+E4 L6 a=2.0:  47%|████▋     | 45/96 [1:06:53<1:20:29, 94.69s/it][A
+E4 L6 a=2.0:  48%|████▊     | 46/96 [1:08:27<1:18:48, 94.57s/it][A
+E4 L6 a=2.0:  49%|████▉     | 47/96 [1:10:04<1:17:40, 95.11s/it][A
+E4 L6 a=2.0:  50%|█████     | 48/96 [1:11:39<1:16:05, 95.11s/it][A
+E4 L6 a=2.0:  51%|█████     | 49/96 [1:13:14<1:14:27, 95.04s/it][A
+E4 L6 a=2.0:  52%|█████▏    | 50/96 [1:14:49<1:12:55, 95.11s/it][A
+E4 L6 a=2.0:  53%|█████▎    | 51/96 [1:16:21<1:10:44, 94.33s/it][A
+E4 L6 a=2.0:  54%|█████▍    | 52/96 [1:17:58<1:09:38, 94.97s/it][A
+E4 L6 a=2.0:  55%|█████▌    | 53/96 [1:19:39<1:09:24, 96.86s/it][A
+E4 L6 a=2.0:  56%|█████▋    | 54/96 [1:21:15<1:07:34, 96.53s/it][A
+E4 L6 a=2.0:  57%|█████▋    | 55/96 [1:22:51<1:05:58, 96.56s/it][A
+E4 L6 a=2.0:  58%|█████▊    | 56/96 [1:24:27<1:04:14, 96.37s/it][A
+E4 L6 a=2.0:  59%|█████▉    | 57/96 [1:26:04<1:02:37, 96.35s/it][A
+E4 L6 a=2.0:  60%|██████    | 58/96 [1:27:42<1:01:22, 96.90s/it][A
+E4 L6 a=2.0:  61%|██████▏   | 59/96 [1:29:20<1:00:04, 97.41s/it][A
+E4 L6 a=2.0:  62%|██████▎   | 60/96 [1:31:11<1:00:43, 101.21s/it][A
+E4 L6 a=2.0:  64%|██████▎   | 61/96 [1:32:57<59:57, 102.79s/it]  [A
+E4 L6 a=2.0:  65%|██████▍   | 62/96 [1:34:38<57:52, 102.14s/it][A
+E4 L6 a=2.0:  66%|██████▌   | 63/96 [1:36:20<56:09, 102.10s/it][A
+E4 L6 a=2.0:  67%|██████▋   | 64/96 [1:38:02<54:33, 102.28s/it][A
+E4 L6 a=2.0:  68%|██████▊   | 65/96 [1:39:40<52:05, 100.82s/it][A
+E4 L6 a=2.0:  69%|██████▉   | 66/96 [1:41:15<49:36, 99.22s/it] [A
+E4 L6 a=2.0:  70%|██████▉   | 67/96 [1:42:55<48:02, 99.41s/it][A
+E4 L6 a=2.0:  71%|███████   | 68/96 [1:44:31<45:53, 98.35s/it][A
+E4 L6 a=2.0:  72%|███████▏  | 69/96 [1:46:10<44:20, 98.55s/it][A
+E4 L6 a=2.0:  73%|███████▎  | 70/96 [1:47:46<42:19, 97.69s/it][A
+E4 L6 a=2.0:  74%|███████▍  | 71/96 [1:49:26<41:02, 98.48s/it][A
+E4 L6 a=2.0:  75%|███████▌  | 72/96 [1:51:04<39:20, 98.37s/it][A
+E4 L6 a=2.0:  76%|███████▌  | 73/96 [1:52:43<37:48, 98.61s/it][A
+E4 L6 a=2.0:  77%|███████▋  | 74/96 [1:54:24<36:22, 99.21s/it][A
+E4 L6 a=2.0:  78%|███████▊  | 75/96 [1:56:01<34:32, 98.68s/it][A
+E4 L6 a=2.0:  79%|███████▉  | 76/96 [1:57:39<32:48, 98.41s/it][A
+E4 L6 a=2.0:  80%|████████  | 77/96 [1:59:17<31:06, 98.23s/it][A
+E4 L6 a=2.0:  81%|████████▏ | 78/96 [2:00:59<29:47, 99.32s/it][A
+E4 L6 a=2.0:  82%|████████▏ | 79/96 [2:02:33<27:42, 97.80s/it][A
+E4 L6 a=2.0:  83%|████████▎ | 80/96 [2:04:15<26:27, 99.19s/it][A
+E4 L6 a=2.0:  84%|████████▍ | 81/96 [2:05:49<24:23, 97.56s/it][A
+E4 L6 a=2.0:  85%|████████▌ | 82/96 [2:07:26<22:41, 97.22s/it][A
+E4 L6 a=2.0:  86%|████████▋ | 83/96 [2:08:59<20:50, 96.16s/it][A
+E4 L6 a=2.0:  88%|████████▊ | 84/96 [2:10:37<19:19, 96.62s/it][A
+E4 L6 a=2.0:  89%|████████▊ | 85/96 [2:12:09<17:27, 95.24s/it][A
+E4 L6 a=2.0:  90%|████████▉ | 86/96 [2:13:47<15:59, 95.95s/it][A
+E4 L6 a=2.0:  91%|█████████ | 87/96 [2:15:30<14:43, 98.14s/it][A
+E4 L6 a=2.0:  92%|█████████▏| 88/96 [2:17:14<13:18, 99.78s/it][A
+E4 L6 a=2.0:  93%|█████████▎| 89/96 [2:18:57<11:46, 100.96s/it][A
+E4 L6 a=2.0:  94%|█████████▍| 90/96 [2:20:37<10:03, 100.50s/it][A
+E4 L6 a=2.0:  95%|█████████▍| 91/96 [2:22:29<08:39, 103.96s/it][A
+E4 L6 a=2.0:  96%|█████████▌| 92/96 [2:24:11<06:54, 103.57s/it][A
+E4 L6 a=2.0:  97%|█████████▋| 93/96 [2:25:54<05:10, 103.41s/it][A
+E4 L6 a=2.0:  98%|█████████▊| 94/96 [2:27:38<03:27, 103.54s/it][A
+E4 L6 a=2.0:  99%|█████████▉| 95/96 [2:29:22<01:43, 103.62s/it][A
+E4 L6 a=2.0: 100%|██████████| 96/96 [2:31:09<00:00, 104.56s/it][A
+                                                               [AE4 Conditions:  20%|██        | 4/20 [7:30:01<34:40:41, 7802.57s/it, layer=6, alpha=1]E4 Conditions:  20%|██        | 4/20 [7:30:01<34:40:41, 7802.57s/it, layer=6, alpha=2]
+E4 L7 a=0.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+                                                   [AE4 Conditions:  25%|██▌       | 5/20 [7:30:01<20:47:14, 4988.98s/it, layer=6, alpha=2]E4 Conditions:  25%|██▌       | 5/20 [7:30:01<20:47:14, 4988.98s/it, layer=7, alpha=0]
+E4 L7 a=0.5:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L7 a=0.5:   1%|          | 1/96 [01:21<2:09:36, 81.86s/it][A
+E4 L7 a=0.5:   2%|▏         | 2/96 [02:43<2:07:38, 81.48s/it][A
+E4 L7 a=0.5:   3%|▎         | 3/96 [04:02<2:05:01, 80.66s/it][A
+E4 L7 a=0.5:   4%|▍         | 4/96 [05:25<2:04:47, 81.38s/it][A
+E4 L7 a=0.5:   5%|▌         | 5/96 [06:47<2:04:08, 81.85s/it][A
+E4 L7 a=0.5:   6%|▋         | 6/96 [08:09<2:02:46, 81.85s/it][A
+E4 L7 a=0.5:   7%|▋         | 7/96 [09:34<2:02:41, 82.71s/it][A
+E4 L7 a=0.5:   8%|▊         | 8/96 [11:01<2:03:13, 84.02s/it][A
+E4 L7 a=0.5:   9%|▉         | 9/96 [12:21<2:00:23, 83.03s/it][A
+E4 L7 a=0.5:  10%|█         | 10/96 [13:49<2:01:04, 84.47s/it][A
+E4 L7 a=0.5:  11%|█▏        | 11/96 [15:13<1:59:11, 84.14s/it][A
+E4 L7 a=0.5:  12%|█▎        | 12/96 [16:35<1:57:12, 83.72s/it][A
+E4 L7 a=0.5:  14%|█▎        | 13/96 [17:55<1:54:13, 82.57s/it][A
+E4 L7 a=0.5:  15%|█▍        | 14/96 [19:23<1:55:07, 84.23s/it][A
+E4 L7 a=0.5:  16%|█▌        | 15/96 [20:54<1:56:15, 86.12s/it][A
+E4 L7 a=0.5:  17%|█▋        | 16/96 [22:21<1:55:28, 86.60s/it][A
+E4 L7 a=0.5:  18%|█▊        | 17/96 [23:57<1:57:27, 89.21s/it][A
+E4 L7 a=0.5:  19%|█▉        | 18/96 [25:27<1:56:24, 89.55s/it][A
+E4 L7 a=0.5:  20%|█▉        | 19/96 [26:59<1:55:38, 90.12s/it][A
+E4 L7 a=0.5:  21%|██        | 20/96 [28:28<1:53:54, 89.92s/it][A
+E4 L7 a=0.5:  22%|██▏       | 21/96 [29:52<1:50:17, 88.24s/it][A
+E4 L7 a=0.5:  23%|██▎       | 22/96 [31:20<1:48:46, 88.20s/it][A
+E4 L7 a=0.5:  24%|██▍       | 23/96 [32:51<1:48:09, 88.89s/it][A
+E4 L7 a=0.5:  25%|██▌       | 24/96 [34:16<1:45:17, 87.74s/it][A
+E4 L7 a=0.5:  26%|██▌       | 25/96 [35:48<1:45:13, 88.92s/it][A
+E4 L7 a=0.5:  27%|██▋       | 26/96 [37:13<1:42:37, 87.97s/it][A
+E4 L7 a=0.5:  28%|██▊       | 27/96 [38:43<1:41:42, 88.45s/it][A
+E4 L7 a=0.5:  29%|██▉       | 28/96 [40:04<1:37:46, 86.28s/it][A
+E4 L7 a=0.5:  30%|███       | 29/96 [41:29<1:36:00, 85.98s/it][A
+E4 L7 a=0.5:  31%|███▏      | 30/96 [42:55<1:34:18, 85.73s/it][A
+E4 L7 a=0.5:  32%|███▏      | 31/96 [44:28<1:35:19, 87.99s/it][A
+E4 L7 a=0.5:  33%|███▎      | 32/96 [46:03<1:35:58, 89.98s/it][A
+E4 L7 a=0.5:  34%|███▍      | 33/96 [47:39<1:36:24, 91.81s/it][A
+E4 L7 a=0.5:  35%|███▌      | 34/96 [49:12<1:35:16, 92.19s/it][A
+E4 L7 a=0.5:  36%|███▋      | 35/96 [50:46<1:34:15, 92.72s/it][A
+E4 L7 a=0.5:  38%|███▊      | 36/96 [52:18<1:32:34, 92.58s/it][A
+E4 L7 a=0.5:  39%|███▊      | 37/96 [53:51<1:31:14, 92.79s/it][A
+E4 L7 a=0.5:  40%|███▉      | 38/96 [55:27<1:30:34, 93.70s/it][A
+E4 L7 a=0.5:  41%|████      | 39/96 [57:00<1:28:43, 93.39s/it][A
+E4 L7 a=0.5:  42%|████▏     | 40/96 [58:37<1:28:11, 94.50s/it][A
+E4 L7 a=0.5:  43%|████▎     | 41/96 [1:00:13<1:27:03, 94.98s/it][A
+E4 L7 a=0.5:  44%|████▍     | 42/96 [1:01:49<1:25:48, 95.34s/it][A
+E4 L7 a=0.5:  45%|████▍     | 43/96 [1:03:28<1:25:08, 96.38s/it][A
+E4 L7 a=0.5:  46%|████▌     | 44/96 [1:05:08<1:24:28, 97.48s/it][A
+E4 L7 a=0.5:  47%|████▋     | 45/96 [1:06:44<1:22:26, 96.99s/it][A
+E4 L7 a=0.5:  48%|████▊     | 46/96 [1:08:20<1:20:40, 96.82s/it][A
+E4 L7 a=0.5:  49%|████▉     | 47/96 [1:09:59<1:19:27, 97.29s/it][A
+E4 L7 a=0.5:  50%|█████     | 48/96 [1:11:35<1:17:44, 97.17s/it][A
+E4 L7 a=0.5:  51%|█████     | 49/96 [1:13:11<1:15:39, 96.59s/it][A
+E4 L7 a=0.5:  52%|█████▏    | 50/96 [1:14:44<1:13:19, 95.63s/it][A
+E4 L7 a=0.5:  53%|█████▎    | 51/96 [1:16:15<1:10:44, 94.32s/it][A
+E4 L7 a=0.5:  54%|█████▍    | 52/96 [1:17:51<1:09:24, 94.65s/it][A
+E4 L7 a=0.5:  55%|█████▌    | 53/96 [1:19:30<1:08:45, 95.93s/it][A
+E4 L7 a=0.5:  56%|█████▋    | 54/96 [1:21:03<1:06:35, 95.12s/it][A
+E4 L7 a=0.5:  57%|█████▋    | 55/96 [1:22:41<1:05:35, 95.98s/it][A
+E4 L7 a=0.5:  58%|█████▊    | 56/96 [1:24:18<1:04:15, 96.39s/it][A
+E4 L7 a=0.5:  59%|█████▉    | 57/96 [1:25:56<1:02:51, 96.70s/it][A
+E4 L7 a=0.5:  60%|██████    | 58/96 [1:27:35<1:01:46, 97.55s/it][A
+E4 L7 a=0.5:  61%|██████▏   | 59/96 [1:29:14<1:00:27, 98.04s/it][A
+E4 L7 a=0.5:  62%|██████▎   | 60/96 [1:31:05<1:01:05, 101.81s/it][A
+E4 L7 a=0.5:  64%|██████▎   | 61/96 [1:32:46<59:18, 101.67s/it]  [A
+E4 L7 a=0.5:  65%|██████▍   | 62/96 [1:34:25<57:09, 100.87s/it][A
+E4 L7 a=0.5:  66%|██████▌   | 63/96 [1:36:07<55:40, 101.23s/it][A
+E4 L7 a=0.5:  67%|██████▋   | 64/96 [1:37:49<54:05, 101.41s/it][A
+E4 L7 a=0.5:  68%|██████▊   | 65/96 [1:39:27<51:49, 100.32s/it][A
+E4 L7 a=0.5:  69%|██████▉   | 66/96 [1:41:05<49:51, 99.71s/it] [A
+E4 L7 a=0.5:  70%|██████▉   | 67/96 [1:42:45<48:15, 99.83s/it][A
+E4 L7 a=0.5:  71%|███████   | 68/96 [1:44:20<45:50, 98.25s/it][A
+E4 L7 a=0.5:  72%|███████▏  | 69/96 [1:45:58<44:10, 98.16s/it][A
+E4 L7 a=0.5:  73%|███████▎  | 70/96 [1:47:33<42:05, 97.12s/it][A
+E4 L7 a=0.5:  74%|███████▍  | 71/96 [1:49:13<40:50, 98.01s/it][A
+E4 L7 a=0.5:  75%|███████▌  | 72/96 [1:50:50<39:07, 97.81s/it][A
+E4 L7 a=0.5:  76%|███████▌  | 73/96 [1:52:29<37:35, 98.06s/it][A
+E4 L7 a=0.5:  77%|███████▋  | 74/96 [1:54:07<35:57, 98.06s/it][A
+E4 L7 a=0.5:  78%|███████▊  | 75/96 [1:55:45<34:18, 98.00s/it][A
+E4 L7 a=0.5:  79%|███████▉  | 76/96 [1:57:22<32:39, 97.97s/it][A
+E4 L7 a=0.5:  80%|████████  | 77/96 [1:59:01<31:04, 98.16s/it][A
+E4 L7 a=0.5:  81%|████████▏ | 78/96 [2:00:43<29:49, 99.40s/it][A
+E4 L7 a=0.5:  82%|████████▏ | 79/96 [2:02:19<27:48, 98.13s/it][A
+E4 L7 a=0.5:  83%|████████▎ | 80/96 [2:04:03<26:39, 99.94s/it][A
+E4 L7 a=0.5:  84%|████████▍ | 81/96 [2:05:38<24:40, 98.68s/it][A
+E4 L7 a=0.5:  85%|████████▌ | 82/96 [2:07:15<22:53, 98.07s/it][A
+E4 L7 a=0.5:  86%|████████▋ | 83/96 [2:08:50<21:04, 97.27s/it][A
+E4 L7 a=0.5:  88%|████████▊ | 84/96 [2:10:29<19:31, 97.62s/it][A
+E4 L7 a=0.5:  89%|████████▊ | 85/96 [2:12:01<17:36, 96.02s/it][A
+E4 L7 a=0.5:  90%|████████▉ | 86/96 [2:13:40<16:08, 96.85s/it][A
+E4 L7 a=0.5:  91%|█████████ | 87/96 [2:15:26<14:55, 99.50s/it][A
+E4 L7 a=0.5:  92%|█████████▏| 88/96 [2:17:10<13:28, 101.05s/it][A
+E4 L7 a=0.5:  93%|█████████▎| 89/96 [2:18:53<11:50, 101.48s/it][A
+E4 L7 a=0.5:  94%|█████████▍| 90/96 [2:20:30<10:00, 100.11s/it][A
+E4 L7 a=0.5:  95%|█████████▍| 91/96 [2:22:20<08:36, 103.29s/it][A
+E4 L7 a=0.5:  96%|█████████▌| 92/96 [2:24:00<06:49, 102.30s/it][A
+E4 L7 a=0.5:  97%|█████████▋| 93/96 [2:25:44<05:08, 102.69s/it][A
+E4 L7 a=0.5:  98%|█████████▊| 94/96 [2:27:26<03:24, 102.44s/it][A
+E4 L7 a=0.5:  99%|█████████▉| 95/96 [2:29:07<01:42, 102.14s/it][A
+E4 L7 a=0.5: 100%|██████████| 96/96 [2:30:52<00:00, 102.92s/it][A
+                                                               [AE4 Conditions:  30%|███       | 6/20 [10:00:54<24:46:30, 6370.73s/it, layer=7, alpha=0]E4 Conditions:  30%|███       | 6/20 [10:00:54<24:46:30, 6370.73s/it, layer=7, alpha=0.5]
+E4 L7 a=1.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L7 a=1.0:   1%|          | 1/96 [01:21<2:09:17, 81.66s/it][A
+E4 L7 a=1.0:   2%|▏         | 2/96 [02:42<2:06:51, 80.97s/it][A
+E4 L7 a=1.0:   3%|▎         | 3/96 [04:02<2:04:48, 80.52s/it][A
+E4 L7 a=1.0:   4%|▍         | 4/96 [05:24<2:04:35, 81.26s/it][A
+E4 L7 a=1.0:   5%|▌         | 5/96 [06:45<2:03:02, 81.13s/it][A
+E4 L7 a=1.0:   6%|▋         | 6/96 [08:06<2:01:31, 81.02s/it][A
+E4 L7 a=1.0:   7%|▋         | 7/96 [09:29<2:01:13, 81.72s/it][A
+E4 L7 a=1.0:   8%|▊         | 8/96 [10:54<2:01:17, 82.70s/it][A
+E4 L7 a=1.0:   9%|▉         | 9/96 [12:13<1:58:09, 81.49s/it][A
+E4 L7 a=1.0:  10%|█         | 10/96 [13:36<1:57:45, 82.16s/it][A
+E4 L7 a=1.0:  11%|█▏        | 11/96 [15:00<1:57:14, 82.76s/it][A
+E4 L7 a=1.0:  12%|█▎        | 12/96 [16:21<1:54:54, 82.08s/it][A
+E4 L7 a=1.0:  14%|█▎        | 13/96 [17:41<1:52:39, 81.44s/it][A
+E4 L7 a=1.0:  15%|█▍        | 14/96 [19:12<1:55:30, 84.52s/it][A
+E4 L7 a=1.0:  16%|█▌        | 15/96 [20:44<1:56:47, 86.52s/it][A
+E4 L7 a=1.0:  17%|█▋        | 16/96 [22:13<1:56:29, 87.37s/it][A
+E4 L7 a=1.0:  18%|█▊        | 17/96 [23:49<1:58:38, 90.10s/it][A
+E4 L7 a=1.0:  19%|█▉        | 18/96 [25:20<1:57:16, 90.21s/it][A
+E4 L7 a=1.0:  20%|█▉        | 19/96 [26:52<1:56:24, 90.71s/it][A
+E4 L7 a=1.0:  21%|██        | 20/96 [28:22<1:54:38, 90.50s/it][A
+E4 L7 a=1.0:  22%|██▏       | 21/96 [29:48<1:51:22, 89.10s/it][A
+E4 L7 a=1.0:  23%|██▎       | 22/96 [31:16<1:49:36, 88.87s/it][A
+E4 L7 a=1.0:  24%|██▍       | 23/96 [32:47<1:48:47, 89.41s/it][A
+E4 L7 a=1.0:  25%|██▌       | 24/96 [34:13<1:46:10, 88.48s/it][A
+E4 L7 a=1.0:  26%|██▌       | 25/96 [35:46<1:46:11, 89.73s/it][A
+E4 L7 a=1.0:  27%|██▋       | 26/96 [37:12<1:43:28, 88.70s/it][A
+E4 L7 a=1.0:  28%|██▊       | 27/96 [38:42<1:42:25, 89.06s/it][A
+E4 L7 a=1.0:  29%|██▉       | 28/96 [40:02<1:37:52, 86.36s/it][A
+E4 L7 a=1.0:  30%|███       | 29/96 [41:26<1:35:49, 85.81s/it][A
+E4 L7 a=1.0:  31%|███▏      | 30/96 [42:51<1:33:59, 85.45s/it][A
+E4 L7 a=1.0:  32%|███▏      | 31/96 [44:24<1:35:03, 87.75s/it][A
+E4 L7 a=1.0:  33%|███▎      | 32/96 [45:57<1:35:23, 89.43s/it][A
+E4 L7 a=1.0:  34%|███▍      | 33/96 [47:33<1:35:59, 91.42s/it][A
+E4 L7 a=1.0:  35%|███▌      | 34/96 [49:05<1:34:39, 91.60s/it][A
+E4 L7 a=1.0:  36%|███▋      | 35/96 [50:37<1:33:01, 91.49s/it][A
+E4 L7 a=1.0:  38%|███▊      | 36/96 [52:07<1:31:11, 91.20s/it][A
+E4 L7 a=1.0:  39%|███▊      | 37/96 [53:38<1:29:26, 90.95s/it][A
+E4 L7 a=1.0:  40%|███▉      | 38/96 [55:12<1:28:46, 91.84s/it][A
+E4 L7 a=1.0:  41%|████      | 39/96 [56:42<1:26:58, 91.56s/it][A
+E4 L7 a=1.0:  42%|████▏     | 40/96 [58:16<1:26:08, 92.29s/it][A
+E4 L7 a=1.0:  43%|████▎     | 41/96 [59:50<1:25:05, 92.83s/it][A
+E4 L7 a=1.0:  44%|████▍     | 42/96 [1:01:25<1:24:01, 93.36s/it][A
+E4 L7 a=1.0:  45%|████▍     | 43/96 [1:03:02<1:23:24, 94.42s/it][A
+E4 L7 a=1.0:  46%|████▌     | 44/96 [1:04:40<1:22:40, 95.40s/it][A
+E4 L7 a=1.0:  47%|████▋     | 45/96 [1:06:14<1:20:43, 94.97s/it][A
+E4 L7 a=1.0:  48%|████▊     | 46/96 [1:07:48<1:18:54, 94.69s/it][A
+E4 L7 a=1.0:  49%|████▉     | 47/96 [1:09:22<1:17:20, 94.70s/it][A
+E4 L7 a=1.0:  50%|█████     | 48/96 [1:10:56<1:15:24, 94.26s/it][A
+E4 L7 a=1.0:  51%|█████     | 49/96 [1:12:29<1:13:32, 93.89s/it][A
+E4 L7 a=1.0:  52%|█████▏    | 50/96 [1:14:02<1:11:52, 93.76s/it][A
+E4 L7 a=1.0:  53%|█████▎    | 51/96 [1:15:32<1:09:31, 92.70s/it][A
+E4 L7 a=1.0:  54%|█████▍    | 52/96 [1:17:07<1:08:29, 93.40s/it][A
+E4 L7 a=1.0:  55%|█████▌    | 53/96 [1:18:46<1:08:08, 95.08s/it][A
+E4 L7 a=1.0:  56%|█████▋    | 54/96 [1:20:20<1:06:16, 94.69s/it][A
+E4 L7 a=1.0:  57%|█████▋    | 55/96 [1:21:55<1:04:41, 94.67s/it][A
+E4 L7 a=1.0:  58%|█████▊    | 56/96 [1:23:29<1:03:00, 94.50s/it][A
+E4 L7 a=1.0:  59%|█████▉    | 57/96 [1:25:03<1:01:19, 94.35s/it][A
+E4 L7 a=1.0:  60%|██████    | 58/96 [1:26:38<59:59, 94.72s/it]  [A
+E4 L7 a=1.0:  61%|██████▏   | 59/96 [1:28:15<58:39, 95.13s/it][A
+E4 L7 a=1.0:  62%|██████▎   | 60/96 [1:29:59<58:47, 97.98s/it][A
+E4 L7 a=1.0:  64%|██████▎   | 61/96 [1:31:36<56:54, 97.55s/it][A
+E4 L7 a=1.0:  65%|██████▍   | 62/96 [1:33:12<55:08, 97.30s/it][A
+E4 L7 a=1.0:  66%|██████▌   | 63/96 [1:34:53<54:00, 98.20s/it][A
+E4 L7 a=1.0:  67%|██████▋   | 64/96 [1:36:33<52:46, 98.96s/it][A
+E4 L7 a=1.0:  68%|██████▊   | 65/96 [1:38:09<50:33, 97.84s/it][A
+E4 L7 a=1.0:  69%|██████▉   | 66/96 [1:39:40<48:00, 96.02s/it][A
+E4 L7 a=1.0:  70%|██████▉   | 67/96 [1:41:16<46:23, 95.97s/it][A
+E4 L7 a=1.0:  71%|███████   | 68/96 [1:42:49<44:15, 94.85s/it][A
+E4 L7 a=1.0:  72%|███████▏  | 69/96 [1:44:23<42:40, 94.84s/it][A
+E4 L7 a=1.0:  73%|███████▎  | 70/96 [1:45:55<40:39, 93.83s/it][A
+E4 L7 a=1.0:  74%|███████▍  | 71/96 [1:47:31<39:25, 94.62s/it][A
+E4 L7 a=1.0:  75%|███████▌  | 72/96 [1:49:06<37:51, 94.66s/it][A
+E4 L7 a=1.0:  76%|███████▌  | 73/96 [1:50:44<36:41, 95.70s/it][A
+E4 L7 a=1.0:  77%|███████▋  | 74/96 [1:52:20<35:08, 95.85s/it][A
+E4 L7 a=1.0:  78%|███████▊  | 75/96 [1:53:56<33:28, 95.65s/it][A
+E4 L7 a=1.0:  79%|███████▉  | 76/96 [1:55:31<31:54, 95.70s/it][A
+E4 L7 a=1.0:  80%|████████  | 77/96 [1:57:07<30:17, 95.68s/it][A
+E4 L7 a=1.0:  81%|████████▏ | 78/96 [1:58:48<29:11, 97.28s/it][A
+E4 L7 a=1.0:  82%|████████▏ | 79/96 [2:00:21<27:11, 95.96s/it][A
+E4 L7 a=1.0:  83%|████████▎ | 80/96 [2:02:03<26:02, 97.68s/it][A
+E4 L7 a=1.0:  84%|████████▍ | 81/96 [2:03:37<24:10, 96.69s/it][A
+E4 L7 a=1.0:  85%|████████▌ | 82/96 [2:05:12<22:25, 96.07s/it][A
+E4 L7 a=1.0:  86%|████████▋ | 83/96 [2:06:45<20:39, 95.33s/it][A
+E4 L7 a=1.0:  88%|████████▊ | 84/96 [2:08:23<19:14, 96.20s/it][A
+E4 L7 a=1.0:  89%|████████▊ | 85/96 [2:09:56<17:26, 95.14s/it][A
+E4 L7 a=1.0:  90%|████████▉ | 86/96 [2:11:35<16:01, 96.12s/it][A
+E4 L7 a=1.0:  91%|█████████ | 87/96 [2:13:18<14:44, 98.32s/it][A
+E4 L7 a=1.0:  92%|█████████▏| 88/96 [2:15:00<13:15, 99.43s/it][A
+E4 L7 a=1.0:  93%|█████████▎| 89/96 [2:16:43<11:44, 100.62s/it][A
+E4 L7 a=1.0:  94%|█████████▍| 90/96 [2:18:20<09:57, 99.51s/it] [A
+E4 L7 a=1.0:  95%|█████████▍| 91/96 [2:20:11<08:33, 102.77s/it][A
+E4 L7 a=1.0:  96%|█████████▌| 92/96 [2:21:51<06:48, 102.06s/it][A
+E4 L7 a=1.0:  97%|█████████▋| 93/96 [2:23:32<05:05, 101.79s/it][A
+E4 L7 a=1.0:  98%|█████████▊| 94/96 [2:25:14<03:23, 101.83s/it][A
+E4 L7 a=1.0:  99%|█████████▉| 95/96 [2:26:56<01:41, 101.95s/it][A
+E4 L7 a=1.0: 100%|██████████| 96/96 [2:28:43<00:00, 103.29s/it][A
+                                                               [AE4 Conditions:  35%|███▌      | 7/20 [12:29:38<26:01:11, 7205.49s/it, layer=7, alpha=0.5]E4 Conditions:  35%|███▌      | 7/20 [12:29:38<26:01:11, 7205.49s/it, layer=7, alpha=1]  
+E4 L7 a=2.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L7 a=2.0:   1%|          | 1/96 [01:22<2:10:29, 82.41s/it][A
+E4 L7 a=2.0:   2%|▏         | 2/96 [02:43<2:07:57, 81.68s/it][A
+E4 L7 a=2.0:   3%|▎         | 3/96 [04:05<2:07:03, 81.97s/it][A
+E4 L7 a=2.0:   4%|▍         | 4/96 [05:28<2:06:15, 82.34s/it][A
+E4 L7 a=2.0:   5%|▌         | 5/96 [06:49<2:04:04, 81.81s/it][A
+E4 L7 a=2.0:   6%|▋         | 6/96 [08:09<2:01:48, 81.21s/it][A
+E4 L7 a=2.0:   7%|▋         | 7/96 [09:33<2:01:34, 81.96s/it][A
+E4 L7 a=2.0:   8%|▊         | 8/96 [10:58<2:01:43, 82.99s/it][A
+E4 L7 a=2.0:   9%|▉         | 9/96 [12:18<1:58:50, 81.95s/it][A
+E4 L7 a=2.0:  10%|█         | 10/96 [13:41<1:57:54, 82.26s/it][A
+E4 L7 a=2.0:  11%|█▏        | 11/96 [15:04<1:56:54, 82.53s/it][A
+E4 L7 a=2.0:  12%|█▎        | 12/96 [16:26<1:55:26, 82.46s/it][A
+E4 L7 a=2.0:  14%|█▎        | 13/96 [17:47<1:53:36, 82.12s/it][A
+E4 L7 a=2.0:  15%|█▍        | 14/96 [19:17<1:55:20, 84.40s/it][A
+E4 L7 a=2.0:  16%|█▌        | 15/96 [20:48<1:56:33, 86.34s/it][A
+E4 L7 a=2.0:  17%|█▋        | 16/96 [22:17<1:56:06, 87.08s/it][A
+E4 L7 a=2.0:  18%|█▊        | 17/96 [23:52<1:57:57, 89.59s/it][A
+E4 L7 a=2.0:  19%|█▉        | 18/96 [25:22<1:56:47, 89.84s/it][A
+E4 L7 a=2.0:  20%|█▉        | 19/96 [26:55<1:56:10, 90.53s/it][A
+E4 L7 a=2.0:  21%|██        | 20/96 [28:24<1:54:07, 90.10s/it][A
+E4 L7 a=2.0:  22%|██▏       | 21/96 [29:49<1:50:50, 88.67s/it][A
+E4 L7 a=2.0:  23%|██▎       | 22/96 [31:17<1:48:55, 88.32s/it][A
+E4 L7 a=2.0:  24%|██▍       | 23/96 [32:47<1:48:07, 88.87s/it][A
+E4 L7 a=2.0:  25%|██▌       | 24/96 [34:13<1:45:33, 87.96s/it][A
+E4 L7 a=2.0:  26%|██▌       | 25/96 [35:43<1:45:04, 88.80s/it][A
+E4 L7 a=2.0:  27%|██▋       | 26/96 [37:10<1:42:42, 88.04s/it][A
+E4 L7 a=2.0:  28%|██▊       | 27/96 [38:40<1:42:12, 88.87s/it][A
+E4 L7 a=2.0:  29%|██▉       | 28/96 [40:03<1:38:28, 86.89s/it][A
+E4 L7 a=2.0:  30%|███       | 29/96 [41:28<1:36:32, 86.45s/it][A
+E4 L7 a=2.0:  31%|███▏      | 30/96 [42:53<1:34:45, 86.14s/it][A
+E4 L7 a=2.0:  32%|███▏      | 31/96 [44:26<1:35:31, 88.18s/it][A
+E4 L7 a=2.0:  33%|███▎      | 32/96 [45:59<1:35:33, 89.59s/it][A
+E4 L7 a=2.0:  34%|███▍      | 33/96 [47:35<1:35:59, 91.43s/it][A
+E4 L7 a=2.0:  35%|███▌      | 34/96 [49:08<1:35:01, 91.97s/it][A
+E4 L7 a=2.0:  36%|███▋      | 35/96 [50:41<1:33:43, 92.19s/it][A
+E4 L7 a=2.0:  38%|███▊      | 36/96 [52:13<1:31:59, 92.00s/it][A
+E4 L7 a=2.0:  39%|███▊      | 37/96 [53:44<1:30:21, 91.89s/it][A
+E4 L7 a=2.0:  40%|███▉      | 38/96 [55:20<1:29:53, 93.00s/it][A
+E4 L7 a=2.0:  41%|████      | 39/96 [56:50<1:27:38, 92.25s/it][A
+E4 L7 a=2.0:  42%|████▏     | 40/96 [58:25<1:26:51, 93.06s/it][A
+E4 L7 a=2.0:  43%|████▎     | 41/96 [59:59<1:25:28, 93.24s/it][A
+E4 L7 a=2.0:  44%|████▍     | 42/96 [1:01:32<1:23:58, 93.30s/it][A
+E4 L7 a=2.0:  45%|████▍     | 43/96 [1:03:08<1:22:58, 93.94s/it][A
+E4 L7 a=2.0:  46%|████▌     | 44/96 [1:04:45<1:22:21, 95.02s/it][A
+E4 L7 a=2.0:  47%|████▋     | 45/96 [1:06:19<1:20:20, 94.53s/it][A
+E4 L7 a=2.0:  48%|████▊     | 46/96 [1:07:51<1:18:20, 94.01s/it][A
+E4 L7 a=2.0:  49%|████▉     | 47/96 [1:09:25<1:16:46, 94.01s/it][A
+E4 L7 a=2.0:  50%|█████     | 48/96 [1:10:59<1:15:09, 93.94s/it][A
+E4 L7 a=2.0:  51%|█████     | 49/96 [1:12:32<1:13:23, 93.70s/it][A
+E4 L7 a=2.0:  52%|█████▏    | 50/96 [1:14:06<1:11:43, 93.56s/it][A
+E4 L7 a=2.0:  53%|█████▎    | 51/96 [1:15:36<1:09:30, 92.68s/it][A
+E4 L7 a=2.0:  54%|█████▍    | 52/96 [1:17:10<1:08:17, 93.13s/it][A
+E4 L7 a=2.0:  55%|█████▌    | 53/96 [1:18:49<1:07:57, 94.83s/it][A
+E4 L7 a=2.0:  56%|█████▋    | 54/96 [1:20:22<1:06:02, 94.33s/it][A
+E4 L7 a=2.0:  57%|█████▋    | 55/96 [1:21:58<1:04:45, 94.76s/it][A
+E4 L7 a=2.0:  58%|█████▊    | 56/96 [1:23:32<1:03:04, 94.61s/it][A
+E4 L7 a=2.0:  59%|█████▉    | 57/96 [1:25:08<1:01:41, 94.91s/it][A
+E4 L7 a=2.0:  60%|██████    | 58/96 [1:26:45<1:00:33, 95.61s/it][A
+E4 L7 a=2.0:  61%|██████▏   | 59/96 [1:28:23<59:20, 96.23s/it]  [A
+E4 L7 a=2.0:  62%|██████▎   | 60/96 [1:30:10<59:38, 99.41s/it][A
+E4 L7 a=2.0:  64%|██████▎   | 61/96 [1:31:48<57:47, 99.08s/it][A
+E4 L7 a=2.0:  65%|██████▍   | 62/96 [1:33:26<55:59, 98.80s/it][A
+E4 L7 a=2.0:  66%|██████▌   | 63/96 [1:35:06<54:31, 99.13s/it][A
+E4 L7 a=2.0:  67%|██████▋   | 64/96 [1:36:47<53:04, 99.52s/it][A
+E4 L7 a=2.0:  68%|██████▊   | 65/96 [1:38:22<50:47, 98.32s/it][A
+E4 L7 a=2.0:  69%|██████▉   | 66/96 [1:39:56<48:28, 96.95s/it][A
+E4 L7 a=2.0:  70%|██████▉   | 67/96 [1:41:33<46:56, 97.13s/it][A
+E4 L7 a=2.0:  71%|███████   | 68/96 [1:43:06<44:40, 95.73s/it][A
+E4 L7 a=2.0:  72%|███████▏  | 69/96 [1:44:41<43:01, 95.63s/it][A
+E4 L7 a=2.0:  73%|███████▎  | 70/96 [1:46:13<40:54, 94.42s/it][A
+E4 L7 a=2.0:  74%|███████▍  | 71/96 [1:47:49<39:36, 95.06s/it][A
+E4 L7 a=2.0:  75%|███████▌  | 72/96 [1:49:23<37:52, 94.70s/it][A
+E4 L7 a=2.0:  76%|███████▌  | 73/96 [1:50:59<36:26, 95.06s/it][A
+E4 L7 a=2.0:  77%|███████▋  | 74/96 [1:52:35<34:56, 95.29s/it][A
+E4 L7 a=2.0:  78%|███████▊  | 75/96 [1:54:09<33:16, 95.05s/it][A
+E4 L7 a=2.0:  79%|███████▉  | 76/96 [1:55:45<31:46, 95.30s/it][A
+E4 L7 a=2.0:  80%|████████  | 77/96 [1:57:21<30:13, 95.44s/it][A
+E4 L7 a=2.0:  81%|████████▏ | 78/96 [1:59:01<29:02, 96.83s/it][A
+E4 L7 a=2.0:  82%|████████▏ | 79/96 [2:00:34<27:04, 95.57s/it][A
+E4 L7 a=2.0:  83%|████████▎ | 80/96 [2:02:17<26:04, 97.80s/it][A
+E4 L7 a=2.0:  84%|████████▍ | 81/96 [2:03:51<24:11, 96.78s/it][A
+E4 L7 a=2.0:  85%|████████▌ | 82/96 [2:05:26<22:28, 96.29s/it][A
+E4 L7 a=2.0:  86%|████████▋ | 83/96 [2:07:00<20:42, 95.56s/it][A
+E4 L7 a=2.0:  88%|████████▊ | 84/96 [2:08:37<19:12, 96.03s/it][A
+E4 L7 a=2.0:  89%|████████▊ | 85/96 [2:10:10<17:23, 94.89s/it][A
+E4 L7 a=2.0:  90%|████████▉ | 86/96 [2:11:47<15:57, 95.75s/it][A
+E4 L7 a=2.0:  91%|█████████ | 87/96 [2:13:32<14:45, 98.43s/it][A
+E4 L7 a=2.0:  92%|█████████▏| 88/96 [2:15:14<13:15, 99.43s/it][A
+E4 L7 a=2.0:  93%|█████████▎| 89/96 [2:16:55<11:39, 99.97s/it][A
+E4 L7 a=2.0:  94%|█████████▍| 90/96 [2:18:32<09:54, 99.11s/it][A
+E4 L7 a=2.0:  95%|█████████▍| 91/96 [2:20:22<08:31, 102.28s/it][A
+E4 L7 a=2.0:  96%|█████████▌| 92/96 [2:22:02<06:47, 101.78s/it][A
+E4 L7 a=2.0:  97%|█████████▋| 93/96 [2:23:44<05:04, 101.58s/it][A
+E4 L7 a=2.0:  98%|█████████▊| 94/96 [2:25:24<03:22, 101.37s/it][A
+E4 L7 a=2.0:  99%|█████████▉| 95/96 [2:27:07<01:41, 101.63s/it][A
+E4 L7 a=2.0: 100%|██████████| 96/96 [2:28:50<00:00, 102.16s/it][A
+                                                               [AE4 Conditions:  40%|████      | 8/20 [14:58:29<25:50:57, 7754.78s/it, layer=7, alpha=1]E4 Conditions:  40%|████      | 8/20 [14:58:29<25:50:57, 7754.78s/it, layer=7, alpha=2]
+E4 L13 a=0.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+                                                    [AE4 Conditions:  45%|████▌     | 9/20 [14:58:29<16:17:16, 5330.58s/it, layer=7, alpha=2]E4 Conditions:  45%|████▌     | 9/20 [14:58:29<16:17:16, 5330.58s/it, layer=13, alpha=0]
+E4 L13 a=0.5:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L13 a=0.5:   1%|          | 1/96 [01:20<2:06:47, 80.07s/it][A
+E4 L13 a=0.5:   2%|▏         | 2/96 [02:40<2:05:34, 80.16s/it][A
+E4 L13 a=0.5:   3%|▎         | 3/96 [03:59<2:03:50, 79.90s/it][A
+E4 L13 a=0.5:   4%|▍         | 4/96 [05:21<2:03:36, 80.61s/it][A
+E4 L13 a=0.5:   5%|▌         | 5/96 [06:43<2:02:52, 81.02s/it][A
+E4 L13 a=0.5:   6%|▋         | 6/96 [08:03<2:01:16, 80.85s/it][A
+E4 L13 a=0.5:   7%|▋         | 7/96 [09:29<2:02:17, 82.45s/it][A
+E4 L13 a=0.5:   8%|▊         | 8/96 [10:56<2:02:55, 83.81s/it][A
+E4 L13 a=0.5:   9%|▉         | 9/96 [12:17<2:00:29, 83.10s/it][A
+E4 L13 a=0.5:  10%|█         | 10/96 [13:42<1:59:36, 83.45s/it][A
+E4 L13 a=0.5:  11%|█▏        | 11/96 [15:06<1:58:30, 83.66s/it][A
+E4 L13 a=0.5:  12%|█▎        | 12/96 [16:28<1:56:33, 83.26s/it][A
+E4 L13 a=0.5:  14%|█▎        | 13/96 [17:50<1:54:29, 82.76s/it][A
+E4 L13 a=0.5:  15%|█▍        | 14/96 [19:19<1:55:38, 84.61s/it][A
+E4 L13 a=0.5:  16%|█▌        | 15/96 [20:50<1:57:10, 86.80s/it][A
+E4 L13 a=0.5:  17%|█▋        | 16/96 [22:20<1:56:52, 87.65s/it][A
+E4 L13 a=0.5:  18%|█▊        | 17/96 [23:57<1:59:00, 90.39s/it][A
+E4 L13 a=0.5:  19%|█▉        | 18/96 [25:29<1:58:14, 90.96s/it][A
+E4 L13 a=0.5:  20%|█▉        | 19/96 [27:03<1:57:41, 91.71s/it][A
+E4 L13 a=0.5:  21%|██        | 20/96 [28:34<1:55:54, 91.51s/it][A
+E4 L13 a=0.5:  22%|██▏       | 21/96 [30:00<1:52:18, 89.84s/it][A
+E4 L13 a=0.5:  23%|██▎       | 22/96 [31:28<1:50:13, 89.38s/it][A
+E4 L13 a=0.5:  24%|██▍       | 23/96 [32:59<1:49:30, 90.01s/it][A
+E4 L13 a=0.5:  25%|██▌       | 24/96 [34:25<1:46:31, 88.77s/it][A
+E4 L13 a=0.5:  26%|██▌       | 25/96 [35:58<1:46:35, 90.07s/it][A
+E4 L13 a=0.5:  27%|██▋       | 26/96 [37:25<1:43:53, 89.06s/it][A
+E4 L13 a=0.5:  28%|██▊       | 27/96 [38:57<1:43:16, 89.80s/it][A
+E4 L13 a=0.5:  29%|██▉       | 28/96 [40:18<1:38:57, 87.31s/it][A
+E4 L13 a=0.5:  30%|███       | 29/96 [41:44<1:37:02, 86.90s/it][A
+E4 L13 a=0.5:  31%|███▏      | 30/96 [43:10<1:35:24, 86.73s/it][A
+E4 L13 a=0.5:  32%|███▏      | 31/96 [44:45<1:36:36, 89.18s/it][A
+E4 L13 a=0.5:  33%|███▎      | 32/96 [46:20<1:36:54, 90.86s/it][A
+E4 L13 a=0.5:  34%|███▍      | 33/96 [47:57<1:37:25, 92.79s/it][A
+E4 L13 a=0.5:  35%|███▌      | 34/96 [49:31<1:36:09, 93.05s/it][A
+E4 L13 a=0.5:  36%|███▋      | 35/96 [51:04<1:34:42, 93.15s/it][A
+E4 L13 a=0.5:  38%|███▊      | 36/96 [52:37<1:32:57, 92.97s/it][A
+E4 L13 a=0.5:  39%|███▊      | 37/96 [54:09<1:31:11, 92.74s/it][A
+E4 L13 a=0.5:  40%|███▉      | 38/96 [55:44<1:30:24, 93.52s/it][A
+E4 L13 a=0.5:  41%|████      | 39/96 [57:16<1:28:11, 92.83s/it][A
+E4 L13 a=0.5:  42%|████▏     | 40/96 [58:51<1:27:19, 93.57s/it][A
+E4 L13 a=0.5:  43%|████▎     | 41/96 [1:00:25<1:26:00, 93.84s/it][A
+E4 L13 a=0.5:  44%|████▍     | 42/96 [1:02:01<1:24:48, 94.24s/it][A
+E4 L13 a=0.5:  45%|████▍     | 43/96 [1:03:37<1:23:43, 94.79s/it][A
+E4 L13 a=0.5:  46%|████▌     | 44/96 [1:05:15<1:22:57, 95.72s/it][A
+E4 L13 a=0.5:  47%|████▋     | 45/96 [1:06:48<1:20:53, 95.17s/it][A
+E4 L13 a=0.5:  48%|████▊     | 46/96 [1:08:23<1:19:08, 94.98s/it][A
+E4 L13 a=0.5:  49%|████▉     | 47/96 [1:09:59<1:17:53, 95.38s/it][A
+E4 L13 a=0.5:  50%|█████     | 48/96 [1:11:34<1:16:15, 95.33s/it][A
+E4 L13 a=0.5:  51%|█████     | 49/96 [1:13:11<1:14:53, 95.61s/it][A
+E4 L13 a=0.5:  52%|█████▏    | 50/96 [1:14:45<1:13:04, 95.32s/it][A
+E4 L13 a=0.5:  53%|█████▎    | 51/96 [1:16:18<1:10:52, 94.50s/it][A
+E4 L13 a=0.5:  54%|█████▍    | 52/96 [1:17:55<1:09:52, 95.28s/it][A
+E4 L13 a=0.5:  55%|█████▌    | 53/96 [1:19:36<1:09:27, 96.92s/it][A
+E4 L13 a=0.5:  56%|█████▋    | 54/96 [1:21:11<1:07:24, 96.30s/it][A
+E4 L13 a=0.5:  57%|█████▋    | 55/96 [1:22:47<1:05:53, 96.42s/it][A
+E4 L13 a=0.5:  58%|█████▊    | 56/96 [1:24:23<1:04:08, 96.21s/it][A
+E4 L13 a=0.5:  59%|█████▉    | 57/96 [1:25:59<1:02:25, 96.03s/it][A
+E4 L13 a=0.5:  60%|██████    | 58/96 [1:27:36<1:01:02, 96.39s/it][A
+E4 L13 a=0.5:  61%|██████▏   | 59/96 [1:29:14<59:40, 96.77s/it]  [A
+E4 L13 a=0.5:  62%|██████▎   | 60/96 [1:31:01<59:53, 99.82s/it][A
+E4 L13 a=0.5:  64%|██████▎   | 61/96 [1:32:38<57:52, 99.21s/it][A
+E4 L13 a=0.5:  65%|██████▍   | 62/96 [1:34:16<56:01, 98.85s/it][A
+E4 L13 a=0.5:  66%|██████▌   | 63/96 [1:35:57<54:40, 99.40s/it][A
+E4 L13 a=0.5:  67%|██████▋   | 64/96 [1:37:37<53:06, 99.58s/it][A
+E4 L13 a=0.5:  68%|██████▊   | 65/96 [1:39:13<50:55, 98.57s/it][A
+E4 L13 a=0.5:  69%|██████▉   | 66/96 [1:40:48<48:42, 97.41s/it][A
+E4 L13 a=0.5:  70%|██████▉   | 67/96 [1:42:28<47:28, 98.24s/it][A
+E4 L13 a=0.5:  71%|███████   | 68/96 [1:44:03<45:19, 97.12s/it][A
+E4 L13 a=0.5:  72%|███████▏  | 69/96 [1:45:40<43:41, 97.08s/it][A
+E4 L13 a=0.5:  73%|███████▎  | 70/96 [1:47:14<41:39, 96.14s/it][A
+E4 L13 a=0.5:  74%|███████▍  | 71/96 [1:48:52<40:20, 96.82s/it][A
+E4 L13 a=0.5:  75%|███████▌  | 72/96 [1:50:28<38:36, 96.53s/it][A
+E4 L13 a=0.5:  76%|███████▌  | 73/96 [1:52:06<37:09, 96.95s/it][A
+E4 L13 a=0.5:  77%|███████▋  | 74/96 [1:53:44<35:40, 97.31s/it][A
+E4 L13 a=0.5:  78%|███████▊  | 75/96 [1:55:20<33:59, 97.10s/it][A
+E4 L13 a=0.5:  79%|███████▉  | 76/96 [1:56:58<32:25, 97.29s/it][A
+E4 L13 a=0.5:  80%|████████  | 77/96 [1:58:35<30:48, 97.27s/it][A
+E4 L13 a=0.5:  81%|████████▏ | 78/96 [2:00:17<29:36, 98.69s/it][A
+E4 L13 a=0.5:  82%|████████▏ | 79/96 [2:01:52<27:37, 97.48s/it][A
+E4 L13 a=0.5:  83%|████████▎ | 80/96 [2:03:35<26:26, 99.15s/it][A
+E4 L13 a=0.5:  84%|████████▍ | 81/96 [2:05:10<24:27, 97.85s/it][A
+E4 L13 a=0.5:  85%|████████▌ | 82/96 [2:06:46<22:41, 97.22s/it][A
+E4 L13 a=0.5:  86%|████████▋ | 83/96 [2:08:21<20:56, 96.66s/it][A
+E4 L13 a=0.5:  88%|████████▊ | 84/96 [2:10:00<19:28, 97.39s/it][A
+E4 L13 a=0.5:  89%|████████▊ | 85/96 [2:11:34<17:38, 96.20s/it][A
+E4 L13 a=0.5:  90%|████████▉ | 86/96 [2:13:13<16:11, 97.14s/it][A
+E4 L13 a=0.5:  91%|█████████ | 87/96 [2:14:58<14:56, 99.56s/it][A
+E4 L13 a=0.5:  92%|█████████▏| 88/96 [2:16:42<13:27, 100.90s/it][A
+E4 L13 a=0.5:  93%|█████████▎| 89/96 [2:18:27<11:53, 101.94s/it][A
+E4 L13 a=0.5:  94%|█████████▍| 90/96 [2:20:05<10:05, 100.99s/it][A
+E4 L13 a=0.5:  95%|█████████▍| 91/96 [2:21:57<08:41, 104.23s/it][A
+E4 L13 a=0.5:  96%|█████████▌| 92/96 [2:23:38<06:52, 103.23s/it][A
+E4 L13 a=0.5:  97%|█████████▋| 93/96 [2:25:21<05:09, 103.26s/it][A
+E4 L13 a=0.5:  98%|█████████▊| 94/96 [2:27:04<03:26, 103.08s/it][A
+E4 L13 a=0.5:  99%|█████████▉| 95/96 [2:28:47<01:43, 103.12s/it][A
+E4 L13 a=0.5: 100%|██████████| 96/96 [2:30:32<00:00, 103.77s/it][A
+                                                                [AE4 Conditions:  50%|█████     | 10/20 [17:29:03<17:58:56, 6473.69s/it, layer=13, alpha=0]E4 Conditions:  50%|█████     | 10/20 [17:29:03<17:58:56, 6473.69s/it, layer=13, alpha=0.5]
+E4 L13 a=1.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L13 a=1.0:   1%|          | 1/96 [01:22<2:10:07, 82.19s/it][A
+E4 L13 a=1.0:   2%|▏         | 2/96 [02:43<2:07:40, 81.49s/it][A
+E4 L13 a=1.0:   3%|▎         | 3/96 [04:02<2:05:03, 80.68s/it][A
+E4 L13 a=1.0:   4%|▍         | 4/96 [05:24<2:04:23, 81.13s/it][A
+E4 L13 a=1.0:   5%|▌         | 5/96 [06:46<2:03:23, 81.36s/it][A
+E4 L13 a=1.0:   6%|▋         | 6/96 [08:07<2:02:05, 81.39s/it][A
+E4 L13 a=1.0:   7%|▋         | 7/96 [09:33<2:02:31, 82.60s/it][A
+E4 L13 a=1.0:   8%|▊         | 8/96 [10:59<2:02:56, 83.82s/it][A
+E4 L13 a=1.0:   9%|▉         | 9/96 [12:19<1:59:48, 82.63s/it][A
+E4 L13 a=1.0:  10%|█         | 10/96 [13:43<1:59:03, 83.06s/it][A
+E4 L13 a=1.0:  11%|█▏        | 11/96 [15:08<1:58:19, 83.52s/it][A
+E4 L13 a=1.0:  12%|█▎        | 12/96 [16:30<1:56:20, 83.10s/it][A
+E4 L13 a=1.0:  14%|█▎        | 13/96 [17:51<1:54:08, 82.51s/it][A
+E4 L13 a=1.0:  15%|█▍        | 14/96 [19:20<1:55:20, 84.39s/it][A
+E4 L13 a=1.0:  16%|█▌        | 15/96 [20:52<1:57:01, 86.69s/it][A
+E4 L13 a=1.0:  17%|█▋        | 16/96 [22:21<1:56:35, 87.45s/it][A
+E4 L13 a=1.0:  18%|█▊        | 17/96 [23:57<1:58:37, 90.09s/it][A
+E4 L13 a=1.0:  19%|█▉        | 18/96 [25:29<1:57:47, 90.61s/it][A
+E4 L13 a=1.0:  20%|█▉        | 19/96 [27:01<1:57:02, 91.20s/it][A
+E4 L13 a=1.0:  21%|██        | 20/96 [28:32<1:55:18, 91.04s/it][A
+E4 L13 a=1.0:  22%|██▏       | 21/96 [29:58<1:51:59, 89.60s/it][A
+E4 L13 a=1.0:  23%|██▎       | 22/96 [31:27<1:50:01, 89.21s/it][A
+E4 L13 a=1.0:  24%|██▍       | 23/96 [32:57<1:49:05, 89.67s/it][A
+E4 L13 a=1.0:  25%|██▌       | 24/96 [34:23<1:46:15, 88.55s/it][A
+E4 L13 a=1.0:  26%|██▌       | 25/96 [35:56<1:46:06, 89.67s/it][A
+E4 L13 a=1.0:  27%|██▋       | 26/96 [37:22<1:43:31, 88.74s/it][A
+E4 L13 a=1.0:  28%|██▊       | 27/96 [38:53<1:42:45, 89.35s/it][A
+E4 L13 a=1.0:  29%|██▉       | 28/96 [40:15<1:38:36, 87.01s/it][A
+E4 L13 a=1.0:  30%|███       | 29/96 [41:41<1:36:52, 86.76s/it][A
+E4 L13 a=1.0:  31%|███▏      | 30/96 [43:07<1:35:11, 86.54s/it][A
+E4 L13 a=1.0:  32%|███▏      | 31/96 [44:41<1:36:23, 88.98s/it][A
+E4 L13 a=1.0:  33%|███▎      | 32/96 [46:16<1:36:40, 90.63s/it][A
+E4 L13 a=1.0:  34%|███▍      | 33/96 [47:53<1:37:20, 92.71s/it][A
+E4 L13 a=1.0:  35%|███▌      | 34/96 [49:27<1:36:04, 92.98s/it][A
+E4 L13 a=1.0:  36%|███▋      | 35/96 [51:00<1:34:28, 92.92s/it][A
+E4 L13 a=1.0:  38%|███▊      | 36/96 [52:32<1:32:37, 92.63s/it][A
+E4 L13 a=1.0:  39%|███▊      | 37/96 [54:04<1:30:55, 92.47s/it][A
+E4 L13 a=1.0:  40%|███▉      | 38/96 [55:39<1:30:05, 93.20s/it][A
+E4 L13 a=1.0:  41%|████      | 39/96 [57:10<1:27:52, 92.50s/it][A
+E4 L13 a=1.0:  42%|████▏     | 40/96 [58:45<1:27:10, 93.40s/it][A
+E4 L13 a=1.0:  43%|████▎     | 41/96 [1:00:19<1:25:36, 93.39s/it][A
+E4 L13 a=1.0:  44%|████▍     | 42/96 [1:01:53<1:24:15, 93.62s/it][A
+E4 L13 a=1.0:  45%|████▍     | 43/96 [1:03:29<1:23:17, 94.29s/it][A
+E4 L13 a=1.0:  46%|████▌     | 44/96 [1:05:06<1:22:38, 95.35s/it][A
+E4 L13 a=1.0:  47%|████▋     | 45/96 [1:06:40<1:20:39, 94.89s/it][A
+E4 L13 a=1.0:  48%|████▊     | 46/96 [1:08:14<1:18:49, 94.58s/it][A
+E4 L13 a=1.0:  49%|████▉     | 47/96 [1:09:50<1:17:30, 94.91s/it][A
+E4 L13 a=1.0:  50%|█████     | 48/96 [1:11:25<1:15:54, 94.88s/it][A
+E4 L13 a=1.0:  51%|█████     | 49/96 [1:12:59<1:14:14, 94.78s/it][A
+E4 L13 a=1.0:  52%|█████▏    | 50/96 [1:14:34<1:12:39, 94.77s/it][A
+E4 L13 a=1.0:  53%|█████▎    | 51/96 [1:16:06<1:10:24, 93.88s/it][A
+E4 L13 a=1.0:  54%|█████▍    | 52/96 [1:17:42<1:09:19, 94.54s/it][A
+E4 L13 a=1.0:  55%|█████▌    | 53/96 [1:19:22<1:09:02, 96.33s/it][A
+E4 L13 a=1.0:  56%|█████▋    | 54/96 [1:20:57<1:07:03, 95.80s/it][A
+E4 L13 a=1.0:  57%|█████▋    | 55/96 [1:22:33<1:05:34, 95.96s/it][A
+E4 L13 a=1.0:  58%|█████▊    | 56/96 [1:24:09<1:03:52, 95.82s/it][A
+E4 L13 a=1.0:  59%|█████▉    | 57/96 [1:25:44<1:02:14, 95.74s/it][A
+E4 L13 a=1.0:  60%|██████    | 58/96 [1:27:21<1:00:53, 96.15s/it][A
+E4 L13 a=1.0:  61%|██████▏   | 59/96 [1:28:59<59:37, 96.69s/it]  [A
+E4 L13 a=1.0:  62%|██████▎   | 60/96 [1:30:46<59:45, 99.61s/it][A
+E4 L13 a=1.0:  64%|██████▎   | 61/96 [1:32:23<57:45, 99.02s/it][A
+E4 L13 a=1.0:  65%|██████▍   | 62/96 [1:34:01<55:49, 98.50s/it][A
+E4 L13 a=1.0:  66%|██████▌   | 63/96 [1:35:41<54:25, 98.97s/it][A
+E4 L13 a=1.0:  67%|██████▋   | 64/96 [1:37:20<52:52, 99.13s/it][A
+E4 L13 a=1.0:  68%|██████▊   | 65/96 [1:38:56<50:39, 98.04s/it][A
+E4 L13 a=1.0:  69%|██████▉   | 66/96 [1:40:29<48:20, 96.68s/it][A
+E4 L13 a=1.0:  70%|██████▉   | 67/96 [1:42:07<46:50, 96.93s/it][A
+E4 L13 a=1.0:  71%|███████   | 68/96 [1:43:41<44:48, 96.01s/it][A
+E4 L13 a=1.0:  72%|███████▏  | 69/96 [1:45:17<43:16, 96.17s/it][A
+E4 L13 a=1.0:  73%|███████▎  | 70/96 [1:46:50<41:16, 95.27s/it][A
+E4 L13 a=1.0:  74%|███████▍  | 71/96 [1:48:28<39:58, 95.94s/it][A
+E4 L13 a=1.0:  75%|███████▌  | 72/96 [1:50:04<38:21, 95.92s/it][A
+E4 L13 a=1.0:  76%|███████▌  | 73/96 [1:51:41<36:57, 96.43s/it][A
+E4 L13 a=1.0:  77%|███████▋  | 74/96 [1:53:19<35:28, 96.76s/it][A
+E4 L13 a=1.0:  78%|███████▊  | 75/96 [1:54:55<33:48, 96.60s/it][A
+E4 L13 a=1.0:  79%|███████▉  | 76/96 [1:56:32<32:15, 96.76s/it][A
+E4 L13 a=1.0:  80%|████████  | 77/96 [1:58:09<30:39, 96.84s/it][A
+E4 L13 a=1.0:  81%|████████▏ | 78/96 [1:59:50<29:24, 98.01s/it][A
+E4 L13 a=1.0:  82%|████████▏ | 79/96 [2:01:24<27:24, 96.75s/it][A
+E4 L13 a=1.0:  83%|████████▎ | 80/96 [2:03:06<26:16, 98.52s/it][A
+E4 L13 a=1.0:  84%|████████▍ | 81/96 [2:04:41<24:19, 97.29s/it][A
+E4 L13 a=1.0:  85%|████████▌ | 82/96 [2:06:16<22:35, 96.79s/it][A
+E4 L13 a=1.0:  86%|████████▋ | 83/96 [2:07:51<20:50, 96.16s/it][A
+E4 L13 a=1.0:  88%|████████▊ | 84/96 [2:09:30<19:22, 96.90s/it][A
+E4 L13 a=1.0:  89%|████████▊ | 85/96 [2:11:03<17:33, 95.74s/it][A
+E4 L13 a=1.0:  90%|████████▉ | 86/96 [2:12:41<16:05, 96.58s/it][A
+E4 L13 a=1.0:  91%|█████████ | 87/96 [2:14:26<14:51, 99.08s/it][A
+E4 L13 a=1.0:  92%|█████████▏| 88/96 [2:16:10<13:23, 100.40s/it][A
+E4 L13 a=1.0:  93%|█████████▎| 89/96 [2:17:53<11:48, 101.15s/it][A
+E4 L13 a=1.0:  94%|█████████▍| 90/96 [2:19:31<10:02, 100.39s/it][A
+E4 L13 a=1.0:  95%|█████████▍| 91/96 [2:21:23<08:38, 103.69s/it][A
+E4 L13 a=1.0:  96%|█████████▌| 92/96 [2:23:03<06:51, 102.77s/it][A
+E4 L13 a=1.0:  97%|█████████▋| 93/96 [2:24:45<05:07, 102.63s/it][A
+E4 L13 a=1.0:  98%|█████████▊| 94/96 [2:26:28<03:25, 102.63s/it][A
+E4 L13 a=1.0:  99%|█████████▉| 95/96 [2:28:11<01:42, 102.80s/it][A
+E4 L13 a=1.0: 100%|██████████| 96/96 [2:29:56<00:00, 103.50s/it][A
+                                                                [AE4 Conditions:  55%|█████▌    | 11/20 [19:59:00<18:06:54, 7246.09s/it, layer=13, alpha=0.5]E4 Conditions:  55%|█████▌    | 11/20 [19:59:00<18:06:54, 7246.09s/it, layer=13, alpha=1]  
+E4 L13 a=2.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L13 a=2.0:   1%|          | 1/96 [01:21<2:09:32, 81.81s/it][A
+E4 L13 a=2.0:   2%|▏         | 2/96 [02:42<2:07:09, 81.16s/it][A
+E4 L13 a=2.0:   3%|▎         | 3/96 [04:02<2:04:39, 80.42s/it][A
+E4 L13 a=2.0:   4%|▍         | 4/96 [05:23<2:03:53, 80.80s/it][A
+E4 L13 a=2.0:   5%|▌         | 5/96 [06:45<2:02:58, 81.09s/it][A
+E4 L13 a=2.0:   6%|▋         | 6/96 [08:05<2:01:17, 80.86s/it][A
+E4 L13 a=2.0:   7%|▋         | 7/96 [09:29<2:01:34, 81.97s/it][A
+E4 L13 a=2.0:   8%|▊         | 8/96 [10:55<2:02:13, 83.34s/it][A
+E4 L13 a=2.0:   9%|▉         | 9/96 [12:16<1:59:34, 82.46s/it][A
+E4 L13 a=2.0:  10%|█         | 10/96 [13:40<1:58:52, 82.94s/it][A
+E4 L13 a=2.0:  11%|█▏        | 11/96 [15:04<1:58:02, 83.32s/it][A
+E4 L13 a=2.0:  12%|█▎        | 12/96 [16:26<1:56:11, 82.99s/it][A
+E4 L13 a=2.0:  14%|█▎        | 13/96 [17:48<1:54:01, 82.43s/it][A
+E4 L13 a=2.0:  15%|█▍        | 14/96 [19:16<1:55:17, 84.36s/it][A
+E4 L13 a=2.0:  16%|█▌        | 15/96 [20:48<1:56:46, 86.51s/it][A
+E4 L13 a=2.0:  17%|█▋        | 16/96 [22:17<1:56:25, 87.32s/it][A
+E4 L13 a=2.0:  18%|█▊        | 17/96 [23:53<1:58:33, 90.04s/it][A
+E4 L13 a=2.0:  19%|█▉        | 18/96 [25:26<1:57:50, 90.65s/it][A
+E4 L13 a=2.0:  20%|█▉        | 19/96 [26:58<1:57:04, 91.22s/it][A
+E4 L13 a=2.0:  21%|██        | 20/96 [28:29<1:55:32, 91.22s/it][A
+E4 L13 a=2.0:  22%|██▏       | 21/96 [29:54<1:51:40, 89.35s/it][A
+E4 L13 a=2.0:  23%|██▎       | 22/96 [31:22<1:49:24, 88.71s/it][A
+E4 L13 a=2.0:  24%|██▍       | 23/96 [32:51<1:48:12, 88.94s/it][A
+E4 L13 a=2.0:  25%|██▌       | 24/96 [34:16<1:45:15, 87.71s/it][A
+E4 L13 a=2.0:  26%|██▌       | 25/96 [35:47<1:44:51, 88.61s/it][A
+E4 L13 a=2.0:  27%|██▋       | 26/96 [37:12<1:42:19, 87.70s/it][A
+E4 L13 a=2.0:  28%|██▊       | 27/96 [38:42<1:41:31, 88.28s/it][A
+E4 L13 a=2.0:  29%|██▉       | 28/96 [40:02<1:37:23, 85.94s/it][A
+E4 L13 a=2.0:  30%|███       | 29/96 [41:27<1:35:36, 85.62s/it][A
+E4 L13 a=2.0:  31%|███▏      | 30/96 [42:52<1:33:56, 85.40s/it][A
+E4 L13 a=2.0:  32%|███▏      | 31/96 [44:25<1:35:07, 87.80s/it][A
+E4 L13 a=2.0:  33%|███▎      | 32/96 [45:59<1:35:26, 89.47s/it][A
+E4 L13 a=2.0:  34%|███▍      | 33/96 [47:35<1:36:06, 91.54s/it][A
+E4 L13 a=2.0:  35%|███▌      | 34/96 [49:07<1:34:49, 91.77s/it][A
+E4 L13 a=2.0:  36%|███▋      | 35/96 [50:39<1:33:17, 91.76s/it][A
+E4 L13 a=2.0:  38%|███▊      | 36/96 [52:10<1:31:28, 91.48s/it][A
+E4 L13 a=2.0:  39%|███▊      | 37/96 [53:41<1:29:43, 91.25s/it][A
+E4 L13 a=2.0:  40%|███▉      | 38/96 [55:14<1:28:56, 92.00s/it][A
+E4 L13 a=2.0:  41%|████      | 39/96 [56:44<1:26:43, 91.30s/it][A
+E4 L13 a=2.0:  42%|████▏     | 40/96 [58:18<1:25:55, 92.06s/it][A
+E4 L13 a=2.0:  43%|████▎     | 41/96 [59:50<1:24:24, 92.08s/it][A
+E4 L13 a=2.0:  44%|████▍     | 42/96 [1:01:23<1:22:59, 92.21s/it][A
+E4 L13 a=2.0:  45%|████▍     | 43/96 [1:02:57<1:22:07, 92.97s/it][A
+E4 L13 a=2.0:  46%|████▌     | 44/96 [1:04:34<1:21:29, 94.04s/it][A
+E4 L13 a=2.0:  47%|████▋     | 45/96 [1:06:06<1:19:30, 93.53s/it][A
+E4 L13 a=2.0:  48%|████▊     | 46/96 [1:07:39<1:17:44, 93.30s/it][A
+E4 L13 a=2.0:  49%|████▉     | 47/96 [1:09:13<1:16:29, 93.66s/it][A
+E4 L13 a=2.0:  50%|█████     | 48/96 [1:10:47<1:14:54, 93.64s/it][A
+E4 L13 a=2.0:  51%|█████     | 49/96 [1:12:21<1:13:21, 93.64s/it][A
+E4 L13 a=2.0:  52%|█████▏    | 50/96 [1:13:54<1:11:47, 93.64s/it][A
+E4 L13 a=2.0:  53%|█████▎    | 51/96 [1:15:25<1:09:36, 92.82s/it][A
+E4 L13 a=2.0:  54%|█████▍    | 52/96 [1:17:00<1:08:30, 93.42s/it][A
+E4 L13 a=2.0:  55%|█████▌    | 53/96 [1:18:39<1:08:14, 95.21s/it][A
+E4 L13 a=2.0:  56%|█████▋    | 54/96 [1:20:13<1:06:15, 94.66s/it][A
+E4 L13 a=2.0:  57%|█████▋    | 55/96 [1:21:48<1:04:47, 94.81s/it][A
+E4 L13 a=2.0:  58%|█████▊    | 56/96 [1:23:23<1:03:11, 94.78s/it][A
+E4 L13 a=2.0:  59%|█████▉    | 57/96 [1:24:57<1:01:28, 94.57s/it][A
+E4 L13 a=2.0:  60%|██████    | 58/96 [1:26:33<1:00:08, 94.96s/it][A
+E4 L13 a=2.0:  61%|██████▏   | 59/96 [1:28:09<58:49, 95.40s/it]  [A
+E4 L13 a=2.0:  62%|██████▎   | 60/96 [1:29:54<59:01, 98.38s/it][A
+E4 L13 a=2.0:  64%|██████▎   | 61/96 [1:31:31<57:02, 97.80s/it][A
+E4 L13 a=2.0:  65%|██████▍   | 62/96 [1:33:07<55:08, 97.30s/it][A
+E4 L13 a=2.0:  66%|██████▌   | 63/96 [1:34:46<53:47, 97.81s/it][A
+E4 L13 a=2.0:  67%|██████▋   | 64/96 [1:36:25<52:16, 98.03s/it][A
+E4 L13 a=2.0:  68%|██████▊   | 65/96 [1:37:59<50:05, 96.95s/it][A
+E4 L13 a=2.0:  69%|██████▉   | 66/96 [1:39:31<47:44, 95.50s/it][A
+E4 L13 a=2.0:  70%|██████▉   | 67/96 [1:41:07<46:15, 95.70s/it][A
+E4 L13 a=2.0:  71%|███████   | 68/96 [1:42:40<44:12, 94.75s/it][A
+E4 L13 a=2.0:  72%|███████▏  | 69/96 [1:44:15<42:44, 94.97s/it][A
+E4 L13 a=2.0:  73%|███████▎  | 70/96 [1:45:47<40:44, 94.03s/it][A
+E4 L13 a=2.0:  74%|███████▍  | 71/96 [1:47:23<39:27, 94.71s/it][A
+E4 L13 a=2.0:  75%|███████▌  | 72/96 [1:48:58<37:50, 94.62s/it][A
+E4 L13 a=2.0:  76%|███████▌  | 73/96 [1:50:34<36:27, 95.10s/it][A
+E4 L13 a=2.0:  77%|███████▋  | 74/96 [1:52:10<34:58, 95.40s/it][A
+E4 L13 a=2.0:  78%|███████▊  | 75/96 [1:53:45<33:22, 95.38s/it][A
+E4 L13 a=2.0:  79%|███████▉  | 76/96 [1:55:22<31:51, 95.58s/it][A
+E4 L13 a=2.0:  80%|████████  | 77/96 [1:56:57<30:16, 95.62s/it][A
+E4 L13 a=2.0:  81%|████████▏ | 78/96 [1:58:37<29:01, 96.77s/it][A
+E4 L13 a=2.0:  82%|████████▏ | 79/96 [2:00:09<27:03, 95.50s/it][A
+E4 L13 a=2.0:  83%|████████▎ | 80/96 [2:01:50<25:55, 97.23s/it][A
+E4 L13 a=2.0:  84%|████████▍ | 81/96 [2:03:24<24:00, 96.00s/it][A
+E4 L13 a=2.0:  85%|████████▌ | 82/96 [2:04:58<22:17, 95.52s/it][A
+E4 L13 a=2.0:  86%|████████▋ | 83/96 [2:06:31<20:33, 94.89s/it][A
+E4 L13 a=2.0:  88%|████████▊ | 84/96 [2:08:09<19:08, 95.67s/it][A
+E4 L13 a=2.0:  89%|████████▊ | 85/96 [2:09:41<17:20, 94.56s/it][A
+E4 L13 a=2.0:  90%|████████▉ | 86/96 [2:11:19<15:54, 95.48s/it][A
+E4 L13 a=2.0:  91%|█████████ | 87/96 [2:13:02<14:41, 97.97s/it][A
+E4 L13 a=2.0:  92%|█████████▏| 88/96 [2:14:44<13:13, 99.22s/it][A
+E4 L13 a=2.0:  93%|█████████▎| 89/96 [2:16:26<11:39, 99.91s/it][A
+E4 L13 a=2.0:  94%|█████████▍| 90/96 [2:18:03<09:54, 99.13s/it][A
+E4 L13 a=2.0:  95%|█████████▍| 91/96 [2:19:53<08:31, 102.39s/it][A
+E4 L13 a=2.0:  96%|█████████▌| 92/96 [2:21:33<06:46, 101.61s/it][A
+E4 L13 a=2.0:  97%|█████████▋| 93/96 [2:23:14<05:04, 101.53s/it][A
+E4 L13 a=2.0:  98%|█████████▊| 94/96 [2:24:56<03:22, 101.44s/it][A
+E4 L13 a=2.0:  99%|█████████▉| 95/96 [2:26:38<01:41, 101.61s/it][A
+E4 L13 a=2.0: 100%|██████████| 96/96 [2:28:21<00:00, 102.25s/it][A
+                                                                [AE4 Conditions:  60%|██████    | 12/20 [22:27:22<17:13:18, 7749.83s/it, layer=13, alpha=1]E4 Conditions:  60%|██████    | 12/20 [22:27:22<17:13:18, 7749.83s/it, layer=13, alpha=2]
+E4 L14 a=0.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+                                                    [AE4 Conditions:  65%|██████▌   | 13/20 [22:27:22<10:30:15, 5402.21s/it, layer=13, alpha=2]E4 Conditions:  65%|██████▌   | 13/20 [22:27:22<10:30:15, 5402.21s/it, layer=14, alpha=0]
+E4 L14 a=0.5:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L14 a=0.5:   1%|          | 1/96 [01:20<2:08:06, 80.91s/it][A
+E4 L14 a=0.5:   2%|▏         | 2/96 [02:40<2:05:36, 80.17s/it][A
+E4 L14 a=0.5:   3%|▎         | 3/96 [03:59<2:03:13, 79.50s/it][A
+E4 L14 a=0.5:   4%|▍         | 4/96 [05:19<2:02:20, 79.79s/it][A
+E4 L14 a=0.5:   5%|▌         | 5/96 [06:39<2:01:18, 79.99s/it][A
+E4 L14 a=0.5:   6%|▋         | 6/96 [07:59<1:59:44, 79.82s/it][A
+E4 L14 a=0.5:   7%|▋         | 7/96 [09:22<2:00:00, 80.91s/it][A
+E4 L14 a=0.5:   8%|▊         | 8/96 [10:47<2:00:43, 82.31s/it][A
+E4 L14 a=0.5:   9%|▉         | 9/96 [12:06<1:57:50, 81.27s/it][A
+E4 L14 a=0.5:  10%|█         | 10/96 [13:29<1:57:15, 81.80s/it][A
+E4 L14 a=0.5:  11%|█▏        | 11/96 [14:52<1:56:25, 82.18s/it][A
+E4 L14 a=0.5:  12%|█▎        | 12/96 [16:13<1:54:30, 81.80s/it][A
+E4 L14 a=0.5:  14%|█▎        | 13/96 [17:33<1:52:20, 81.21s/it][A
+E4 L14 a=0.5:  15%|█▍        | 14/96 [19:01<1:53:37, 83.14s/it][A
+E4 L14 a=0.5:  16%|█▌        | 15/96 [20:31<1:55:18, 85.41s/it][A
+E4 L14 a=0.5:  17%|█▋        | 16/96 [21:59<1:54:50, 86.13s/it][A
+E4 L14 a=0.5:  18%|█▊        | 17/96 [23:34<1:56:46, 88.69s/it][A
+E4 L14 a=0.5:  19%|█▉        | 18/96 [25:04<1:56:04, 89.29s/it][A
+E4 L14 a=0.5:  20%|█▉        | 19/96 [26:36<1:55:26, 89.95s/it][A
+E4 L14 a=0.5:  21%|██        | 20/96 [28:06<1:53:48, 89.85s/it][A
+E4 L14 a=0.5:  22%|██▏       | 21/96 [29:30<1:50:24, 88.33s/it][A
+E4 L14 a=0.5:  23%|██▎       | 22/96 [30:58<1:48:30, 87.98s/it][A
+E4 L14 a=0.5:  24%|██▍       | 23/96 [32:27<1:47:34, 88.41s/it][A
+E4 L14 a=0.5:  25%|██▌       | 24/96 [33:52<1:44:54, 87.42s/it][A
+E4 L14 a=0.5:  26%|██▌       | 25/96 [35:23<1:44:36, 88.40s/it][A
+E4 L14 a=0.5:  27%|██▋       | 26/96 [36:48<1:42:09, 87.57s/it][A
+E4 L14 a=0.5:  28%|██▊       | 27/96 [38:18<1:41:24, 88.19s/it][A
+E4 L14 a=0.5:  29%|██▉       | 28/96 [39:38<1:37:18, 85.86s/it][A
+E4 L14 a=0.5:  30%|███       | 29/96 [41:03<1:35:32, 85.57s/it][A
+E4 L14 a=0.5:  31%|███▏      | 30/96 [42:28<1:33:55, 85.38s/it][A
+E4 L14 a=0.5:  32%|███▏      | 31/96 [44:02<1:35:05, 87.77s/it][A
+E4 L14 a=0.5:  33%|███▎      | 32/96 [45:35<1:35:22, 89.41s/it][A
+E4 L14 a=0.5:  34%|███▍      | 33/96 [47:11<1:36:01, 91.46s/it][A
+E4 L14 a=0.5:  35%|███▌      | 34/96 [48:44<1:34:48, 91.75s/it][A
+E4 L14 a=0.5:  36%|███▋      | 35/96 [50:15<1:33:19, 91.79s/it][A
+E4 L14 a=0.5:  38%|███▊      | 36/96 [51:46<1:31:34, 91.58s/it][A
+E4 L14 a=0.5:  39%|███▊      | 37/96 [53:17<1:29:48, 91.32s/it][A
+E4 L14 a=0.5:  40%|███▉      | 38/96 [54:51<1:29:04, 92.14s/it][A
+E4 L14 a=0.5:  41%|████      | 39/96 [56:21<1:26:48, 91.38s/it][A
+E4 L14 a=0.5:  42%|████▏     | 40/96 [57:55<1:25:59, 92.13s/it][A
+E4 L14 a=0.5:  43%|████▎     | 41/96 [59:27<1:24:22, 92.04s/it][A
+E4 L14 a=0.5:  44%|████▍     | 42/96 [1:00:59<1:22:53, 92.10s/it][A
+E4 L14 a=0.5:  45%|████▍     | 43/96 [1:02:33<1:21:58, 92.81s/it][A
+E4 L14 a=0.5:  46%|████▌     | 44/96 [1:04:10<1:21:19, 93.85s/it][A
+E4 L14 a=0.5:  47%|████▋     | 45/96 [1:05:42<1:19:21, 93.37s/it][A
+E4 L14 a=0.5:  48%|████▊     | 46/96 [1:07:15<1:17:40, 93.21s/it][A
+E4 L14 a=0.5:  49%|████▉     | 47/96 [1:08:49<1:16:24, 93.57s/it][A
+E4 L14 a=0.5:  50%|█████     | 48/96 [1:10:23<1:14:51, 93.57s/it][A
+E4 L14 a=0.5:  51%|█████     | 49/96 [1:11:56<1:13:14, 93.49s/it][A
+E4 L14 a=0.5:  52%|█████▏    | 50/96 [1:13:29<1:11:40, 93.48s/it][A
+E4 L14 a=0.5:  53%|█████▎    | 51/96 [1:15:00<1:09:25, 92.58s/it][A
+E4 L14 a=0.5:  54%|█████▍    | 52/96 [1:16:35<1:08:26, 93.32s/it][A
+E4 L14 a=0.5:  55%|█████▌    | 53/96 [1:18:14<1:08:05, 95.01s/it][A
+E4 L14 a=0.5:  56%|█████▋    | 54/96 [1:19:47<1:06:09, 94.51s/it][A
+E4 L14 a=0.5:  57%|█████▋    | 55/96 [1:21:22<1:04:41, 94.67s/it][A
+E4 L14 a=0.5:  58%|█████▊    | 56/96 [1:22:57<1:03:06, 94.66s/it][A
+E4 L14 a=0.5:  59%|█████▉    | 57/96 [1:24:31<1:01:26, 94.54s/it][A
+E4 L14 a=0.5:  60%|██████    | 58/96 [1:26:07<1:00:07, 94.95s/it][A
+E4 L14 a=0.5:  61%|██████▏   | 59/96 [1:27:44<58:50, 95.41s/it]  [A
+E4 L14 a=0.5:  62%|██████▎   | 60/96 [1:29:29<59:02, 98.41s/it][A
+E4 L14 a=0.5:  64%|██████▎   | 61/96 [1:31:05<57:04, 97.83s/it][A
+E4 L14 a=0.5:  65%|██████▍   | 62/96 [1:32:42<55:08, 97.31s/it][A
+E4 L14 a=0.5:  66%|██████▌   | 63/96 [1:34:20<53:43, 97.68s/it][A
+E4 L14 a=0.5:  67%|██████▋   | 64/96 [1:35:59<52:13, 97.92s/it][A
+E4 L14 a=0.5:  68%|██████▊   | 65/96 [1:37:33<50:00, 96.80s/it][A
+E4 L14 a=0.5:  69%|██████▉   | 66/96 [1:39:05<47:42, 95.42s/it][A
+E4 L14 a=0.5:  70%|██████▉   | 67/96 [1:40:41<46:14, 95.68s/it][A
+E4 L14 a=0.5:  71%|███████   | 68/96 [1:42:14<44:12, 94.74s/it][A
+E4 L14 a=0.5:  72%|███████▏  | 69/96 [1:43:49<42:40, 94.85s/it][A
+E4 L14 a=0.5:  73%|███████▎  | 70/96 [1:45:21<40:41, 93.91s/it][A
+E4 L14 a=0.5:  74%|███████▍  | 71/96 [1:46:57<39:26, 94.66s/it][A
+E4 L14 a=0.5:  75%|███████▌  | 72/96 [1:48:31<37:49, 94.57s/it][A
+E4 L14 a=0.5:  76%|███████▌  | 73/96 [1:50:08<36:26, 95.05s/it][A
+E4 L14 a=0.5:  77%|███████▋  | 74/96 [1:51:44<34:58, 95.39s/it][A
+E4 L14 a=0.5:  78%|███████▊  | 75/96 [1:53:19<33:20, 95.27s/it][A
+E4 L14 a=0.5:  79%|███████▉  | 76/96 [1:54:55<31:51, 95.57s/it][A
+E4 L14 a=0.5:  80%|████████  | 77/96 [1:56:31<30:17, 95.64s/it][A
+E4 L14 a=0.5:  81%|████████▏ | 78/96 [1:58:10<29:02, 96.83s/it][A
+E4 L14 a=0.5:  82%|████████▏ | 79/96 [1:59:43<27:04, 95.57s/it][A
+E4 L14 a=0.5:  83%|████████▎ | 80/96 [2:01:24<25:57, 97.32s/it][A
+E4 L14 a=0.5:  84%|████████▍ | 81/96 [2:02:58<24:00, 96.06s/it][A
+E4 L14 a=0.5:  85%|████████▌ | 82/96 [2:04:32<22:17, 95.56s/it][A
+E4 L14 a=0.5:  86%|████████▋ | 83/96 [2:06:06<20:35, 95.07s/it][A
+E4 L14 a=0.5:  88%|████████▊ | 84/96 [2:07:43<19:07, 95.64s/it][A
+E4 L14 a=0.5:  89%|████████▊ | 85/96 [2:09:14<17:16, 94.25s/it][A
+E4 L14 a=0.5:  90%|████████▉ | 86/96 [2:10:51<15:49, 95.00s/it][A
+E4 L14 a=0.5:  91%|█████████ | 87/96 [2:12:33<14:35, 97.30s/it][A
+E4 L14 a=0.5:  92%|█████████▏| 88/96 [2:14:15<13:07, 98.50s/it][A
+E4 L14 a=0.5:  93%|█████████▎| 89/96 [2:15:55<11:34, 99.18s/it][A
+E4 L14 a=0.5:  94%|█████████▍| 90/96 [2:17:32<09:50, 98.34s/it][A
+E4 L14 a=0.5:  95%|█████████▍| 91/96 [2:19:21<08:27, 101.55s/it][A
+E4 L14 a=0.5:  96%|█████████▌| 92/96 [2:21:00<06:43, 100.81s/it][A
+E4 L14 a=0.5:  97%|█████████▋| 93/96 [2:22:40<05:02, 100.76s/it][A
+E4 L14 a=0.5:  98%|█████████▊| 94/96 [2:24:21<03:21, 100.76s/it][A
+E4 L14 a=0.5:  99%|█████████▉| 95/96 [2:26:03<01:40, 100.96s/it][A
+E4 L14 a=0.5: 100%|██████████| 96/96 [2:27:46<00:00, 101.68s/it][A
+                                                                [AE4 Conditions:  70%|███████   | 14/20 [24:55:09<10:44:52, 6448.72s/it, layer=14, alpha=0]E4 Conditions:  70%|███████   | 14/20 [24:55:09<10:44:52, 6448.72s/it, layer=14, alpha=0.5]
+E4 L14 a=1.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L14 a=1.0:   1%|          | 1/96 [01:19<2:06:38, 79.99s/it][A
+E4 L14 a=1.0:   2%|▏         | 2/96 [02:39<2:04:25, 79.42s/it][A
+E4 L14 a=1.0:   3%|▎         | 3/96 [03:57<2:02:07, 78.79s/it][A
+E4 L14 a=1.0:   4%|▍         | 4/96 [05:16<2:01:21, 79.14s/it][A
+E4 L14 a=1.0:   5%|▌         | 5/96 [06:36<2:00:16, 79.30s/it][A
+E4 L14 a=1.0:   6%|▋         | 6/96 [07:55<1:58:48, 79.20s/it][A
+E4 L14 a=1.0:   7%|▋         | 7/96 [09:17<1:59:01, 80.24s/it][A
+E4 L14 a=1.0:   8%|▊         | 8/96 [10:42<1:59:40, 81.60s/it][A
+E4 L14 a=1.0:   9%|▉         | 9/96 [12:00<1:56:53, 80.62s/it][A
+E4 L14 a=1.0:  10%|█         | 10/96 [13:22<1:56:18, 81.15s/it][A
+E4 L14 a=1.0:  11%|█▏        | 11/96 [14:45<1:55:31, 81.54s/it][A
+E4 L14 a=1.0:  12%|█▎        | 12/96 [16:05<1:53:33, 81.11s/it][A
+E4 L14 a=1.0:  14%|█▎        | 13/96 [17:24<1:51:25, 80.55s/it][A
+E4 L14 a=1.0:  15%|█▍        | 14/96 [18:51<1:52:40, 82.45s/it][A
+E4 L14 a=1.0:  16%|█▌        | 15/96 [20:21<1:54:14, 84.63s/it][A
+E4 L14 a=1.0:  17%|█▋        | 16/96 [21:48<1:53:53, 85.42s/it][A
+E4 L14 a=1.0:  18%|█▊        | 17/96 [23:22<1:55:51, 88.00s/it][A
+E4 L14 a=1.0:  19%|█▉        | 18/96 [24:52<1:55:07, 88.55s/it][A
+E4 L14 a=1.0:  20%|█▉        | 19/96 [26:23<1:54:29, 89.21s/it][A
+E4 L14 a=1.0:  21%|██        | 20/96 [27:52<1:52:52, 89.11s/it][A
+E4 L14 a=1.0:  22%|██▏       | 21/96 [29:15<1:49:23, 87.52s/it][A
+E4 L14 a=1.0:  23%|██▎       | 22/96 [30:42<1:47:30, 87.17s/it][A
+E4 L14 a=1.0:  24%|██▍       | 23/96 [32:10<1:46:34, 87.60s/it][A
+E4 L14 a=1.0:  25%|██▌       | 24/96 [33:34<1:43:50, 86.54s/it][A
+E4 L14 a=1.0:  26%|██▌       | 25/96 [35:04<1:43:34, 87.53s/it][A
+E4 L14 a=1.0:  27%|██▋       | 26/96 [36:29<1:41:10, 86.72s/it][A
+E4 L14 a=1.0:  28%|██▊       | 27/96 [37:58<1:40:24, 87.31s/it][A
+E4 L14 a=1.0:  29%|██▉       | 28/96 [39:17<1:36:21, 85.03s/it][A
+E4 L14 a=1.0:  30%|███       | 29/96 [40:41<1:34:37, 84.74s/it][A
+E4 L14 a=1.0:  31%|███▏      | 30/96 [42:06<1:33:00, 84.55s/it][A
+E4 L14 a=1.0:  32%|███▏      | 31/96 [43:38<1:34:09, 86.92s/it][A
+E4 L14 a=1.0:  33%|███▎      | 32/96 [45:11<1:34:41, 88.77s/it][A
+E4 L14 a=1.0:  34%|███▍      | 33/96 [46:47<1:35:19, 90.78s/it][A
+E4 L14 a=1.0:  35%|███▌      | 34/96 [48:18<1:34:03, 91.02s/it][A
+E4 L14 a=1.0:  36%|███▋      | 35/96 [49:49<1:32:28, 90.96s/it][A
+E4 L14 a=1.0:  38%|███▊      | 36/96 [51:19<1:30:41, 90.69s/it][A
+E4 L14 a=1.0:  39%|███▊      | 37/96 [52:49<1:28:57, 90.47s/it][A
+E4 L14 a=1.0:  40%|███▉      | 38/96 [54:22<1:28:10, 91.21s/it][A
+E4 L14 a=1.0:  41%|████      | 39/96 [55:51<1:25:58, 90.51s/it][A
+E4 L14 a=1.0:  42%|████▏     | 40/96 [57:24<1:25:09, 91.25s/it][A
+E4 L14 a=1.0:  43%|████▎     | 41/96 [58:55<1:23:36, 91.21s/it][A
+E4 L14 a=1.0:  44%|████▍     | 42/96 [1:00:26<1:22:10, 91.31s/it][A
+E4 L14 a=1.0:  45%|████▍     | 43/96 [1:02:01<1:21:24, 92.17s/it][A
+E4 L14 a=1.0:  46%|████▌     | 44/96 [1:03:36<1:20:43, 93.14s/it][A
+E4 L14 a=1.0:  47%|████▋     | 45/96 [1:05:08<1:18:52, 92.79s/it][A
+E4 L14 a=1.0:  48%|████▊     | 46/96 [1:06:40<1:17:07, 92.56s/it][A
+E4 L14 a=1.0:  49%|████▉     | 47/96 [1:08:14<1:15:50, 92.87s/it][A
+E4 L14 a=1.0:  50%|█████     | 48/96 [1:09:46<1:14:16, 92.85s/it][A
+E4 L14 a=1.0:  51%|█████     | 49/96 [1:11:19<1:12:38, 92.74s/it][A
+E4 L14 a=1.0:  52%|█████▏    | 50/96 [1:12:52<1:11:06, 92.75s/it][A
+E4 L14 a=1.0:  53%|█████▎    | 51/96 [1:14:21<1:08:54, 91.87s/it][A
+E4 L14 a=1.0:  54%|█████▍    | 52/96 [1:15:55<1:07:49, 92.48s/it][A
+E4 L14 a=1.0:  55%|█████▌    | 53/96 [1:17:34<1:07:32, 94.23s/it][A
+E4 L14 a=1.0:  56%|█████▋    | 54/96 [1:19:06<1:05:38, 93.76s/it][A
+E4 L14 a=1.0:  57%|█████▋    | 55/96 [1:20:41<1:04:11, 93.94s/it][A
+E4 L14 a=1.0:  58%|█████▊    | 56/96 [1:22:14<1:02:32, 93.82s/it][A
+E4 L14 a=1.0:  59%|█████▉    | 57/96 [1:23:48<1:00:55, 93.74s/it][A
+E4 L14 a=1.0:  60%|██████    | 58/96 [1:25:23<59:37, 94.14s/it]  [A
+E4 L14 a=1.0:  61%|██████▏   | 59/96 [1:26:59<58:22, 94.65s/it][A
+E4 L14 a=1.0:  62%|██████▎   | 60/96 [1:28:43<58:30, 97.51s/it][A
+E4 L14 a=1.0:  64%|██████▎   | 61/96 [1:30:19<56:32, 96.93s/it][A
+E4 L14 a=1.0:  65%|██████▍   | 62/96 [1:31:54<54:37, 96.39s/it][A
+E4 L14 a=1.0:  66%|██████▌   | 63/96 [1:33:31<53:12, 96.74s/it][A
+E4 L14 a=1.0:  67%|██████▋   | 64/96 [1:35:09<51:43, 96.99s/it][A
+E4 L14 a=1.0:  68%|██████▊   | 65/96 [1:36:42<49:36, 96.00s/it][A
+E4 L14 a=1.0:  69%|██████▉   | 66/96 [1:38:14<47:19, 94.64s/it][A
+E4 L14 a=1.0:  70%|██████▉   | 67/96 [1:39:50<45:56, 95.03s/it][A
+E4 L14 a=1.0:  71%|███████   | 68/96 [1:41:22<43:55, 94.12s/it][A
+E4 L14 a=1.0:  72%|███████▏  | 69/96 [1:42:56<42:25, 94.26s/it][A
+E4 L14 a=1.0:  73%|███████▎  | 70/96 [1:44:28<40:26, 93.31s/it][A
+E4 L14 a=1.0:  74%|███████▍  | 71/96 [1:46:03<39:09, 93.99s/it][A
+E4 L14 a=1.0:  75%|███████▌  | 72/96 [1:47:37<37:32, 93.86s/it][A
+E4 L14 a=1.0:  76%|███████▌  | 73/96 [1:49:12<36:09, 94.35s/it][A
+E4 L14 a=1.0:  77%|███████▋  | 74/96 [1:50:47<34:40, 94.59s/it][A
+E4 L14 a=1.0:  78%|███████▊  | 75/96 [1:52:21<33:02, 94.41s/it][A
+E4 L14 a=1.0:  79%|███████▉  | 76/96 [1:53:57<31:33, 94.66s/it][A
+E4 L14 a=1.0:  80%|████████  | 77/96 [1:55:32<30:03, 94.90s/it][A
+E4 L14 a=1.0:  81%|████████▏ | 78/96 [1:57:11<28:49, 96.09s/it][A
+E4 L14 a=1.0:  82%|████████▏ | 79/96 [1:58:43<26:52, 94.86s/it][A
+E4 L14 a=1.0:  83%|████████▎ | 80/96 [2:00:23<25:45, 96.58s/it][A
+E4 L14 a=1.0:  84%|████████▍ | 81/96 [2:01:56<23:49, 95.32s/it][A
+E4 L14 a=1.0:  85%|████████▌ | 82/96 [2:03:29<22:06, 94.77s/it][A
+E4 L14 a=1.0:  86%|████████▋ | 83/96 [2:05:02<20:22, 94.07s/it][A
+E4 L14 a=1.0:  88%|████████▊ | 84/96 [2:06:39<18:58, 94.89s/it][A
+E4 L14 a=1.0:  89%|████████▊ | 85/96 [2:08:09<17:10, 93.68s/it][A
+E4 L14 a=1.0:  90%|████████▉ | 86/96 [2:09:46<15:45, 94.53s/it][A
+E4 L14 a=1.0:  91%|█████████ | 87/96 [2:11:29<14:32, 97.00s/it][A
+E4 L14 a=1.0:  92%|█████████▏| 88/96 [2:13:10<13:06, 98.30s/it][A
+E4 L14 a=1.0:  93%|█████████▎| 89/96 [2:14:51<11:32, 99.00s/it][A
+E4 L14 a=1.0:  94%|█████████▍| 90/96 [2:16:27<09:49, 98.29s/it][A
+E4 L14 a=1.0:  95%|█████████▍| 91/96 [2:18:16<08:27, 101.53s/it][A
+E4 L14 a=1.0:  96%|█████████▌| 92/96 [2:19:55<06:42, 100.64s/it][A
+E4 L14 a=1.0:  97%|█████████▋| 93/96 [2:21:35<05:01, 100.59s/it][A
+E4 L14 a=1.0:  98%|█████████▊| 94/96 [2:23:16<03:21, 100.60s/it][A
+E4 L14 a=1.0:  99%|█████████▉| 95/96 [2:24:57<01:40, 100.79s/it][A
+E4 L14 a=1.0: 100%|██████████| 96/96 [2:26:40<00:00, 101.46s/it][A
+                                                                [AE4 Conditions:  75%|███████▌  | 15/20 [27:21:50<9:56:28, 7157.76s/it, layer=14, alpha=0.5] E4 Conditions:  75%|███████▌  | 15/20 [27:21:50<9:56:28, 7157.76s/it, layer=14, alpha=1]  
+E4 L14 a=2.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L14 a=2.0:   1%|          | 1/96 [01:19<2:06:39, 79.99s/it][A
+E4 L14 a=2.0:   2%|▏         | 2/96 [02:39<2:04:41, 79.59s/it][A
+E4 L14 a=2.0:   3%|▎         | 3/96 [03:57<2:02:17, 78.89s/it][A
+E4 L14 a=2.0:   4%|▍         | 4/96 [05:17<2:01:27, 79.21s/it][A
+E4 L14 a=2.0:   5%|▌         | 5/96 [06:37<2:00:35, 79.51s/it][A
+E4 L14 a=2.0:   6%|▋         | 6/96 [07:56<1:58:58, 79.32s/it][A
+E4 L14 a=2.0:   7%|▋         | 7/96 [09:18<1:59:15, 80.39s/it][A
+E4 L14 a=2.0:   8%|▊         | 8/96 [10:43<1:59:51, 81.72s/it][A
+E4 L14 a=2.0:   9%|▉         | 9/96 [12:01<1:56:56, 80.65s/it][A
+E4 L14 a=2.0:  10%|█         | 10/96 [13:23<1:56:22, 81.19s/it][A
+E4 L14 a=2.0:  11%|█▏        | 11/96 [14:46<1:55:37, 81.62s/it][A
+E4 L14 a=2.0:  12%|█▎        | 12/96 [16:06<1:53:41, 81.21s/it][A
+E4 L14 a=2.0:  14%|█▎        | 13/96 [17:26<1:51:31, 80.62s/it][A
+E4 L14 a=2.0:  15%|█▍        | 14/96 [18:52<1:52:43, 82.48s/it][A
+E4 L14 a=2.0:  16%|█▌        | 15/96 [20:22<1:54:17, 84.66s/it][A
+E4 L14 a=2.0:  17%|█▋        | 16/96 [21:49<1:53:57, 85.47s/it][A
+E4 L14 a=2.0:  18%|█▊        | 17/96 [23:24<1:55:58, 88.08s/it][A
+E4 L14 a=2.0:  19%|█▉        | 18/96 [24:53<1:55:12, 88.62s/it][A
+E4 L14 a=2.0:  20%|█▉        | 19/96 [26:24<1:54:28, 89.20s/it][A
+E4 L14 a=2.0:  21%|██        | 20/96 [27:53<1:52:50, 89.09s/it][A
+E4 L14 a=2.0:  22%|██▏       | 21/96 [29:17<1:49:21, 87.48s/it][A
+E4 L14 a=2.0:  23%|██▎       | 22/96 [30:43<1:47:28, 87.14s/it][A
+E4 L14 a=2.0:  24%|██▍       | 23/96 [32:11<1:46:31, 87.56s/it][A
+E4 L14 a=2.0:  25%|██▌       | 24/96 [33:35<1:43:48, 86.50s/it][A
+E4 L14 a=2.0:  26%|██▌       | 25/96 [35:05<1:43:34, 87.54s/it][A
+E4 L14 a=2.0:  27%|██▋       | 26/96 [36:30<1:41:10, 86.72s/it][A
+E4 L14 a=2.0:  28%|██▊       | 27/96 [37:59<1:40:22, 87.28s/it][A
+E4 L14 a=2.0:  29%|██▉       | 28/96 [39:18<1:36:19, 84.99s/it][A
+E4 L14 a=2.0:  30%|███       | 29/96 [40:43<1:34:37, 84.74s/it][A
+E4 L14 a=2.0:  31%|███▏      | 30/96 [42:07<1:33:00, 84.55s/it][A
+E4 L14 a=2.0:  32%|███▏      | 31/96 [43:39<1:34:08, 86.91s/it][A
+E4 L14 a=2.0:  33%|███▎      | 32/96 [45:12<1:34:28, 88.57s/it][A
+E4 L14 a=2.0:  34%|███▍      | 33/96 [46:47<1:35:07, 90.60s/it][A
+E4 L14 a=2.0:  35%|███▌      | 34/96 [48:18<1:33:54, 90.89s/it][A
+E4 L14 a=2.0:  36%|███▋      | 35/96 [49:49<1:32:23, 90.87s/it][A
+E4 L14 a=2.0:  38%|███▊      | 36/96 [51:20<1:30:42, 90.70s/it][A
+E4 L14 a=2.0:  39%|███▊      | 37/96 [52:50<1:28:57, 90.47s/it][A
+E4 L14 a=2.0:  40%|███▉      | 38/96 [54:22<1:28:08, 91.19s/it][A
+E4 L14 a=2.0:  41%|████      | 39/96 [55:51<1:25:58, 90.50s/it][A
+E4 L14 a=2.0:  42%|████▏     | 40/96 [57:24<1:25:10, 91.26s/it][A
+E4 L14 a=2.0:  43%|████▎     | 41/96 [58:56<1:23:43, 91.33s/it][A
+E4 L14 a=2.0:  44%|████▍     | 42/96 [1:00:27<1:22:17, 91.44s/it][A
+E4 L14 a=2.0:  45%|████▍     | 43/96 [1:02:01<1:21:24, 92.16s/it][A
+E4 L14 a=2.0:  46%|████▌     | 44/96 [1:03:37<1:20:46, 93.20s/it][A
+E4 L14 a=2.0:  47%|████▋     | 45/96 [1:05:09<1:18:50, 92.75s/it][A
+E4 L14 a=2.0:  48%|████▊     | 46/96 [1:06:41<1:17:05, 92.51s/it][A
+E4 L14 a=2.0:  49%|████▉     | 47/96 [1:08:14<1:15:50, 92.87s/it][A
+E4 L14 a=2.0:  50%|█████     | 48/96 [1:09:47<1:14:16, 92.83s/it][A
+E4 L14 a=2.0:  51%|█████     | 49/96 [1:11:20<1:12:39, 92.75s/it][A
+E4 L14 a=2.0:  52%|█████▏    | 50/96 [1:12:52<1:11:03, 92.69s/it][A
+E4 L14 a=2.0:  53%|█████▎    | 51/96 [1:14:22<1:08:48, 91.76s/it][A
+E4 L14 a=2.0:  54%|█████▍    | 52/96 [1:15:55<1:07:40, 92.29s/it][A
+E4 L14 a=2.0:  55%|█████▌    | 53/96 [1:17:33<1:07:22, 94.02s/it][A
+E4 L14 a=2.0:  56%|█████▋    | 54/96 [1:19:06<1:05:30, 93.59s/it][A
+E4 L14 a=2.0:  57%|█████▋    | 55/96 [1:20:40<1:04:06, 93.81s/it][A
+E4 L14 a=2.0:  58%|█████▊    | 56/96 [1:22:14<1:02:33, 93.84s/it][A
+E4 L14 a=2.0:  59%|█████▉    | 57/96 [1:23:48<1:00:55, 93.74s/it][A
+E4 L14 a=2.0:  60%|██████    | 58/96 [1:25:23<59:37, 94.16s/it]  [A
+E4 L14 a=2.0:  61%|██████▏   | 59/96 [1:26:59<58:21, 94.63s/it][A
+E4 L14 a=2.0:  62%|██████▎   | 60/96 [1:28:43<58:28, 97.47s/it][A
+E4 L14 a=2.0:  64%|██████▎   | 61/96 [1:30:18<56:31, 96.91s/it][A
+E4 L14 a=2.0:  65%|██████▍   | 62/96 [1:31:53<54:37, 96.40s/it][A
+E4 L14 a=2.0:  66%|██████▌   | 63/96 [1:33:31<53:14, 96.81s/it][A
+E4 L14 a=2.0:  67%|██████▋   | 64/96 [1:35:09<51:45, 97.06s/it][A
+E4 L14 a=2.0:  68%|██████▊   | 65/96 [1:36:43<49:40, 96.15s/it][A
+E4 L14 a=2.0:  69%|██████▉   | 66/96 [1:38:14<47:20, 94.68s/it][A
+E4 L14 a=2.0:  70%|██████▉   | 67/96 [1:39:50<45:52, 94.91s/it][A
+E4 L14 a=2.0:  71%|███████   | 68/96 [1:41:21<43:49, 93.92s/it][A
+E4 L14 a=2.0:  72%|███████▏  | 69/96 [1:42:56<42:19, 94.04s/it][A
+E4 L14 a=2.0:  73%|███████▎  | 70/96 [1:44:26<40:20, 93.09s/it][A
+E4 L14 a=2.0:  74%|███████▍  | 71/96 [1:46:02<39:03, 93.75s/it][A
+E4 L14 a=2.0:  75%|███████▌  | 72/96 [1:47:35<37:26, 93.62s/it][A
+E4 L14 a=2.0:  76%|███████▌  | 73/96 [1:49:10<36:04, 94.10s/it][A
+E4 L14 a=2.0:  77%|███████▋  | 74/96 [1:50:45<34:35, 94.36s/it][A
+E4 L14 a=2.0:  78%|███████▊  | 75/96 [1:52:19<32:58, 94.21s/it][A
+E4 L14 a=2.0:  79%|███████▉  | 76/96 [1:53:54<31:29, 94.45s/it][A
+E4 L14 a=2.0:  80%|████████  | 77/96 [1:55:29<29:56, 94.56s/it][A
+E4 L14 a=2.0:  81%|████████▏ | 78/96 [1:57:08<28:44, 95.82s/it][A
+E4 L14 a=2.0:  82%|████████▏ | 79/96 [1:58:39<26:48, 94.63s/it][A
+E4 L14 a=2.0:  83%|████████▎ | 80/96 [2:00:20<25:42, 96.39s/it][A
+E4 L14 a=2.0:  84%|████████▍ | 81/96 [2:01:52<23:47, 95.16s/it][A
+E4 L14 a=2.0:  85%|████████▌ | 82/96 [2:03:26<22:05, 94.65s/it][A
+E4 L14 a=2.0:  86%|████████▋ | 83/96 [2:04:58<20:21, 93.97s/it][A
+E4 L14 a=2.0:  88%|████████▊ | 84/96 [2:06:35<18:56, 94.75s/it][A
+E4 L14 a=2.0:  89%|████████▊ | 85/96 [2:08:06<17:09, 93.60s/it][A
+E4 L14 a=2.0:  90%|████████▉ | 86/96 [2:09:42<15:44, 94.48s/it][A
+E4 L14 a=2.0:  91%|█████████ | 87/96 [2:11:25<14:32, 96.98s/it][A
+E4 L14 a=2.0:  92%|█████████▏| 88/96 [2:13:07<13:06, 98.37s/it][A
+E4 L14 a=2.0:  93%|█████████▎| 89/96 [2:14:47<11:33, 99.08s/it][A
+E4 L14 a=2.0:  94%|█████████▍| 90/96 [2:16:24<09:49, 98.33s/it][A
+E4 L14 a=2.0:  95%|█████████▍| 91/96 [2:18:13<08:27, 101.56s/it][A
+E4 L14 a=2.0:  96%|█████████▌| 92/96 [2:19:52<06:42, 100.72s/it][A
+E4 L14 a=2.0:  97%|█████████▋| 93/96 [2:21:32<05:01, 100.64s/it][A
+E4 L14 a=2.0:  98%|█████████▊| 94/96 [2:23:13<03:21, 100.61s/it][A
+E4 L14 a=2.0:  99%|█████████▉| 95/96 [2:24:54<01:40, 100.71s/it][A
+E4 L14 a=2.0: 100%|██████████| 96/96 [2:26:37<00:00, 101.37s/it][A
+                                                                [AE4 Conditions:  80%|████████  | 16/20 [29:48:28<8:30:05, 7651.29s/it, layer=14, alpha=1]E4 Conditions:  80%|████████  | 16/20 [29:48:28<8:30:05, 7651.29s/it, layer=14, alpha=2]
+E4 L23 a=0.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+                                                    [AE4 Conditions:  85%|████████▌ | 17/20 [29:48:28<4:27:31, 5350.62s/it, layer=14, alpha=2]E4 Conditions:  85%|████████▌ | 17/20 [29:48:28<4:27:31, 5350.62s/it, layer=23, alpha=0]
+E4 L23 a=0.5:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L23 a=0.5:   1%|          | 1/96 [01:19<2:06:31, 79.92s/it][A
+E4 L23 a=0.5:   2%|▏         | 2/96 [02:38<2:04:21, 79.38s/it][A
+E4 L23 a=0.5:   3%|▎         | 3/96 [03:56<2:02:02, 78.74s/it][A
+E4 L23 a=0.5:   4%|▍         | 4/96 [05:16<2:01:14, 79.07s/it][A
+E4 L23 a=0.5:   5%|▌         | 5/96 [06:35<2:00:09, 79.23s/it][A
+E4 L23 a=0.5:   6%|▋         | 6/96 [07:54<1:58:38, 79.09s/it][A
+E4 L23 a=0.5:   7%|▋         | 7/96 [09:17<1:58:58, 80.21s/it][A
+E4 L23 a=0.5:   8%|▊         | 8/96 [10:41<1:59:37, 81.56s/it][A
+E4 L23 a=0.5:   9%|▉         | 9/96 [12:00<1:56:45, 80.53s/it][A
+E4 L23 a=0.5:  10%|█         | 10/96 [13:22<1:56:08, 81.03s/it][A
+E4 L23 a=0.5:  11%|█▏        | 11/96 [14:44<1:55:25, 81.47s/it][A
+E4 L23 a=0.5:  12%|█▎        | 12/96 [16:04<1:53:34, 81.12s/it][A
+E4 L23 a=0.5:  14%|█▎        | 13/96 [17:24<1:51:27, 80.57s/it][A
+E4 L23 a=0.5:  15%|█▍        | 14/96 [18:51<1:52:39, 82.44s/it][A
+E4 L23 a=0.5:  16%|█▌        | 15/96 [20:20<1:54:13, 84.61s/it][A
+E4 L23 a=0.5:  17%|█▋        | 16/96 [21:47<1:53:51, 85.40s/it][A
+E4 L23 a=0.5:  18%|█▊        | 17/96 [23:22<1:55:53, 88.02s/it][A
+E4 L23 a=0.5:  19%|█▉        | 18/96 [24:51<1:55:03, 88.50s/it][A
+E4 L23 a=0.5:  20%|█▉        | 19/96 [26:22<1:54:19, 89.08s/it][A
+E4 L23 a=0.5:  21%|██        | 20/96 [27:50<1:52:36, 88.90s/it][A
+E4 L23 a=0.5:  22%|██▏       | 21/96 [29:14<1:49:12, 87.36s/it][A
+E4 L23 a=0.5:  23%|██▎       | 22/96 [30:40<1:47:22, 87.05s/it][A
+E4 L23 a=0.5:  24%|██▍       | 23/96 [32:09<1:46:28, 87.51s/it][A
+E4 L23 a=0.5:  25%|██▌       | 24/96 [33:33<1:43:45, 86.46s/it][A
+E4 L23 a=0.5:  26%|██▌       | 25/96 [35:03<1:43:32, 87.50s/it][A
+E4 L23 a=0.5:  27%|██▋       | 26/96 [36:28<1:41:11, 86.74s/it][A
+E4 L23 a=0.5:  28%|██▊       | 27/96 [37:56<1:40:27, 87.36s/it][A
+E4 L23 a=0.5:  29%|██▉       | 28/96 [39:16<1:36:23, 85.05s/it][A
+E4 L23 a=0.5:  30%|███       | 29/96 [40:40<1:34:37, 84.74s/it][A
+E4 L23 a=0.5:  31%|███▏      | 30/96 [42:04<1:32:59, 84.54s/it][A
+E4 L23 a=0.5:  32%|███▏      | 31/96 [43:37<1:34:09, 86.92s/it][A
+E4 L23 a=0.5:  33%|███▎      | 32/96 [45:09<1:34:29, 88.58s/it][A
+E4 L23 a=0.5:  34%|███▍      | 33/96 [46:45<1:35:10, 90.65s/it][A
+E4 L23 a=0.5:  35%|███▌      | 34/96 [48:16<1:33:58, 90.94s/it][A
+E4 L23 a=0.5:  36%|███▋      | 35/96 [49:47<1:32:25, 90.91s/it][A
+E4 L23 a=0.5:  38%|███▊      | 36/96 [51:17<1:30:37, 90.63s/it][A
+E4 L23 a=0.5:  39%|███▊      | 37/96 [52:47<1:28:55, 90.44s/it][A
+E4 L23 a=0.5:  40%|███▉      | 38/96 [54:20<1:28:09, 91.19s/it][A
+E4 L23 a=0.5:  41%|████      | 39/96 [55:49<1:25:57, 90.48s/it][A
+E4 L23 a=0.5:  42%|████▏     | 40/96 [57:22<1:25:09, 91.23s/it][A
+E4 L23 a=0.5:  43%|████▎     | 41/96 [58:53<1:23:38, 91.25s/it][A
+E4 L23 a=0.5:  44%|████▍     | 42/96 [1:00:25<1:22:15, 91.40s/it][A
+E4 L23 a=0.5:  45%|████▍     | 43/96 [1:01:59<1:21:25, 92.18s/it][A
+E4 L23 a=0.5:  46%|████▌     | 44/96 [1:03:34<1:20:45, 93.19s/it][A
+E4 L23 a=0.5:  47%|████▋     | 45/96 [1:05:06<1:18:47, 92.71s/it][A
+E4 L23 a=0.5:  48%|████▊     | 46/96 [1:06:38<1:17:05, 92.52s/it][A
+E4 L23 a=0.5:  49%|████▉     | 47/96 [1:08:12<1:15:51, 92.89s/it][A
+E4 L23 a=0.5:  50%|█████     | 48/96 [1:09:45<1:14:19, 92.91s/it][A
+E4 L23 a=0.5:  51%|█████     | 49/96 [1:11:17<1:12:41, 92.80s/it][A
+E4 L23 a=0.5:  52%|█████▏    | 50/96 [1:12:50<1:11:07, 92.78s/it][A
+E4 L23 a=0.5:  53%|█████▎    | 51/96 [1:14:20<1:08:53, 91.86s/it][A
+E4 L23 a=0.5:  54%|█████▍    | 52/96 [1:15:53<1:07:46, 92.43s/it][A
+E4 L23 a=0.5:  55%|█████▌    | 53/96 [1:17:32<1:07:29, 94.17s/it][A
+E4 L23 a=0.5:  56%|█████▋    | 54/96 [1:19:04<1:05:34, 93.67s/it][A
+E4 L23 a=0.5:  57%|█████▋    | 55/96 [1:20:38<1:04:06, 93.81s/it][A
+E4 L23 a=0.5:  58%|█████▊    | 56/96 [1:22:12<1:02:29, 93.73s/it][A
+E4 L23 a=0.5:  59%|█████▉    | 57/96 [1:23:45<1:00:52, 93.66s/it][A
+E4 L23 a=0.5:  60%|██████    | 58/96 [1:25:20<59:34, 94.06s/it]  [A
+E4 L23 a=0.5:  61%|██████▏   | 59/96 [1:26:56<58:16, 94.51s/it][A
+E4 L23 a=0.5:  62%|██████▎   | 60/96 [1:28:40<58:26, 97.40s/it][A
+E4 L23 a=0.5:  64%|██████▎   | 61/96 [1:30:16<56:29, 96.83s/it][A
+E4 L23 a=0.5:  65%|██████▍   | 62/96 [1:31:51<54:33, 96.29s/it][A
+E4 L23 a=0.5:  66%|██████▌   | 63/96 [1:33:28<53:09, 96.65s/it][A
+E4 L23 a=0.5:  67%|██████▋   | 64/96 [1:35:06<51:42, 96.96s/it][A
+E4 L23 a=0.5:  68%|██████▊   | 65/96 [1:36:39<49:34, 95.95s/it][A
+E4 L23 a=0.5:  69%|██████▉   | 66/96 [1:38:11<47:17, 94.59s/it][A
+E4 L23 a=0.5:  70%|██████▉   | 67/96 [1:39:46<45:51, 94.87s/it][A
+E4 L23 a=0.5:  71%|███████   | 68/96 [1:41:18<43:50, 93.93s/it][A
+E4 L23 a=0.5:  72%|███████▏  | 69/96 [1:42:52<42:19, 94.06s/it][A
+E4 L23 a=0.5:  73%|███████▎  | 70/96 [1:44:23<40:21, 93.15s/it][A
+E4 L23 a=0.5:  74%|███████▍  | 71/96 [1:45:59<39:05, 93.84s/it][A
+E4 L23 a=0.5:  75%|███████▌  | 72/96 [1:47:32<37:29, 93.74s/it][A
+E4 L23 a=0.5:  76%|███████▌  | 73/96 [1:49:08<36:07, 94.22s/it][A
+E4 L23 a=0.5:  77%|███████▋  | 74/96 [1:50:43<34:38, 94.48s/it][A
+E4 L23 a=0.5:  78%|███████▊  | 75/96 [1:52:17<33:00, 94.32s/it][A
+E4 L23 a=0.5:  79%|███████▉  | 76/96 [1:53:52<31:31, 94.55s/it][A
+E4 L23 a=0.5:  80%|████████  | 77/96 [1:55:27<29:58, 94.65s/it][A
+E4 L23 a=0.5:  81%|████████▏ | 78/96 [1:57:05<28:44, 95.83s/it][A
+E4 L23 a=0.5:  82%|████████▏ | 79/96 [1:58:37<26:48, 94.61s/it][A
+E4 L23 a=0.5:  83%|████████▎ | 80/96 [2:00:18<25:42, 96.39s/it][A
+E4 L23 a=0.5:  84%|████████▍ | 81/96 [2:01:50<23:47, 95.16s/it][A
+E4 L23 a=0.5:  85%|████████▌ | 82/96 [2:03:23<22:05, 94.66s/it][A
+E4 L23 a=0.5:  86%|████████▋ | 83/96 [2:04:56<20:21, 93.99s/it][A
+E4 L23 a=0.5:  88%|████████▊ | 84/96 [2:06:32<18:57, 94.76s/it][A
+E4 L23 a=0.5:  89%|████████▊ | 85/96 [2:08:03<17:09, 93.62s/it][A
+E4 L23 a=0.5:  90%|████████▉ | 86/96 [2:09:40<15:45, 94.50s/it][A
+E4 L23 a=0.5:  91%|█████████ | 87/96 [2:11:23<14:33, 97.03s/it][A
+E4 L23 a=0.5:  92%|█████████▏| 88/96 [2:13:04<13:06, 98.29s/it][A
+E4 L23 a=0.5:  93%|█████████▎| 89/96 [2:14:45<11:33, 99.05s/it][A
+E4 L23 a=0.5:  94%|█████████▍| 90/96 [2:16:21<09:49, 98.28s/it][A
+E4 L23 a=0.5:  95%|█████████▍| 91/96 [2:18:10<08:27, 101.51s/it][A
+E4 L23 a=0.5:  96%|█████████▌| 92/96 [2:19:49<06:42, 100.66s/it][A
+E4 L23 a=0.5:  97%|█████████▋| 93/96 [2:21:29<05:01, 100.57s/it][A
+E4 L23 a=0.5:  98%|█████████▊| 94/96 [2:23:10<03:21, 100.53s/it][A
+E4 L23 a=0.5:  99%|█████████▉| 95/96 [2:24:51<01:40, 100.63s/it][A
+E4 L23 a=0.5: 100%|██████████| 96/96 [2:26:33<00:00, 101.23s/it][A
+                                                                [AE4 Conditions:  90%|█████████ | 18/20 [32:15:02<3:32:50, 6385.40s/it, layer=23, alpha=0]E4 Conditions:  90%|█████████ | 18/20 [32:15:02<3:32:50, 6385.40s/it, layer=23, alpha=0.5]
+E4 L23 a=1.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L23 a=1.0:   1%|          | 1/96 [01:19<2:06:16, 79.75s/it][A
+E4 L23 a=1.0:   2%|▏         | 2/96 [02:38<2:04:09, 79.25s/it][A
+E4 L23 a=1.0:   3%|▎         | 3/96 [03:56<2:01:50, 78.61s/it][A
+E4 L23 a=1.0:   4%|▍         | 4/96 [05:16<2:01:06, 78.98s/it][A
+E4 L23 a=1.0:   5%|▌         | 5/96 [06:35<2:00:05, 79.18s/it][A
+E4 L23 a=1.0:   6%|▋         | 6/96 [07:54<1:58:35, 79.06s/it][A
+E4 L23 a=1.0:   7%|▋         | 7/96 [09:16<1:58:51, 80.13s/it][A
+E4 L23 a=1.0:   8%|▊         | 8/96 [10:41<1:59:32, 81.50s/it][A
+E4 L23 a=1.0:   9%|▉         | 9/96 [11:59<1:56:40, 80.46s/it][A
+E4 L23 a=1.0:  10%|█         | 10/96 [13:21<1:56:02, 80.96s/it][A
+E4 L23 a=1.0:  11%|█▏        | 11/96 [14:43<1:55:22, 81.44s/it][A
+E4 L23 a=1.0:  12%|█▎        | 12/96 [16:04<1:53:33, 81.11s/it][A
+E4 L23 a=1.0:  14%|█▎        | 13/96 [17:23<1:51:25, 80.55s/it][A
+E4 L23 a=1.0:  15%|█▍        | 14/96 [18:50<1:52:40, 82.45s/it][A
+E4 L23 a=1.0:  16%|█▌        | 15/96 [20:20<1:54:16, 84.65s/it][A
+E4 L23 a=1.0:  17%|█▋        | 16/96 [21:47<1:53:53, 85.42s/it][A
+E4 L23 a=1.0:  18%|█▊        | 17/96 [23:21<1:55:51, 88.00s/it][A
+E4 L23 a=1.0:  19%|█▉        | 18/96 [24:51<1:55:08, 88.57s/it][A
+E4 L23 a=1.0:  20%|█▉        | 19/96 [26:22<1:54:30, 89.22s/it][A
+E4 L23 a=1.0:  21%|██        | 20/96 [27:50<1:52:49, 89.07s/it][A
+E4 L23 a=1.0:  22%|██▏       | 21/96 [29:14<1:49:26, 87.55s/it][A
+E4 L23 a=1.0:  23%|██▎       | 22/96 [30:41<1:47:37, 87.26s/it][A
+E4 L23 a=1.0:  24%|██▍       | 23/96 [32:10<1:46:44, 87.73s/it][A
+E4 L23 a=1.0:  25%|██▌       | 24/96 [33:34<1:43:58, 86.65s/it][A
+E4 L23 a=1.0:  26%|██▌       | 25/96 [35:04<1:43:42, 87.63s/it][A
+E4 L23 a=1.0:  27%|██▋       | 26/96 [36:29<1:41:19, 86.85s/it][A
+E4 L23 a=1.0:  28%|██▊       | 27/96 [37:58<1:40:33, 87.44s/it][A
+E4 L23 a=1.0:  29%|██▉       | 28/96 [39:17<1:36:27, 85.11s/it][A
+E4 L23 a=1.0:  30%|███       | 29/96 [40:41<1:34:41, 84.79s/it][A
+E4 L23 a=1.0:  31%|███▏      | 30/96 [42:05<1:33:03, 84.60s/it][A
+E4 L23 a=1.0:  32%|███▏      | 31/96 [43:38<1:34:12, 86.96s/it][A
+E4 L23 a=1.0:  33%|███▎      | 32/96 [45:10<1:34:28, 88.57s/it][A
+E4 L23 a=1.0:  34%|███▍      | 33/96 [46:45<1:35:06, 90.57s/it][A
+E4 L23 a=1.0:  35%|███▌      | 34/96 [48:17<1:33:53, 90.86s/it][A
+E4 L23 a=1.0:  36%|███▋      | 35/96 [49:48<1:32:20, 90.82s/it][A
+E4 L23 a=1.0:  38%|███▊      | 36/96 [51:18<1:30:30, 90.52s/it][A
+E4 L23 a=1.0:  39%|███▊      | 37/96 [52:47<1:28:47, 90.29s/it][A
+E4 L23 a=1.0:  40%|███▉      | 38/96 [54:20<1:27:59, 91.03s/it][A
+E4 L23 a=1.0:  41%|████      | 39/96 [55:49<1:25:50, 90.35s/it][A
+E4 L23 a=1.0:  42%|████▏     | 40/96 [57:22<1:25:02, 91.12s/it][A
+E4 L23 a=1.0:  43%|████▎     | 41/96 [58:53<1:23:31, 91.11s/it][A
+E4 L23 a=1.0:  44%|████▍     | 42/96 [1:00:24<1:22:07, 91.26s/it][A
+E4 L23 a=1.0:  45%|████▍     | 43/96 [1:01:58<1:21:17, 92.02s/it][A
+E4 L23 a=1.0:  46%|████▌     | 44/96 [1:03:34<1:20:37, 93.03s/it][A
+E4 L23 a=1.0:  47%|████▋     | 45/96 [1:05:05<1:18:40, 92.56s/it][A
+E4 L23 a=1.0:  48%|████▊     | 46/96 [1:06:37<1:16:58, 92.36s/it][A
+E4 L23 a=1.0:  49%|████▉     | 47/96 [1:08:11<1:15:42, 92.71s/it][A
+E4 L23 a=1.0:  50%|█████     | 48/96 [1:09:43<1:14:08, 92.67s/it][A
+E4 L23 a=1.0:  51%|█████     | 49/96 [1:11:15<1:12:29, 92.54s/it][A
+E4 L23 a=1.0:  52%|█████▏    | 50/96 [1:12:48<1:10:55, 92.52s/it][A
+E4 L23 a=1.0:  53%|█████▎    | 51/96 [1:14:17<1:08:43, 91.64s/it][A
+E4 L23 a=1.0:  54%|█████▍    | 52/96 [1:15:51<1:07:38, 92.23s/it][A
+E4 L23 a=1.0:  55%|█████▌    | 53/96 [1:17:29<1:07:20, 93.95s/it][A
+E4 L23 a=1.0:  56%|█████▋    | 54/96 [1:19:01<1:05:26, 93.49s/it][A
+E4 L23 a=1.0:  57%|█████▋    | 55/96 [1:20:35<1:03:59, 93.64s/it][A
+E4 L23 a=1.0:  58%|█████▊    | 56/96 [1:22:09<1:02:24, 93.61s/it][A
+E4 L23 a=1.0:  59%|█████▉    | 57/96 [1:23:42<1:00:47, 93.53s/it][A
+E4 L23 a=1.0:  60%|██████    | 58/96 [1:25:17<59:29, 93.95s/it]  [A
+E4 L23 a=1.0:  61%|██████▏   | 59/96 [1:26:53<58:13, 94.42s/it][A
+E4 L23 a=1.0:  62%|██████▎   | 60/96 [1:28:37<58:23, 97.32s/it][A
+E4 L23 a=1.0:  64%|██████▎   | 61/96 [1:30:12<56:29, 96.84s/it][A
+E4 L23 a=1.0:  65%|██████▍   | 62/96 [1:31:48<54:38, 96.42s/it][A
+E4 L23 a=1.0:  66%|██████▌   | 63/96 [1:33:26<53:15, 96.83s/it][A
+E4 L23 a=1.0:  67%|██████▋   | 64/96 [1:35:03<51:46, 97.07s/it][A
+E4 L23 a=1.0:  68%|██████▊   | 65/96 [1:36:37<49:37, 96.04s/it][A
+E4 L23 a=1.0:  69%|██████▉   | 66/96 [1:38:08<47:18, 94.63s/it][A
+E4 L23 a=1.0:  70%|██████▉   | 67/96 [1:39:44<45:51, 94.88s/it][A
+E4 L23 a=1.0:  71%|███████   | 68/96 [1:41:16<43:50, 93.93s/it][A
+E4 L23 a=1.0:  72%|███████▏  | 69/96 [1:42:50<42:19, 94.06s/it][A
+E4 L23 a=1.0:  73%|███████▎  | 70/96 [1:44:21<40:20, 93.11s/it][A
+E4 L23 a=1.0:  74%|███████▍  | 71/96 [1:45:56<39:04, 93.79s/it][A
+E4 L23 a=1.0:  75%|███████▌  | 72/96 [1:47:30<37:29, 93.71s/it][A
+E4 L23 a=1.0:  76%|███████▌  | 73/96 [1:49:05<36:07, 94.25s/it][A
+E4 L23 a=1.0:  77%|███████▋  | 74/96 [1:50:40<34:39, 94.52s/it][A
+E4 L23 a=1.0:  78%|███████▊  | 75/96 [1:52:14<33:01, 94.35s/it][A
+E4 L23 a=1.0:  79%|███████▉  | 76/96 [1:53:49<31:31, 94.56s/it][A
+E4 L23 a=1.0:  80%|████████  | 77/96 [1:55:24<29:58, 94.66s/it][A
+E4 L23 a=1.0:  81%|████████▏ | 78/96 [1:57:03<28:45, 95.86s/it][A
+E4 L23 a=1.0:  82%|████████▏ | 79/96 [1:58:35<26:49, 94.66s/it][A
+E4 L23 a=1.0:  83%|████████▎ | 80/96 [2:00:15<25:42, 96.38s/it][A
+E4 L23 a=1.0:  84%|████████▍ | 81/96 [2:01:47<23:46, 95.11s/it][A
+E4 L23 a=1.0:  85%|████████▌ | 82/96 [2:03:21<22:04, 94.58s/it][A
+E4 L23 a=1.0:  86%|████████▋ | 83/96 [2:04:53<20:20, 93.90s/it][A
+E4 L23 a=1.0:  88%|████████▊ | 84/96 [2:06:29<18:55, 94.66s/it][A
+E4 L23 a=1.0:  89%|████████▊ | 85/96 [2:08:00<17:08, 93.48s/it][A
+E4 L23 a=1.0:  90%|████████▉ | 86/96 [2:09:36<15:43, 94.35s/it][A
+E4 L23 a=1.0:  91%|█████████ | 87/96 [2:11:19<14:31, 96.81s/it][A
+E4 L23 a=1.0:  92%|█████████▏| 88/96 [2:13:00<13:04, 98.11s/it][A
+E4 L23 a=1.0:  93%|█████████▎| 89/96 [2:14:41<11:32, 98.91s/it][A
+E4 L23 a=1.0:  94%|█████████▍| 90/96 [2:16:18<09:49, 98.21s/it][A
+E4 L23 a=1.0:  95%|█████████▍| 91/96 [2:18:07<08:27, 101.47s/it][A
+E4 L23 a=1.0:  96%|█████████▌| 92/96 [2:19:45<06:42, 100.63s/it][A
+E4 L23 a=1.0:  97%|█████████▋| 93/96 [2:21:26<05:01, 100.57s/it][A
+E4 L23 a=1.0:  98%|█████████▊| 94/96 [2:23:06<03:21, 100.58s/it][A
+E4 L23 a=1.0:  99%|█████████▉| 95/96 [2:24:47<01:40, 100.76s/it][A
+E4 L23 a=1.0: 100%|██████████| 96/96 [2:26:30<00:00, 101.38s/it][A
+                                                                [AE4 Conditions:  95%|█████████▌| 19/20 [34:41:33<1:58:27, 7107.92s/it, layer=23, alpha=0.5]E4 Conditions:  95%|█████████▌| 19/20 [34:41:33<1:58:27, 7107.92s/it, layer=23, alpha=1]  
+E4 L23 a=2.0:   0%|          | 0/96 [00:00<?, ?it/s][A
+E4 L23 a=2.0:   1%|          | 1/96 [01:19<2:06:32, 79.92s/it][A
+E4 L23 a=2.0:   2%|▏         | 2/96 [02:38<2:04:23, 79.40s/it][A
+E4 L23 a=2.0:   3%|▎         | 3/96 [03:57<2:02:07, 78.79s/it][A
+E4 L23 a=2.0:   4%|▍         | 4/96 [05:16<2:01:23, 79.17s/it][A
+E4 L23 a=2.0:   5%|▌         | 5/96 [06:36<2:00:18, 79.33s/it][A
+E4 L23 a=2.0:   6%|▋         | 6/96 [07:55<1:58:46, 79.18s/it][A
+E4 L23 a=2.0:   7%|▋         | 7/96 [09:17<1:59:04, 80.28s/it][A
+E4 L23 a=2.0:   8%|▊         | 8/96 [10:42<1:59:45, 81.66s/it][A
+E4 L23 a=2.0:   9%|▉         | 9/96 [12:00<1:56:57, 80.67s/it][A
+E4 L23 a=2.0:  10%|█         | 10/96 [13:23<1:56:18, 81.14s/it][A
+E4 L23 a=2.0:  11%|█▏        | 11/96 [14:45<1:55:28, 81.51s/it][A
+E4 L23 a=2.0:  12%|█▎        | 12/96 [16:05<1:53:32, 81.10s/it][A
+E4 L23 a=2.0:  14%|█▎        | 13/96 [17:25<1:51:31, 80.61s/it][A
+E4 L23 a=2.0:  15%|█▍        | 14/96 [18:52<1:52:48, 82.54s/it][A
+E4 L23 a=2.0:  16%|█▌        | 15/96 [20:21<1:54:22, 84.73s/it][A
+E4 L23 a=2.0:  17%|█▋        | 16/96 [21:49<1:54:04, 85.56s/it][A
+E4 L23 a=2.0:  18%|█▊        | 17/96 [23:23<1:56:07, 88.20s/it][A
+E4 L23 a=2.0:  19%|█▉        | 18/96 [24:53<1:55:27, 88.82s/it][A
+E4 L23 a=2.0:  20%|█▉        | 19/96 [26:24<1:54:47, 89.45s/it][A
+E4 L23 a=2.0:  21%|██        | 20/96 [27:54<1:53:23, 89.52s/it][A
+E4 L23 a=2.0:  22%|██▏       | 21/96 [29:18<1:49:55, 87.94s/it][A
+E4 L23 a=2.0:  23%|██▎       | 22/96 [30:45<1:47:58, 87.55s/it][A
+E4 L23 a=2.0:  24%|██▍       | 23/96 [32:14<1:47:00, 87.95s/it][A
+E4 L23 a=2.0:  25%|██▌       | 24/96 [33:38<1:44:14, 86.87s/it][A
+E4 L23 a=2.0:  26%|██▌       | 25/96 [35:08<1:43:56, 87.84s/it][A
+E4 L23 a=2.0:  27%|██▋       | 26/96 [36:33<1:41:27, 86.96s/it][A
+E4 L23 a=2.0:  28%|██▊       | 27/96 [38:02<1:40:40, 87.54s/it][A
+E4 L23 a=2.0:  29%|██▉       | 28/96 [39:22<1:36:33, 85.19s/it][A
+E4 L23 a=2.0:  30%|███       | 29/96 [40:46<1:34:47, 84.89s/it][A
+E4 L23 a=2.0:  31%|███▏      | 30/96 [42:10<1:33:10, 84.71s/it][A
+E4 L23 a=2.0:  32%|███▏      | 31/96 [43:43<1:34:21, 87.10s/it][A
+E4 L23 a=2.0:  33%|███▎      | 32/96 [45:16<1:34:40, 88.76s/it][A
+E4 L23 a=2.0:  34%|███▍      | 33/96 [46:51<1:35:23, 90.85s/it][A
+E4 L23 a=2.0:  35%|███▌      | 34/96 [48:23<1:34:11, 91.16s/it][A
+E4 L23 a=2.0:  36%|███▋      | 35/96 [49:54<1:32:35, 91.08s/it][A
+E4 L23 a=2.0:  38%|███▊      | 36/96 [51:24<1:30:47, 90.79s/it][A
+E4 L23 a=2.0:  39%|███▊      | 37/96 [52:54<1:29:02, 90.55s/it][A
+E4 L23 a=2.0:  40%|███▉      | 38/96 [54:27<1:28:12, 91.24s/it][A
+E4 L23 a=2.0:  41%|████      | 39/96 [55:56<1:26:00, 90.54s/it][A
+E4 L23 a=2.0:  42%|████▏     | 40/96 [57:29<1:25:12, 91.30s/it][A
+E4 L23 a=2.0:  43%|████▎     | 41/96 [59:00<1:23:39, 91.26s/it][A
+E4 L23 a=2.0:  44%|████▍     | 42/96 [1:00:32<1:22:14, 91.37s/it][A
+E4 L23 a=2.0:  45%|████▍     | 43/96 [1:02:06<1:21:23, 92.15s/it][A
+E4 L23 a=2.0:  46%|████▌     | 44/96 [1:03:41<1:20:46, 93.19s/it][A
+E4 L23 a=2.0:  47%|████▋     | 45/96 [1:05:13<1:18:50, 92.76s/it][A
+E4 L23 a=2.0:  48%|████▊     | 46/96 [1:06:45<1:17:09, 92.59s/it][A
+E4 L23 a=2.0:  49%|████▉     | 47/96 [1:08:19<1:15:55, 92.98s/it][A
+E4 L23 a=2.0:  50%|█████     | 48/96 [1:09:53<1:14:27, 93.08s/it][A
+E4 L23 a=2.0:  51%|█████     | 49/96 [1:11:25<1:12:50, 93.00s/it][A
+E4 L23 a=2.0:  52%|█████▏    | 50/96 [1:12:58<1:11:17, 92.99s/it][A
+E4 L23 a=2.0:  53%|█████▎    | 51/96 [1:14:28<1:09:03, 92.07s/it][A
+E4 L23 a=2.0:  54%|█████▍    | 52/96 [1:16:02<1:07:58, 92.69s/it][A
+E4 L23 a=2.0:  55%|█████▌    | 53/96 [1:17:41<1:07:40, 94.42s/it][A
+E4 L23 a=2.0:  56%|█████▋    | 54/96 [1:19:14<1:05:44, 93.92s/it][A
+E4 L23 a=2.0:  57%|█████▋    | 55/96 [1:20:48<1:04:17, 94.09s/it][A
+E4 L23 a=2.0:  58%|█████▊    | 56/96 [1:22:22<1:02:37, 93.94s/it][A
+E4 L23 a=2.0:  59%|█████▉    | 57/96 [1:23:55<1:01:00, 93.87s/it][A
+E4 L23 a=2.0:  60%|██████    | 58/96 [1:25:31<59:44, 94.33s/it]  [A
+E4 L23 a=2.0:  61%|██████▏   | 59/96 [1:27:07<58:29, 94.86s/it][A
+E4 L23 a=2.0:  62%|██████▎   | 60/96 [1:28:51<58:38, 97.73s/it][A
+E4 L23 a=2.0:  64%|██████▎   | 61/96 [1:30:27<56:40, 97.15s/it][A
+E4 L23 a=2.0:  65%|██████▍   | 62/96 [1:32:03<54:47, 96.68s/it][A
+E4 L23 a=2.0:  66%|██████▌   | 63/96 [1:33:41<53:22, 97.03s/it][A
+E4 L23 a=2.0:  67%|██████▋   | 64/96 [1:35:18<51:53, 97.29s/it][A
+E4 L23 a=2.0:  68%|██████▊   | 65/96 [1:36:52<49:42, 96.21s/it][A
+E4 L23 a=2.0:  69%|██████▉   | 66/96 [1:38:24<47:24, 94.81s/it][A
+E4 L23 a=2.0:  70%|██████▉   | 67/96 [1:39:59<45:56, 95.06s/it][A
+E4 L23 a=2.0:  71%|███████   | 68/96 [1:41:31<43:54, 94.10s/it][A
+E4 L23 a=2.0:  72%|███████▏  | 69/96 [1:43:06<42:23, 94.20s/it][A
+E4 L23 a=2.0:  73%|███████▎  | 70/96 [1:44:37<40:25, 93.30s/it][A
+E4 L23 a=2.0:  74%|███████▍  | 71/96 [1:46:13<39:12, 94.08s/it][A
+E4 L23 a=2.0:  75%|███████▌  | 72/96 [1:47:46<37:35, 93.96s/it][A
+E4 L23 a=2.0:  76%|███████▌  | 73/96 [1:49:22<36:11, 94.43s/it][A
+E4 L23 a=2.0:  77%|███████▋  | 74/96 [1:50:57<34:43, 94.68s/it][A
+E4 L23 a=2.0:  78%|███████▊  | 75/96 [1:52:31<33:05, 94.53s/it][A
+E4 L23 a=2.0:  79%|███████▉  | 76/96 [1:54:07<31:34, 94.72s/it][A
+E4 L23 a=2.0:  80%|████████  | 77/96 [1:55:42<30:01, 94.81s/it][A
+E4 L23 a=2.0:  81%|████████▏ | 78/96 [1:57:20<28:48, 96.03s/it][A
+E4 L23 a=2.0:  82%|████████▏ | 79/96 [1:58:52<26:51, 94.82s/it][A
+E4 L23 a=2.0:  83%|████████▎ | 80/96 [2:00:33<25:45, 96.59s/it][A
+E4 L23 a=2.0:  84%|████████▍ | 81/96 [2:02:06<23:52, 95.47s/it][A
+E4 L23 a=2.0:  85%|████████▌ | 82/96 [2:03:40<22:09, 94.99s/it][A
+E4 L23 a=2.0:  86%|████████▋ | 83/96 [2:05:13<20:26, 94.31s/it][A
+E4 L23 a=2.0:  88%|████████▊ | 84/96 [2:06:49<19:00, 95.05s/it][A
+E4 L23 a=2.0:  89%|████████▊ | 85/96 [2:08:20<17:12, 93.85s/it][A
+E4 L23 a=2.0:  90%|████████▉ | 86/96 [2:09:57<15:47, 94.71s/it][A
+E4 L23 a=2.0:  91%|█████████ | 87/96 [2:11:40<14:34, 97.18s/it][A
+E4 L23 a=2.0:  92%|█████████▏| 88/96 [2:13:22<13:07, 98.46s/it][A
+E4 L23 a=2.0:  93%|█████████▎| 89/96 [2:15:02<11:34, 99.20s/it][A
+E4 L23 a=2.0:  94%|█████████▍| 90/96 [2:16:39<09:50, 98.42s/it][A
+E4 L23 a=2.0:  95%|█████████▍| 91/96 [2:18:28<08:28, 101.67s/it][A
+E4 L23 a=2.0:  96%|█████████▌| 92/96 [2:20:07<06:43, 100.89s/it][A
+E4 L23 a=2.0:  97%|█████████▋| 93/96 [2:21:48<05:02, 100.85s/it][A
+E4 L23 a=2.0:  98%|█████████▊| 94/96 [2:23:29<03:21, 100.84s/it][A
+E4 L23 a=2.0:  99%|█████████▉| 95/96 [2:25:10<01:40, 100.98s/it][A
+E4 L23 a=2.0: 100%|██████████| 96/96 [2:26:53<00:00, 101.59s/it][A
+                                                                [AE4 Conditions: 100%|██████████| 20/20 [37:08:27<00:00, 7620.19s/it, layer=23, alpha=1]  E4 Conditions: 100%|██████████| 20/20 [37:08:27<00:00, 7620.19s/it, layer=23, alpha=2]E4 Conditions: 100%|██████████| 20/20 [37:08:27<00:00, 6685.40s/it, layer=23, alpha=2]
+E4 results with FDR correction saved to results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/e4_interchangeability_results.csv and results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/v1_e4_interchangeability_llama_instruct.json
+Phase C completed. Results saved to results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct
+2026-12-01 22:56:46,187 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/run_e6_specialization.py --model-id meta-llama/Llama-3.2-3B-Instruct --model-prefix llama_instruct --device cuda:0 --model-revision 0cb88a4f764b7a12671c53f0838cd831a0843b95 --is-instruct --out-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --chat-template-date 30 Nov 2026
+2026-12-01 22:57:45,035 [INFO] HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/main/config.json "HTTP/1.1 200 OK"
+=== Starting V1 Phase C E6 Causal Specialization: meta-llama/Llama-3.2-3B-Instruct ===
+Site Selection: task_selectivity_contrast (Source: results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/e3_causal_map.csv)
+Reader-Site Layer: 14 | Self-Site Layer: 6
+Evaluation Split: confirmation (Seed: 42)
+Targeted Ablation strictly evaluated on Confirmation split: N=96 pairs (Discovery N=96 reserved for site selection)
+2026-12-01 22:57:46,111 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct/tree/0cb88a4f764b7a12671c53f0838cd831a0843b95/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-01 22:57:46,348 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct/tree/0cb88a4f764b7a12671c53f0838cd831a0843b95?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-01 22:57:47,786 [INFO] HTTP Request: GET https://huggingface.co/api/models/meta-llama/Llama-3.2-3B-Instruct "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]Loading weights:   0%|          | 1/254 [00:01<08:12,  1.95s/it]Loading weights:   2%|▏         | 4/254 [00:02<01:46,  2.34it/s]Loading weights:   4%|▎         | 9/254 [00:02<00:39,  6.13it/s]Loading weights:   5%|▍         | 12/254 [00:02<00:28,  8.45it/s]Loading weights:   6%|▌         | 15/254 [00:02<00:23,  9.98it/s]Loading weights:   7%|▋         | 18/254 [00:02<00:20, 11.41it/s]Loading weights:   9%|▊         | 22/254 [00:03<00:18, 12.27it/s]Loading weights:  11%|█         | 27/254 [00:03<00:13, 16.97it/s]Loading weights:  12%|█▏        | 30/254 [00:03<00:12, 17.34it/s]Loading weights:  13%|█▎        | 33/254 [00:03<00:13, 16.05it/s]Loading weights:  15%|█▍        | 37/254 [00:03<00:12, 17.73it/s]Loading weights:  16%|█▌        | 40/254 [00:03<00:11, 18.57it/s]Loading weights:  17%|█▋        | 43/254 [00:04<00:10, 19.91it/s]Loading weights:  19%|█▉        | 48/254 [00:04<00:09, 21.71it/s]Loading weights:  20%|██        | 51/254 [00:04<00:10, 18.93it/s]Loading weights:  22%|██▏       | 55/254 [00:04<00:09, 20.82it/s]Loading weights:  23%|██▎       | 58/254 [00:04<00:09, 19.70it/s]Loading weights:  24%|██▍       | 61/254 [00:04<00:09, 20.85it/s]Loading weights:  25%|██▌       | 64/254 [00:05<00:08, 22.28it/s]Loading weights:  26%|██▋       | 67/254 [00:05<00:09, 20.22it/s]Loading weights:  28%|██▊       | 70/254 [00:05<00:08, 21.29it/s]Loading weights:  29%|██▊       | 73/254 [00:05<00:07, 22.63it/s]Loading weights:  30%|██▉       | 76/254 [00:05<00:08, 19.83it/s]Loading weights:  31%|███       | 79/254 [00:05<00:08, 21.34it/s]Loading weights:  32%|███▏      | 82/254 [00:05<00:07, 22.00it/s]Loading weights:  33%|███▎      | 85/254 [00:06<00:09, 18.49it/s]Loading weights:  35%|███▍      | 88/254 [00:06<00:08, 20.67it/s]Loading weights:  36%|███▌      | 91/254 [00:06<00:07, 22.47it/s]Loading weights:  37%|███▋      | 94/254 [00:06<00:08, 19.94it/s]Loading weights:  38%|███▊      | 97/254 [00:06<00:07, 21.31it/s]Loading weights:  40%|████      | 102/254 [00:06<00:06, 23.45it/s]Loading weights:  41%|████▏     | 105/254 [00:06<00:07, 20.50it/s]Loading weights:  43%|████▎     | 108/254 [00:07<00:06, 21.76it/s]Loading weights:  44%|████▍     | 112/254 [00:07<00:06, 20.55it/s]Loading weights:  45%|████▌     | 115/254 [00:07<00:06, 21.00it/s]Loading weights:  47%|████▋     | 119/254 [00:07<00:05, 23.53it/s]Loading weights:  48%|████▊     | 122/254 [00:07<00:07, 16.99it/s]Loading weights:  50%|█████     | 127/254 [00:08<00:07, 17.71it/s]Loading weights:  51%|█████     | 130/254 [00:08<00:06, 19.02it/s]Loading weights:  52%|█████▏    | 133/254 [00:08<00:05, 20.66it/s]Loading weights:  54%|█████▍    | 138/254 [00:08<00:05, 21.47it/s]Loading weights:  56%|█████▌    | 141/254 [00:08<00:05, 19.01it/s]Loading weights:  57%|█████▋    | 144/254 [00:08<00:05, 20.73it/s]Loading weights:  58%|█████▊    | 148/254 [00:09<00:05, 20.67it/s]Loading weights:  59%|█████▉    | 151/254 [00:09<00:04, 21.69it/s]Loading weights:  61%|██████    | 154/254 [00:09<00:04, 23.04it/s]Loading weights:  62%|██████▏   | 157/254 [00:09<00:04, 20.11it/s]Loading weights:  63%|██████▎   | 160/254 [00:09<00:04, 21.96it/s]Loading weights:  64%|██████▍   | 163/254 [00:09<00:03, 22.76it/s]Loading weights:  65%|██████▌   | 166/254 [00:09<00:04, 21.47it/s]Loading weights:  67%|██████▋   | 169/254 [00:10<00:03, 23.08it/s]Loading weights:  69%|██████▊   | 174/254 [00:10<00:03, 24.84it/s]Loading weights:  70%|██████▉   | 177/254 [00:10<00:03, 21.47it/s]Loading weights:  72%|███████▏  | 182/254 [00:10<00:02, 25.54it/s]Loading weights:  73%|███████▎  | 185/254 [00:10<00:03, 17.87it/s]Loading weights:  75%|███████▍  | 190/254 [00:10<00:02, 23.45it/s]Loading weights:  76%|███████▌  | 193/254 [00:11<00:03, 20.25it/s]Loading weights:  77%|███████▋  | 196/254 [00:11<00:02, 20.88it/s]Loading weights:  78%|███████▊  | 199/254 [00:11<00:02, 22.57it/s]Loading weights:  80%|███████▉  | 202/254 [00:11<00:02, 20.04it/s]Loading weights:  81%|████████  | 206/254 [00:11<00:02, 22.63it/s]Loading weights:  82%|████████▏ | 209/254 [00:11<00:01, 22.66it/s]Loading weights:  83%|████████▎ | 212/254 [00:12<00:02, 18.04it/s]Loading weights:  85%|████████▌ | 216/254 [00:12<00:01, 22.03it/s]Loading weights:  86%|████████▌ | 219/254 [00:12<00:01, 21.90it/s]Loading weights:  87%|████████▋ | 222/254 [00:12<00:01, 19.14it/s]Loading weights:  89%|████████▊ | 225/254 [00:12<00:01, 20.21it/s]Loading weights:  90%|████████▉ | 228/254 [00:12<00:01, 21.48it/s]Loading weights:  91%|█████████ | 231/254 [00:13<00:01, 18.66it/s]Loading weights:  93%|█████████▎| 237/254 [00:13<00:00, 23.22it/s]Loading weights:  94%|█████████▍| 240/254 [00:13<00:00, 20.04it/s]Loading weights:  96%|█████████▌| 243/254 [00:13<00:00, 21.73it/s]Loading weights:  97%|█████████▋| 247/254 [00:13<00:00, 21.16it/s]Loading weights:  98%|█████████▊| 250/254 [00:13<00:00, 22.63it/s]Loading weights: 100%|██████████| 254/254 [00:13<00:00, 18.23it/s]
+2026-12-01 22:58:04,474 [INFO] HTTP Request: HEAD https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct/resolve/0cb88a4f764b7a12671c53f0838cd831a0843b95/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+Pinning chat_template date_string to: 30 Nov 2026
+Computing baseline intact predictions (VA)...
+Executing 2x2 Targeted Ablations...
+Ablation Pairs:   0%|          | 0/96 [00:00<?, ?it/s]Ablation Pairs:   1%|          | 1/96 [00:15<23:51, 15.06s/it]Ablation Pairs:   2%|▏         | 2/96 [00:29<23:17, 14.87s/it]Ablation Pairs:   3%|▎         | 3/96 [00:44<22:39, 14.62s/it]Ablation Pairs:   4%|▍         | 4/96 [00:59<22:50, 14.90s/it]Ablation Pairs:   5%|▌         | 5/96 [01:13<22:07, 14.59s/it]Ablation Pairs:   6%|▋         | 6/96 [01:27<21:46, 14.52s/it]Ablation Pairs:   7%|▋         | 7/96 [01:42<21:33, 14.53s/it]Ablation Pairs:   8%|▊         | 8/96 [01:57<21:27, 14.63s/it]Ablation Pairs:   9%|▉         | 9/96 [02:11<20:56, 14.44s/it]Ablation Pairs:  10%|█         | 10/96 [02:26<20:52, 14.57s/it]Ablation Pairs:  11%|█▏        | 11/96 [02:40<20:24, 14.41s/it]Ablation Pairs:  12%|█▎        | 12/96 [02:54<20:08, 14.38s/it]Ablation Pairs:  14%|█▎        | 13/96 [03:08<19:53, 14.38s/it]Ablation Pairs:  15%|█▍        | 14/96 [03:23<19:49, 14.51s/it]Ablation Pairs:  16%|█▌        | 15/96 [03:39<20:06, 14.90s/it]Ablation Pairs:  17%|█▋        | 16/96 [03:55<20:08, 15.11s/it]Ablation Pairs:  18%|█▊        | 17/96 [04:11<20:18, 15.42s/it]Ablation Pairs:  19%|█▉        | 18/96 [04:27<20:17, 15.60s/it]Ablation Pairs:  20%|█▉        | 19/96 [04:43<20:18, 15.83s/it]Ablation Pairs:  21%|██        | 20/96 [04:59<20:02, 15.82s/it]Ablation Pairs:  22%|██▏       | 21/96 [05:14<19:31, 15.62s/it]Ablation Pairs:  23%|██▎       | 22/96 [05:30<19:18, 15.65s/it]Ablation Pairs:  24%|██▍       | 23/96 [05:45<18:50, 15.49s/it]Ablation Pairs:  25%|██▌       | 24/96 [06:01<18:37, 15.52s/it]Ablation Pairs:  26%|██▌       | 25/96 [06:17<18:48, 15.90s/it]Ablation Pairs:  27%|██▋       | 26/96 [06:33<18:22, 15.75s/it]Ablation Pairs:  28%|██▊       | 27/96 [06:49<18:20, 15.95s/it]Ablation Pairs:  29%|██▉       | 28/96 [07:04<17:39, 15.58s/it]Ablation Pairs:  30%|███       | 29/96 [07:19<17:25, 15.60s/it]Ablation Pairs:  31%|███▏      | 30/96 [07:35<17:16, 15.71s/it]Ablation Pairs:  32%|███▏      | 31/96 [07:51<16:58, 15.67s/it]Ablation Pairs:  33%|███▎      | 32/96 [08:08<17:06, 16.04s/it]Ablation Pairs:  34%|███▍      | 33/96 [08:24<16:56, 16.14s/it]Ablation Pairs:  35%|███▌      | 34/96 [08:41<16:54, 16.36s/it]Ablation Pairs:  36%|███▋      | 35/96 [08:59<17:06, 16.83s/it]Ablation Pairs:  38%|███▊      | 36/96 [09:17<17:09, 17.16s/it]Ablation Pairs:  39%|███▊      | 37/96 [09:33<16:39, 16.93s/it]Ablation Pairs:  40%|███▉      | 38/96 [09:51<16:27, 17.03s/it]Ablation Pairs:  41%|████      | 39/96 [10:07<16:05, 16.94s/it]Ablation Pairs:  42%|████▏     | 40/96 [10:26<16:11, 17.35s/it]Ablation Pairs:  43%|████▎     | 41/96 [10:43<15:54, 17.35s/it]Ablation Pairs:  44%|████▍     | 42/96 [11:00<15:28, 17.19s/it]Ablation Pairs:  45%|████▍     | 43/96 [11:18<15:27, 17.50s/it]Ablation Pairs:  46%|████▌     | 44/96 [11:34<14:47, 17.06s/it]Ablation Pairs:  47%|████▋     | 45/96 [11:51<14:25, 16.98s/it]Ablation Pairs:  48%|████▊     | 46/96 [12:08<14:14, 17.09s/it]Ablation Pairs:  49%|████▉     | 47/96 [12:26<13:59, 17.13s/it]Ablation Pairs:  50%|█████     | 48/96 [12:44<13:56, 17.42s/it]Ablation Pairs:  51%|█████     | 49/96 [12:59<13:11, 16.85s/it]Ablation Pairs:  52%|█████▏    | 50/96 [13:15<12:40, 16.54s/it]Ablation Pairs:  53%|█████▎    | 51/96 [13:30<12:01, 16.04s/it]Ablation Pairs:  54%|█████▍    | 52/96 [13:46<11:46, 16.06s/it]Ablation Pairs:  55%|█████▌    | 53/96 [14:02<11:36, 16.20s/it]Ablation Pairs:  56%|█████▋    | 54/96 [14:19<11:20, 16.19s/it]Ablation Pairs:  57%|█████▋    | 55/96 [14:35<11:02, 16.16s/it]Ablation Pairs:  58%|█████▊    | 56/96 [14:51<10:44, 16.12s/it]Ablation Pairs:  59%|█████▉    | 57/96 [15:07<10:29, 16.14s/it]Ablation Pairs:  60%|██████    | 58/96 [15:23<10:14, 16.16s/it]Ablation Pairs:  61%|██████▏   | 59/96 [15:40<10:01, 16.26s/it]Ablation Pairs:  62%|██████▎   | 60/96 [15:57<10:00, 16.69s/it]Ablation Pairs:  64%|██████▎   | 61/96 [16:14<09:45, 16.72s/it]Ablation Pairs:  65%|██████▍   | 62/96 [16:31<09:25, 16.63s/it]Ablation Pairs:  66%|██████▌   | 63/96 [16:47<09:04, 16.51s/it]Ablation Pairs:  67%|██████▋   | 64/96 [17:03<08:48, 16.50s/it]Ablation Pairs:  68%|██████▊   | 65/96 [17:19<08:27, 16.37s/it]Ablation Pairs:  69%|██████▉   | 66/96 [17:35<08:05, 16.17s/it]Ablation Pairs:  70%|██████▉   | 67/96 [17:52<07:53, 16.33s/it]Ablation Pairs:  71%|███████   | 68/96 [18:07<07:31, 16.12s/it]Ablation Pairs:  72%|███████▏  | 69/96 [18:24<07:21, 16.37s/it]Ablation Pairs:  73%|███████▎  | 70/96 [18:40<07:00, 16.16s/it]Ablation Pairs:  74%|███████▍  | 71/96 [18:57<06:46, 16.27s/it]Ablation Pairs:  75%|███████▌  | 72/96 [19:13<06:31, 16.33s/it]Ablation Pairs:  76%|███████▌  | 73/96 [19:29<06:16, 16.38s/it]Ablation Pairs:  77%|███████▋  | 74/96 [19:46<06:00, 16.37s/it]Ablation Pairs:  78%|███████▊  | 75/96 [20:03<05:46, 16.51s/it]Ablation Pairs:  79%|███████▉  | 76/96 [20:19<05:32, 16.60s/it]Ablation Pairs:  80%|████████  | 77/96 [20:36<05:15, 16.63s/it]Ablation Pairs:  81%|████████▏ | 78/96 [20:53<05:02, 16.82s/it]Ablation Pairs:  82%|████████▏ | 79/96 [21:09<04:40, 16.49s/it]Ablation Pairs:  83%|████████▎ | 80/96 [21:26<04:23, 16.47s/it]Ablation Pairs:  84%|████████▍ | 81/96 [21:41<04:02, 16.14s/it]Ablation Pairs:  85%|████████▌ | 82/96 [21:57<03:45, 16.09s/it]Ablation Pairs:  86%|████████▋ | 83/96 [22:13<03:29, 16.09s/it]Ablation Pairs:  88%|████████▊ | 84/96 [22:30<03:15, 16.31s/it]Ablation Pairs:  89%|████████▊ | 85/96 [22:46<02:59, 16.33s/it]Ablation Pairs:  90%|████████▉ | 86/96 [23:03<02:44, 16.47s/it]Ablation Pairs:  91%|█████████ | 87/96 [23:21<02:31, 16.80s/it]Ablation Pairs:  92%|█████████▏| 88/96 [23:38<02:15, 16.93s/it]Ablation Pairs:  93%|█████████▎| 89/96 [23:55<01:59, 17.02s/it]Ablation Pairs:  94%|█████████▍| 90/96 [24:12<01:41, 16.92s/it]Ablation Pairs:  95%|█████████▍| 91/96 [24:31<01:27, 17.54s/it]Ablation Pairs:  96%|█████████▌| 92/96 [24:48<01:09, 17.47s/it]Ablation Pairs:  97%|█████████▋| 93/96 [25:05<00:51, 17.17s/it]Ablation Pairs:  98%|█████████▊| 94/96 [25:22<00:34, 17.24s/it]Ablation Pairs:  99%|█████████▉| 95/96 [25:39<00:17, 17.34s/it]Ablation Pairs: 100%|██████████| 96/96 [25:57<00:00, 17.31s/it]Ablation Pairs: 100%|██████████| 96/96 [25:57<00:00, 16.22s/it]
+/mnt/nas/home/hiromi/src/emo2/post_iclr/v1/primary/phase_c/run_e6_specialization.py:139: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  mdf = md.fit()
+/mnt/nas/home/hiromi/src/emo2/post_iclr/v1/primary/phase_c/run_e6_specialization.py:139: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  mdf = md.fit()
+/mnt/nas/home/hiromi/src/emo2/post_iclr/v1/primary/phase_c/run_e6_specialization.py:139: ConvergenceWarning: The MLE may be on the boundary of the parameter space.
+  mdf = md.fit()
+2026-12-01 23:37:13,957 [INFO] [v1:v1_e6_double_dissociation] Sequentially saved result to results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct/v1_e6_double_dissociation_llama_instruct.json (success=True)
+E6 causal specialization analysis complete. Saved to results/ablation/scale_3b/derived/v1_phase_c_prompt_end/llama_instruct
+2026-12-01 23:37:14,939 [INFO] --- Summarizing V1 Phase C Results ---
+2026-12-01 23:37:14,940 [INFO] Executing: /mnt/nas/home/hiromi/src/emo2/.venv/bin/python v1/primary/phase_c/summarize_phase_c.py --input-dir results/ablation/scale_3b/derived/v1_phase_c_prompt_end --out-dir results/ablation/scale_3b/derived/v1_phase_c_summary --model-set scale_3b
+Saved Phase C summary to results/ablation/scale_3b/derived/v1_phase_c_summary/phase_c_cross_model_summary.csv
+2026-12-01 23:37:49,247 [INFO] All requested stages completed successfully!
+[OK]   e3_3b_llama_v1 (14:37:53Z)
+
+==================================================================
+[SUMMARY] H100 single-GPU run finished (2026-12-01T14:37:53Z)
+  PASSED  (2): e3_3b_qwen_v1 e3_3b_llama_v1
+  SKIPPED (0): none
+  FAILED  (0): none
+  LOG: logs/h100_single_gpu_all_20261129T191502Z.log
+==================================================================

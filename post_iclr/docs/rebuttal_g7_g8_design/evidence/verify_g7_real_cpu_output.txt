@@ -1,0 +1,18 @@
+/mnt/nas/home/hiromi/src/emo2/.venv/lib/python3.12/site-packages/torch/cuda/__init__.py:228: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:119.)
+  return torch._C._cuda_getDeviceCount() > 0
+spec_sha256: 2216143cb11e0490c95bb1f478b3ca3fe2fe55761cfd0b34aa58b73d72fd961d
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 1950.74it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 2185.63it/s]
+入力の収集 449s
+(4) 階数: {18: 2, 19: 2, 20: 2, 21: 2, 22: 2}
+(4) ランダム対照の次元一致: True
+single-token-pre_A: (1) λ=0 の全候補 log-lik 最大差 0.000e+00 | (2) フック除去と numpy 置換の最大差 7.914e-03 | (3) λ=1 で clean から動いた最大 log-lik 3.209e-01
+    経過 534s
+single-window-pre_A: (1) λ=0 の全候補 log-lik 最大差 0.000e+00 | (2) フック除去と numpy 置換の最大差 0.000e+00 | (3) λ=1 で clean から動いた最大 log-lik 5.783e-01
+    経過 619s
+window-token-pre_A: (1) λ=0 の全候補 log-lik 最大差 0.000e+00 | (2) フック除去と numpy 置換の最大差 1.047e-01 | (3) λ=1 で clean から動いた最大 log-lik 3.918e-01
+    経過 703s
+window-window-pre_A: (1) λ=0 の全候補 log-lik 最大差 0.000e+00 | (2) フック除去と numpy 置換の最大差 4.084e-01 | (3) λ=1 で clean から動いた最大 log-lik 8.232e-01
+    経過 787s
+capture の行間の差: {'max_capture_row_spread': 0.0, 'n_batch_captures': 14, 'pre_A_row_spread': 10.34375}
+総時間 787s

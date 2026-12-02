@@ -1,0 +1,520 @@
+{
+  "summary_schema_version": 1,
+  "experiment_id": "g3",
+  "run_id": "g3_olmo_base_conf_001",
+  "model": "olmo_base",
+  "scientific_verdict": "inconclusive",
+  "verdict_basis": [
+    {
+      "criterion_id": "legacy_gate",
+      "pass": null,
+      "detail": "旧 Gate は記述的(legacy_gate を参照)。判定には使わない"
+    }
+  ],
+  "negative_result": false,
+  "interpretation_constraints": [
+    "部位選択はデコード性能に基づく。デコード性能が高い部位が因果的に有効とは限らない。",
+    "192 ペアはすべて過去の分析に使われている。独立性は「新しい部位選択の手続き」に限り、「データが新しい」とは主張しない。pre_V、pre_A、相対深度 0.65 は RQ2 が全ペアで選んだ位置で、確認的な独立証拠ではない。",
+    "旧 Gate の絶対閾値は、この測定系の自然な差に比べて大きい可能性がある。閾値を満たさないことは、効果の不存在の証拠ではない。",
+    "G2 は常に inconclusive のため、旧 Gate の NO_GO を効果不存在の根拠にしない。L1 の不合格も、科学的な効果不存在と解釈しない。",
+    "縮小版は Qwen2.5-1.5B-Instruct 1 モデルの結果で、ほかの family に一般化しない。",
+    "感度分析(RQ2 の 15 ペアの除外)は、サンプルが小さい場合、記述のみ。",
+    "確認的検定を採用していない。探索的な並べ替え p 値と Holm の表示は、第一種の誤りの制御や仮定の成立を保証しない。並べ替えの設計(U2-O4)が未決の間は p 値を出力しない。",
+    "旧 Gate の GO / NO_GO は「記述的な旧 Gate 判定」で、G3 の科学的結論にも、実行許可にも使わない。",
+    "pre_A × A の必要性(減衰)は、構造的交絡(pre_A は V の値の後ろの位置で、全候補に同じ活性を置換する設計による、除去なしの自己活性置換でも生じる差)が解消するまで、科学的には未検証。テンプレート行での恒等性の合格を、全候補での恒等性の合格と解釈しない。"
+  ],
+  "gate_decision": "NO_GO",
+  "gate_decision_kind": "descriptive_legacy",
+  "legacy_gate": {
+    "kind": "descriptive_legacy",
+    "decision": "NO_GO",
+    "decision_by_position": {
+      "prompt_end": "NO_GO",
+      "pre_V": null,
+      "pre_A": null
+    },
+    "cells": [
+      {
+        "position": "prompt_end",
+        "axis": "V",
+        "criteria": {
+          "slope": {
+            "point": 0.00021509335730347706,
+            "ci_lower": 2.9292896381051833e-05,
+            "ci_upper": 0.0004156483580218076,
+            "n": 96
+          },
+          "specificity": {
+            "point": -0.0004112605453055769,
+            "ci_lower": -0.0006631970092285849,
+            "ci_upper": -0.00017590901791597683,
+            "n": 96
+          },
+          "necessity": {
+            "point": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "n": 0
+          },
+          "topic_tvd": {
+            "point": 0.002186362815739851,
+            "ci_lower": 0.0020140671816669307,
+            "ci_upper": 0.0023648145001774023,
+            "n": 96
+          },
+          "evaluation": {
+            "slope": {
+              "ci_lower": 2.9292896381051833e-05,
+              "threshold": 0.1,
+              "satisfied": false
+            },
+            "specificity": {
+              "ci_lower": -0.0006631970092285849,
+              "threshold": 0.05,
+              "satisfied": false
+            },
+            "necessity": {
+              "ci_lower": null,
+              "threshold": 0.05,
+              "n": 0,
+              "satisfied": false
+            },
+            "topic_tvd": {
+              "value": 0.002186362815739851,
+              "ci_lower": 0.0020140671816669307,
+              "ci_upper": 0.0023648145001774023,
+              "threshold": 0.15,
+              "satisfied": true
+            }
+          }
+        },
+        "decision": "NO_GO"
+      },
+      {
+        "position": "prompt_end",
+        "axis": "A",
+        "criteria": {
+          "slope": {
+            "point": -0.0001328808759247994,
+            "ci_lower": -0.00020092361263071394,
+            "ci_upper": -6.71950133963204e-05,
+            "n": 96
+          },
+          "specificity": {
+            "point": -5.75718638146927e-05,
+            "ci_lower": -0.00015405960426579607,
+            "ci_upper": 3.9008551910274904e-05,
+            "n": 96
+          },
+          "necessity": {
+            "point": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "n": 0
+          },
+          "topic_tvd": {
+            "point": 0.002025967325587668,
+            "ci_lower": 0.0018339318110732051,
+            "ci_upper": 0.0022169331441048183,
+            "n": 96
+          },
+          "evaluation": {
+            "slope": {
+              "ci_lower": -0.00020092361263071394,
+              "threshold": 0.1,
+              "satisfied": false
+            },
+            "specificity": {
+              "ci_lower": -0.00015405960426579607,
+              "threshold": 0.05,
+              "satisfied": false
+            },
+            "necessity": {
+              "ci_lower": null,
+              "threshold": 0.05,
+              "n": 0,
+              "satisfied": false
+            },
+            "topic_tvd": {
+              "value": 0.002025967325587668,
+              "ci_lower": 0.0018339318110732051,
+              "ci_upper": 0.0022169331441048183,
+              "threshold": 0.15,
+              "satisfied": true
+            }
+          }
+        },
+        "decision": "NO_GO"
+      },
+      {
+        "position": "pre_V",
+        "axis": "V",
+        "criteria": {
+          "slope": {
+            "point": 0.019618644358897732,
+            "ci_lower": 0.019397121863911702,
+            "ci_upper": 0.019873181470326972,
+            "n": 96
+          },
+          "specificity": {
+            "point": 0.01648172446971558,
+            "ci_lower": 0.01603124373925848,
+            "ci_upper": 0.016933337244100767,
+            "n": 96
+          },
+          "necessity": {
+            "point": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "n": 0
+          },
+          "evaluation": {
+            "slope": {
+              "ci_lower": 0.019397121863911702,
+              "threshold": 0.1,
+              "satisfied": false
+            },
+            "specificity": {
+              "ci_lower": 0.01603124373925848,
+              "threshold": 0.05,
+              "satisfied": false
+            },
+            "necessity": {
+              "ci_lower": null,
+              "threshold": 0.05,
+              "n": 0,
+              "satisfied": false
+            },
+            "topic_tvd": {
+              "value": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "threshold": 0.15,
+              "satisfied": null,
+              "note": "話題統制は prompt_end でだけ定義される(生成段階では評価しない)"
+            }
+          }
+        },
+        "decision": "not_evaluable"
+      },
+      {
+        "position": "pre_A",
+        "axis": "A",
+        "criteria": {
+          "slope": {
+            "point": 0.011365235543790595,
+            "ci_lower": 0.011283604082082975,
+            "ci_upper": 0.011448614461299035,
+            "n": 96
+          },
+          "specificity": {
+            "point": 0.009154612739467377,
+            "ci_lower": 0.008984283711011681,
+            "ci_upper": 0.0093457649357192,
+            "n": 96
+          },
+          "necessity": {
+            "point": null,
+            "ci_lower": null,
+            "ci_upper": null,
+            "n": 0
+          },
+          "evaluation": {
+            "slope": {
+              "ci_lower": 0.011283604082082975,
+              "threshold": 0.1,
+              "satisfied": false
+            },
+            "specificity": {
+              "ci_lower": 0.008984283711011681,
+              "threshold": 0.05,
+              "satisfied": false
+            },
+            "necessity": {
+              "ci_lower": null,
+              "threshold": 0.05,
+              "n": 0,
+              "satisfied": false
+            },
+            "topic_tvd": {
+              "value": null,
+              "ci_lower": null,
+              "ci_upper": null,
+              "threshold": 0.15,
+              "satisfied": null,
+              "note": "話題統制は prompt_end でだけ定義される(生成段階では評価しない)"
+            }
+          }
+        },
+        "decision": "not_evaluable"
+      }
+    ],
+    "correction": "none",
+    "note": "記述的な旧 Gate 判定。科学的判定・実行許可には使わない。"
+  },
+  "specificity_contrast": {
+    "prompt_end:V": {
+      "random": {
+        "estimate": 0.00025227699116439883,
+        "ci_lower": 4.745328514191098e-05,
+        "ci_upper": 0.00046800278115484786,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "orthogonal": {
+        "estimate": 0.0002602540209591013,
+        "ci_lower": 5.552432105834441e-05,
+        "ci_upper": 0.00047367194615882305,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "p_exploratory": null,
+      "p_exploratory_note": "U2-O4 が未確定のため、p 値を出力しない(区間のみ)"
+    },
+    "prompt_end:A": {
+      "random": {
+        "estimate": -0.0002299639011327829,
+        "ci_lower": -0.00030933989684116335,
+        "ci_upper": -0.00015458717738534657,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "orthogonal": {
+        "estimate": -0.0001366788336697344,
+        "ci_lower": -0.0002080377495825533,
+        "ci_upper": -6.498162740849334e-05,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "p_exploratory": null,
+      "p_exploratory_note": "U2-O4 が未確定のため、p 値を出力しない(区間のみ)"
+    },
+    "pre_V:V": {
+      "random": {
+        "estimate": 0.018790535429860842,
+        "ci_lower": 0.018525310746803924,
+        "ci_upper": 0.019079622216814505,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "orthogonal": {
+        "estimate": 0.019302377966193662,
+        "ci_lower": 0.019074896572635287,
+        "ci_upper": 0.01955307225935814,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "p_exploratory": null,
+      "p_exploratory_note": "U2-O4 が未確定のため、p 値を出力しない(区間のみ)"
+    },
+    "pre_A:A": {
+      "random": {
+        "estimate": 0.013122500608625324,
+        "ci_lower": 0.013030659727328807,
+        "ci_upper": 0.01321563315400038,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "orthogonal": {
+        "estimate": 0.010306687069601372,
+        "ci_lower": 0.010225294143006037,
+        "ci_upper": 0.010389490858949624,
+        "ci_level": 0.95,
+        "n": 96
+      },
+      "p_exploratory": null,
+      "p_exploratory_note": "U2-O4 が未確定のため、p 値を出力しない(区間のみ)"
+    }
+  },
+  "exploratory_vs_independent": {
+    "exploratory_n": 96,
+    "independent_n": 96
+  },
+  "spec_ref": {
+    "path": "configs/rebuttal_multimodel/g3_olmo_base.yaml",
+    "sha256": "131f66ca8797d9acd0e2dc5c6f33b83f48851784cac67f7a34d2ff9484ec02fc"
+  },
+  "numerics": {
+    "confirmation": {
+      "capture_mode": "batch_aligned",
+      "pad_to": 320,
+      "max_joint_length": 281,
+      "n_checked": 288,
+      "max_joint_length_by_task": {
+        "self": 281,
+        "topic": 234
+      }
+    },
+    "discovery_run": {
+      "run_id": "g3_olmo_base_disc_001",
+      "numerics": {
+        "capture_mode": "legacy_single",
+        "pad_to": null
+      },
+      "note": "Discovery の方向・対照・mu_neu は従来の数値規約(単独 capture の隠れ状態)から推定した。再計算・再選択しない。Confirmation は batch_aligned(混在を記録する)"
+    },
+    "mixed_numerics": true,
+    "spec_sha256": {
+      "discovery_run": "131f66ca8797d9acd0e2dc5c6f33b83f48851784cac67f7a34d2ff9484ec02fc",
+      "confirmation": "131f66ca8797d9acd0e2dc5c6f33b83f48851784cac67f7a34d2ff9484ec02fc",
+      "changed_by_spec_numerics": false
+    }
+  },
+  "pre_A_self_patch_control": {
+    "pre_A:A": {
+      "n_pairs": 96,
+      "abs_shift_V": {
+        "mean": 0.0030344588484879733,
+        "median": 0.0031144029502216952,
+        "max": 0.008773943928677141
+      },
+      "abs_shift_A": {
+        "mean": 0.014214883212838045,
+        "median": 0.014148638532618829,
+        "max": 0.018496197171300466
+      },
+      "signed_mean_shift_V": 0.0030082557070907068,
+      "signed_mean_shift_A": -0.014214883212838045,
+      "max_abs_loglik_diff_all_candidates": 0.14613123734792066,
+      "template_row_max_abs_loglik_diff": 0.0,
+      "template_row_identity_passed": true,
+      "all_candidates_identity_passed": false,
+      "abs_control_shift_over_natural_shift": {
+        "mean": 9.5137290743983,
+        "median": 2.9740639668827042,
+        "max": 360.042859190141
+      },
+      "abs_ablation_residual_shift": {
+        "mean": 0.011557377700934382,
+        "median": 0.009403849970184286,
+        "max": 0.0358061277252677
+      },
+      "note": "記述的な対照。除去なしの自己活性置換による、全候補での clean との差。減衰量から差し引かず、閾値・判定にも使わない。テンプレート行での一致は、全候補での恒等性を意味しない。"
+    }
+  },
+  "necessity_scientific_status": {
+    "pre_A:A": {
+      "status": "unverified_structural_confound",
+      "reason": "pre_A は V の値の後ろの位置で、候補ごとに活性が異なる。全候補に同じ(テンプレートの)活性を置換する設計のため、除去なしの自己活性置換でも、テンプレート以外の候補は clean と一致しない。必要性(減衰)の指標には、除去の効果とこの構造的な差が混ざる。",
+      "template_row_pass_is_not_all_candidates_pass": true
+    },
+    "note": "estimand を維持できるか、再設計が必要かは、dry-run の後に別途判断する。対照の結果は減衰量から差し引かない。新しい閾値・判定は作らない。"
+  },
+  "identity_check": {
+    "n_checks": 16,
+    "n_pairs": 2,
+    "positions": [
+      "pre_A",
+      "pre_V",
+      "prompt_end"
+    ],
+    "by_position": {
+      "prompt_end": {
+        "n": 8,
+        "basis": "all_candidates",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.0,
+        "all_candidates_identity_passed": true
+      },
+      "pre_V": {
+        "n": 4,
+        "basis": "all_candidates",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.0,
+        "all_candidates_identity_passed": true
+      },
+      "pre_A": {
+        "n": 4,
+        "basis": "template_row",
+        "max_gated_abs_diff": 0.0,
+        "max_info_all_candidates": 0.014649096929032268,
+        "all_candidates_identity_passed": false
+      }
+    },
+    "max_abs_diff": {
+      "V": 0.0,
+      "A": 0.0
+    },
+    "max_abs_loglik_diff": 0.0,
+    "passed": true,
+    "passed_scope": {
+      "prompt_end": "all_candidates",
+      "pre_V": "all_candidates",
+      "pre_A": "template_row_only"
+    },
+    "all_candidates_identity_passed": {
+      "prompt_end": true,
+      "pre_V": true,
+      "pre_A": false
+    },
+    "note": "自分の活性による置換 = clean(ビット一致)。prompt_end・pre_V は全候補、pre_A はテンプレートの候補の行で判定する。**pre_A の合格は、テンプレート行だけの恒等性であり、全候補での恒等性ではない**(pre_A の全候補の差は設計による構造的な差で、記録のみ)。判定の範囲は passed_scope、全候補の結果は all_candidates_identity_passed を参照。0 でなければ production に進まない。"
+  },
+  "verdict_reasons": [
+    "method_unvalidated"
+  ],
+  "gates": {
+    "execution_quality": {
+      "E-1": {
+        "name": "split_is_disjoint",
+        "passed": true
+      },
+      "E-2": {
+        "name": "selected_config_hash_verified",
+        "passed": true
+      },
+      "E-3": {
+        "name": "u0_manifest_protection_approval_and_g2_checks",
+        "passed": true
+      },
+      "E-4": {
+        "name": "no_missing_cells",
+        "passed": true
+      }
+    },
+    "diagnostics": {
+      "prompt_end:V": {
+        "recorded_only": true,
+        "natural_signed_mean": -0.00018052658353989726,
+        "natural_abs_mean": 0.008232859929138655,
+        "n": 96
+      },
+      "prompt_end:A": {
+        "recorded_only": true,
+        "natural_signed_mean": 0.0028584565392999473,
+        "natural_abs_mean": 0.006337297079201276,
+        "n": 96
+      },
+      "pre_V:V": {
+        "recorded_only": true,
+        "natural_signed_mean": -0.00018052658353989726,
+        "natural_abs_mean": 0.008232859929138655,
+        "n": 96
+      },
+      "pre_A:A": {
+        "recorded_only": true,
+        "natural_signed_mean": 0.0028584565392999473,
+        "natural_abs_mean": 0.006337297079201276,
+        "n": 96
+      }
+    },
+    "statistical_criteria": "not_adopted"
+  },
+  "holm_display": {},
+  "sensitivity_excluding_rq2_15": {
+    "performed": false,
+    "reason": "15 件の pair_id を保存結果から特定できない(O2)ため、感度分析を実施しない"
+  },
+  "secondary_recalibration": {
+    "status": "not_evaluated",
+    "reason": "G1-b の recalibration と同じ規則の基準(自然差の参照値)が未確定"
+  },
+  "discovery": {
+    "run_id": "g3_olmo_base_disc_001",
+    "selected_config_sha256": "ba573c20e1f6400d5c39db64fa5f0b562608aef50101f5edb02f38641cb74d3a"
+  },
+  "g2": {
+    "g2_verdict_sha256": "b09cbce729615a77aa4511adf6a3d27cc7a43f13b5f8d9a286688056a898fda8",
+    "g2_verdict": "inconclusive"
+  },
+  "p_exploratory": null
+}

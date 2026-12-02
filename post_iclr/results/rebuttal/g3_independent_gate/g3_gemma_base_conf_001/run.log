@@ -1,0 +1,7 @@
+2026-11-20T10:29:44Z	allocate	run_id=g3_gemma_base_conf_001 run_kind=production experiment_id=g3
+2026-11-20T10:29:50Z	begin	manifest.start.json を作成
+2026-11-20T10:29:50Z	config	phase=confirmation run_kind=production spec_sha256=6f2e94e9f67909299afce58eded96d3bff4fcb0163ea9672bda35f4881c13fdf
+2026-11-20T10:30:33Z	numerics	{"capture_mode": "batch_aligned", "pad_to": 320, "max_joint_length": 282, "n_checked": 288, "max_joint_length_by_task": {"self": 282, "topic": 249}}
+2026-11-20T10:30:50Z	identity_check	passed=True n_checks=16 max_abs_diff={'V': 0.0, 'A': 0.0}
+2026-11-20T12:00:21Z	evaluate	n_pairs=96 cells=4 calls=17952
+2026-11-20T12:00:30Z	finish	status=completed error=None

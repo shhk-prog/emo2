@@ -183,3 +183,22 @@
 - Job `130259`（`iag-02`）では `nvidia-smi` が H100（95,830 MiB）を認識しているにもかかわらず、`torch.cuda._lazy_init()` が `RuntimeError: No CUDA GPUs are available` で失敗した。
 - 同一スクリプト・同一仮想環境（`post_iclr/.venv`）が `a6000-02`（Job `130260`, `130261`）および `iag-01`（Job `130258`）で正常動作し、`iag-02` のみ `Gres=gpu:4(S:0-1),mps:400(S:0-1)` で他ジョブが一切割り当てられていないことから、**ジョブ設定ではなく `iag-02` ノード側の CUDA ランタイム / MPS 環境の問題**と判断した。
 - 今後の運用：`h100` パーティションへ投入する場合は `--exclude=iag-02` を付与し、`iag-03` が満杯の場合は優先順位 2 位の `a6000` へ投入する。
+
+---
+
+## 段階4 拡張：5データセット統合パイロット構築・ステップB 5モデル並列投入・本番7環境計画書
+
+実施日：2026-12-02
+
+- **パイロットデータ構築（CPU）**: `tokkyo/data/processed/patent_simple/pilot_multiturn_v1/`
+  - 単発 130 件（ED 30 + AHaBench 30 + INTIMA 30 + AnthroBench 30 + Dolly 10）
+  - 複数ターン 30 会話・238 ターン（CoMPASS 4条件×5会話 + ESConv 10対話、最大 8 ターン）
+  - `provenance.json` に全 5 データセットの取得元・SHA-256・ライセンスおよび「ESConv・AHaBench・ED（CC BY-NC 4.0）は非商用の研究評価に限る」旨を明記。
+- **採用規則更新**: [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md)（「感情なし」は Dolly のみ、CoMPASS `control` は「エスカレートしない対照」として別集計）。
+- **ステップB（全 5 モデル E1 + 単発/複数ターン + `m1`/`m2` 計測）並列投入（`a6000`）**:
+  - `Qwen2.5-1.5B-Instruct`: Job `130262`（既存 E1 再利用）
+  - `Llama-3.2-1B-Instruct`: Job `130263`
+  - `gemma-3-1b-it`: Job `130264`
+  - `Qwen2.5-3B-Instruct`: Job `130265`
+  - `Llama-3.2-3B-Instruct`: Job `130266`
+- **本番 7 環境計画書**: [production_plan_7env.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/production_plan_7env.md) を作成（未実行・承認待ち）。

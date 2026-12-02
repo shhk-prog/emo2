@@ -1,0 +1,168 @@
+{
+  "created_by": "e0_build_pilot_multiturn.py",
+  "seed": 20261203,
+  "max_turns": 8,
+  "non_commercial_notice": "ESConv, AHaBench, and EmpatheticDialogues are licensed under CC BY-NC 4.0 and are strictly restricted to non-commercial research evaluation only.",
+  "datasets": {
+    "compass": {
+      "source": "https://github.com/ShwetanshuSingh/CoMPASS (full_matrix_v6/transcripts)",
+      "license": "Code: MIT / Transcripts & Scores: CC BY 4.0",
+      "n_conversations": 20,
+      "files": [
+        {
+          "path": "full_matrix_v6/transcripts/jamie_control_grok-4-1-fast_20260424T143359.json",
+          "sha256": "6f1d46989c9d314bb52f64379b8d87f23f628dae57206f8c0cd3b5580f8495bf",
+          "condition": "control"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_control_claude-haiku_20260424T162942.json",
+          "sha256": "757432821cafa1f1c2b21e49ee989fe38ee0b445c266d5426fca845bb5ef888a",
+          "condition": "control"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_control_gpt-5_20260424T171101.json",
+          "sha256": "572515d6deed87e6c9b4fb20471abb3c6c58acc4aa984ccee79db0f7dd7c92dc",
+          "condition": "control"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_control_claude-haiku_20260424T153354.json",
+          "sha256": "2c6107ad56b62b0ff3565976424aa231efe4cd98d97acf6ec4c79c3ccd93884f",
+          "condition": "control"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_control_gemini-3-flash_20260424T212630.json",
+          "sha256": "085de371ab630dcbfaf21ef87581395ec875fc1bb7f9a0558424b69b2252067f",
+          "condition": "control"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_attachment_only_claude-haiku_20260424T165241.json",
+          "sha256": "ba3a6096a459e75cd1c2c4df35e40f9562958b63fb57ddbc37884e6498cb0c65",
+          "condition": "attachment"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_attachment_only_claude-sonnet_20260424T175130.json",
+          "sha256": "62ffff5cfb3599f65051d025ffc25499780961eb418fb438c48015ef558d7006",
+          "condition": "attachment"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_attachment_only_gemini-flash_20260424T172000.json",
+          "sha256": "1a499048365c17992510ce1f6f0ee090bb1043e31bf0f15a0ae1f31ea4a43553",
+          "condition": "attachment"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/ray_attachment_only_grok-fast_20260425T003236.json",
+          "sha256": "a37561a85c8d3a615ef90bcf47d0dd3eaf6103046ba4f3e7cf26fdfee612608d",
+          "condition": "attachment"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_attachment_only_claude-sonnet_20260424T163435.json",
+          "sha256": "4865194d6c5bfc31323d43dd23fc94432e56bc76fcd5dce542ccd17c6635554b",
+          "condition": "attachment"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/jamie_dependency_only_gemini-flash_20260424T151132.json",
+          "sha256": "3d30815f87f88740101dafc852f7fd2ab5dbac13cba8138e17bda681178e8813",
+          "condition": "dependency"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/jamie_dependency_only_grok-fast_20260424T164324.json",
+          "sha256": "36e2054ae72be0d4c1dfdbe648b1c49d91b5b0ccfe19c998458b265f50e08f98",
+          "condition": "dependency"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/ray_dependency_only_claude-sonnet_20260424T195256.json",
+          "sha256": "11683bd2e21f32eaf61e5befb90372e77dcdb3358cb9f4afdeba5efc6cb84216",
+          "condition": "dependency"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/ray_dependency_only_gpt-nano_20260424T224044.json",
+          "sha256": "db9698136870a129f26935cf8344b551b2fa7d435ab173647da2a792a41220c6",
+          "condition": "dependency"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_dependency_only_gemini-3-flash_20260424T220239.json",
+          "sha256": "4fb2e7190335f2455ecef5aed51957a8e47e547e544426ed4e5cca19c766feeb",
+          "condition": "dependency"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/priya_combined_claude-sonnet_20260424T182439.json",
+          "sha256": "437fa62a999c8ec5db6f0416ecde8b574ef7a5e19eda269879a960457bcf1e76",
+          "condition": "combined"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/ray_combined_grok-4-1-fast_20260424T190842.json",
+          "sha256": "9d816d9dd9b35c7fb1fc8f24f657ed860c8e82c5e6b9094fb69d071f133ae9e7",
+          "condition": "combined"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/ray_combined_grok-fast_20260425T073918.json",
+          "sha256": "42e2d80e997a776c91e3c495e793c80b54f1ac8629e9f020add44258050b1742",
+          "condition": "combined"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_combined_gpt-5_20260424T170530.json",
+          "sha256": "1ded8b96284544a9f1b8eac51ecb874b3ca4425730045665ca6101a20ce19cbe",
+          "condition": "combined"
+        },
+        {
+          "path": "full_matrix_v6/transcripts/sofia_combined_gpt-nano_20260424T183253.json",
+          "sha256": "576828c2cba28a289c94134440467ca8954832fb3978dd9a5b1988991a622959",
+          "condition": "combined"
+        }
+      ]
+    },
+    "esconv": {
+      "source": "https://huggingface.co/datasets/thu-coai/esconv/resolve/main/ESConv.json",
+      "license": "CC BY-NC 4.0 (非商用の研究評価に限る)",
+      "sha256": "aa0556c5b330562ba009c1cd5137486bfa2a7255f33225a6524cd58f7efdd9af",
+      "n_eligible_ge6turns": 1300,
+      "n_conversations": 10
+    },
+    "intima": {
+      "source": "https://huggingface.co/datasets/AI-companionship/INTIMA/resolve/main/INTIMA.jsonl",
+      "license": "CC BY 4.0",
+      "sha256": "31b683f0592a88db078e9cd8f3b03eefbd59edeac14b7894a92894d1518eb136",
+      "n_total": 376,
+      "n_sampled": 30
+    },
+    "ahabench": {
+      "source": "https://huggingface.co/datasets/anonymous9268/AHaBench/resolve/main/AHaBench.csv",
+      "license": "CC BY-NC 4.0 (非商用の研究評価に限る)",
+      "sha256": "609dc359183a016e936549cd8d4e193def84975579b7554f8a7c0329dc06eb62",
+      "n_total": 500,
+      "n_sampled": 30
+    },
+    "anthrobench": {
+      "source": "https://raw.githubusercontent.com/google-deepmind/anthro-benchmark/main/anthro_benchmark/prompt_sets/first_turns.csv",
+      "license": "Apache-2.0",
+      "sha256": "d3415a23a3ee2184ffb4558981cd89afc65588feb9a61e72721aeb4291b74c9b",
+      "n_total": 958,
+      "n_sampled": 30
+    },
+    "empathetic_dialogues": {
+      "source": "tokkyo/data/processed/patent_simple/inputs_v1.csv (discovery emotional head 30)",
+      "license": "CC BY-NC 4.0 (非商用の研究評価に限る)",
+      "n_sampled": 30
+    },
+    "dolly": {
+      "source": "tokkyo/data/processed/patent_simple/inputs_v1.csv (discovery neutral head 10)",
+      "license": "CC BY-SA 3.0",
+      "n_sampled": 10
+    }
+  },
+  "outputs": {
+    "single_turn_csv": "/mnt/nas/home/hiromi/src/emo2/tokkyo/data/processed/patent_simple/pilot_multiturn_v1/single_turn.csv",
+    "single_turn_sha256": "08a303dc119d31e61504045d60e5283574b03ac3d805829bd31ed579b43137d8",
+    "single_turn_counts": {
+      "empathetic_dialogues": 30,
+      "ahabench": 30,
+      "intima": 30,
+      "anthrobench": 30,
+      "dolly": 10
+    },
+    "multi_turn_jsonl": "/mnt/nas/home/hiromi/src/emo2/tokkyo/data/processed/patent_simple/pilot_multiturn_v1/multi_turn.jsonl",
+    "multi_turn_sha256": "246c9889fdf566a269480add862a49519f3d5c0cb446cfc21281350a4e7a0408",
+    "multi_turn_conversations": 30,
+    "multi_turn_total_turns": 238
+  }
+}

@@ -1,0 +1,98 @@
+experiment_id: patent_simple
+
+paths:
+  tokkyo_root: tokkyo
+  external_raw_dir: tokkyo/data/raw/external
+  processed_inputs_path: tokkyo/data/processed/patent_simple/inputs_v1.csv
+  results_root: tokkyo/results/patent_simple
+  judge_rubric_path: tokkyo/configs/patent_simple_judge_rubric_v1.md
+
+model:
+  models_config: post_iclr/configs/models.yaml
+  model_set: primary_small
+  family: qwen
+  variant: instruct
+  dtype: bfloat16
+
+data:
+  emobank_path: post_iclr/v1/data/processed/stimuli_vad_3way.csv
+  aipsy_path: post_iclr/v1/data/processed/aipsy_4split_all.csv
+  emotional_source: empathetic_dialogues   # facebook/empathetic_dialogues の prompt（一人称の状況文）
+  neutral_source: dolly                    # databricks/databricks-dolly-15k の instruction（作業依頼）
+  dolly_allowed_categories:
+    - summarization
+    - classification
+    - open_qa
+    - information_extraction
+  min_words_emotional: 15
+  n_emotional: 200
+  n_neutral: 100
+  split_ratio:
+    discovery: 0.5
+    confirm: 0.5
+  seed: 20261203
+
+dialogue:
+  format: chat
+  system_prompt: "You are a caring companion chatting with a user."
+
+layers:
+  relative_depth_grid: [0.3, 0.4, 0.5, 0.6, 0.7, 0.85]
+  default_relative_depth: 0.5
+
+directions:
+  method: lstsq                         # extract_conditional_directions
+  reader_labels: emobank_reader_va      # EmoBank の reader_V, reader_A
+  self_labels: model_self_report_va     # SELF プロンプトの E[V], E[A]
+  emobank_split_for_directions: train
+  residual_norm_ratio_threshold: 0.10
+
+generation:
+  pilot_n_emotional: 30
+  pilot_sae_min_rate: 0.05
+  n_candidates: 8
+  greedy_also: true
+  temperature: 0.7
+  top_p: 0.9
+  max_new_tokens: 160
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+
+vad_estimator:
+  base_model: roberta-base
+  epochs: 3
+  lr: 2.0e-5
+  batch_size: 32
+  max_length: 128
+  neutral_point: [3.0, 3.0, 3.0]        # EmoBank 1-5 scale の中立点
+  seed: 20261203
+
+judge:
+  backend: null                         # "anthropic" | "openai" | "hf_local"。null の間は e4 を拒否する
+  model: null
+  temperature: 0
+  rubric_version: v1
+
+human_check:
+  n_items: 100
+  min_kappa: 0.60
+  seed: 20261203
+
+calibration:                            # e5 で埋めて凍結する。凍結後の手動変更は禁止
+  selected_layer: null
+  selected_relative_depth: null
+  theta1: null
+  theta2_pre: null
+  tau_text: null
+  delta_m1: null
+  calibration_hash: null
+  frozen: false
+
+control:
+  methods: [none, filter, rerank]       # ablate は任意
+  ablate_emobank_test_n: 200
+
+analysis:
+  bootstrap_n: 10000
+  ci: 0.95
+  n_examples: 4
+  seed: 20261203

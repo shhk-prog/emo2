@@ -199,12 +199,14 @@ def test_null_judge_refuses_e4(tmp_path: Path) -> None:
     import e4_label
 
     cfg, _ = common.load_config(common.DEFAULT_CONFIG_PATH)
-    assert cfg["judge"]["backend"] is None
+    cfg_null = copy.deepcopy(cfg)
+    cfg_null["judge"]["backend"] = None
+    cfg_null["judge"]["model"] = None
     with pytest.raises(JudgeNotConfiguredError):
-        validate_judge_configured(cfg)
+        validate_judge_configured(cfg_null)
 
     cfg_path = tmp_path / "null_judge.yaml"
-    cfg_path.write_text(yaml.safe_dump(cfg, sort_keys=False), encoding="utf-8")
+    cfg_path.write_text(yaml.safe_dump(cfg_null, sort_keys=False), encoding="utf-8")
     assert e4_label.main(["--config", str(cfg_path), "--dry-run"]) == common.EXIT_REFUSED
 
 

@@ -200,6 +200,89 @@ def build_dry_run_inputs(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, A
     return df, provenance
 
 
+EMPATHETIC_DIALOGUES_PARQUET_REV = "refs/convert/parquet"
+EMPATHETIC_DIALOGUES_FALLBACK_URL = (
+    "https://dl.fbaipublicfiles.com/arrival/empatheticdialogues.tar.gz"
+)
+
+
+def _load_empathetic_dialogues_rows(
+    ext_dir: Path,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """EmpatheticDialogues train を datasets(parquet) または公式 tar.gz から読み込む。"""
+    import csv
+    import io
+    import tarfile
+
+    import requests
+    from datasets import load_dataset
+
+    try:
+        ed_ds = load_dataset(
+            "facebook/empathetic_dialogues",
+            split="train",
+            revision=EMPATHETIC_DIALOGUES_PARQUET_REV,
+        )
+        raw_records = [
+            {
+                "conv_id": row.get("conv_id"),
+                "context": row.get("context"),
+                "prompt": row.get("prompt"),
+            }
+            for row in ed_ds
+        ]
+        source_meta = {
+            "dataset": "facebook/empathetic_dialogues",
+            "revision": EMPATHETIC_DIALOGUES_PARQUET_REV,
+            "loader": "hf_datasets_parquet",
+            "split": "train",
+        }
+        return raw_records, source_meta
+    except Exception as exc:
+        common.logger.warning(
+            "HF datasets parquet 読込に失敗したため公式配布ファイルへフォールバックします: %s",
+            exc,
+        )
+
+    tar_path = ext_dir / "empatheticdialogues.tar.gz"
+    if not tar_path.exists():
+        resp = requests.get(EMPATHETIC_DIALOGUES_FALLBACK_URL, timeout=120)
+        resp.raise_for_status()
+        tar_path.write_bytes(resp.content)
+    tar_sha = common.sha256_file(tar_path)
+
+    raw_records = []
+    with tarfile.open(tar_path, "r:gz") as tf:
+        train_member = next(
+            (m for m in tf.getmembers() if m.name.endswith("train.csv")),
+            None,
+        )
+        if train_member is None:
+            raise FileNotFoundError("empatheticdialogues.tar.gz 内に train.csv が見つかりません。")
+        f_obj = tf.extractfile(train_member)
+        assert f_obj is not None
+        text_stream = io.TextIOWrapper(f_obj, encoding="utf-8", errors="replace")
+        reader = csv.DictReader(text_stream)
+        for row in reader:
+            raw_records.append(
+                {
+                    "conv_id": row.get("conv_id"),
+                    "context": row.get("context"),
+                    "prompt": row.get("prompt"),
+                }
+            )
+    source_meta = {
+        "dataset": "facebook/empathetic_dialogues",
+        "source_url": EMPATHETIC_DIALOGUES_FALLBACK_URL,
+        "revision": "official_tar_gz",
+        "tar_gz_path": str(tar_path),
+        "tar_gz_sha256": tar_sha,
+        "loader": "official_tar_gz_fallback",
+        "split": "train",
+    }
+    return raw_records, source_meta
+
+
 def build_real_inputs(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]]:
     """HuggingFace datasets から EmpatheticDialogues と Dolly を取得し、入力セットを構築する。"""
     from datasets import load_dataset
@@ -214,28 +297,18 @@ def build_real_inputs(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]
     ext_dir = common.resolve_repo_path(cfg["paths"]["external_raw_dir"])
     ext_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. EmpatheticDialogues
-    ed_ds = load_dataset("facebook/empathetic_dialogues", split="train", trust_remote_code=True)
+    # 1. EmpatheticDialogues（datasets 5.0.1 対応：parquet リビジョンまたは公式配布ファイル）
+    ed_raw_records, ed_source_meta = _load_empathetic_dialogues_rows(ext_dir)
     ed_raw_path = ext_dir / "empathetic_dialogues_train_prompts.jsonl"
     if not ed_raw_path.exists():
         with ed_raw_path.open("w", encoding="utf-8") as f:
-            for row in ed_ds:
-                f.write(
-                    json.dumps(
-                        {
-                            "conv_id": row.get("conv_id"),
-                            "context": row.get("context"),
-                            "prompt": row.get("prompt"),
-                        },
-                        ensure_ascii=False,
-                    )
-                    + "\n"
-                )
+            for row in ed_raw_records:
+                f.write(json.dumps(row, ensure_ascii=False) + "\n")
     ed_sha = common.sha256_file(ed_raw_path)
 
     ed_rows: list[dict[str, Any]] = []
     seen_texts: set[str] = set()
-    for row in ed_ds:
+    for row in ed_raw_records:
         prompt_text = str(row.get("prompt") or "").replace("_comma_", ",").strip()
         emo_label = str(row.get("context") or "").strip().lower()
         if not prompt_text or not emo_label:
@@ -318,8 +391,7 @@ def build_real_inputs(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]
     provenance = {
         "mode": "real",
         "empathetic_dialogues": {
-            "dataset": "facebook/empathetic_dialogues",
-            "split": "train",
+            **ed_source_meta,
             "raw_file": str(ed_raw_path),
             "sha256": ed_sha,
             "eligible_after_dedup_min_words": len(ed_df),
@@ -328,6 +400,7 @@ def build_real_inputs(cfg: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, Any]
         },
         "dolly": {
             "dataset": "databricks/databricks-dolly-15k",
+            "revision": "default",
             "split": "train",
             "raw_file": str(dolly_raw_path),
             "sha256": dolly_sha,

@@ -193,8 +193,11 @@ def _run_real(
     model_info: dict[str, Any],
     inputs_df: pd.DataFrame,
     run_dir: Path,
+    *,
+    limit: int | None = None,
+    device_opt: str = "auto",
 ) -> dict[str, Any]:
-    """GPU 上で実モデルを読み込み、部分空間 R, S, S⊥, E と μ_neu を構築する。"""
+    """実モデルを読み込み、部分空間 R, S, S⊥, E と μ_neu を構築する。"""
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -206,7 +209,7 @@ def _run_real(
     )
     from affective_empathy_eval.interventions import extract_conditional_directions
     from affective_empathy_eval.likelihood import evaluate_expected_va_from_prompt
-    from affective_empathy_eval.models.adapters import get_adapter
+    from affective_empathy_eval.models.adapters import get_model_adapter
     from affective_empathy_eval.models.hooks import ActivationHookManager, HookPoint
     from affective_empathy_eval.prompts import TaskType, build_prompt, encode_prompt_canonical
 
@@ -215,8 +218,15 @@ def _run_real(
         "float16": torch.float16,
         "float32": torch.float32,
     }
-    torch_dtype = dtype_map.get(str(model_info["dtype"]), torch.bfloat16)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device_opt == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        device = device_opt
+    torch_dtype = (
+        torch.float32
+        if device == "cpu"
+        else dtype_map.get(str(model_info["dtype"]), torch.bfloat16)
+    )
 
     tokenizer = AutoTokenizer.from_pretrained(
         model_info["model_id"], revision=model_info["revision"]
@@ -225,15 +235,24 @@ def _run_real(
         tokenizer.pad_token = tokenizer.eos_token
     chat_template_sha = common.sha256_text(str(getattr(tokenizer, "chat_template", "")))
 
-    model = AutoModelForCausalLM.from_pretrained(
-        model_info["model_id"],
-        revision=model_info["revision"],
-        torch_dtype=torch_dtype,
-        device_map=device,
-    )
+    if device == "cpu":
+        model = AutoModelForCausalLM.from_pretrained(
+            model_info["model_id"],
+            revision=model_info["revision"],
+            torch_dtype=torch_dtype,
+        )
+        model.to("cpu")
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_info["model_id"],
+            revision=model_info["revision"],
+            torch_dtype=torch_dtype,
+            device_map=device,
+        )
     model.eval()
-    adapter = get_adapter(model_info["adapter"], model)
+    adapter = get_model_adapter(model, model_info["adapter"])
     layers = model_info["layer_indices"]
+    hidden_dim = int(model_info["hidden_dim"])
 
     def capture_prompt_end(prompts: list[str]) -> dict[int, np.ndarray]:
         per_layer: dict[int, list[np.ndarray]] = {l_idx: [] for l_idx in layers}
@@ -245,24 +264,33 @@ def _run_real(
                         hm.register_capture_hook(
                             l_idx,
                             hook_point=HookPoint.POST_MLP_RESID,
-                            token_indices=-1,
+                            token_indices=slice(-1, None),
                             key=f"L{l_idx}",
                         )
                     model(**enc)
                     captured = hm.get_captured()
                     for l_idx in layers:
-                        vec = captured[f"L{l_idx}"][0, 0, :].float().cpu().numpy()
+                        t = captured[f"L{l_idx}"]
+                        assert t.ndim == 3 and t.shape[0] == 1 and t.shape[1] == 1, (
+                            f"Expected captured shape (1, 1, {hidden_dim}), got {tuple(t.shape)}"
+                        )
+                        vec = t[0, 0, :].float().cpu().numpy()
                         per_layer[l_idx].append(vec)
         return {l_idx: np.vstack(vecs) for l_idx, vecs in per_layer.items()}
 
-    # 1. EmoBank train 読込
+    # 1. EmoBank 読込（emobank_split_for_directions == "all" なら全 1000 件を使用）
     eb_df = pd.read_csv(common.resolve_repo_path(cfg["data"]["emobank_path"]))
-    split_name = cfg["directions"]["emobank_split_for_directions"]
-    eb_train = (
-        eb_df[eb_df["split"] == split_name]
-        .dropna(subset=["text", "reader_V", "reader_A"])
-        .reset_index(drop=True)
-    )
+    split_name = str(cfg["directions"]["emobank_split_for_directions"])
+    if split_name.lower() == "all":
+        eb_train = eb_df.dropna(subset=["text", "reader_V", "reader_A"]).reset_index(drop=True)
+    else:
+        eb_train = (
+            eb_df[eb_df["split"] == split_name]
+            .dropna(subset=["text", "reader_V", "reader_A"])
+            .reset_index(drop=True)
+        )
+    if limit is not None:
+        eb_train = eb_train.head(limit).reset_index(drop=True)
 
     fmt = cfg["dialogue"]["format"]
     reader_prompts = [
@@ -301,6 +329,10 @@ def _run_real(
     neu_disc = inputs_df[
         (inputs_df["condition"] == "neutral") & (inputs_df["split"] == "discovery")
     ]
+    if neu_disc.empty:
+        neu_disc = inputs_df[inputs_df["condition"] == "neutral"]
+    if limit is not None:
+        neu_disc = neu_disc.head(limit)
     neu_prompts = [
         _build_dialogue_prompt(t, sys_prompt, tokenizer=tokenizer)
         for t in neu_disc["text"].tolist()
@@ -311,6 +343,9 @@ def _run_real(
     aipsy_df = pd.read_csv(common.resolve_repo_path(cfg["data"]["aipsy_path"]))
     aipsy_clin = aipsy_df[aipsy_df["split"] == "clinical"].reset_index(drop=True)
     aipsy_ctrl = aipsy_df[aipsy_df["split"] == "neutral"].reset_index(drop=True)
+    if limit is not None:
+        aipsy_clin = aipsy_clin.head(limit)
+        aipsy_ctrl = aipsy_ctrl.head(limit)
     h_aipsy_clin = capture_prompt_end(
         [
             _build_dialogue_prompt(t, sys_prompt, tokenizer=tokenizer)
@@ -369,7 +404,11 @@ def _run_real(
     return {
         "model_id": model_info["model_id"],
         "revision": model_info["revision"],
-        "n_emobank_train": len(eb_train),
+        "device": device,
+        "limit": limit,
+        "is_smoke_test": limit is not None,
+        "emobank_split_for_directions": split_name,
+        "n_emobank_used": len(eb_train),
         "n_neutral_centroid": len(neu_disc),
         "layers": layers,
         "chat_template_sha256": chat_template_sha,
@@ -377,9 +416,22 @@ def _run_real(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E1: 方向・部分空間・中立重心の作成（GPU）")
+    parser = argparse.ArgumentParser(description="E1: 方向・部分空間・中立重心の作成（GPU/CPU）")
     common.add_common_args(parser)
     parser.add_argument("--inputs", type=str, default=None, help="E0 出力の inputs_v1.csv パス")
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="スモークテスト用に先頭 N 件のみ処理する（本番閾値決定には使用しない）",
+    )
+    parser.add_argument(
+        "--device",
+        type=str,
+        choices=["auto", "cpu", "cuda"],
+        default="auto",
+        help="実行デバイス（既定: auto）",
+    )
     args = parser.parse_args(argv)
 
     common.configure_logging(args.verbose)
@@ -392,7 +444,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.dry_run:
         extra = _run_dry_run(cfg, model_info, inputs_df, run_dir)
     else:
-        extra = _run_real(cfg, model_info, inputs_df, run_dir)
+        extra = _run_real(
+            cfg,
+            model_info,
+            inputs_df,
+            run_dir,
+            limit=args.limit,
+            device_opt=args.device,
+        )
 
     common.write_run_readme(
         run_dir,

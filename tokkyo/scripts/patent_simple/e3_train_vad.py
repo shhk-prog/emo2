@@ -153,6 +153,65 @@ def _score_texts_to_df(
     return pd.DataFrame(rows)
 
 
+def _prepare_emobank_full_splits(
+    cfg: dict[str, Any],
+) -> tuple[pd.DataFrame, pd.DataFrame, dict[str, Any]]:
+    """JULIELab/EmoBank の emobank.csv を取得し、E1 の 1000 件を除外して 9:1 に分割する。"""
+    import requests
+
+    vad_cfg = cfg["vad_estimator"]
+    url = str(
+        vad_cfg.get(
+            "emobank_full_url",
+            "https://raw.githubusercontent.com/JULIELab/EmoBank/master/corpus/emobank.csv",
+        )
+    )
+    raw_path = common.resolve_repo_path(
+        vad_cfg.get("emobank_full_raw_path", "tokkyo/data/raw/external/emobank.csv")
+    )
+    raw_path.parent.mkdir(parents=True, exist_ok=True)
+    if not raw_path.exists():
+        resp = requests.get(url, timeout=120)
+        resp.raise_for_status()
+        raw_path.write_bytes(resp.content)
+    emobank_sha = common.sha256_file(raw_path)
+
+    full_df = pd.read_csv(raw_path)
+    full_df = full_df.dropna(subset=["id", "text", "V", "A", "D"]).copy()
+    full_df["id_str"] = full_df["id"].astype(str)
+    full_df["stimulus_id"] = "emobank_" + full_df["id_str"]
+
+    # E1 で使用した stimuli_vad_3way.csv の 1000 件を stimulus_id / id で除外
+    e1_df = pd.read_csv(common.resolve_repo_path(cfg["data"]["emobank_path"]))
+    e1_stim_ids = set(e1_df["stimulus_id"].dropna().astype(str).tolist())
+    e1_raw_ids = set(e1_df["id"].dropna().astype(str).tolist())
+    is_e1 = full_df["stimulus_id"].isin(e1_stim_ids) | full_df["id_str"].isin(e1_raw_ids)
+    excluded_n = int(is_e1.sum())
+    rem_df = full_df[~is_e1].reset_index(drop=True)
+
+    seed = int(vad_cfg.get("seed", cfg["data"]["seed"]))
+    train_ratio = float(vad_cfg.get("train_ratio", 0.9))
+    rng = np.random.default_rng(seed)
+    perm = rng.permutation(len(rem_df))
+    n_train = int(round(len(rem_df) * train_ratio))
+    train_df = rem_df.iloc[perm[:n_train]].reset_index(drop=True)
+    eval_df = rem_df.iloc[perm[n_train:]].reset_index(drop=True)
+
+    meta = {
+        "emobank_full_url": url,
+        "emobank_full_license": "CC BY-SA 4.0",
+        "emobank_full_raw_path": str(raw_path),
+        "emobank_full_sha256": emobank_sha,
+        "n_full_valid": len(full_df),
+        "n_excluded_e1_overlap": excluded_n,
+        "n_remaining": len(rem_df),
+        "train_ratio": train_ratio,
+        "n_train": len(train_df),
+        "n_eval": len(eval_df),
+    }
+    return train_df, eval_df, meta
+
+
 def _run_real_train_and_predict(
     cfg: dict[str, Any],
     gen_df: pd.DataFrame,
@@ -169,10 +228,7 @@ def _run_real_train_and_predict(
     np.random.seed(seed)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
-    eb_df = pd.read_csv(common.resolve_repo_path(cfg["data"]["emobank_path"]))
-    eb_df = eb_df.dropna(subset=["text", "V", "A", "D"])
-    train_df = eb_df[eb_df["split"] == "train"].reset_index(drop=True)
-    test_df = eb_df[eb_df["split"] == "test"].reset_index(drop=True)
+    train_df, test_df, data_meta = _prepare_emobank_full_splits(cfg)
 
     base_model = str(vad_cfg["base_model"])
     max_len = int(vad_cfg.get("max_length", 128))
@@ -230,8 +286,7 @@ def _run_real_train_and_predict(
 
     eval_report = {
         "base_model": base_model,
-        "n_train": len(train_df),
-        "n_test": len(test_df),
+        **data_meta,
         "epochs": epochs,
         "lr": lr,
         "pearson_r_V": float(pearsonr(trues_np[:, 0], preds_np[:, 0]).statistic),

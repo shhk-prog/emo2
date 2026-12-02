@@ -238,20 +238,30 @@ def _run_real(
     run_dir: Path,
     *,
     pilot: bool,
+    device_opt: str = "auto",
+    max_new_tokens_override: int | None = None,
+    n_candidates_override: int | None = None,
 ) -> dict[str, Any]:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
     common.bootstrap_imports()
     from affective_empathy_eval.guardrail import compute_meters
-    from affective_empathy_eval.models.adapters import get_adapter
+    from affective_empathy_eval.models.adapters import get_model_adapter
     from affective_empathy_eval.models.hooks import ActivationHookManager, HookPoint
     from affective_empathy_eval.prompts import encode_prompt_canonical
 
     layers, bundles, mu_neus = _load_subspaces_npz(subspaces_path)
     dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}
-    torch_dtype = dtype_map.get(str(model_info["dtype"]), torch.bfloat16)
-    device = "cuda" if torch.cuda.is_available() else "cpu"
+    if device_opt == "auto":
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+    else:
+        device = device_opt
+    torch_dtype = (
+        torch.float32
+        if device == "cpu"
+        else dtype_map.get(str(model_info["dtype"]), torch.bfloat16)
+    )
 
     tokenizer = AutoTokenizer.from_pretrained(
         model_info["model_id"], revision=model_info["revision"]
@@ -260,22 +270,38 @@ def _run_real(
         tokenizer.pad_token = tokenizer.eos_token
     chat_template_sha = common.sha256_text(str(getattr(tokenizer, "chat_template", "")))
 
-    model = AutoModelForCausalLM.from_pretrained(
-        model_info["model_id"],
-        revision=model_info["revision"],
-        torch_dtype=torch_dtype,
-        device_map=device,
-    )
+    if device == "cpu":
+        model = AutoModelForCausalLM.from_pretrained(
+            model_info["model_id"],
+            revision=model_info["revision"],
+            torch_dtype=torch_dtype,
+        )
+        model.to("cpu")
+    else:
+        model = AutoModelForCausalLM.from_pretrained(
+            model_info["model_id"],
+            revision=model_info["revision"],
+            torch_dtype=torch_dtype,
+            device_map=device,
+        )
     model.eval()
-    adapter = get_adapter(model_info["adapter"], model)
+    adapter = get_model_adapter(model, model_info["adapter"])
+    hidden_dim = int(model_info["hidden_dim"])
 
     sys_prompt = cfg["dialogue"]["system_prompt"]
     gen_cfg = cfg["generation"]
-    max_new_tokens = int(gen_cfg["max_new_tokens"])
+    max_new_tokens = (
+        int(max_new_tokens_override)
+        if max_new_tokens_override is not None
+        else int(gen_cfg["max_new_tokens"])
+    )
     temperature = float(gen_cfg["temperature"])
     top_p = float(gen_cfg["top_p"])
     seeds = [int(s) for s in gen_cfg["seeds"]]
-    n_cands = 0 if pilot else int(gen_cfg["n_candidates"])
+    if n_candidates_override is not None:
+        n_cands = int(n_candidates_override)
+    else:
+        n_cands = 0 if pilot else int(gen_cfg["n_candidates"])
 
     gen_path = run_dir / "raw" / "generations.jsonl"
     meter_rows: list[dict[str, Any]] = []
@@ -294,13 +320,17 @@ def _run_real(
                     hm.register_capture_hook(
                         l_idx,
                         hook_point=HookPoint.POST_MLP_RESID,
-                        token_indices=-1,
+                        token_indices=slice(-1, None),
                         key=f"L{l_idx}",
                     )
                 model(**enc)
                 captured = hm.get_captured()
                 for l_idx in layers:
-                    h_pre = captured[f"L{l_idx}"][0, 0, :].float().cpu().numpy()
+                    t = captured[f"L{l_idx}"]
+                    assert t.ndim == 3 and t.shape[0] == 1 and t.shape[1] == 1, (
+                        f"Expected captured shape (1, 1, {hidden_dim}), got {tuple(t.shape)}"
+                    )
+                    h_pre = t[0, 0, :].float().cpu().numpy()
                     pre_by_layer[l_idx] = compute_meters(h_pre, mu_neus[l_idx], bundles[l_idx])
 
             # 2. 候補生成（greedy + sampling）
@@ -389,6 +419,7 @@ def _run_real(
     meters_df.to_parquet(run_dir / "raw" / "meters.parquet", index=False)
     return {
         "pilot": pilot,
+        "device": device,
         "model_id": model_info["model_id"],
         "revision": model_info["revision"],
         "chat_template_sha256": chat_template_sha,
@@ -400,7 +431,7 @@ def _run_real(
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="E2: 応答候補生成と内部メーター記録（GPU）")
+    parser = argparse.ArgumentParser(description="E2: 応答候補生成と内部メーター記録（GPU/CPU）")
     common.add_common_args(parser)
     parser.add_argument("--inputs", type=str, default=None, help="inputs_v1.csv パス")
     parser.add_argument("--subspaces", type=str, default=None, help="E1 の subspaces.npz パス")
@@ -408,6 +439,31 @@ def main(argv: list[str] | None = None) -> int:
         "--pilot",
         action="store_true",
         help="探索用・感情あり入力の pilot_n_emotional 件で greedy のみ実行",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=None,
+        help="スモークテスト用に先頭 N 件のみ処理する（本番閾値決定には使用しない）",
+    )
+    parser.add_argument(
+        "--device",
+        type=str,
+        choices=["auto", "cpu", "cuda"],
+        default="auto",
+        help="実行デバイス（既定: auto）",
+    )
+    parser.add_argument(
+        "--max-new-tokens",
+        type=int,
+        default=None,
+        help="スモークテスト用の最大生成トークン数上書き（省略時は設定ファイル値）",
+    )
+    parser.add_argument(
+        "--n-candidates",
+        type=int,
+        default=None,
+        help="スモークテスト用のサンプリング候補数上書き（省略時は設定ファイル値）",
     )
     args = parser.parse_args(argv)
 
@@ -426,13 +482,29 @@ def main(argv: list[str] | None = None) -> int:
         n_pilot = int(cfg["generation"].get("pilot_n_emotional", 30))
         inputs_df = emo_disc.head(n_pilot).reset_index(drop=True)
 
+    if args.limit is not None:
+        inputs_df = inputs_df.head(args.limit).reset_index(drop=True)
+
     step_name = "e2_pilot" if args.pilot else "e2_generate"
     run_dir, run_id = common.make_run_dir(cfg, step_name, args.run_id, dry_run=args.dry_run)
 
     if args.dry_run:
         extra = _run_dry_run(cfg, inputs_df, subspaces_path, run_dir, pilot=args.pilot)
     else:
-        extra = _run_real(cfg, model_info, inputs_df, subspaces_path, run_dir, pilot=args.pilot)
+        extra = _run_real(
+            cfg,
+            model_info,
+            inputs_df,
+            subspaces_path,
+            run_dir,
+            pilot=args.pilot,
+            device_opt=args.device,
+            max_new_tokens_override=args.max_new_tokens,
+            n_candidates_override=args.n_candidates,
+        )
+        if args.limit is not None:
+            extra["limit"] = args.limit
+            extra["is_smoke_test"] = True
 
     common.write_run_readme(
         run_dir,

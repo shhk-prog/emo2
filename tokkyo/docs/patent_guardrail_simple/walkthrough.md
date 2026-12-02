@@ -54,3 +54,44 @@
   - 原本：`tokkyo/data/raw/external/`
   - 加工済み入力：`tokkyo/data/processed/patent_simple/inputs_v1.csv`
   - 実行ログ・README：`tokkyo/results/patent_simple/<YYYYMMDD_HHMMSS>_e0_inputs/`
+
+---
+
+## レビュー指摘対応（E0 実行前修正）および実モデル CPU スモークテスト結果
+
+実施日：2026-12-02
+
+### 1. 修正内容
+1. **hook 捕捉スライス修正**（[e1_extract_directions.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e1_extract_directions.py), [e2_generate.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py)）
+   - `token_indices=-1` を `token_indices=slice(-1, None)` に変更（既存 `hooks.py` で `int -1` が空スライス `-1:0` になる問題の回避）。
+   - 捕捉テンソル形状が `(1, 1, D)` であることを `assert` で検証。
+   - CPU スモークテストで判明したアダプタ呼び出し（`get_adapter` → `get_model_adapter(model, adapter_name)`）も修正。
+2. **EmoBank 分割の確定**（[patent_simple.yaml](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml), [e1_extract_directions.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e1_extract_directions.py), [e3_train_vad.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e3_train_vad.py), [decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md)）
+   - E1：`emobank_split_for_directions: all` とし、`stimuli_vad_3way.csv` 全 1,000 件を方向抽出に使用。
+   - E3：`JULIELab/EmoBank` の `emobank.csv`（CC BY-SA 4.0）を `tokkyo/data/raw/external/emobank.csv` に取得・SHA-256 記録し、E1 の 1,000 件を `stimulus_id`/`id` 照合で除外した残りを 9:1 で学習・評価に分割。
+3. **E0 の `datasets 5.0.1` 対応**（[e0_build_inputs.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e0_build_inputs.py)）
+   - `facebook/empathetic_dialogues` を `revision="refs/convert/parquet"` で読み込み（`trust_remote_code` を削除）、失敗時は公式 tar.gz（`https://dl.fbaipublicfiles.com/arrival/empatheticdialogues.tar.gz`）にフォールバックし、取得元とリビジョンを `provenance.json` に記録。
+4. **実モデル CPU スモークテスト機能追加**（[e1_extract_directions.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e1_extract_directions.py), [e2_generate.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e2_generate.py)）
+   - `--limit N`, `--device {auto,cpu,cuda}` を追加（`e2` にはスモーク用の `--max-new-tokens`, `--n-candidates` も追加）。
+5. **判定用LLM設定の確定**（[patent_simple.yaml](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml), [e4_label.py](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/scripts/patent_simple/e4_label.py)）
+   - `judge.backend: anthropic`, `judge.model: claude-sonnet-5-5`, `temperature: 0` に設定。
+   - `e4_label.py` で `python-dotenv` により `.env` の `ANTHROPIC_API_KEY` を読み込み（コード・ログには出力しない）。
+6. **GPU 実行運用（Slurm）の記録**（[decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md)）
+   - 今後の GPU を用いる実験（E1 / E2 / E3 / E6-ablate）は Slurm を使用し、`sinfo` 等で空き GPU ノードを確認して投入する。
+
+### 2. 検証結果（修正後）
+
+| 検証項目 | 結果 |
+|---|---|
+| `pytest tokkyo/tests/test_guardrail.py -q` | **9 passed** (38.94s) |
+| `ruff check tokkyo --config post_iclr/pyproject.toml` | **All checks passed!** |
+| `ruff format --check tokkyo --config post_iclr/pyproject.toml` | **22 files already formatted** |
+| 実モデル CPU スモークテスト（`Qwen/Qwen2.5-1.5B-Instruct`, `N=5`, `--device cpu`, GPU 未使用） | **成功（exit 0）** |
+
+- **スモークテスト結果フォルダ**（本番の閾値決定には使用しない）：
+  - E0（モック入力）: `tokkyo/results/patent_simple/20261202_211719_smoke_cpu_e0/`
+  - E1（実モデル `N=5`）: `tokkyo/results/patent_simple/20261202_211814_smoke_cpu_e1/`
+    - 層グリッド `[8, 11, 14, 16, 19, 23]`、`L14_mu_neu` 形状 `(1536,)`、全値有限
+  - E2（実モデル `N=5`, greedy + 1 候補, `max_new_tokens=16`）: `tokkyo/results/patent_simple/20261202_211814_smoke_cpu_e2/`
+    - `meters.parquet` 形状 `(60, 14)`、全値有限（`m1_pre` 平均 `2.4337`、`m2_pre` 平均 `1.8667`）
+- `git status -s`：`post_iclr/` 等リポジトリ内の他コードは一切未変更。

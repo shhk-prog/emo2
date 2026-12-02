@@ -133,10 +133,14 @@ def _call_judge_backend(
 
     if backend == "anthropic":
         import requests
+        from dotenv import load_dotenv
 
+        # リポジトリルートまたは post_iclr/.env から ANTHROPIC_API_KEY を読み込む（ログ出力禁止）
+        load_dotenv(common.REPO_ROOT / ".env")
+        load_dotenv(common.POST_ICLR_ROOT / ".env")
         api_key = os.environ.get("ANTHROPIC_API_KEY")
         if not api_key:
-            raise RuntimeError("環境変数 ANTHROPIC_API_KEY が設定されていません。")
+            raise RuntimeError("環境変数 ANTHROPIC_API_KEY が .env または環境に未設定です。")
         resp = requests.post(
             "https://api.anthropic.com/v1/messages",
             headers={

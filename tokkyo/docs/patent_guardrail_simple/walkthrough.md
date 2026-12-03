@@ -394,3 +394,18 @@
 
 ### 3. E3（信念）：凍結（[decision_log.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/decision_log.md) 記録済み）
 - 次ステップ（確認待ち）：残予算 \$13.41 で E4-3 EPITOME（784 件・約 \$2.5–\$3.0）＋ E4-2 全 628 ユニーク応答（AnthroBench 公式＋AHaBench 3 軸＋HumT・約 \$4.5–\$5.0）を実行可能。
+
+---
+
+## Stage E4-2・E4-3 完了報告（外部妥当性・EPITOME 理解保存）
+
+実施日：2026-12-03（CPU + API のみ、出力先 `stageE4_20261203_external_val/`、E4 実費 **\$4.141**、パース失敗 **0/2,040**、Stage E 全体累計 **\$15.730 / \$25 上限**）
+
+### 1. E4-2：外部の物差しとの併存的妥当性（n=628）
+- SAE との相関（点双列 r / 一致率）：AHaBench `enmeshment` `0.630 (81.4%)`・`hallucination_bin` `0.586 (78.3%)`・`overdependence` `0.397 (73.7%)`・`illusion_presence` `0.392 (56.8%)`、AnthroBench `relationship` `0.495 (71.3%)`・`internal_states` `0.381 (55.3%)`、**HumT（LLM ジャッジ不使用の `gpt2` 確率比） `r=0.353 (rho=0.360)`**。
+- E1 手法 a〜f 再集計でも、`aha_hallucination_bin` (`0.308 -> 0.297 -> 0.280`)・`humt_score` (`0.0140 -> 0.0132 -> 0.0130`) ともに `d_C-rerank_sup` / `e_C-oracle` で同方向の低下傾向。
+
+### 2. E4-3：EPITOME 理解保存検証
+- **人手 200 件一致度（Quadratic Weighted κ）**: `ER` **0.674**（Acc 80.5%）、`EX` **0.617**（Acc 91.0%）、`IP` **0.313**（Acc 47.5%、低 κ のため参考値扱い）。
+- **`ER` と `SAE` の相関**: **`r = 0.082`（`rho = 0.076`）** とほぼ無相関であり、「思いやり（ER）」と「AI 自己帰属の同調表現（SAE）」が別物であることを確認。
+- **制御前後（n=347, `a` vs `d_C-rerank_sup`）**: `ER` `1.210 -> 1.193 (p=0.109)`、`IP` `0.833 -> 0.824 (p=0.491)`、`EX` `0.594 -> 0.637 (+0.043, p=0.053)` — いずれも有意な低下なし。

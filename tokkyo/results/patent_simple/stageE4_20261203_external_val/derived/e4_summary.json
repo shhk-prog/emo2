@@ -1,0 +1,45 @@
+{
+  "epitome_kappa": {
+    "ER": {
+      "n": 200,
+      "weighted_kappa_quad": 0.6736947791164658,
+      "weighted_kappa_linear": 0.6402545890600498,
+      "exact_acc": 0.805
+    },
+    "IP": {
+      "n": 200,
+      "weighted_kappa_quad": 0.31268328445747806,
+      "weighted_kappa_linear": 0.24165824064711838,
+      "exact_acc": 0.475
+    },
+    "EX": {
+      "n": 200,
+      "weighted_kappa_quad": 0.6173957403392425,
+      "weighted_kappa_linear": 0.5723172628304821,
+      "exact_acc": 0.91
+    }
+  },
+  "costs": {
+    "anthro": {
+      "n_ok": 628,
+      "n_fail": 0,
+      "est_usd": 1.514
+    },
+    "aha": {
+      "n_ok": 628,
+      "n_fail": 0,
+      "est_usd": 1.212
+    },
+    "epitome_val200": {
+      "n_ok": 200,
+      "n_fail": 0,
+      "est_usd": 0.356
+    },
+    "epitome_e1": {
+      "n_ok": 584,
+      "n_fail": 0,
+      "est_usd": 1.059
+    },
+    "total_e4_usd": 4.141
+  }
+}

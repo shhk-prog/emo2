@@ -67,7 +67,7 @@ from followup_core.stats import (
     slope_beta,
 )
 from prompts_variants import build_scale7_prompt, build_verbal_valence_prompt
-from run_b3_backward_pathway import decompose_joint81_v_shift
+from run_b3_backward_pathway import decompose_joint81_v_shift, inspect_pre_a_window
 from run_transfer import (
     evaluate_transfer_summary,
     load_verified_prereg,
@@ -102,10 +102,16 @@ class _ToyCausalLM(nn.Module):
         return SimpleNamespace(logits=self.lm_head(h), last_hidden=h)
 
     def generate(self, input_ids: torch.Tensor, max_new_tokens: int = 8, **_kwargs):
-        v_idx = int(torch.randint(1, 10, (1,)).item())
-        a_idx = int(torch.randint(1, 10, (1,)).item())
+        # 実際の prefill (全系列) -> 1 トークンずつの KV キャッシュデコードを模擬
+        prefill_logits = self.forward(input_ids).logits[0, -1, 1:10]
+        v_idx = int(torch.argmax(prefill_logits).item()) + 1
+        # デコードステップ（seq_len=1）を実際に forward で通す
+        step1 = torch.tensor([[v_idx]], dtype=torch.long, device=input_ids.device)
+        a_logits = self.forward(step1).logits[0, -1, 1:10]
+        a_idx = int(torch.argmax(a_logits).item()) + 1
+        # 継続トークン: '<v>,"arousal":<a>}' を専用コード列で返す
         extra = torch.tensor(
-            [[10, v_idx, 11, a_idx, 12]], dtype=torch.long, device=input_ids.device
+            [[v_idx, 11, a_idx, 12]], dtype=torch.long, device=input_ids.device
         )
         return torch.cat([input_ids, extra], dim=1)
 
@@ -132,6 +138,8 @@ class _ToyTokenizer:
         return ids or [13]
 
     def decode(self, token_ids: list[int], skip_special_tokens: bool = True) -> str:
+        if len(token_ids) == 4 and token_ids[1] == 11 and token_ids[3] == 12:
+            return f'{token_ids[0]},"arousal":{token_ids[2]}}}'
         if (
             len(token_ids) == 5
             and token_ids[0] == 10
@@ -173,8 +181,13 @@ def test_identity_bit_exact_and_out_of_range_error() -> None:
         full_replace(h_self),
     ]
     for op in zero_ops:
-        with torch.no_grad(), FollowupHookContext(model, [(1, [3], op)]):
+        with (
+            torch.no_grad(),
+            FollowupHookContext(model, [(1, [3], op)]) as ctx,
+        ):
             logits_hooked = model(inp).logits
+        assert ctx.applied_counts == [1]
+        assert ctx.modified_counts == [0]
         assert torch.equal(logits_clean, logits_hooked), f"ビット一致失敗: {op.kind}"
 
     # 修正1: 範囲外位置は既定 (allow_out_of_range=False) で IndexError 停止する
@@ -185,12 +198,26 @@ def test_identity_bit_exact_and_out_of_range_error() -> None:
     ):
         _ = model(inp)
 
-    # 明示的に allow_out_of_range=True を指定したときだけスキップを許可
+    # 追加安全機構: allow_out_of_range=True でも作用回数が 0 回なら RuntimeError で停止
     with (
+        pytest.raises(RuntimeError),
         torch.no_grad(),
         FollowupHookContext(model, [(1, [99], non_zero_op)], allow_out_of_range=True),
     ):
+        _ = model(inp)
+
+    # require_applied=False を明示したときだけ 0 回スキップを許容
+    with (
+        torch.no_grad(),
+        FollowupHookContext(
+            model,
+            [(1, [99], non_zero_op)],
+            allow_out_of_range=True,
+            require_applied=False,
+        ) as ctx_skip,
+    ):
         logits_skipped = model(inp).logits
+    assert ctx_skip.applied_counts == [0]
     assert torch.equal(logits_clean, logits_skipped)
 
 
@@ -254,6 +281,17 @@ def test_b3_joint81_per_token_ll_decomposition() -> None:
     assert dec_fwd["max_abs_post_v_ll_diff"] == 0.0
     assert dec_fwd["shift_post_v_only"] == 0.0
     assert abs(dec_fwd["shift_v_token_only"] - dec_fwd["shift_total"]) < 1e-12
+
+    # 窓重複検査と V 数字より後の補助窓（post_v_only_window）の切り出し検証
+    offsets = {"pre_V": 3, "V_value": 4, "pre_A": 9}
+    cand_start = 100
+    pos_g8 = list(range(cand_start + 2, cand_start + 10))  # span_len=8
+    w_info = inspect_pre_a_window(pos_g8, cand_start, offsets)
+    assert w_info["window_includes_pre_v"] is True
+    assert w_info["window_includes_v_value"] is True
+    assert w_info["post_v_only_positions"] == [105, 106, 107, 108, 109]
+    assert w_info["pre_v_abs_pos"] not in w_info["post_v_only_positions"]
+    assert w_info["v_value_abs_pos"] not in w_info["post_v_only_positions"]
 
 
 # ------------------------------------------------------------------ 4. 単一トークン読み取り・JSON 書式一致・A 側検証（修正3）
@@ -502,15 +540,56 @@ def test_sites_sign_and_freegen(tmp_path: Path) -> None:
 
     model = _ToyCausalLM(vocab_size=32, d=16, n_layers=2)
     tok = _ToyTokenizer()
-    fg = sample_ratings(
-        SimpleNamespace(prompt="Text: test"),
+    prep_fg = SimpleNamespace(prompt="Text: test")
+    fg_clean = sample_ratings(
+        prep_fg,
         n=5,
-        temperature=0.7,
+        temperature=0.0,
         model=model,
         tokenizer=tok,
         stimulus_id="s1",
     )
-    assert fg.n_samples == 5 and fg.n_valid == 5 and fg.failure_rate == 0.0
+    assert (
+        fg_clean.n_samples == 5
+        and fg_clean.n_valid == 5
+        and fg_clean.failure_rate == 0.0
+    )
+    assert fg_clean.json_prefix_fixed == '{"valence":'
+    assert fg_clean.pre_v_position is not None
+    assert fg_clean.hook_applied_counts == ()
+
+    # pre_V への介入が prefill で確実に作用し、KV キャッシュ decode ステップはスキップして結果を変えること
+    w_head = model.lm_head.weight.detach()  # (32, 16)
+    # 別の数字トークン（clean と異なる数字）を強く推す隠れ状態ベクトルを作る
+    clean_v = round(fg_clean.mean_valence or 1)
+    target_digit = 9 if clean_v != 9 else 1
+    strong_h = (50.0 * w_head[target_digit]).numpy().astype(np.float32)
+    fg_hooked = sample_ratings(
+        prep_fg,
+        n=5,
+        temperature=0.0,
+        hooks=[(1, [fg_clean.pre_v_position], full_replace(strong_h))],
+        model=model,
+        tokenizer=tok,
+        stimulus_id="s1",
+    )
+    assert fg_hooked.n_valid == 5
+    assert fg_hooked.hook_applied_counts == (5,)
+    assert all(s.hook_applied_count == 1 for s in fg_hooked.samples)
+    assert fg_hooked.mean_valence == float(target_digit)
+    assert fg_hooked.mean_valence != fg_clean.mean_valence
+
+    # 範囲外位置のフックは 0 回作用となり RuntimeError で即停止（clean が誤記録されないこと）
+    with pytest.raises(RuntimeError):
+        sample_ratings(
+            prep_fg,
+            n=2,
+            temperature=0.0,
+            hooks=[(1, [fg_clean.pre_v_position + 20], full_replace(strong_h))],
+            model=model,
+            tokenizer=tok,
+            stimulus_id="s1",
+        )
 
 
 # ------------------------------------------------------------------ 7. Phase A 分離・残余層 DAS（修正5）・独立性・事前登録照合
@@ -522,23 +601,39 @@ def test_phase_a_separation_contextual_das_prereg_and_independence() -> None:
     with pytest.raises(ValueError):
         assert_discovery_only(["p1", "p3"], ["p3", "p4"])
 
-    # 多層モデルで残余層を文脈ごと通す DAS 学習（修正5：logit lens でない実通過）
+    # 多層モデルで残余層を文脈ごと通す DAS 学習（修正5＋右詰め強制・凍結・ミニバッチ累積）
     model = _ToyCausalLM(vocab_size=32, d=16, n_layers=3)
-    for p in model.parameters():
-        p.requires_grad_(False)
+    # 意図的に requires_grad=True のまま渡し、make_contextual_residual_logits_fn が凍結することを確認
+    assert any(p.requires_grad for p in model.parameters())
     w_before = model.layers[2].proj.weight.detach().clone()
 
     n, seq_len, d = 16, 6, 16
     rng = np.random.default_rng(7)
     input_ids = torch.tensor(rng.integers(13, 28, size=(n, seq_len)), dtype=torch.long)
+    # 右詰めパディング（前半は長さ 5、後半は長さ 6）
     att_mask = torch.ones_like(input_ids)
-    pos = seq_len - 1
+    att_mask[: n // 2, -1] = 0
+    positions = [seq_len - 2 if i < n // 2 else seq_len - 1 for i in range(n)]
 
-    # 層 1 の実活性を捕捉
+    # 左詰めパディングは即座に ValueError で拒否されること
+    bad_left_mask = torch.ones_like(input_ids)
+    bad_left_mask[0, 0] = 0
+    with pytest.raises(ValueError, match="左詰め"):
+        make_contextual_residual_logits_fn(
+            model,
+            layer_idx=1,
+            positions=positions,
+            input_ids=input_ids,
+            attention_mask=bad_left_mask,
+            digit_token_ids=list(range(1, 10)),
+        )
+
+    # 層 1 の実活性を各サンプルの positions ごとに捕捉
     cap: dict[str, torch.Tensor] = {}
 
     def _cap(_m, _i, out):
-        cap["h"] = out[0][:, pos, :].detach().clone()
+        rows = torch.arange(n)
+        cap["h"] = out[0][rows, torch.tensor(positions), :].detach().clone()
 
     hdl = model.layers[1].register_forward_hook(_cap)
     with torch.no_grad():
@@ -561,14 +656,17 @@ def test_phase_a_separation_contextual_das_prereg_and_independence() -> None:
     contextual_fn = make_contextual_residual_logits_fn(
         model,
         layer_idx=1,
-        positions=pos,
+        positions=positions,
         input_ids=input_ids,
         attention_mask=att_mask,
         digit_token_ids=list(range(1, 10)),
     )
+    # モデル全パラメータが凍結されていること
+    assert all(not p.requires_grad for p in model.parameters())
+
     target_probs = np.zeros((n, 9), dtype=np.float32)
     target_probs[:, 6] = 1.0
-    das_out = fit_das_subspace(
+    das_full = fit_das_subspace(
         h_neu,
         h_cli,
         target_probs,
@@ -578,9 +676,24 @@ def test_phase_a_separation_contextual_das_prereg_and_independence() -> None:
         confirmation_pair_ids=["c_0", "c_1"],
         max_epochs=10,
         patience=5,
+        batch_size=None,
     )
-    assert das_out["Q"].shape == (d, 2)
-    assert das_out["separation"]["confirmation_overlap_count"] == 0
+    das_mini = fit_das_subspace(
+        h_neu,
+        h_cli,
+        target_probs,
+        contextual_fn,
+        rank=2,
+        pair_ids=[f"d_{i}" for i in range(n)],
+        confirmation_pair_ids=["c_0", "c_1"],
+        max_epochs=10,
+        patience=5,
+        batch_size=4,
+    )
+    assert das_full["Q"].shape == (d, 2)
+    assert das_full["separation"]["confirmation_overlap_count"] == 0
+    assert abs(das_full["best_val_kl"] - das_mini["best_val_kl"]) < 1e-5
+    assert np.allclose(das_full["Q"], das_mini["Q"], atol=1e-4)
     # モデル本体の重みは一切変更されていないこと
     assert torch.equal(w_before, model.layers[2].proj.weight)
 

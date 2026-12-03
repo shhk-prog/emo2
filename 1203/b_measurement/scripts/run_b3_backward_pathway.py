@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """B3：後方経路の検証 — 81 候補同時尤度での E[V] 変化を「V 数字トークン項」と「V より後のトークン項」に厳密分解（GPU 用）。
 
-設計（レビュー修正 2）:
+設計（レビュー修正 2＋窓重複検査・純粋後方窓の追加）:
 - 81 候補 c=(v, a) のトークン長 m（一定）に対し、平均対数尤度を
     mean_ll(c) = S_pre(c) + S_V(c) + S_post(c)
   の 3 つの非重複区間に厳密分解する:
     - S_pre(c)  : V 数字トークンより前のトークン和 / m
     - S_V(c)    : V 数字トークン 1 トークンの対数尤度 / m（前方経路）
     - S_post(c) : V 数字トークンより後のトークン（A 数字・カンマ・閉じ括弧等）の和 / m（後方経路）
-- G8 必要性設定（window-window-pre_A）での行ごと射影除去前後について、同一の 81 候補 softmax で次を比較する:
-    1) total_joint81            : S_pre_abl + S_V_abl + S_post_abl による E[V] 変化（全変化）
-    2) v_token_only_forward     : S_pre_clean + S_V_abl + S_post_clean による E[V] 変化（V 数字項のみ介入）
-    3) post_v_tokens_only_back  : S_pre_clean + S_V_clean + S_post_abl による E[V] 変化（V 後項のみ介入）
-- pre_A での除去がほぼ完全に後者（post_v_tokens_only_back）を通じて E[V] を動かし、
-  V 数字トークン項自体は因果マスクにより不変（0.0）であることを数値と図 3 で示す。
+- 2 つの除去窓条件を並べて評価し、純粋な後方経路を切り出す:
+    A) ``pre_A_window_g8``   : G8 必要性設定（window-window-pre_A, span_len=8）の窓。
+       窓内に ``pre_V``（および ``V_value``）が含まれるかを明示検査して出力へ記録する。
+    B) ``post_v_only_window``: 補助条件として、V 数字トークンより厳密に後の位置のみ
+       （``p > V_value`` かつ ``p <= pre_A``）に限定した窓。``pre_V`` を含まないため、
+       因果マスクにより V 数字項の変化は 0.0 となり、純粋な後方経路のみを切り出せる。
+- 各窓条件で 3 成分（``total_joint81`` / ``v_token_only_forward`` / ``post_v_tokens_only_backward``）を
+  算出し、CSV・JSON・図 3（2 パネル比較）へ保存する。
 """
 
 from __future__ import annotations
@@ -111,6 +113,37 @@ def decompose_joint81_v_shift(
     }
 
 
+def inspect_pre_a_window(
+    pos_a: list[int],
+    cand_start: int,
+    stage_offsets: dict[str, int],
+) -> dict[str, Any]:
+    """pre_A 除去窓に pre_V や V_value が含まれるかを検査し、V 数字より厳密に後の補助窓を返す。"""
+    pre_v_abs = int(cand_start) + int(stage_offsets["pre_V"])
+    v_val_abs = int(cand_start) + int(stage_offsets["V_value"])
+    pre_a_abs = int(cand_start) + int(stage_offsets["pre_A"])
+    pos_sorted = sorted(int(p) for p in pos_a)
+    post_v_only = [p for p in pos_sorted if p > v_val_abs]
+    if not post_v_only:
+        raise ValueError(
+            f"V 数字位置 ({v_val_abs}) より後のトークンが pre_A 窓 ({pos_sorted}) に存在しない"
+        )
+    return {
+        "pre_v_abs_pos": pre_v_abs,
+        "v_value_abs_pos": v_val_abs,
+        "pre_a_abs_pos": pre_a_abs,
+        "window_positions": pos_sorted,
+        "window_rel_cand_positions": [p - int(cand_start) for p in pos_sorted],
+        "window_len": len(pos_sorted),
+        "window_includes_pre_v": pre_v_abs in pos_sorted,
+        "window_includes_v_value": v_val_abs in pos_sorted,
+        "window_n_positions_le_pre_v": sum(1 for p in pos_sorted if p <= pre_v_abs),
+        "post_v_only_positions": post_v_only,
+        "post_v_only_rel_cand_positions": [p - int(cand_start) for p in post_v_only],
+        "post_v_only_len": len(post_v_only),
+    }
+
+
 def _score_per_token_ll_joint81(
     engine: Any,
     prep: Any,
@@ -129,6 +162,13 @@ def _score_per_token_ll_joint81(
     if len(set(cand_lens)) != 1:
         raise ValueError(f"候補トークン長が一定でない: {set(cand_lens)}")
     m = cand_lens[0]
+
+    if patch is not None:
+        if not positions:
+            raise ValueError("patch 指定時の positions が空")
+        min_seq = min(len(ids) for ids in seqs)
+        if any(not (0 <= int(p) < min_seq) for p in positions):
+            raise IndexError(f"patch 位置 {positions} が候補系列長 {min_seq} の範囲外")
 
     # 候補内 V 数字トークン位置をテンプレートから同定
     tpl_str = cand_strings[u0_model.TEMPLATE_CANDIDATE_INDEX]
@@ -180,33 +220,238 @@ def _fit_rank1_direction_per_layer(
 
 
 def _plot_fig3(summary_df: pd.DataFrame, out_png: Path, out_pdf: Path) -> None:
-    fig, ax = plt.subplots(figsize=(8.2, 4.4))
-    x = np.arange(len(summary_df))
+    modes = list(dict.fromkeys(summary_df["window_mode"].tolist()))
+    n_panels = max(1, len(modes))
+    fig, axes = plt.subplots(
+        1, n_panels, figsize=(6.2 * n_panels, 4.4), sharey=True, squeeze=False
+    )
     colors = ["#E45756", "#4C78A8", "#F58518"]
-    ax.bar(
-        x, summary_df["toward_neutral_V"], color=colors[: len(summary_df)], width=0.55
-    )
-    yerr_lo = np.maximum(summary_df["toward_neutral_V"] - summary_df["ci_lower"], 0.0)
-    yerr_hi = np.maximum(summary_df["ci_upper"] - summary_df["toward_neutral_V"], 0.0)
-    ax.errorbar(
-        x,
-        summary_df["toward_neutral_V"],
-        yerr=[yerr_lo, yerr_hi],
-        fmt="none",
-        color="black",
-        capsize=4,
-    )
-    ax.axhline(0.0, color="black", linewidth=1.0)
-    ax.set_xticks(x)
-    ax.set_xticklabels(summary_df["component"], fontsize=9)
-    ax.set_ylabel("V-axis Toward-Neutral Shift Under pre_A Ablation")
-    ax.set_title(
-        "B3: Decomposition of Joint81 E[V] Shift (Forward V-Token vs. Backward Post-V Terms)"
+    for idx_m, mode in enumerate(modes):
+        ax = axes[0, idx_m]
+        sub = summary_df[summary_df["window_mode"] == mode].reset_index(drop=True)
+        x = np.arange(len(sub))
+        ax.bar(x, sub["toward_neutral_V"], color=colors[: len(sub)], width=0.55)
+        yerr_lo = np.maximum(sub["toward_neutral_V"] - sub["ci_lower"], 0.0)
+        yerr_hi = np.maximum(sub["ci_upper"] - sub["toward_neutral_V"], 0.0)
+        ax.errorbar(
+            x,
+            sub["toward_neutral_V"],
+            yerr=[yerr_lo, yerr_hi],
+            fmt="none",
+            color="black",
+            capsize=4,
+        )
+        ax.axhline(0.0, color="black", linewidth=1.0)
+        ax.set_xticks(x)
+        ax.set_xticklabels(sub["component"], fontsize=8.5, rotation=12)
+        inc_pre_v = bool(sub["window_includes_pre_v"].iloc[0])
+        w_len = int(sub["window_len"].iloc[0])
+        ax.set_title(
+            f"{mode}\n(len={w_len}, includes_pre_V={inc_pre_v})",
+            fontsize=10,
+        )
+        if idx_m == 0:
+            ax.set_ylabel("V-axis Toward-Neutral Shift Under Ablation")
+    fig.suptitle(
+        "B3: Joint81 E[V] Decomposition — G8 pre_A Window vs. Strictly Post-V Window",
+        fontsize=11,
     )
     fig.tight_layout()
     fig.savefig(out_png, dpi=180)
     fig.savefig(out_pdf)
     plt.close(fig)
+
+
+def _evaluate_window_mode(
+    engine: Any,
+    fit_df: pd.DataFrame,
+    eval_df: pd.DataFrame,
+    *,
+    model_key: str,
+    dataset: str,
+    phase: str,
+    layers: list[int],
+    span_len: int,
+    window_mode: str,
+    v_values: np.ndarray,
+    n_boot: int,
+    seed: int,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]], dict[str, Any]]:
+    """単一の窓条件（pre_A_window_g8 または post_v_only_window）で Fit + Eval 分解を実行する。"""
+    if window_mode not in ("pre_A_window_g8", "post_v_only_window"):
+        raise ValueError(f"未知の window_mode: {window_mode!r}")
+
+    def _resolve_positions(prep_a: Any) -> tuple[list[int], dict[str, Any]]:
+        pos_g8 = engine.site_positions(prep_a, span_len)
+        info = inspect_pre_a_window(
+            pos_g8,
+            int(prep_a.joint["cand_start"]),
+            prep_a.joint["stage_offsets"],
+        )
+        if window_mode == "pre_A_window_g8":
+            return info["window_positions"], info
+        return info["post_v_only_positions"], info
+
+    h_cli_fit, h_neu_fit = [], []
+    fit_includes_pre_v: list[bool] = []
+    fit_includes_v_val: list[bool] = []
+    sample_window_info: dict[str, Any] | None = None
+
+    for _, r in fit_df.iterrows():
+        pc = engine.prepare(str(r["text_affective"]), task="self", stage="pre_A")
+        pn = engine.prepare(str(r["text_neutral"]), task="self", stage="pre_A")
+        pos_c, info_c = _resolve_positions(pc)
+        pos_n, _ = _resolve_positions(pn)
+        if sample_window_info is None:
+            sample_window_info = info_c
+        fit_includes_pre_v.append(
+            info_c["window_includes_pre_v"]
+            if window_mode == "pre_A_window_g8"
+            else False
+        )
+        fit_includes_v_val.append(
+            info_c["window_includes_v_value"]
+            if window_mode == "pre_A_window_g8"
+            else False
+        )
+        h_cli_fit.append(engine.capture_site(pc, layers, pos_c))
+        h_neu_fit.append(engine.capture_site(pn, layers, pos_n))
+
+    q_arr, mu_arr = _fit_rank1_direction_per_layer(
+        np.stack(h_cli_fit), np.stack(h_neu_fit)
+    )
+
+    tn_total, tn_v_only, tn_post_v_only = [], [], []
+    max_v_ll_diffs, max_post_ll_diffs = [], []
+    pair_rows: list[dict[str, Any]] = []
+
+    for _, r in eval_df.iterrows():
+        t_cli = str(r["text_affective"])
+        t_neu = str(r["text_neutral"])
+        p_cli_a = engine.prepare(t_cli, task="self", stage="pre_A")
+        p_neu_a = engine.prepare(t_neu, task="self", stage="pre_A")
+        pos_eval, info_eval = _resolve_positions(p_cli_a)
+        inc_pre_v = (
+            info_eval["window_includes_pre_v"]
+            if window_mode == "pre_A_window_g8"
+            else False
+        )
+        inc_v_val = (
+            info_eval["window_includes_v_value"]
+            if window_mode == "pre_A_window_g8"
+            else False
+        )
+        rel_pos = (
+            info_eval["window_rel_cand_positions"]
+            if window_mode == "pre_A_window_g8"
+            else info_eval["post_v_only_rel_cand_positions"]
+        )
+
+        rows_cli = engine.capture_site_rows(p_cli_a, layers, pos_eval)  # (81, L, T, D)
+        patched = rows_cli.copy()
+        for li in range(len(layers)):
+            for ti in range(len(pos_eval)):
+                q = q_arr[li, ti]
+                mu = mu_arr[li, ti]
+                centered = rows_cli[:, li, ti, :] - mu
+                patched[:, li, ti, :] = rows_cli[:, li, ti, :] - (centered @ q) @ q.T
+
+        ll_cli_clean, v_idx = _score_per_token_ll_joint81(
+            engine, p_cli_a, layers=layers, positions=pos_eval, patch=None
+        )
+        ll_cli_abl, _ = _score_per_token_ll_joint81(
+            engine, p_cli_a, layers=layers, positions=pos_eval, patch=patched
+        )
+        ll_neu_clean, _ = _score_per_token_ll_joint81(
+            engine, p_neu_a, layers=layers, positions=pos_eval, patch=None
+        )
+
+        ev_neu = _expected_v_from_mean_ll(ll_neu_clean.mean(axis=1), v_values)
+        dec = decompose_joint81_v_shift(ll_cli_clean, ll_cli_abl, v_idx, v_values)
+        sgn = 1.0 if (dec["ev_clean"] - ev_neu) >= 0.0 else -1.0
+
+        t_tot = float(-sgn * dec["shift_total"])
+        t_v = float(-sgn * dec["shift_v_token_only"])
+        t_post = float(-sgn * dec["shift_post_v_only"])
+
+        tn_total.append(t_tot)
+        tn_v_only.append(t_v)
+        tn_post_v_only.append(t_post)
+        max_v_ll_diffs.append(dec["max_abs_v_token_ll_diff"])
+        max_post_ll_diffs.append(dec["max_abs_post_v_ll_diff"])
+
+        pair_rows.append(
+            {
+                "window_mode": window_mode,
+                "pair_id": r["pair_id"],
+                "window_len": len(pos_eval),
+                "window_includes_pre_v": inc_pre_v,
+                "window_includes_v_value": inc_v_val,
+                "window_rel_cand_positions": json.dumps(rel_pos),
+                "natural_sign": sgn,
+                "toward_neutral_total": t_tot,
+                "toward_neutral_v_token_only": t_v,
+                "toward_neutral_post_v_only": t_post,
+                "residual_interaction": float(-sgn * dec["residual_interaction"]),
+                "max_abs_v_token_ll_diff": dec["max_abs_v_token_ll_diff"],
+                "max_abs_post_v_ll_diff": dec["max_abs_post_v_ll_diff"],
+            }
+        )
+
+    window_includes_pre_v_any = any(bool(r["window_includes_pre_v"]) for r in pair_rows)
+    window_includes_v_val_any = any(
+        bool(r["window_includes_v_value"]) for r in pair_rows
+    )
+    window_len_used = int(pair_rows[0]["window_len"]) if pair_rows else 0
+
+    res_rows: list[dict[str, Any]] = []
+    for label, vals in (
+        ("total_joint81", tn_total),
+        ("v_token_only_forward", tn_v_only),
+        ("post_v_tokens_only_backward", tn_post_v_only),
+    ):
+        arr = np.asarray(vals, dtype=np.float64)
+        b = u0_stats.bootstrap_many(
+            {"mean": lambda x: float(np.mean(x))},
+            {"x": arr},
+            n_boot=n_boot,
+            seed=seed,
+        )["mean"]
+        res_rows.append(
+            {
+                "model": model_key,
+                "dataset": dataset,
+                "phase": phase,
+                "window_mode": window_mode,
+                "window_len": window_len_used,
+                "window_includes_pre_v": window_includes_pre_v_any,
+                "window_includes_v_value": window_includes_v_val_any,
+                "component": label,
+                "n_eval": len(arr),
+                "toward_neutral_V": float(b["estimate"]),
+                "ci_lower": float(b["ci_lower"]),
+                "ci_upper": float(b["ci_upper"]),
+                "max_abs_shift": float(np.max(np.abs(arr))),
+            }
+        )
+
+    tot_est = res_rows[0]["toward_neutral_V"]
+    post_est = res_rows[2]["toward_neutral_V"]
+    backward_share = float(post_est / tot_est) if abs(tot_est) > 1e-12 else None
+
+    mode_meta = {
+        "window_mode": window_mode,
+        "window_len": window_len_used,
+        "window_includes_pre_v": window_includes_pre_v_any,
+        "window_includes_v_value": window_includes_v_val_any,
+        "fit_includes_pre_v_any": any(fit_includes_pre_v),
+        "fit_includes_v_value_any": any(fit_includes_v_val),
+        "sample_window_geometry": sample_window_info,
+        "backward_pathway_share": backward_share,
+        "max_abs_v_token_ll_diff_overall": float(max(max_v_ll_diffs)),
+        "max_abs_post_v_ll_diff_overall": float(max(max_post_ll_diffs)),
+    }
+    return res_rows, pair_rows, mode_meta
 
 
 def run_b3(
@@ -258,7 +503,7 @@ def run_b3(
             "dataset": dataset,
             "phase": phase,
             "dry_run": dry_run,
-            "design": "joint81_per_token_ll_decomposition",
+            "design": "joint81_per_token_ll_decomposition_with_post_v_only_aux",
         },
     ) as run:
         bundle = u0_model.load_pinned_model(
@@ -281,115 +526,32 @@ def run_b3(
         layers = list(site.window_layers)
         v_values = np.array([c["valence"] for c in engine.candidates], dtype=np.float64)
 
-        # Fit 部分空間（pre_A window-window）
-        h_cli_fit, h_neu_fit = [], []
-        for _, r in fit_df.iterrows():
-            pc = engine.prepare(str(r["text_affective"]), task="self", stage="pre_A")
-            pn = engine.prepare(str(r["text_neutral"]), task="self", stage="pre_A")
-            pos_c = engine.site_positions(pc, int(b3_cfg["span_len"]))
-            pos_n = engine.site_positions(pn, int(b3_cfg["span_len"]))
-            h_cli_fit.append(engine.capture_site(pc, layers, pos_c))
-            h_neu_fit.append(engine.capture_site(pn, layers, pos_n))
+        all_res_rows: list[dict[str, Any]] = []
+        all_pair_rows: list[dict[str, Any]] = []
+        by_mode_meta: dict[str, Any] = {}
 
-        q_arr, mu_arr = _fit_rank1_direction_per_layer(
-            np.stack(h_cli_fit), np.stack(h_neu_fit)
-        )
-
-        # Eval: 81 候補のトークン単位対数尤度から V 数字項 vs V 後項を厳密分解
-        tn_total, tn_v_only, tn_post_v_only = [], [], []
-        max_v_ll_diffs, max_post_ll_diffs = [], []
-        pair_rows: list[dict[str, Any]] = []
-
-        for _, r in eval_df.iterrows():
-            t_cli = str(r["text_affective"])
-            t_neu = str(r["text_neutral"])
-            p_cli_a = engine.prepare(t_cli, task="self", stage="pre_A")
-            p_neu_a = engine.prepare(t_neu, task="self", stage="pre_A")
-            pos_a = engine.site_positions(p_cli_a, int(b3_cfg["span_len"]))
-
-            rows_cli = engine.capture_site_rows(p_cli_a, layers, pos_a)  # (81, L, T, D)
-            patched = rows_cli.copy()
-            for li in range(len(layers)):
-                for ti in range(len(pos_a)):
-                    q = q_arr[li, ti]
-                    mu = mu_arr[li, ti]
-                    centered = rows_cli[:, li, ti, :] - mu
-                    patched[:, li, ti, :] = (
-                        rows_cli[:, li, ti, :] - (centered @ q) @ q.T
-                    )
-
-            ll_cli_clean, v_idx = _score_per_token_ll_joint81(
-                engine, p_cli_a, layers=layers, positions=pos_a, patch=None
-            )
-            ll_cli_abl, _ = _score_per_token_ll_joint81(
-                engine, p_cli_a, layers=layers, positions=pos_a, patch=patched
-            )
-            ll_neu_clean, _ = _score_per_token_ll_joint81(
-                engine, p_neu_a, layers=layers, positions=pos_a, patch=None
-            )
-
-            ev_neu = _expected_v_from_mean_ll(ll_neu_clean.mean(axis=1), v_values)
-            dec = decompose_joint81_v_shift(ll_cli_clean, ll_cli_abl, v_idx, v_values)
-            sgn = 1.0 if (dec["ev_clean"] - ev_neu) >= 0.0 else -1.0
-
-            # toward_neutral = sgn * (ev_clean - ev_after) = -sgn * shift
-            t_tot = float(-sgn * dec["shift_total"])
-            t_v = float(-sgn * dec["shift_v_token_only"])
-            t_post = float(-sgn * dec["shift_post_v_only"])
-
-            tn_total.append(t_tot)
-            tn_v_only.append(t_v)
-            tn_post_v_only.append(t_post)
-            max_v_ll_diffs.append(dec["max_abs_v_token_ll_diff"])
-            max_post_ll_diffs.append(dec["max_abs_post_v_ll_diff"])
-
-            pair_rows.append(
-                {
-                    "pair_id": r["pair_id"],
-                    "natural_sign": sgn,
-                    "toward_neutral_total": t_tot,
-                    "toward_neutral_v_token_only": t_v,
-                    "toward_neutral_post_v_only": t_post,
-                    "residual_interaction": float(-sgn * dec["residual_interaction"]),
-                    "max_abs_v_token_ll_diff": dec["max_abs_v_token_ll_diff"],
-                    "max_abs_post_v_ll_diff": dec["max_abs_post_v_ll_diff"],
-                }
-            )
-
-        res_rows: list[dict[str, Any]] = []
-        for label, vals in (
-            ("total_joint81", tn_total),
-            ("v_token_only_forward", tn_v_only),
-            ("post_v_tokens_only_backward", tn_post_v_only),
-        ):
-            arr = np.asarray(vals, dtype=np.float64)
-            b = u0_stats.bootstrap_many(
-                {"mean": lambda x: float(np.mean(x))},
-                {"x": arr},
+        for w_mode in ("pre_A_window_g8", "post_v_only_window"):
+            r_rows, p_rows, m_meta = _evaluate_window_mode(
+                engine,
+                fit_df,
+                eval_df,
+                model_key=model_key,
+                dataset=dataset,
+                phase=phase,
+                layers=layers,
+                span_len=int(b3_cfg["span_len"]),
+                window_mode=w_mode,
+                v_values=v_values,
                 n_boot=int(b3_cfg["n_boot"]),
                 seed=int(b3_cfg["seed"]),
-            )["mean"]
-            res_rows.append(
-                {
-                    "model": model_key,
-                    "dataset": dataset,
-                    "phase": phase,
-                    "component": label,
-                    "n_eval": len(arr),
-                    "toward_neutral_V": float(b["estimate"]),
-                    "ci_lower": float(b["ci_lower"]),
-                    "ci_upper": float(b["ci_upper"]),
-                    "max_abs_shift": float(np.max(np.abs(arr))),
-                }
             )
+            all_res_rows.extend(r_rows)
+            all_pair_rows.extend(p_rows)
+            by_mode_meta[w_mode] = m_meta
 
-        tot_est = res_rows[0]["toward_neutral_V"]
-        post_est = res_rows[2]["toward_neutral_V"]
-        backward_share = float(post_est / tot_est) if abs(tot_est) > 1e-12 else None
-
-        summary_df = pd.DataFrame(res_rows)
+        summary_df = pd.DataFrame(all_res_rows)
         summary_df.to_csv(run.path("b3_backward_pathway.csv"), index=False)
-        pd.DataFrame(pair_rows).to_csv(run.path("b3_pair_level.csv"), index=False)
+        pd.DataFrame(all_pair_rows).to_csv(run.path("b3_pair_level.csv"), index=False)
         _plot_fig3(
             summary_df,
             run.path("fig3_backward_pathway.png"),
@@ -399,10 +561,8 @@ def run_b3(
             "b3_summary.json",
             {
                 "elapsed_sec": round(time.perf_counter() - t0, 2),
-                "backward_pathway_share": backward_share,
-                "max_abs_v_token_ll_diff_overall": float(max(max_v_ll_diffs)),
-                "max_abs_post_v_ll_diff_overall": float(max(max_post_ll_diffs)),
-                "rows": res_rows,
+                "by_window_mode": by_mode_meta,
+                "rows": all_res_rows,
             },
         )
         print(f"[B3 OK] {run.out_dir} ({time.perf_counter() - t0:.1f}s)")

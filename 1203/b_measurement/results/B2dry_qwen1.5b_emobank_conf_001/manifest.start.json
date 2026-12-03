@@ -1,0 +1,29 @@
+{
+  "run_id": "B2dry_qwen1.5b_emobank_conf_001",
+  "experiment_id": "B2",
+  "started_at": "2026-12-03T17:54:35Z",
+  "status": "running",
+  "command": [
+    "1203/b_measurement/scripts/run_b2_single_token_g8.py",
+    "--model",
+    "qwen1.5b",
+    "--dataset",
+    "emobank",
+    "--phase",
+    "conf",
+    "--device",
+    "cuda:0",
+    "--dry-run"
+  ],
+  "git_sha": "740f1e7",
+  "python_version": "3.12.3",
+  "host": "iag-03",
+  "protection_before_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+  "extra": {
+    "model_key": "qwen1.5b",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset": "emobank",
+    "phase": "conf",
+    "dry_run": true
+  }
+}

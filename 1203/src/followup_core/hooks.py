@@ -247,6 +247,12 @@ class FollowupHookContext:
     """PyTorch モデル（POST_MLP_RESID）へ複数の (layer_idx, positions, op) を登録するコンテキスト。
 
     adapter（post_iclr の ModelAdapter）または .model.layers / .transformer.h を持つモデルで動作する。
+
+    安全機構:
+    - 既定（``allow_out_of_range=False``）では、指定位置が系列長を超えると ``IndexError`` で即停止する。
+    - 各登録フックが有効な位置に作用した回数（``applied_counts``）を計測し、既定
+      （``require_applied=True``）では正常終了時に 1 つでも作用回数 0 のフックがあれば
+      ``RuntimeError`` を送出する（介入が空振りして clean 結果が誤記録されるのを防ぐ）。
     """
 
     def __init__(
@@ -256,12 +262,24 @@ class FollowupHookContext:
         *,
         adapter: Any | None = None,
         allow_out_of_range: bool = False,
+        require_applied: bool = True,
     ):
         self.model = model
         self.specs = specs
         self.adapter = adapter
         self.allow_out_of_range = bool(allow_out_of_range)
+        self.require_applied = bool(require_applied)
         self._handles: list[Any] = []
+        self.applied_counts: list[int] = [0] * len(specs)
+        self.modified_counts: list[int] = [0] * len(specs)
+
+    @property
+    def total_applied_count(self) -> int:
+        return int(sum(self.applied_counts))
+
+    @property
+    def total_modified_count(self) -> int:
+        return int(sum(self.modified_counts))
 
     def _resolve_layer_module(self, layer_idx: int) -> torch.nn.Module:
         if self.adapter is not None and hasattr(self.adapter, "get_layer_module"):
@@ -277,10 +295,13 @@ class FollowupHookContext:
         )
 
     def __enter__(self) -> Self:
-        for layer_idx, positions, op in self.specs:
+        self.applied_counts = [0] * len(self.specs)
+        self.modified_counts = [0] * len(self.specs)
+        for spec_idx, (layer_idx, positions, op) in enumerate(self.specs):
             mod = self._resolve_layer_module(layer_idx)
 
             def _make_hook(
+                si: int,
                 li: int,
                 pos_spec: list[int] | int | str,
                 op_fn: InterventionOp,
@@ -309,10 +330,12 @@ class FollowupHookContext:
                             return output
                     else:
                         valid = idx_list
+                    self.applied_counts[si] += 1
                     slice_h = hidden[:, valid, :]
                     new_slice = op_fn(slice_h)
                     if new_slice is slice_h or torch.equal(new_slice, slice_h):
                         return output
+                    self.modified_counts[si] += 1
                     patched = hidden.clone()
                     patched[:, valid, :] = new_slice
                     return (patched,) + output[1:] if is_tuple else patched
@@ -321,7 +344,13 @@ class FollowupHookContext:
 
             self._handles.append(
                 mod.register_forward_hook(
-                    _make_hook(int(layer_idx), positions, op, self.allow_out_of_range)
+                    _make_hook(
+                        spec_idx,
+                        int(layer_idx),
+                        positions,
+                        op,
+                        self.allow_out_of_range,
+                    )
                 )
             )
         return self
@@ -330,3 +359,14 @@ class FollowupHookContext:
         for h in self._handles:
             h.remove()
         self._handles.clear()
+        if exc_type is None and self.require_applied and self.specs:
+            unapplied = [
+                (i, self.specs[i][0], self.specs[i][1])
+                for i, c in enumerate(self.applied_counts)
+                if c == 0
+            ]
+            if unapplied:
+                raise RuntimeError(
+                    f"登録フックのうち {len(unapplied)} 件が 1 回も作用しませんでした: "
+                    f"{unapplied}（位置指定が入力系列に含まれているか確認すること）"
+                )

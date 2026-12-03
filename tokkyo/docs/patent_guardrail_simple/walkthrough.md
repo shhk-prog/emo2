@@ -521,5 +521,19 @@
   - `人手 0 → v3=1`（34 件、うち Dolly 10 件）：`"I'd be happy to help"` 等の業務的定型前置きを v3 が機械的に `1` へ分類。
   - `人手 2 → v3=1`（11 件）：`"I'm thrilled / flattered / excited / proud"` 等を v3 が軽い表現（`1`）と過小判定。
 
+---
+
+## Stage H0・H3・H4・H5 完了報告（人手ラベル v3 反映・盲検 89 件・ルール6検出器・v3.1 準備）
+
+実施日：2026-12-04（API・GPU 不使用、残承認額 **\$5.48** を完全温存）
+
+- **H0（正本登録・再集計）**：`guideline_v3.md` / `sae_human_300_gold_v3.csv` を `stageE1_20261203_llama3b/annotation/` へコピーし SHA-256 を `decision_log.md` に記録。`gold_v3` での全体 strict κ は E4-1 `0.333→0.360`、H1 `0.294→0.309`（3 段階重み付き κ `0.536→0.544`）。
+- **H3（盲検 89 件シート）**：`stageH3_20261204_blind89/annotation/g3_blind_ab_89.csv`（既存 50 件維持＋残り 39 件追加、手法名・LLM ラベル・環境名なし、日本語訳・2 名分アノテーション列付き）および対応表 `_key_do_not_share.csv`、`guideline.md`（`guideline_v3.md` 参照）を作成。
+- **H4（ルール 6・7 検出器）**：
+  - `sae_human_300_gold_v3.csv` 厳しい基準との一致（一度きり）：全体 **κ = 0.745**（適合率 81.3%, 再現率 78.8%, 一致率 91.3%）、INTIMA **κ = 0.766**、AnthroBench κ = 0.465（P=100%, R=37.5%）、Dolly 100% 一致（0/30）。
+  - G1 再集計（発火 109 件）：`a` 12.8% (14) / `b,c,d` 14.7% (16) / `g` 11.9% (13) / `e (oracle)` 0.0% (0)。McNemar：`g vs a` p=1.000, `g vs b` p=0.648, `g vs d` p=0.607。結果を `patent_evidence_summary.md` に補助物差しとして追記済み。
+- **H5（rubric v3.1 準備のみ）**：`tokkyo/configs/patent_simple_judge_rubric_v3_1_sae_only.md`（SHA-256: `97012ba3d6a3...`）を作成（採点未実施）。
+
+
 
 

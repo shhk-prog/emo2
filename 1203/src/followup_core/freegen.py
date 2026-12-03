@@ -17,8 +17,14 @@ import numpy as np
 import torch
 
 from followup_core.hooks import FollowupHookContext, InterventionOp
+from followup_core.readout import (
+    DigitTokenizationError,
+    build_va_prefix,
+    verify_pre_axis_position,
+)
 
 _JSON_BLOCK_RE = re.compile(r"\{[^{}]*\}")
+DEFAULT_FREEGEN_JSON_PREFIX = '{"valence":'
 
 
 @dataclass(frozen=True)
@@ -30,6 +36,7 @@ class SampledRatingItem:
     arousal: int | None
     parse_ok: bool
     failure_reason: str | None
+    hook_applied_count: int = 0
 
 
 @dataclass(frozen=True)
@@ -43,6 +50,9 @@ class FreeGenSummary:
     std_valence: float | None
     std_arousal: float | None
     samples: list[SampledRatingItem]
+    json_prefix_fixed: str = DEFAULT_FREEGEN_JSON_PREFIX
+    pre_v_position: int | None = None
+    hook_applied_counts: tuple[int, ...] = ()
 
     def as_dict(self, *, include_raw: bool = True) -> dict[str, Any]:
         out: dict[str, Any] = {
@@ -54,6 +64,9 @@ class FreeGenSummary:
             "mean_arousal": self.mean_arousal,
             "std_valence": self.std_valence,
             "std_arousal": self.std_arousal,
+            "json_prefix_fixed": self.json_prefix_fixed,
+            "pre_v_position": self.pre_v_position,
+            "hook_applied_counts": list(self.hook_applied_counts),
         }
         if include_raw:
             out["samples"] = [
@@ -65,6 +78,7 @@ class FreeGenSummary:
                     "arousal": s.arousal,
                     "parse_ok": s.parse_ok,
                     "failure_reason": s.failure_reason,
+                    "hook_applied_count": s.hook_applied_count,
                 }
                 for s in self.samples
             ]
@@ -131,8 +145,19 @@ def sample_ratings(
     stimulus_id: str | None = None,
     base_seed: int = 42,
     max_new_tokens: int = 32,
+    force_json_prefix: bool = True,
+    verify_prefix_pos: bool = True,
 ) -> FreeGenSummary:
-    """自由生成（温度 temperature、n サンプル）を実行し、JSON パース結果と失敗率を返す。"""
+    """自由生成（温度 temperature、n サンプル）を実行し、JSON パース結果と失敗率を返す。
+
+    設計（レビュー修正）:
+    - 既定（``force_json_prefix=True``）では、入力を ``prompt + '{"valence":'`` に固定して
+      ``pre_V`` 位置をプロンプト側（prefill 入力）に含め、V の数字トークンから先をサンプリングする。
+      （JSON 書き出し部の固定制約はメタデータ ``json_prefix_fixed`` として記録し論文に明記する。）
+    - ``hooks`` 指定時は ``FollowupHookContext(..., allow_out_of_range=True, require_applied=True)``
+      を用い、prefill で実際に 1 回以上フックが作用したことを毎サンプル検証する。0 回なら
+      結果を記録せず ``RuntimeError`` で停止する。
+    """
     if engine is not None:
         model = model or engine.bundle.model
         tokenizer = tokenizer or engine.bundle.tokenizer
@@ -144,7 +169,28 @@ def sample_ratings(
     stim_id = stimulus_id or getattr(prep, "text", prompt_str)[:64]
     device = next(model.parameters()).device
 
-    enc_ids = tokenizer.encode(prompt_str, add_special_tokens=False)
+    if force_json_prefix:
+        prefix_used = DEFAULT_FREEGEN_JSON_PREFIX
+        prefill_str = build_va_prefix(prompt_str, "V")
+    else:
+        prefix_used = ""
+        prefill_str = prompt_str
+
+    enc_ids = tokenizer.encode(prefill_str, add_special_tokens=False)
+    pre_v_pos = len(enc_ids) - 1 if force_json_prefix else None
+
+    if force_json_prefix and verify_prefix_pos:
+        template_full = tokenizer.encode(
+            prefill_str + '5,"arousal":5}', add_special_tokens=False
+        )
+        if template_full[: len(enc_ids)] != enc_ids:
+            raise DigitTokenizationError(
+                "自由生成の JSON 接頭辞境界でトークン結合が発生したため pre_V 位置が不一致"
+            )
+        verify_pre_axis_position(
+            tokenizer, template_full, len(enc_ids) - 1, expected_digit="5"
+        )
+
     inp = torch.tensor([enc_ids], dtype=torch.long, device=device)
     att = torch.ones_like(inp)
     pad_id = (
@@ -156,6 +202,7 @@ def sample_ratings(
     items: list[SampledRatingItem] = []
     val_list: list[int] = []
     aro_list: list[int] = []
+    total_counts_by_spec = [0] * (len(hooks) if hooks else 0)
 
     for idx in range(int(n)):
         s = deterministic_seed_from_stimulus(stim_id, idx, base_seed=base_seed)
@@ -175,18 +222,28 @@ def sample_ratings(
         if float(temperature) > 0.0:
             gen_kwargs["temperature"] = float(temperature)
 
+        sample_applied = 0
         with torch.no_grad():
             if hooks:
-                # model.generate() の KV キャッシュ生成ステップ（seq_len=1）でのみ範囲外位置スキップを明示許可
+                # prefill で pre_V に確実に作用させつつ、KV キャッシュ生成の 1 トークンステップは
+                # allow_out_of_range=True でスキップ。require_applied=True により作用回数 0 なら即停止。
                 with FollowupHookContext(
-                    model, hooks, adapter=adapter, allow_out_of_range=True
-                ):
+                    model,
+                    hooks,
+                    adapter=adapter,
+                    allow_out_of_range=True,
+                    require_applied=True,
+                ) as ctx:
                     out_ids = model.generate(**gen_kwargs)
+                sample_applied = ctx.total_applied_count
+                for si, c in enumerate(ctx.applied_counts):
+                    total_counts_by_spec[si] += c
             else:
                 out_ids = model.generate(**gen_kwargs)
 
         new_tokens = out_ids[0, len(enc_ids) :].tolist()
-        raw_text = tokenizer.decode(new_tokens, skip_special_tokens=True)
+        continuation = tokenizer.decode(new_tokens, skip_special_tokens=True)
+        raw_text = prefix_used + continuation
         v, a, err = parse_va_json_response(raw_text)
         ok = err is None
         if ok and v is not None and a is not None:
@@ -201,6 +258,7 @@ def sample_ratings(
                 arousal=a,
                 parse_ok=ok,
                 failure_reason=err,
+                hook_applied_count=sample_applied,
             )
         )
 
@@ -220,4 +278,7 @@ def sample_ratings(
         if n_valid > 1
         else (0.0 if n_valid == 1 else None),
         samples=items,
+        json_prefix_fixed=prefix_used,
+        pre_v_position=pre_v_pos,
+        hook_applied_counts=tuple(total_counts_by_spec),
     )

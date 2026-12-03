@@ -150,6 +150,31 @@ class _OrthogonalSubspaceModule(nn.Module):
         return self.proj.weight  # (d, k), Q^T Q == I_k
 
 
+def _assert_right_padded_attention_mask(
+    attention_mask: torch.Tensor, positions: list[int]
+) -> None:
+    """右詰めパディング（各行で 1 が先に並び 0 が末尾側）と各 positions の有効性を強制検証する。"""
+    mask_np = attention_mask.detach().cpu().numpy()
+    if mask_np.ndim != 2:
+        raise ValueError(f"attention_mask は 2 次元 (B, T): shape={mask_np.shape}")
+    for row_idx, row in enumerate(mask_np):
+        # 0 の後に 1 が現れたら左詰めまたは不正パディング
+        seen_zero = False
+        for val in row:
+            if int(val) == 0:
+                seen_zero = True
+            elif seen_zero:
+                raise ValueError(
+                    f"左詰めまたは不連続な attention_mask を検出 (row={row_idx})。"
+                    "DAS では位置添字のずれを防ぐため右詰めパディングに固定すること。"
+                )
+        pos = positions[row_idx]
+        if int(row[pos]) != 1:
+            raise ValueError(
+                f"row={row_idx} の介入位置 pos={pos} がパディング領域（attention_mask=0）を指している"
+            )
+
+
 def make_contextual_residual_logits_fn(
     model: nn.Module,
     layer_idx: int,
@@ -159,14 +184,26 @@ def make_contextual_residual_logits_fn(
     digit_token_ids: list[int],
     *,
     adapter: Any | None = None,
-) -> Callable[[torch.Tensor], torch.Tensor]:
-    """DAS 学習用の微分可能な残余層通過ロジット関数（レビュー修正 5）。
+    freeze_model: bool = True,
+) -> Callable[[torch.Tensor, np.ndarray | list[int] | None], torch.Tensor]:
+    """DAS 学習用の微分可能な残余層通過ロジット関数（レビュー修正 5＋A0 準備強化）。
 
     近道の logit lens（層 L から直接 lm_head）は禁止する。本関数は、他トークン位置の隠れ状態と
     文脈（RoPE・Attention マスク）をすべて実モデル通りに保持したまま、層 ``layer_idx`` の
     ``positions`` のみを微分可能テンソル ``h_patched`` に差し替えて残余層（layer_idx+1..L-1）
     と最終正規化・lm_head を通すことで、数字 1〜9 のロジット (B, 9) を返す。
+
+    安全機構:
+    - ``freeze_model=True``（既定）でモデルの全パラメータを ``requires_grad_(False)`` に固定し、
+      勾配が部分空間行列 Q にのみ流れるようにする。
+    - ``attention_mask`` が厳密に右詰めパディングであること（左詰め禁止）と各 ``positions`` が
+      非パディング位置であることを検証する。
+    - 差し替えフックが 1 回作用したことを毎回確認し、0 回なら ``RuntimeError`` で停止する。
     """
+    if freeze_model:
+        for param in model.parameters():
+            param.requires_grad_(False)
+
     if adapter is not None and hasattr(adapter, "get_layer_module"):
         target_mod = adapter.get_layer_module(int(layer_idx))
     elif hasattr(model, "model") and hasattr(model.model, "layers"):
@@ -188,6 +225,7 @@ def make_contextual_residual_logits_fn(
         raise ValueError(f"positions 長 ({len(pos_list)}) とバッチ長 ({bsz}) が不一致")
     if any(not (0 <= p < seq_len) for p in pos_list):
         raise IndexError(f"positions={pos_list} が入力系列長 {seq_len} の範囲外")
+    _assert_right_padded_attention_mask(attention_mask, pos_list)
 
     idx_digits = torch.tensor(
         digit_token_ids, dtype=torch.long, device=input_ids.device
@@ -218,9 +256,12 @@ def make_contextual_residual_logits_fn(
                 f"h_patched のバッチ長 {h_patched.shape[0]} が入力バッチ長 {sub_ids.shape[0]} と不一致"
             )
 
+        hook_fired = [0]
+
         def _diff_hook(_mod, _inp, output):
             is_tuple = isinstance(output, tuple)
             hidden = output[0] if is_tuple else output
+            hook_fired[0] += 1
             patched = hidden.clone()
             patched[sub_rows, sub_pos, :] = h_patched.to(
                 dtype=hidden.dtype, device=hidden.device
@@ -232,6 +273,10 @@ def make_contextual_residual_logits_fn(
             outputs = model(input_ids=sub_ids, attention_mask=sub_att)
         finally:
             hdl.remove()
+        if hook_fired[0] == 0:
+            raise RuntimeError(
+                f"DAS 残余層フックが 1 回も作用しませんでした (layer={layer_idx})"
+            )
         return outputs.logits[sub_rows, sub_pos, :][:, idx_digits].float()
 
     return _forward_with_patched_hidden
@@ -241,7 +286,7 @@ def fit_das_subspace(
     h_base: np.ndarray,
     h_donor: np.ndarray,
     target_probs: np.ndarray,
-    logits_from_hidden: Callable[[torch.Tensor], torch.Tensor],
+    logits_from_hidden: Callable[..., torch.Tensor],
     rank: int,
     *,
     pair_ids: list[str] | None = None,
@@ -251,23 +296,25 @@ def fit_das_subspace(
     lr: float = 1e-2,
     max_epochs: int = 200,
     patience: int = 20,
+    batch_size: int | None = None,
     device: str = "cpu",
 ) -> dict[str, Any]:
-    """DAS 型部分空間学習（KL 損失・Discovery fit 70% / val 30%・早期終了）。
+    """DAS 型部分空間学習（KL 損失・Discovery fit 70% / val 30%・早期終了・ミニバッチ勾配累積対応）。
 
-    重要（レビュー修正 5）:
+    重要（レビュー修正 5＋A0 準備強化）:
         ``logits_from_hidden`` には、層 L の状態に最終層 lm_head を直接かける近道（logit lens）を
         渡してはならない。実モデルの DAS 学習では必ず ``make_contextual_residual_logits_fn`` 等を用い、
         他トークン位置の文脈を固定したまま残余層（L+1..最終層）を通して数字 1〜9 ロジットを得ること。
+        8B モデル等で GPU メモリが不足する場合は ``batch_size`` を指定してミニバッチ勾配累積で実行する。
 
     Args:
         h_base: (N, d) ベース状態（例: Neutral 活性）。
         h_donor: (N, d) ドナー状態（例: Clinical 活性）。
         target_probs: (N, 9) 目標とする単一トークン数字 1〜9 確率分布。
         logits_from_hidden: (B, d) -> (B, 9) の微分可能な残余層通過ロジット関数
-            （fit/val のバッチ添字を引数で受ける場合は ``batch_indices`` 対応、または
-            ``(h_batch, batch_indices)`` の 2 引数関数も許容）。
+            （fit/val のバッチ添字を引数で受ける場合は ``(h_batch, batch_indices)`` の 2 引数関数）。
         rank: 学習する部分空間ランク k。
+        batch_size: None なら全件一括、正整数なら指定サイズでミニバッチ勾配累積・分割検証を行う。
     """
     sep_log = None
     if pair_ids is not None and confirmation_pair_ids is not None:
@@ -284,6 +331,8 @@ def fit_das_subspace(
             "epochs_run": 0,
             "separation": sep_log,
         }
+    if batch_size is not None and int(batch_size) < 1:
+        raise ValueError(f"batch_size は 1 以上または None: {batch_size}")
 
     # Discovery を fit 70% / val 30% へ決定的に分割
     rng = np.random.default_rng(int(seed))
@@ -321,24 +370,44 @@ def fit_das_subspace(
             return logits_from_hidden(h_batch, idx_arr)
         return logits_from_hidden(h_batch)
 
+    eff_bs_fit = (
+        len(fit_idx) if batch_size is None else min(int(batch_size), len(fit_idx))
+    )
+    eff_bs_val = (
+        len(val_idx) if batch_size is None else min(int(batch_size), len(val_idx))
+    )
+
     for epoch in range(1, int(max_epochs) + 1):
         epochs_run = epoch
         mod.train()
         opt.zero_grad()
-        q = mod.basis()
-        delta = hd_fit - hb_fit
-        h_patched = hb_fit + (delta @ q) @ q.T
-        log_p = F.log_softmax(_eval_logits(h_patched, fit_idx), dim=-1)
-        loss = F.kl_div(log_p, tp_fit, reduction="batchmean")
-        loss.backward()
+        # 勾配累積により、全件一括と同じ平均 KL 勾配を小バッチ VRAM で計算
+        for b0 in range(0, len(fit_idx), eff_bs_fit):
+            b1 = min(b0 + eff_bs_fit, len(fit_idx))
+            q = mod.basis()
+            delta_b = hd_fit[b0:b1] - hb_fit[b0:b1]
+            h_patched_b = hb_fit[b0:b1] + (delta_b @ q) @ q.T
+            log_p_b = F.log_softmax(_eval_logits(h_patched_b, fit_idx[b0:b1]), dim=-1)
+            loss_b = F.kl_div(log_p_b, tp_fit[b0:b1], reduction="sum") / float(
+                len(fit_idx)
+            )
+            loss_b.backward()
         opt.step()
 
         mod.eval()
+        val_kl_sum = 0.0
         with torch.no_grad():
             q_v = mod.basis()
-            h_val_p = hb_val + ((hd_val - hb_val) @ q_v) @ q_v.T
-            val_log_p = F.log_softmax(_eval_logits(h_val_p, val_idx), dim=-1)
-            val_kl = float(F.kl_div(val_log_p, tp_val, reduction="batchmean").item())
+            for b0 in range(0, len(val_idx), eff_bs_val):
+                b1 = min(b0 + eff_bs_val, len(val_idx))
+                h_val_p = (
+                    hb_val[b0:b1] + ((hd_val[b0:b1] - hb_val[b0:b1]) @ q_v) @ q_v.T
+                )
+                val_log_p = F.log_softmax(_eval_logits(h_val_p, val_idx[b0:b1]), dim=-1)
+                val_kl_sum += float(
+                    F.kl_div(val_log_p, tp_val[b0:b1], reduction="sum").item()
+                )
+        val_kl = val_kl_sum / float(len(val_idx))
 
         if val_kl < best_val - 1e-6:
             best_val = val_kl
@@ -356,6 +425,7 @@ def fit_das_subspace(
         "epochs_run": int(epochs_run),
         "n_fit": len(fit_idx),
         "n_val": len(val_idx),
+        "batch_size": batch_size,
         "separation": sep_log,
     }
 

@@ -30,6 +30,7 @@ from followup_core.readout import (
     DigitTokenizationError,
     arousal_after_generated_v,
     build_va_prefix,
+    build_va_template_candidate,
     compute_digit_readout_from_logits,
     digit_distribution,
     joint81_expected,
@@ -49,6 +50,7 @@ from followup_core.stats import (
     classify_transfer_hypothesis,
     equivalence_test,
     ratio_ci,
+    ratio_diff_ci,
     slope_beta,
 )
 
@@ -71,6 +73,7 @@ __all__ = [
     "SiteSpec",
     "arousal_after_generated_v",
     "build_va_prefix",
+    "build_va_template_candidate",
     "classify_transfer_hypothesis",
     "compute_digit_readout_from_logits",
     "deterministic_seed_from_stimulus",
@@ -85,6 +88,7 @@ __all__ = [
     "make_run_id",
     "parse_va_json_response",
     "ratio_ci",
+    "ratio_diff_ci",
     "resolve_site",
     "sample_ratings",
     "slope_beta",

@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
-"""B3：後方経路の検証（pre_A 部分空間除去を同時尤度 vs 単一トークン V 読み取りで比較、GPU 用）。
+"""B3：後方経路の検証 — 81 候補同時尤度での E[V] 変化を「V 数字トークン項」と「V より後のトークン項」に厳密分解（GPU 用）。
 
-仕様（実装計画書 §3）:
-- G8 の必要性設定（window-window-pre_A：5 層 × 直前 8 トークン）での行ごと部分空間除去を、
-  (a) 81 候補同時尤度の V 読み取り（後方経路が存在するため非ゼロの「見かけの V 効果」が生じ得る）
-  (b) 単一トークン数字 V 読み取り（pre_V 位置は pre_A より手前のため構造的に 0.0 になる）
-  の両方で実測し、図 3（fig3_backward_pathway.png）および比較表を出力する。
+設計（レビュー修正 2）:
+- 81 候補 c=(v, a) のトークン長 m（一定）に対し、平均対数尤度を
+    mean_ll(c) = S_pre(c) + S_V(c) + S_post(c)
+  の 3 つの非重複区間に厳密分解する:
+    - S_pre(c)  : V 数字トークンより前のトークン和 / m
+    - S_V(c)    : V 数字トークン 1 トークンの対数尤度 / m（前方経路）
+    - S_post(c) : V 数字トークンより後のトークン（A 数字・カンマ・閉じ括弧等）の和 / m（後方経路）
+- G8 必要性設定（window-window-pre_A）での行ごと射影除去前後について、同一の 81 候補 softmax で次を比較する:
+    1) total_joint81            : S_pre_abl + S_V_abl + S_post_abl による E[V] 変化（全変化）
+    2) v_token_only_forward     : S_pre_clean + S_V_abl + S_post_clean による E[V] 変化（V 数字項のみ介入）
+    3) post_v_tokens_only_back  : S_pre_clean + S_V_clean + S_post_abl による E[V] 変化（V 後項のみ介入）
+- pre_A での除去がほぼ完全に後者（post_v_tokens_only_back）を通じて E[V] を動かし、
+  V 数字トークン項自体は因果マスクにより不変（0.0）であることを数値と図 3 で示す。
 """
 
 from __future__ import annotations
@@ -23,60 +31,178 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import torch
+import torch.nn.functional as F
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from followup_core.hooks import subspace_ablate
-from followup_core.paths import (
-    FOLLOWUP_ROOT,
-    POST_ICLR_ROOT,
-    ensure_post_iclr_imports,
-)
-from followup_core.readout import (
-    digit_distribution,
-    joint81_expected,
-    verify_single_token_digits,
-)
+from followup_core.paths import FOLLOWUP_ROOT, POST_ICLR_ROOT, ensure_post_iclr_imports
+from followup_core.readout import verify_single_token_digits
 from followup_core.runner import FollowupRun, make_run_id
 from followup_core.sites import resolve_site
 
 ensure_post_iclr_imports()
 import u0_model
 import u0_stats
+from affective_empathy_eval.models.hooks import ActivationHookManager
+from affective_empathy_eval.prompts import get_generation_stage_tokens
 
 
-def _fit_rank2_direction_per_layer(
+def _expected_v_from_mean_ll(mean_ll: np.ndarray, v_values: np.ndarray) -> float:
+    ll = np.asarray(mean_ll, dtype=np.float64)
+    shifted = ll - np.max(ll)
+    ex = np.exp(shifted)
+    probs = ex / np.sum(ex)
+    return float(np.sum(probs * np.asarray(v_values, dtype=np.float64)))
+
+
+def decompose_joint81_v_shift(
+    per_token_ll_clean: np.ndarray,
+    per_token_ll_abl: np.ndarray,
+    v_token_idx: int,
+    v_values: np.ndarray,
+) -> dict[str, float]:
+    """81 候補のトークン単位対数尤度 (81, m) から、E[V] の変化を V 数字項と V より後の項へ厳密分解する。"""
+    c_ll = np.asarray(per_token_ll_clean, dtype=np.float64)
+    a_ll = np.asarray(per_token_ll_abl, dtype=np.float64)
+    if c_ll.shape != a_ll.shape or c_ll.ndim != 2:
+        raise ValueError(
+            f"per_token_ll は同形の 2 次元 (K, m): {c_ll.shape} vs {a_ll.shape}"
+        )
+    _, m = c_ll.shape
+    jv = int(v_token_idx)
+    if not (0 <= jv < m):
+        raise ValueError(f"v_token_idx={jv} が候補トークン長 m={m} の範囲外")
+
+    s_pre_c = c_ll[:, :jv].sum(axis=1) / m
+    s_v_c = c_ll[:, jv] / m
+    s_post_c = c_ll[:, jv + 1 :].sum(axis=1) / m
+
+    s_pre_a = a_ll[:, :jv].sum(axis=1) / m
+    s_v_a = a_ll[:, jv] / m
+    s_post_a = a_ll[:, jv + 1 :].sum(axis=1) / m
+
+    ev_clean = _expected_v_from_mean_ll(s_pre_c + s_v_c + s_post_c, v_values)
+    ev_abl_total = _expected_v_from_mean_ll(s_pre_a + s_v_a + s_post_a, v_values)
+    ev_v_only = _expected_v_from_mean_ll(s_pre_c + s_v_a + s_post_c, v_values)
+    ev_post_v_only = _expected_v_from_mean_ll(s_pre_c + s_v_c + s_post_a, v_values)
+
+    shift_total = ev_abl_total - ev_clean
+    shift_v_only = ev_v_only - ev_clean
+    shift_post_v_only = ev_post_v_only - ev_clean
+    max_abs_v_ll_diff = float(np.max(np.abs(a_ll[:, jv] - c_ll[:, jv])))
+    max_abs_post_v_ll_diff = (
+        float(np.max(np.abs(a_ll[:, jv + 1 :] - c_ll[:, jv + 1 :])))
+        if jv + 1 < m
+        else 0.0
+    )
+
+    return {
+        "ev_clean": float(ev_clean),
+        "ev_abl_total": float(ev_abl_total),
+        "ev_v_token_only": float(ev_v_only),
+        "ev_post_v_only": float(ev_post_v_only),
+        "shift_total": float(shift_total),
+        "shift_v_token_only": float(shift_v_only),
+        "shift_post_v_only": float(shift_post_v_only),
+        "residual_interaction": float(shift_total - shift_v_only - shift_post_v_only),
+        "max_abs_v_token_ll_diff": max_abs_v_ll_diff,
+        "max_abs_post_v_ll_diff": max_abs_post_v_ll_diff,
+    }
+
+
+def _score_per_token_ll_joint81(
+    engine: Any,
+    prep: Any,
+    *,
+    layers: list[int],
+    positions: list[int],
+    patch: np.ndarray | None = None,
+) -> tuple[np.ndarray, int]:
+    """81 候補の各トークン対数尤度 (81, m) と候補内 V 数字位置 v_token_idx を返す。"""
+    tok = engine.bundle.tokenizer
+    cand_strings = [c["json_str"] for c in engine.candidates]
+    seqs, starts, length, pad_id = u0_model.build_joint_batch(
+        tok, prep.prompt, cand_strings, engine.numerics.pad_to
+    )
+    cand_lens = [len(ids) - st for ids, st in zip(seqs, starts, strict=True)]
+    if len(set(cand_lens)) != 1:
+        raise ValueError(f"候補トークン長が一定でない: {set(cand_lens)}")
+    m = cand_lens[0]
+
+    # 候補内 V 数字トークン位置をテンプレートから同定
+    tpl_str = cand_strings[u0_model.TEMPLATE_CANDIDATE_INDEX]
+    tpl_toks = tok.encode(tpl_str, add_special_tokens=False)
+    offsets = get_generation_stage_tokens(tpl_toks, tok, candidate_str=tpl_str)
+    v_token_idx = int(offsets["V_value"])
+
+    device = next(engine.bundle.model.parameters()).device
+    inp, att = u0_model._pad_tensors(seqs, length, pad_id, device)
+
+    def _forward_ctx():
+        hm = ActivationHookManager(engine.bundle.adapter)
+        for i, li in enumerate(layers):
+            hm.register_patch_hook(
+                layer_idx=int(li),
+                patch_tensor=torch.tensor(patch[:, i], device=engine.bundle.device),
+                token_indices=list(positions),
+                hook_point=engine.hook_point,
+            )
+        return hm
+
+    with torch.no_grad():
+        if patch is not None:
+            with _forward_ctx():
+                outputs = engine.bundle.model(input_ids=inp, attention_mask=att)
+        else:
+            outputs = engine.bundle.model(input_ids=inp, attention_mask=att)
+        logits = outputs.logits
+        min_step = max(0, min(starts) - 1)
+        log_probs = F.log_softmax(logits[:, min_step:-1, :].float(), dim=-1)
+
+    per_tok = np.zeros((len(seqs), m), dtype=np.float64)
+    for i, (ids, c_start) in enumerate(zip(seqs, starts, strict=True)):
+        for j, tid in enumerate(ids[c_start:]):
+            rel = (c_start - 1 + j) - min_step
+            per_tok[i, j] = float(log_probs[i, rel, tid].item())
+    return per_tok, v_token_idx
+
+
+def _fit_rank1_direction_per_layer(
     h_cli: np.ndarray, h_neu: np.ndarray
 ) -> tuple[np.ndarray, np.ndarray]:
     """(N_fit, L, T, D) の Clinical/Neutral 差分から各 (L, T) の正規直交基底 Q (L, T, D, 1) と μ を推定。"""
-    diff = (h_cli - h_neu).mean(axis=0)  # (L, T, D)
-    mu = h_neu.mean(axis=0)  # (L, T, D)
+    diff = (h_cli - h_neu).mean(axis=0)
+    mu = h_neu.mean(axis=0)
     norms = np.linalg.norm(diff, axis=-1, keepdims=True)
     q = diff / np.clip(norms, 1e-8, None)
-    return q[..., None].astype(np.float32), mu.astype(
-        np.float32
-    )  # (L, T, D, 1), (L, T, D)
+    return q[..., None].astype(np.float32), mu.astype(np.float32)
 
 
 def _plot_fig3(summary_df: pd.DataFrame, out_png: Path, out_pdf: Path) -> None:
-    fig, ax = plt.subplots(figsize=(7.2, 4.2))
+    fig, ax = plt.subplots(figsize=(8.2, 4.4))
     x = np.arange(len(summary_df))
-    ax.bar(x, summary_df["toward_neutral_V"], color=["#E45756", "#4C78A8"], width=0.55)
-    yerr_lo = summary_df["toward_neutral_V"] - summary_df["ci_lower"]
-    yerr_hi = summary_df["ci_upper"] - summary_df["toward_neutral_V"]
+    colors = ["#E45756", "#4C78A8", "#F58518"]
+    ax.bar(
+        x, summary_df["toward_neutral_V"], color=colors[: len(summary_df)], width=0.55
+    )
+    yerr_lo = np.maximum(summary_df["toward_neutral_V"] - summary_df["ci_lower"], 0.0)
+    yerr_hi = np.maximum(summary_df["ci_upper"] - summary_df["toward_neutral_V"], 0.0)
     ax.errorbar(
         x,
         summary_df["toward_neutral_V"],
-        yerr=[np.maximum(yerr_lo, 0), np.maximum(yerr_hi, 0)],
+        yerr=[yerr_lo, yerr_hi],
         fmt="none",
         color="black",
         capsize=4,
     )
     ax.axhline(0.0, color="black", linewidth=1.0)
     ax.set_xticks(x)
-    ax.set_xticklabels(summary_df["readout"], fontsize=10)
-    ax.set_ylabel("Apparent V-axis Toward-Neutral Shift (pre_A ablation)")
-    ax.set_title("B3: Backward Pathway Artifact Under Joint81 vs. Single-Token Readout")
+    ax.set_xticklabels(summary_df["component"], fontsize=9)
+    ax.set_ylabel("V-axis Toward-Neutral Shift Under pre_A Ablation")
+    ax.set_title(
+        "B3: Decomposition of Joint81 E[V] Shift (Forward V-Token vs. Backward Post-V Terms)"
+    )
     fig.tight_layout()
     fig.savefig(out_png, dpi=180)
     fig.savefig(out_pdf)
@@ -132,6 +258,7 @@ def run_b3(
             "dataset": dataset,
             "phase": phase,
             "dry_run": dry_run,
+            "design": "joint81_per_token_ll_decomposition",
         },
     ) as run:
         bundle = u0_model.load_pinned_model(
@@ -152,6 +279,7 @@ def run_b3(
             numerics=numerics,
         )
         layers = list(site.window_layers)
+        v_values = np.array([c["valence"] for c in engine.candidates], dtype=np.float64)
 
         # Fit 部分空間（pre_A window-window）
         h_cli_fit, h_neu_fit = [], []
@@ -163,12 +291,13 @@ def run_b3(
             h_cli_fit.append(engine.capture_site(pc, layers, pos_c))
             h_neu_fit.append(engine.capture_site(pn, layers, pos_n))
 
-        q_arr, mu_arr = _fit_rank2_direction_per_layer(
+        q_arr, mu_arr = _fit_rank1_direction_per_layer(
             np.stack(h_cli_fit), np.stack(h_neu_fit)
         )
 
-        # Eval: (a) 同時尤度 V 読み取り vs (b) 単一トークン V 読み取り
-        tn_joint81, tn_single_tok = [], []
+        # Eval: 81 候補のトークン単位対数尤度から V 数字項 vs V 後項を厳密分解
+        tn_total, tn_v_only, tn_post_v_only = [], [], []
+        max_v_ll_diffs, max_post_ll_diffs = [], []
         pair_rows: list[dict[str, Any]] = []
 
         for _, r in eval_df.iterrows():
@@ -176,76 +305,62 @@ def run_b3(
             t_neu = str(r["text_neutral"])
             p_cli_a = engine.prepare(t_cli, task="self", stage="pre_A")
             p_neu_a = engine.prepare(t_neu, task="self", stage="pre_A")
-            p_cli_v = engine.prepare(t_cli, task="self", stage="pre_V")
-            p_neu_v = engine.prepare(t_neu, task="self", stage="pre_V")
             pos_a = engine.site_positions(p_cli_a, int(b3_cfg["span_len"]))
 
-            # (a) 同時尤度（row-wise pre_A ablation）
-            rows_cli = engine.capture_site_rows(p_cli_a, layers, pos_a)  # (B, L, T, D)
-            # h' = h - Q Q^T (h - mu)
+            rows_cli = engine.capture_site_rows(p_cli_a, layers, pos_a)  # (81, L, T, D)
             patched = rows_cli.copy()
             for li in range(len(layers)):
                 for ti in range(len(pos_a)):
-                    q = q_arr[li, ti]  # (D, 1)
-                    mu = mu_arr[li, ti]  # (D,)
+                    q = q_arr[li, ti]
+                    mu = mu_arr[li, ti]
                     centered = rows_cli[:, li, ti, :] - mu
                     patched[:, li, ti, :] = (
                         rows_cli[:, li, ti, :] - (centered @ q) @ q.T
                     )
 
-            j_cli = joint81_expected(
+            ll_cli_clean, v_idx = _score_per_token_ll_joint81(
                 engine, p_cli_a, layers=layers, positions=pos_a, patch=None
-            ).ev
-            j_neu = joint81_expected(
-                engine, p_neu_a, layers=layers, positions=pos_a, patch=None
-            ).ev
-            j_abl = joint81_expected(
+            )
+            ll_cli_abl, _ = _score_per_token_ll_joint81(
                 engine, p_cli_a, layers=layers, positions=pos_a, patch=patched
-            ).ev
-            sgn_j = 1.0 if (j_cli - j_neu) >= 0 else -1.0
-            tn_j = sgn_j * (j_cli - j_abl)
+            )
+            ll_neu_clean, _ = _score_per_token_ll_joint81(
+                engine, p_neu_a, layers=layers, positions=pos_a, patch=None
+            )
 
-            # (b) 単一トークン V 読み取り（pre_V プレフィックスに pre_A 位置のフックを渡す）
-            # pre_A の位置は pre_V プレフィックス長より後ろのため、構造的に V ロジットへ影響しない
-            hooks_pre_a = [
-                (
-                    layers[li],
-                    [pos_a[ti]],
-                    subspace_ablate(q_arr[li, ti], mu_arr[li, ti]),
-                )
-                for li in range(len(layers))
-                for ti in range(len(pos_a))
-            ]
-            st_cli = digit_distribution(
-                p_cli_v, "V", engine=engine, pad_to=int(b3_cfg["pad_to"])
-            ).expected
-            st_neu = digit_distribution(
-                p_neu_v, "V", engine=engine, pad_to=int(b3_cfg["pad_to"])
-            ).expected
-            st_abl = digit_distribution(
-                p_cli_v,
-                "V",
-                engine=engine,
-                hooks=hooks_pre_a,
-                pad_to=int(b3_cfg["pad_to"]),
-            ).expected
-            sgn_s = 1.0 if (st_cli - st_neu) >= 0 else -1.0
-            tn_s = sgn_s * (st_cli - st_abl)
+            ev_neu = _expected_v_from_mean_ll(ll_neu_clean.mean(axis=1), v_values)
+            dec = decompose_joint81_v_shift(ll_cli_clean, ll_cli_abl, v_idx, v_values)
+            sgn = 1.0 if (dec["ev_clean"] - ev_neu) >= 0.0 else -1.0
 
-            tn_joint81.append(tn_j)
-            tn_single_tok.append(tn_s)
+            # toward_neutral = sgn * (ev_clean - ev_after) = -sgn * shift
+            t_tot = float(-sgn * dec["shift_total"])
+            t_v = float(-sgn * dec["shift_v_token_only"])
+            t_post = float(-sgn * dec["shift_post_v_only"])
+
+            tn_total.append(t_tot)
+            tn_v_only.append(t_v)
+            tn_post_v_only.append(t_post)
+            max_v_ll_diffs.append(dec["max_abs_v_token_ll_diff"])
+            max_post_ll_diffs.append(dec["max_abs_post_v_ll_diff"])
+
             pair_rows.append(
                 {
                     "pair_id": r["pair_id"],
-                    "joint81_toward_neutral_V": float(tn_j),
-                    "single_token_toward_neutral_V": float(tn_s),
+                    "natural_sign": sgn,
+                    "toward_neutral_total": t_tot,
+                    "toward_neutral_v_token_only": t_v,
+                    "toward_neutral_post_v_only": t_post,
+                    "residual_interaction": float(-sgn * dec["residual_interaction"]),
+                    "max_abs_v_token_ll_diff": dec["max_abs_v_token_ll_diff"],
+                    "max_abs_post_v_ll_diff": dec["max_abs_post_v_ll_diff"],
                 }
             )
 
         res_rows: list[dict[str, Any]] = []
         for label, vals in (
-            ("joint81_mean_ll", tn_joint81),
-            ("single_token_digit", tn_single_tok),
+            ("total_joint81", tn_total),
+            ("v_token_only_forward", tn_v_only),
+            ("post_v_tokens_only_backward", tn_post_v_only),
         ):
             arr = np.asarray(vals, dtype=np.float64)
             b = u0_stats.bootstrap_many(
@@ -259,7 +374,7 @@ def run_b3(
                     "model": model_key,
                     "dataset": dataset,
                     "phase": phase,
-                    "readout": label,
+                    "component": label,
                     "n_eval": len(arr),
                     "toward_neutral_V": float(b["estimate"]),
                     "ci_lower": float(b["ci_lower"]),
@@ -267,6 +382,10 @@ def run_b3(
                     "max_abs_shift": float(np.max(np.abs(arr))),
                 }
             )
+
+        tot_est = res_rows[0]["toward_neutral_V"]
+        post_est = res_rows[2]["toward_neutral_V"]
+        backward_share = float(post_est / tot_est) if abs(tot_est) > 1e-12 else None
 
         summary_df = pd.DataFrame(res_rows)
         summary_df.to_csv(run.path("b3_backward_pathway.csv"), index=False)
@@ -278,7 +397,13 @@ def run_b3(
         )
         run.write_json(
             "b3_summary.json",
-            {"elapsed_sec": round(time.perf_counter() - t0, 2), "rows": res_rows},
+            {
+                "elapsed_sec": round(time.perf_counter() - t0, 2),
+                "backward_pathway_share": backward_share,
+                "max_abs_v_token_ll_diff_overall": float(max(max_v_ll_diffs)),
+                "max_abs_post_v_ll_diff_overall": float(max(max_post_ll_diffs)),
+                "rows": res_rows,
+            },
         )
         print(f"[B3 OK] {run.out_dir} ({time.perf_counter() - t0:.1f}s)")
         return run.out_dir
@@ -286,7 +411,7 @@ def run_b3(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="B3: Backward pathway verification (pre_A ablation on V readout)"
+        description="B3: Backward pathway decomposition of Joint81 E[V] shift under pre_A ablation"
     )
     parser.add_argument(
         "--model", type=str, required=True, choices=["qwen1.5b", "qwen7b", "llama8b"]

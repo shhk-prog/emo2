@@ -255,10 +255,12 @@ class FollowupHookContext:
         specs: list[tuple[int, list[int] | int | str, InterventionOp]],
         *,
         adapter: Any | None = None,
+        allow_out_of_range: bool = False,
     ):
         self.model = model
         self.specs = specs
         self.adapter = adapter
+        self.allow_out_of_range = bool(allow_out_of_range)
         self._handles: list[Any] = []
 
     def _resolve_layer_module(self, layer_idx: int) -> torch.nn.Module:
@@ -278,7 +280,12 @@ class FollowupHookContext:
         for layer_idx, positions, op in self.specs:
             mod = self._resolve_layer_module(layer_idx)
 
-            def _make_hook(pos_spec: list[int] | int | str, op_fn: InterventionOp):
+            def _make_hook(
+                li: int,
+                pos_spec: list[int] | int | str,
+                op_fn: InterventionOp,
+                allow_oor: bool,
+            ):
                 def _hook(_module, _inputs, output):
                     is_tuple = isinstance(output, tuple)
                     hidden = output[0] if is_tuple else output
@@ -289,10 +296,19 @@ class FollowupHookContext:
                         idx_list = [pos_spec]
                     else:
                         idx_list = [int(p) for p in pos_spec]
-                    # 対象位置が範囲外（例: KV キャッシュ使用時の 1 トークン生成ステップ）は末尾適用かスキップ
-                    valid = [p for p in idx_list if 0 <= p < seq_len]
-                    if not valid:
-                        return output
+                    out_of_range = [p for p in idx_list if not (0 <= p < seq_len)]
+                    if out_of_range:
+                        if not allow_oor:
+                            raise IndexError(
+                                f"フック位置 {out_of_range} が系列長 {seq_len} の範囲外 (layer={li})。"
+                                "KV キャッシュ生成で意図的にスキップする場合のみ "
+                                "allow_out_of_range=True を明示指定すること。"
+                            )
+                        valid = [p for p in idx_list if 0 <= p < seq_len]
+                        if not valid:
+                            return output
+                    else:
+                        valid = idx_list
                     slice_h = hidden[:, valid, :]
                     new_slice = op_fn(slice_h)
                     if new_slice is slice_h or torch.equal(new_slice, slice_h):
@@ -303,7 +319,11 @@ class FollowupHookContext:
 
                 return _hook
 
-            self._handles.append(mod.register_forward_hook(_make_hook(positions, op)))
+            self._handles.append(
+                mod.register_forward_hook(
+                    _make_hook(int(layer_idx), positions, op, self.allow_out_of_range)
+                )
+            )
         return self
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:

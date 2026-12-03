@@ -1,10 +1,10 @@
 """フェーズ A：転移評価・仮説判定・答えのコピー検査（主角）モジュール。
 
-仕様（実装計画書 §4・§7）:
+仕様（実装計画書 §4・§7・レビュー修正 4）:
 - 実行時に a_prereg.yaml の SHA-256 を照合し、不一致なら即座に停止する。
-- Self 全状態置換（上限）、Q_Self、Q_Reader、Q_Writer、ランダム部分空間×5 のシフトから
-  β、転移率 ρ_X = β_X / β_Self、95% CI、仮説判定（H-shared / H-partial / H-distinct / not_evaluable）を算出する。
-- A-format 用に部分空間 Q と出力層数字トークン埋め込み方向 W_digits の主角（度数）を計算する。
+- A1 合格条件は「β_Full CI 下限 > 0」「β_Self CI 下限 > max(0, β_Random CI 上限)」に加え、
+  「β_Self / β_Full の 95% CI 下限 >= a1_min_ratio_to_full（既定 0.5）」を必須とする。
+- 課題非特異の判定は ρ_Reader − ρ_Writer のペア単位 bootstrap 95% CI で行う。
 """
 
 from __future__ import annotations
@@ -16,7 +16,12 @@ import numpy as np
 import yaml
 from followup_core.hooks import validate_orthonormal_basis
 from followup_core.runner import verify_prereg_hash
-from followup_core.stats import classify_transfer_hypothesis, ratio_ci, slope_beta
+from followup_core.stats import (
+    classify_transfer_hypothesis,
+    ratio_ci,
+    ratio_diff_ci,
+    slope_beta,
+)
 
 
 def principal_angles_deg(q_a: np.ndarray, q_b: np.ndarray) -> dict[str, Any]:
@@ -66,9 +71,11 @@ def evaluate_transfer_summary(
     shifts_writer: np.ndarray | None = None,
     ablate_reader: np.ndarray | None = None,
     ablate_self: np.ndarray | None = None,
-    a1_min_beta_ci_lower: float = 0.0,
+    a1_min_ratio_to_full: float = 0.5,
     margin_low: float = 0.8,
     margin_high: float = 1.2,
+    distinct_upper_bound: float = 0.2,
+    task_diff_margin: float = 0.2,
     n_boot: int = 1000,
     seed: int = 42,
 ) -> dict[str, Any]:
@@ -89,13 +96,38 @@ def evaluate_transfer_summary(
         else None
     )
 
-    a1_passed = bool(
-        b_self.get("evaluable")
-        and b_self["ci_lower"] is not None
-        and float(b_self["ci_lower"]) > float(a1_min_beta_ci_lower)
-        and (
-            b_rand["ci_upper"] is None
-            or float(b_self["ci_lower"]) > float(b_rand["ci_upper"])
+    # A1 合格条件: (1) β_Full CI下限 > 0, (2) β_Self CI下限 > max(0, β_Random CI上限),
+    #              (3) β_Self / β_Full の CI下限 >= a1_min_ratio_to_full (既定 0.5)
+    ratio_self_to_full = ratio_ci(
+        shifts_self, shifts_full, nat, n_boot=n_boot, seed=seed
+    )
+    a1_checks = {
+        "full_positive": bool(
+            b_full.get("evaluable")
+            and b_full["ci_lower"] is not None
+            and float(b_full["ci_lower"]) > 0.0
+        ),
+        "self_gt_random": bool(
+            b_self.get("evaluable")
+            and b_self["ci_lower"] is not None
+            and float(b_self["ci_lower"]) > 0.0
+            and (
+                b_rand["ci_upper"] is None
+                or float(b_self["ci_lower"]) > float(b_rand["ci_upper"])
+            )
+        ),
+        "self_ratio_to_full_ok": bool(
+            ratio_self_to_full.get("evaluable")
+            and ratio_self_to_full["ci_lower"] is not None
+            and float(ratio_self_to_full["ci_lower"]) >= float(a1_min_ratio_to_full)
+        ),
+        "min_ratio_to_full_threshold": float(a1_min_ratio_to_full),
+    }
+    a1_passed = all(
+        (
+            a1_checks["full_positive"],
+            a1_checks["self_gt_random"],
+            a1_checks["self_ratio_to_full_ok"],
         )
     )
 
@@ -106,14 +138,23 @@ def evaluate_transfer_summary(
         if shifts_writer is not None
         else None
     )
+    rho_reader_minus_writer = (
+        ratio_diff_ci(
+            shifts_reader, shifts_writer, shifts_self, nat, n_boot=n_boot, seed=seed
+        )
+        if shifts_writer is not None
+        else None
+    )
 
     decision = classify_transfer_hypothesis(
         a1_passed=a1_passed,
         rho_reader=rho_reader,
         rho_random=rho_random,
-        rho_writer=rho_writer,
+        rho_reader_minus_writer=rho_reader_minus_writer,
         margin_low=margin_low,
         margin_high=margin_high,
+        distinct_upper_bound=distinct_upper_bound,
+        task_diff_margin=task_diff_margin,
     )
 
     a3_ablation: dict[str, Any] = {}
@@ -132,6 +173,8 @@ def evaluate_transfer_summary(
         "axis": axis,
         "n_pairs": len(nat),
         "a1_passed": a1_passed,
+        "a1_checks": a1_checks,
+        "ratio_self_to_full": ratio_self_to_full,
         "betas": {
             "full_replace": b_full,
             "Q_Self": b_self,
@@ -143,6 +186,7 @@ def evaluate_transfer_summary(
             "rho_Reader": rho_reader,
             "rho_Writer": rho_writer,
             "rho_Random": rho_random,
+            "rho_Reader_minus_Writer": rho_reader_minus_writer,
         },
         "a3_ablation": a3_ablation,
         "decision": decision,

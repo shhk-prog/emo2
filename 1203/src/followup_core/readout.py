@@ -140,14 +140,31 @@ def compute_digit_readout_from_logits(
 
 
 def build_va_prefix(prompt: str, axis: str, *, generated_v: int | None = None) -> str:
-    """pre_V または pre_A 直前までの JSON プレフィックス文字列を構築する。"""
+    """pre_V または pre_A 直前までの JSON プレフィックス文字列を構築する。
+
+    ICLR 版・post_iclr の候補書式 ``{"valence":5,"arousal":5}``（空白なし）と厳密に一致させる。
+    """
     if axis == "V":
-        return f'{prompt}{{"valence": '
+        return f'{prompt}{{"valence":'
     if axis == "A":
         v = 5 if generated_v is None else int(generated_v)
         if not (1 <= v <= 9):
             raise ValueError(f"generated_v は 1〜9 の整数: {v}")
-        return f'{prompt}{{"valence": {v}, "arousal": '
+        return f'{prompt}{{"valence":{v},"arousal":'
+    raise ValueError(f"axis が不正: {axis!r} ('V' または 'A')")
+
+
+def build_va_template_candidate(
+    axis: str, *, generated_v: int | None = None, dummy_digit: int = 5
+) -> str:
+    """ICLR 版・post_iclr と同一書式のテンプレート候補文字列 ``{"valence":<v>,"arousal":<a>}`` を返す。"""
+    if axis == "V":
+        return f'{{"valence":{int(dummy_digit)},"arousal":5}}'
+    if axis == "A":
+        v = 5 if generated_v is None else int(generated_v)
+        if not (1 <= v <= 9):
+            raise ValueError(f"generated_v は 1〜9 の整数: {v}")
+        return f'{{"valence":{v},"arousal":{int(dummy_digit)}}}'
     raise ValueError(f"axis が不正: {axis!r} ('V' または 'A')")
 
 
@@ -212,6 +229,18 @@ def digit_distribution(
         if not prefix_ids:
             raise ValueError("プレフィックスが 0 トークンに符号化された")
         pos = len(prefix_ids) - 1
+        if verify_template_pos:
+            suffix = '5,"arousal":5}' if axis == "V" else "5}"
+            full_ids = [
+                int(x)
+                for x in tokenizer.encode(prefix_str + suffix, add_special_tokens=False)
+            ]
+            if full_ids[: len(prefix_ids)] != prefix_ids:
+                raise ValueError(
+                    f"prefix とテンプレート結合列の先頭トークンが一致しない (axis={axis!r}, pos={pos})。"
+                    "境界でトークン統合が起きている可能性がある。"
+                )
+            verify_pre_axis_position(tokenizer, full_ids, pos, expected_digit="5")
 
     pad_id = (
         tokenizer.pad_token_id
@@ -271,7 +300,7 @@ def arousal_after_generated_v(
         engine=engine,
         hooks=hooks_v,
         pad_to=pad_to,
-        verify_template_pos=False,
+        verify_template_pos=True,
     )
     if sampling:
         rng = np.random.default_rng(int(seed))
@@ -293,7 +322,7 @@ def arousal_after_generated_v(
         hooks=hooks_a,
         generated_v=v_gen,
         pad_to=pad_to,
-        verify_template_pos=False,
+        verify_template_pos=True,
     )
     return {
         "generated_v": v_gen,

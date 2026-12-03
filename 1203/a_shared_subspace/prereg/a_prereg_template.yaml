@@ -35,6 +35,9 @@ readout:
 
 decision_rules:
   equivalence_margin: [0.8, 1.2]
+  a1_min_ratio_to_full: 0.5          # β_Self / β_Full の 95% CI 下限が 0.5 以上を要求
+  distinct_upper_bound: 0.2          # H-distinct はランダム重なりかつ CI 上限 <= 0.2 のみ
+  task_diff_equivalence_margin: 0.2  # |ρ_Reader - ρ_Writer| の 95% CI が [-0.2, 0.2] 内で課題非特異
   bootstrap_n: 1000
   bootstrap_seed: 42
   ci_level: 0.95
@@ -42,8 +45,11 @@ decision_rules:
   hypotheses:
     H-shared: "rho_Reader 95% CI inside [0.8, 1.2]"
     H-partial: "rho_Reader CI lower > rho_Random CI upper and CI upper < 0.8"
-    H-distinct: "rho_Reader CI lower <= rho_Random CI upper (given A1 passed)"
-    task_nonspecific: "rho_Reader and rho_Writer 95% CIs overlap"
+    H-distinct: "rho_Reader CI lower <= rho_Random CI upper and CI upper <= 0.2 (given A1 passed)"
+    self_subspace_insufficient: "rho_Reader CI lower > 1.2 (Self subspace estimation insufficient)"
+    undecided_boundary: "rho_Reader CI lower > rho_Random CI upper but straddles 0.8 or 1.2"
+    inconclusive_wide_ci: "rho_Reader CI lower <= rho_Random CI upper but CI upper > 0.2"
+    task_nonspecific: "(rho_Reader - rho_Writer) 95% CI inside [-0.2, 0.2]"
 
 datasets:
   design_and_fit:

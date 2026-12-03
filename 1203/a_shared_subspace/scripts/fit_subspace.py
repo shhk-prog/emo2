@@ -150,6 +150,93 @@ class _OrthogonalSubspaceModule(nn.Module):
         return self.proj.weight  # (d, k), Q^T Q == I_k
 
 
+def make_contextual_residual_logits_fn(
+    model: nn.Module,
+    layer_idx: int,
+    positions: int | list[int],
+    input_ids: torch.Tensor,
+    attention_mask: torch.Tensor,
+    digit_token_ids: list[int],
+    *,
+    adapter: Any | None = None,
+) -> Callable[[torch.Tensor], torch.Tensor]:
+    """DAS 学習用の微分可能な残余層通過ロジット関数（レビュー修正 5）。
+
+    近道の logit lens（層 L から直接 lm_head）は禁止する。本関数は、他トークン位置の隠れ状態と
+    文脈（RoPE・Attention マスク）をすべて実モデル通りに保持したまま、層 ``layer_idx`` の
+    ``positions`` のみを微分可能テンソル ``h_patched`` に差し替えて残余層（layer_idx+1..L-1）
+    と最終正規化・lm_head を通すことで、数字 1〜9 のロジット (B, 9) を返す。
+    """
+    if adapter is not None and hasattr(adapter, "get_layer_module"):
+        target_mod = adapter.get_layer_module(int(layer_idx))
+    elif hasattr(model, "model") and hasattr(model.model, "layers"):
+        target_mod = model.model.layers[int(layer_idx)]
+    elif hasattr(model, "transformer") and hasattr(model.transformer, "h"):
+        target_mod = model.transformer.h[int(layer_idx)]
+    elif hasattr(model, "layers"):
+        target_mod = model.layers[int(layer_idx)]
+    else:
+        raise AttributeError("モデルの層モジュールを解決できません")
+
+    bsz, seq_len = input_ids.shape
+    pos_list = (
+        [int(positions)] * bsz
+        if isinstance(positions, int)
+        else [int(p) for p in positions]
+    )
+    if len(pos_list) != bsz:
+        raise ValueError(f"positions 長 ({len(pos_list)}) とバッチ長 ({bsz}) が不一致")
+    if any(not (0 <= p < seq_len) for p in pos_list):
+        raise IndexError(f"positions={pos_list} が入力系列長 {seq_len} の範囲外")
+
+    idx_digits = torch.tensor(
+        digit_token_ids, dtype=torch.long, device=input_ids.device
+    )
+    batch_rows = torch.arange(bsz, device=input_ids.device)
+    pos_t = torch.tensor(pos_list, dtype=torch.long, device=input_ids.device)
+
+    def _forward_with_patched_hidden(
+        h_patched: torch.Tensor,
+        batch_indices: np.ndarray | list[int] | None = None,
+    ) -> torch.Tensor:
+        if batch_indices is not None:
+            idx_b = torch.as_tensor(
+                batch_indices, dtype=torch.long, device=input_ids.device
+            )
+            sub_ids = input_ids[idx_b]
+            sub_att = attention_mask[idx_b]
+            sub_pos = pos_t[idx_b]
+            sub_rows = torch.arange(len(idx_b), device=input_ids.device)
+        else:
+            sub_ids = input_ids
+            sub_att = attention_mask
+            sub_pos = pos_t
+            sub_rows = batch_rows
+
+        if h_patched.shape[0] != sub_ids.shape[0]:
+            raise ValueError(
+                f"h_patched のバッチ長 {h_patched.shape[0]} が入力バッチ長 {sub_ids.shape[0]} と不一致"
+            )
+
+        def _diff_hook(_mod, _inp, output):
+            is_tuple = isinstance(output, tuple)
+            hidden = output[0] if is_tuple else output
+            patched = hidden.clone()
+            patched[sub_rows, sub_pos, :] = h_patched.to(
+                dtype=hidden.dtype, device=hidden.device
+            )
+            return (patched,) + output[1:] if is_tuple else patched
+
+        hdl = target_mod.register_forward_hook(_diff_hook)
+        try:
+            outputs = model(input_ids=sub_ids, attention_mask=sub_att)
+        finally:
+            hdl.remove()
+        return outputs.logits[sub_rows, sub_pos, :][:, idx_digits].float()
+
+    return _forward_with_patched_hidden
+
+
 def fit_das_subspace(
     h_base: np.ndarray,
     h_donor: np.ndarray,
@@ -168,11 +255,18 @@ def fit_das_subspace(
 ) -> dict[str, Any]:
     """DAS 型部分空間学習（KL 損失・Discovery fit 70% / val 30%・早期終了）。
 
+    重要（レビュー修正 5）:
+        ``logits_from_hidden`` には、層 L の状態に最終層 lm_head を直接かける近道（logit lens）を
+        渡してはならない。実モデルの DAS 学習では必ず ``make_contextual_residual_logits_fn`` 等を用い、
+        他トークン位置の文脈を固定したまま残余層（L+1..最終層）を通して数字 1〜9 ロジットを得ること。
+
     Args:
         h_base: (N, d) ベース状態（例: Neutral 活性）。
         h_donor: (N, d) ドナー状態（例: Clinical 活性）。
         target_probs: (N, 9) 目標とする単一トークン数字 1〜9 確率分布。
-        logits_from_hidden: (B, d) -> (B, 9) の微分可能なロジット関数（線形ヘッドや残余層）。
+        logits_from_hidden: (B, d) -> (B, 9) の微分可能な残余層通過ロジット関数
+            （fit/val のバッチ添字を引数で受ける場合は ``batch_indices`` 対応、または
+            ``(h_batch, batch_indices)`` の 2 引数関数も許容）。
         rank: 学習する部分空間ランク k。
     """
     sep_log = None
@@ -217,6 +311,16 @@ def fit_das_subspace(
     stale = 0
     epochs_run = 0
 
+    import inspect
+
+    sig = inspect.signature(logits_from_hidden)
+    takes_indices = len(sig.parameters) >= 2
+
+    def _eval_logits(h_batch: torch.Tensor, idx_arr: np.ndarray) -> torch.Tensor:
+        if takes_indices:
+            return logits_from_hidden(h_batch, idx_arr)
+        return logits_from_hidden(h_batch)
+
     for epoch in range(1, int(max_epochs) + 1):
         epochs_run = epoch
         mod.train()
@@ -224,7 +328,7 @@ def fit_das_subspace(
         q = mod.basis()
         delta = hd_fit - hb_fit
         h_patched = hb_fit + (delta @ q) @ q.T
-        log_p = F.log_softmax(logits_from_hidden(h_patched), dim=-1)
+        log_p = F.log_softmax(_eval_logits(h_patched, fit_idx), dim=-1)
         loss = F.kl_div(log_p, tp_fit, reduction="batchmean")
         loss.backward()
         opt.step()
@@ -233,7 +337,7 @@ def fit_das_subspace(
         with torch.no_grad():
             q_v = mod.basis()
             h_val_p = hb_val + ((hd_val - hb_val) @ q_v) @ q_v.T
-            val_log_p = F.log_softmax(logits_from_hidden(h_val_p), dim=-1)
+            val_log_p = F.log_softmax(_eval_logits(h_val_p, val_idx), dim=-1)
             val_kl = float(F.kl_div(val_log_p, tp_val, reduction="batchmean").item())
 
         if val_kl < best_val - 1e-6:

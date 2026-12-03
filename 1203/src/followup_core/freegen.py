@@ -177,7 +177,10 @@ def sample_ratings(
 
         with torch.no_grad():
             if hooks:
-                with FollowupHookContext(model, hooks, adapter=adapter):
+                # model.generate() の KV キャッシュ生成ステップ（seq_len=1）でのみ範囲外位置スキップを明示許可
+                with FollowupHookContext(
+                    model, hooks, adapter=adapter, allow_out_of_range=True
+                ):
                     out_ids = model.generate(**gen_kwargs)
             else:
                 out_ids = model.generate(**gen_kwargs)

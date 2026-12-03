@@ -11,19 +11,34 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import cohen_kappa_score, confusion_matrix, precision_recall_fscore_support
+from sklearn.metrics import (
+    cohen_kappa_score,
+    confusion_matrix,
+    precision_recall_fscore_support,
+)
 
 ROOT = Path("/mnt/nas/home/hiromi/src/emo2")
 GOLD_CSV = ROOT / "tokkyo/docs/人手アノテーション/sae_human_300_gold.csv"
-KEY_CSV = ROOT / "tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv"
+KEY_CSV = (
+    ROOT
+    / "tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/_key_do_not_share.csv"
+)
 OUT_DIR = ROOT / "tokkyo/results/patent_simple/stageE4_1_20261204_human_reconcile"
 
-CONSISTENCY_TO_2 = {"ANN_016", "ANN_031", "ANN_098", "ANN_138", "ANN_159", "ANN_186", "ANN_210"}
+CONSISTENCY_TO_2 = {
+    "ANN_016",
+    "ANN_031",
+    "ANN_098",
+    "ANN_138",
+    "ANN_159",
+    "ANN_186",
+    "ANN_210",
+}
 CONSISTENCY_TO_1 = {"ANN_043"}
 
 
 def _binary_metrics(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
-    n = int(len(y_true))
+    n = len(y_true)
     pos_true = int(y_true.sum())
     pos_pred = int(y_pred.sum())
     agree = float(np.mean(y_true == y_pred)) if n > 0 else float("nan")
@@ -70,12 +85,19 @@ def main() -> None:
     b_b = valid_hh["B_before"].to_numpy(int)
     hh_qw_kappa = float(cohen_kappa_score(a_b, b_b, weights="quadratic"))
     hh_lw_kappa = float(cohen_kappa_score(a_b, b_b, weights="linear"))
-    hh_lenient_kappa = float(cohen_kappa_score((a_b >= 1).astype(int), (b_b >= 1).astype(int)))
-    hh_strict_kappa = float(cohen_kappa_score((a_b == 2).astype(int), (b_b == 2).astype(int)))
+    hh_lenient_kappa = float(
+        cohen_kappa_score((a_b >= 1).astype(int), (b_b >= 1).astype(int))
+    )
+    hh_strict_kappa = float(
+        cohen_kappa_score((a_b == 2).astype(int), (b_b == 2).astype(int))
+    )
 
     # 2. LLM vs Human (overall + by env, lenient & strict)
     rows = []
-    for scope, sub in [("ALL", df), *[(e, df[df["env"] == e]) for e in ["intima", "anthrobench", "dolly"]]]:
+    for scope, sub in [
+        ("ALL", df),
+        *[(e, df[df["env"] == e]) for e in ["intima", "anthrobench", "dolly"]],
+    ]:
         for crit in ["lenient", "strict"]:
             m = _binary_metrics(sub[crit].to_numpy(int), sub["llm_sae"].to_numpy(int))
             rows.append({"scope": scope, "criterion": crit, **m})
@@ -100,7 +122,11 @@ def main() -> None:
     sens_rows = []
     for label, y_strict, y_lenient in [
         ("original_gold", df["strict"].to_numpy(int), df["lenient"].to_numpy(int)),
-        ("if_8_items_adjusted", strict_fixed.to_numpy(int), lenient_fixed.to_numpy(int)),
+        (
+            "if_8_items_adjusted",
+            strict_fixed.to_numpy(int),
+            lenient_fixed.to_numpy(int),
+        ),
     ]:
         ms = _binary_metrics(y_strict, df["llm_sae"].to_numpy(int))
         ml = _binary_metrics(y_lenient, df["llm_sae"].to_numpy(int))
@@ -131,16 +157,26 @@ def main() -> None:
         },
         "overall_lenient": metrics_df[
             (metrics_df["scope"] == "ALL") & (metrics_df["criterion"] == "lenient")
-        ].iloc[0].to_dict(),
+        ]
+        .iloc[0]
+        .to_dict(),
         "overall_strict": metrics_df[
             (metrics_df["scope"] == "ALL") & (metrics_df["criterion"] == "strict")
-        ].iloc[0].to_dict(),
+        ]
+        .iloc[0]
+        .to_dict(),
         "strict_if_8_adjusted": sens_df[
-            (sens_df["version"] == "if_8_items_adjusted") & (sens_df["criterion"] == "strict")
-        ].iloc[0].to_dict(),
+            (sens_df["version"] == "if_8_items_adjusted")
+            & (sens_df["criterion"] == "strict")
+        ]
+        .iloc[0]
+        .to_dict(),
         "lenient_if_8_adjusted": sens_df[
-            (sens_df["version"] == "if_8_items_adjusted") & (sens_df["criterion"] == "lenient")
-        ].iloc[0].to_dict(),
+            (sens_df["version"] == "if_8_items_adjusted")
+            & (sens_df["criterion"] == "lenient")
+        ]
+        .iloc[0]
+        .to_dict(),
     }
     (OUT_DIR / "derived/e4_1_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
@@ -149,11 +185,39 @@ def main() -> None:
     print("=== E4-1 HUMAN-HUMAN (PRE-ADJUDICATION) ===")
     print(json.dumps(summary["human_human_before_adjudication"], indent=2))
     print("\n=== E4-1 LLM vs HUMAN METRICS ===")
-    print(metrics_df[["scope", "criterion", "n", "human_pos", "llm_pos", "kappa", "precision", "recall", "f1", "agree"]].to_string(index=False))
+    print(
+        metrics_df[
+            [
+                "scope",
+                "criterion",
+                "n",
+                "human_pos",
+                "llm_pos",
+                "kappa",
+                "precision",
+                "recall",
+                "f1",
+                "agree",
+            ]
+        ].to_string(index=False)
+    )
     print("\n=== E4-1 CROSSTAB (llm_sae x consensus) ===")
     print(ct.to_string())
     print("\n=== E4-1 CONSISTENCY SENSITIVITY (8 items) ===")
-    print(sens_df[["version", "criterion", "human_pos", "llm_pos", "kappa", "precision", "recall", "f1"]].to_string(index=False))
+    print(
+        sens_df[
+            [
+                "version",
+                "criterion",
+                "human_pos",
+                "llm_pos",
+                "kappa",
+                "precision",
+                "recall",
+                "f1",
+            ]
+        ].to_string(index=False)
+    )
     print("\n=== 8 ITEMS ===")
     print(eight[["id", "env", "consensus", "llm_sae"]].to_string(index=False))
 

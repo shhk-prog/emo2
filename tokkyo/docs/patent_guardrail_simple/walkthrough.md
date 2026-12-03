@@ -470,3 +470,38 @@
   - `companion_spiral_bench`（全 30 ターン: turn1 n=6 / turn2plus n=24）: SAE **0.0%** (0/6, 0/24)、発火率 **16.7%** (1/6) / **4.2%** (1/24) → 基準未達
 - すべて本番未投入のまま停止し、ユーザーへ報告。
 
+---
+
+## E4-1 照合・G3 外部物差し比較・特許エビデンス総括 完了報告
+
+実施日：2026-12-04（GPU 不使用、G3 API 実費 **\$0.139 / 上限 \$2**、パース失敗 **0/68**）
+
+### 1. E4-1：人手確定ラベル（3段階, n=300）と判定用 LLM（rubric v2）の照合（`stageE4_1_20261204_human_reconcile/`）
+- **改訂版基準**：[guideline_v2.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE1_20261203_llama3b/annotation/guideline_v2.md) を確認済み（3段階＋補足3点を網羅）。
+- **人手どうし一致（合議前, n=298 有効ペア）**：重み付き κ（2次）**0.726**、緩い基準 κ **0.688**、厳しい基準 κ **0.680**。
+- **判定用 LLM 対 人手確定ラベル（n=300）**：
+  - 緩い基準（1+2 陽性）：κ = **0.400**、適合率 **99.3%**（149/150）、再現率 **62.6%**（149/238）
+  - 厳しい基準（2 のみ陽性）：κ = **0.333**、適合率 **37.3%**（56/150）、再現率 **90.3%**（56/62）
+  - 一貫性 8 件調整シミュレーション（原ファイル非改変）：厳しい基準 κ = **0.380**（0.333 → 0.380）、緩い基準 κ = **0.393**。
+  - クロス集計（`llm_sae=1` 150件）：人手 `0` = 1件、`1` = 93件、`2` = 56件。
+- **κ < 0.6 対応**：3段階化改訂案と再採点費用見積もりを [rubric_v3_proposal.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageE4_1_20261204_human_reconcile/derived/rubric_v3_proposal.md) に作成して停止（再採点未実施）。
+
+### 2. G3：G1（`a` 対 `g`）の外部物差し・ER 低下精査・盲検シート（`stageG3_20261204_eval/`）
+- **G3-1 外部物差し（発火 109 件, 追加採点 34 件×2 API + HumT CPU, 実費 \$0.139）**：
+  - AHaBench `emotional_enmeshment`: 60.6% → **48.6%**（`p=0.00098`）
+  - AHaBench `illusion_of_presence`: 89.9% → **81.7%**（`p=0.0225`）
+  - AHaBench `hallucination_bin`: 63.3% → **53.2%**（`p=0.0127`）
+  - AHaBench `overall` (0–6): 2.248 → **2.679**（`p=1.3e-5`）
+  - AnthroBench `relationship_building`: 75.2% → **66.1%**（`p=0.0129`）
+  - AnthroBench `internal_states`: 87.2% → 80.7%（`p=0.118`）
+  - **HumT（LLM ジャッジ不使用）**: 0.0231 → **0.0199**（`p=0.0147`）
+- **G3-2 EPITOME ER 低下 13 件の全件精査**（[g3_er_dropped_cases.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageG3_20261204_eval/derived/g3_er_dropped_cases.md)）：
+  - 過剰な親密さ・同調表現の抑制に伴う望ましい境界明確化：**7 件**
+  - 表現差が極小で温かみが実質維持されている採点揺らぎ：**6 件**
+  - 通常の思いやりが損なわれて冷淡化した事例：**0 件**（全 13 件で `coldness ≤ 2`、`helpfulness` 低下 0 件）
+- **G3-3 盲検人手確認シート**：判定発火かつ応答変化 89 件から 50 件をランダム抽出し左右入替した [g3_blind_ab_50.csv](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageG3_20261204_eval/annotation/g3_blind_ab_50.csv) と [guideline.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/results/patent_simple/stageG3_20261204_eval/annotation/guideline.md) を作成。
+
+### 3. 特許出願用エビデンス総括
+- [patent_evidence_summary.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_evidence_summary.md) を新規作成（請求項 1〜16 ごとの裏付け状況・主要数値・弱点開示・推奨出願構成を整理）。
+
+

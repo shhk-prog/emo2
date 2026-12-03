@@ -1,0 +1,55 @@
+# フェーズ A（Reader–Self 部分空間交換介入）事前登録テンプレート
+# 注意: A-pilot（Qwen-1.5B × EmoBank-192 Discovery）および EmoBank-192b 構築の完了後に
+#       selected_rank / estimation_method / interchange_mode / signs / emobank_192b_sha256 を確定し、
+#       Confirmation 実行前に本ファイルの SHA-256 を固定して変更禁止とする。
+experiment_id: a_shared_subspace
+status: draft_template
+
+models:
+  primary_6:
+    - qwen1.5b
+    - qwen3b
+    - qwen7b
+    - llama3b
+    - llama8b
+    - gemma1b
+  auxiliary_base:
+    - Qwen/Qwen2.5-7B
+    - meta-llama/Llama-3.1-8B
+
+intervention:
+  position: pre_V
+  relative_depth_range: [0.70, 0.74]
+  candidate_ranks: [1, 2, 4, 8]
+  selected_rank: null           # A-pilot で確定
+  estimation_method: null       # "das" | "pca" | "ridge"（A-pilot で確定）
+  interchange_mode: null        # "diff" | "abs"（A-pilot で確定）
+  random_subspaces:
+    n: 5
+    seeds: [101, 202, 303, 404, 505]
+
+readout:
+  V: single_token_digit_1_to_9_at_pre_V
+  A: arousal_after_generated_v
+  forbid_joint81_in_primary: true
+
+decision_rules:
+  equivalence_margin: [0.8, 1.2]
+  bootstrap_n: 1000
+  bootstrap_seed: 42
+  ci_level: 0.95
+  require_a1_passed: true
+  hypotheses:
+    H-shared: "rho_Reader 95% CI inside [0.8, 1.2]"
+    H-partial: "rho_Reader CI lower > rho_Random CI upper and CI upper < 0.8"
+    H-distinct: "rho_Reader CI lower <= rho_Random CI upper (given A1 passed)"
+    task_nonspecific: "rho_Reader and rho_Writer 95% CIs overlap"
+
+datasets:
+  design_and_fit:
+    - post_iclr/g8/data/emobank_192
+    - post_iclr/g8/data/goemotions_192
+  final_confirmation:
+    path: 1203/data/emobank_192b
+    sha256: null                # A-192b 構築後に固定
+  signs_sha256: null            # A0b 実行後に固定

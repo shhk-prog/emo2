@@ -1,0 +1,88 @@
+{
+  "total_rows": 1256,
+  "positions_covered": [
+    "pre_A",
+    "pre_V",
+    "prompt_end"
+  ],
+  "sources_covered": [
+    "G6",
+    "G8"
+  ],
+  "g8_single_token_v_summary": [
+    {
+      "dataset": "aipsy_moderate",
+      "position": "pre_A",
+      "count": 1,
+      "median": -0.1756830738153539,
+      "min": -0.1756830738153539,
+      "max": -0.1756830738153539
+    },
+    {
+      "dataset": "aipsy_moderate",
+      "position": "pre_V",
+      "count": 1,
+      "median": 0.9741930474755464,
+      "min": 0.9741930474755464,
+      "max": 0.9741930474755464
+    },
+    {
+      "dataset": "aipsy_moderate",
+      "position": "prompt_end",
+      "count": 1,
+      "median": 0.0303294341226593,
+      "min": 0.0303294341226593,
+      "max": 0.0303294341226593
+    },
+    {
+      "dataset": "emobank",
+      "position": "pre_A",
+      "count": 8,
+      "median": -0.0018397975404322998,
+      "min": -0.3022160767021519,
+      "max": 0.1336179546074068
+    },
+    {
+      "dataset": "emobank",
+      "position": "pre_V",
+      "count": 8,
+      "median": 1.0324825012288457,
+      "min": 0.5277045165348648,
+      "max": 1.1759464809688254
+    },
+    {
+      "dataset": "emobank",
+      "position": "prompt_end",
+      "count": 8,
+      "median": -0.00021741561870115004,
+      "min": -0.0056076344202596,
+      "max": 0.0093115751630915
+    },
+    {
+      "dataset": "goemotions",
+      "position": "pre_A",
+      "count": 8,
+      "median": 0.0015316603833611501,
+      "min": -0.2337533959009916,
+      "max": 0.2078768207098226
+    },
+    {
+      "dataset": "goemotions",
+      "position": "pre_V",
+      "count": 8,
+      "median": 0.9927974250086462,
+      "min": 0.56518898239524,
+      "max": 1.0918754560362405
+    },
+    {
+      "dataset": "goemotions",
+      "position": "prompt_end",
+      "count": 8,
+      "median": 0.0021934514641236,
+      "min": -0.0023795826683899,
+      "max": 0.0305511820766335
+    }
+  ],
+  "full_layer_sweep_needed": true,
+  "note": "G6・G8 は相対深さ 0.7 付近（single/window）の 3 位置（prompt_end / pre_V / pre_A）を網羅している。位置間の決定的な感度差（prompt_end ≈ 0.00–0.03 vs pre_V ≈ 0.95–1.19）は既存値だけで十分に示せるが、全層（L0..L27）× 3 位置の 2 次元ヒートマップを載せる場合のみ Qwen2.5-1.5B で追加スイープを実行する。"
+}

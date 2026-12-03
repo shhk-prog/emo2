@@ -1,0 +1,67 @@
+{
+  "run_id": "B1_allmodels_iclr_r3_all_001",
+  "experiment_id": "B1",
+  "status": "completed",
+  "error": null,
+  "started_at": "2026-12-03T13:00:53Z",
+  "finished_at": "2026-12-03T13:01:02Z",
+  "command": [
+    "1203/b_measurement/scripts/run_b1_flattening.py"
+  ],
+  "git_sha": "edfa46f",
+  "python_version": "3.12.3",
+  "host": "h200-01",
+  "outputs": [
+    "b1_candidate_token_lengths_all_models.csv",
+    "b1_flattening.csv",
+    "b1_summary.json",
+    "fig1_flattening.pdf",
+    "fig1_flattening.png"
+  ],
+  "protection": {
+    "before": {
+      "listing_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+      "content_hashes": {},
+      "roots": [
+        "iclr2027_submitted/behavioral/results",
+        "iclr2027_submitted/v1/results",
+        "iclr2027_submitted/v3/results",
+        "iclr2027_submitted/results/derived",
+        "post_iclr/results/rebuttal",
+        "post_iclr/results/future",
+        "post_iclr/results/ablation"
+      ],
+      "symlinks_followed": false,
+      "n_files": 2623,
+      "n_links": 0,
+      "excluded": [],
+      "missing_roots": []
+    },
+    "after": {
+      "listing_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+      "content_hashes": {},
+      "roots": [
+        "iclr2027_submitted/behavioral/results",
+        "iclr2027_submitted/v1/results",
+        "iclr2027_submitted/v3/results",
+        "iclr2027_submitted/results/derived",
+        "post_iclr/results/rebuttal",
+        "post_iclr/results/future",
+        "post_iclr/results/ablation"
+      ],
+      "symlinks_followed": false,
+      "n_files": 2623,
+      "n_links": 0,
+      "excluded": [],
+      "missing_roots": []
+    },
+    "unchanged": true,
+    "metadata_only_changes": [],
+    "content_mismatches": [],
+    "unverified_changes": [],
+    "excluded": []
+  },
+  "extra": {
+    "phase": "B"
+  }
+}

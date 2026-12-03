@@ -1,0 +1,33 @@
+# フェーズ B（B2・B3）共通設定：単一トークン読み取り再評価・後方経路検証
+# 実装計画書 §3: Qwen-1.5B, Qwen-7B, Llama-8B の 3 モデルで実証する。
+experiment_group: b_measurement
+models:
+  - qwen1.5b
+  - qwen7b
+  - llama8b
+datasets:
+  emobank:
+    pairs_csv: g8/data/emobank_192/g8_pairs.csv
+    split_json: g8/data/emobank_192/g8_split.json
+  goemotions:
+    pairs_csv: g8/data/goemotions_192/g8_pairs.csv
+    split_json: g8/data/goemotions_192/g8_split.json
+b2:
+  positions:
+    - prompt_end
+    - pre_V
+  k_random_donors: 5
+  seed: 42
+  n_boot: 1000
+  pad_to: 320
+  batch_size: 81
+  dry_run_n_pairs: 8
+b3:
+  position: pre_A
+  span_len: 8
+  k_random_subspaces: 5
+  seed: 42
+  n_boot: 1000
+  pad_to: 320
+  batch_size: 81
+  dry_run_n_pairs: 8

@@ -1,0 +1,17 @@
+stage,model,axis,metric,value,ci_lower,ci_upper,threshold,note
+ICLR V3 Gate (prompt_end),qwen_instruct (1.5B),V,sufficiency_slope,0.0012875708674204,0.0004343962085568,0.0021220069813204,0.1,V3 Gate 閾値 0.10 は自然な変化そのものより大きい
+ICLR V3 Gate (prompt_end),qwen_instruct (1.5B),A,sufficiency_slope,0.0001688970217664,-5.1264866300725006e-05,0.0003891870701186,0.1,V3 Gate 閾値 0.10 は自然な変化そのものより大きい
+ICLR Natural Shift (AIPsy Self),qwen_instruct (1.5B),V,direction_aligned_mean_diff,0.0175629633068641,0.0124540150801609,0.0224307210645296,0.1,自然変化の大きさが Gate 閾値 0.10 未満
+ICLR Natural Shift (AIPsy Self),qwen_instruct (1.5B),A,direction_aligned_mean_diff,0.0331887151220617,0.0270798792251729,0.0395013282513527,0.1,自然変化の大きさが Gate 閾値 0.10 未満
+G2 Positive Control (prompt_end),qwen_instruct (1.5B),V,beta_matched,0.0118946594618479,-0.0139007373035524,0.0404454899011451,,prompt_end 陽性対照の検出力は極めて弱い
+G2 Positive Control (prompt_end),qwen_instruct (1.5B),A,beta_matched,0.0065102909896095,-0.0024923763533198,0.0151499076174876,,prompt_end 陽性対照の検出力は極めて弱い
+E1 Strong Control (GoEmotions),qwen_instruct (1.5B),V,strong_control_beta,0.06943268966263189,0.04501288816357867,,0.0,CI lower > 0 で検出 (detected=True)
+E1 Primary Prompt-End Slope,qwen_instruct (1.5B),V,evaluation_slope,0.0005232291278765882,-0.00012947758071832013,0.0011477374698595788,,prompt_end 主介入スロープは 0 近傍
+E1 Strong Control (GoEmotions),qwen_instruct (1.5B),A,strong_control_beta,0.016580803363754965,0.008472383237914839,,0.0,CI lower > 0 で検出 (detected=True)
+E1 Primary Prompt-End Slope,qwen_instruct (1.5B),A,evaluation_slope,0.00017826919775886058,-9.621609794203337e-06,0.0003674839584946658,,prompt_end 主介入スロープは 0 近傍
+E1 Strong Control (GoEmotions),qwen_base (1.5B),V,strong_control_beta,0.09665733310281274,0.024758139896770143,,0.0,CI lower > 0 で検出 (detected=True)
+E1 Primary Prompt-End Slope,qwen_base (1.5B),V,evaluation_slope,0.0001658907926257447,-0.0002797126165553767,0.0006234645012239117,,prompt_end 主介入スロープは 0 近傍
+E1 Strong Control (GoEmotions),qwen_base (1.5B),A,strong_control_beta,0.018120077618008348,0.003064267094705721,,0.0,CI lower > 0 で検出 (detected=True)
+E1 Primary Prompt-End Slope,qwen_base (1.5B),A,evaluation_slope,3.7701709880194616e-05,-8.370284227843648e-05,0.00014877566592485394,,prompt_end 主介入スロープは 0 近傍
+"G8 Positive Control (pre_V, EmoBank)",qwen_instruct (1.5B),V,beta_matched,1.1110548078273468,1.021648627813584,1.2241642160884822,0.0,pre_V 全状態置換で機能する陽性対照を確立
+"G8 Positive Control (pre_V, EmoBank)",qwen_instruct (1.5B),A,beta_matched,0.0056496397060592,0.002044616180611,0.0094500120643575,0.0,pre_V 全状態置換で機能する陽性対照を確立

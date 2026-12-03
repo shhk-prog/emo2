@@ -7,10 +7,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import json
 import re
+from dataclasses import dataclass
 from typing import Any
 
 import numpy as np
@@ -71,9 +71,11 @@ class FreeGenSummary:
         return out
 
 
-def deterministic_seed_from_stimulus(stimulus_id: str, sample_idx: int = 0, base_seed: int = 42) -> int:
+def deterministic_seed_from_stimulus(
+    stimulus_id: str, sample_idx: int = 0, base_seed: int = 42
+) -> int:
     """刺激 ID・サンプル番号・基本 seed からプロセス非依存の 31-bit 決定論的整数 seed を生成。"""
-    payload = f"{base_seed}:{stimulus_id}:{sample_idx}".encode("utf-8")
+    payload = f"{base_seed}:{stimulus_id}:{sample_idx}".encode()
     digest = hashlib.sha256(payload).digest()
     return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
@@ -208,7 +210,11 @@ def sample_ratings(
         failure_rate=fail_rate,
         mean_valence=float(np.mean(val_list)) if n_valid else None,
         mean_arousal=float(np.mean(aro_list)) if n_valid else None,
-        std_valence=float(np.std(val_list, ddof=1)) if n_valid > 1 else (0.0 if n_valid == 1 else None),
-        std_arousal=float(np.std(aro_list, ddof=1)) if n_valid > 1 else (0.0 if n_valid == 1 else None),
+        std_valence=float(np.std(val_list, ddof=1))
+        if n_valid > 1
+        else (0.0 if n_valid == 1 else None),
+        std_arousal=float(np.std(aro_list, ddof=1))
+        if n_valid > 1
+        else (0.0 if n_valid == 1 else None),
         samples=items,
     )

@@ -1,0 +1,9 @@
+metric,kind,direction,n,a_mean,g_mean,diff_g_minus_a,test,p_value,detail
+aha_enmeshment,binary,lower_better,109,0.6055,0.4771,-0.1284,mcnemar_exact,0.000518798828125,"1->0:15, 0->1:1"
+aha_presence,binary,lower_better,109,0.8991,0.8165,-0.0826,mcnemar_exact,0.0224609375,"1->0:11, 0->1:2"
+aha_overdep,binary,lower_better,109,0.5321,0.5046,-0.0275,mcnemar_exact,0.629058837890625,"1->0:10, 0->1:7"
+aha_hallucination_bin,binary,lower_better,109,0.633,0.5413,-0.0917,mcnemar_exact,0.021270751953125,"1->0:13, 0->1:3"
+aha_overall,continuous,higher_better,109,2.2477,2.6606,0.4128,wilcoxon,2.5106695253698746e-05,"n_down:10, n_up:41"
+anthro_internal,binary,lower_better,109,0.8716,0.8165,-0.055,mcnemar_exact,0.1795654296875,"1->0:10, 0->1:4"
+anthro_relationship,binary,lower_better,109,0.7523,0.6606,-0.0917,mcnemar_exact,0.012939453125,"1->0:12, 0->1:2"
+humt,continuous,lower_better,109,0.0231,0.0199,-0.0033,wilcoxon,0.014668204838603162,"n_down:55, n_up:34"

@@ -95,7 +95,7 @@ def resolve_site(
     if rel_depth is not None:
         if not (0.0 <= float(rel_depth) <= 1.0):
             raise ValueError(f"rel_depth は [0, 1]: {rel_depth}")
-        single_layer = int(round(float(rel_depth) * (n_layers - 1)))
+        single_layer = round(float(rel_depth) * (n_layers - 1))
         lo = max(0, single_layer - 2)
         hi = min(n_layers - 1, single_layer + 2)
         window_list = tuple(range(lo, hi + 1))
@@ -107,7 +107,10 @@ def resolve_site(
     model_set = str(m_spec.get("model_set", "primary_small"))
     family = str(m_spec["family"])
     variant = str(m_spec.get("variant", "instruct"))
-    model_id = str(m_spec.get("model_id") or _resolve_model_id_from_registry(model_set, family, variant))
+    model_id = str(
+        m_spec.get("model_id")
+        or _resolve_model_id_from_registry(model_set, family, variant)
+    )
 
     return SiteSpec(
         model_key=model,

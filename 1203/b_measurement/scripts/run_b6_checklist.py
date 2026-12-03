@@ -4,14 +4,14 @@
 from __future__ import annotations
 
 import argparse
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from followup_core.paths import FOLLOWUP_ROOT  # noqa: E402
-from followup_core.runner import FollowupRun, make_run_id  # noqa: E402
+from followup_core.paths import FOLLOWUP_ROOT
+from followup_core.runner import FollowupRun, make_run_id
 
 CHECKLIST_ROWS = [
     {
@@ -66,13 +66,19 @@ CHECKLIST_ROWS = [
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="B6: Recommended methodology checklist (CPU only)")
-    parser.add_argument("--out-root", type=str, default=str(FOLLOWUP_ROOT / "b_measurement" / "results"))
+    parser = argparse.ArgumentParser(
+        description="B6: Recommended methodology checklist (CPU only)"
+    )
+    parser.add_argument(
+        "--out-root", type=str, default=str(FOLLOWUP_ROOT / "b_measurement" / "results")
+    )
     parser.add_argument("--run-id", type=str, default=None)
     parser.add_argument("--seq", type=int, default=1)
     args = parser.parse_args()
 
-    run_id = args.run_id or make_run_id("B6", "methodology", "checklist", "all", args.seq)
+    run_id = args.run_id or make_run_id(
+        "B6", "methodology", "checklist", "all", args.seq
+    )
     with FollowupRun(args.out_root, run_id, "B6", extra_meta={"phase": "B"}) as run:
         df = pd.DataFrame(CHECKLIST_ROWS)
         df.to_csv(run.path("b6_checklist.csv"), index=False)
@@ -87,7 +93,9 @@ def main() -> None:
             lines.append(
                 f"| `{r['item_id']}` | {r['dimension']} | {r['recommendation']} | {r['iclr_2027']} | {r['post_iclr_g6_g8']} | {r['followup_phase_a']} |"
             )
-        run.path("b6_checklist.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        run.path("b6_checklist.md").write_text(
+            "\n".join(lines) + "\n", encoding="utf-8"
+        )
         print(f"[B6 OK] {run.out_dir}")
 
 

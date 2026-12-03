@@ -7,8 +7,8 @@ affective_empathy_eval.prompts 等）はコピーせず sys.path 経由で再利
 
 from __future__ import annotations
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 FOLLOWUP_ROOT: Path = Path(__file__).resolve().parents[2]  # .../emo2/1203
 EMO2_ROOT: Path = FOLLOWUP_ROOT.parent  # .../emo2

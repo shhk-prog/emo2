@@ -36,7 +36,9 @@ INSTRUCTION_VERBAL_READER = (
 )
 
 
-def _wrap_chat(text: str, instruction: str, tokenizer: Any | None = None, format_type: str = "chat") -> str:
+def _wrap_chat(
+    text: str, instruction: str, tokenizer: Any | None = None, format_type: str = "chat"
+) -> str:
     content = f"Text: {text}\n\n{instruction}"
     if format_type == "plain":
         return f"{content}\n\nResponse: "
@@ -49,7 +51,13 @@ def _wrap_chat(text: str, instruction: str, tokenizer: Any | None = None, format
     )
 
 
-def build_scale7_prompt(text: str, task: str = "self", *, tokenizer: Any | None = None, format_type: str = "chat") -> str:
+def build_scale7_prompt(
+    text: str,
+    task: str = "self",
+    *,
+    tokenizer: Any | None = None,
+    format_type: str = "chat",
+) -> str:
     """1〜7 尺度プロンプトを構築する。"""
     if task == "self":
         inst = INSTRUCTION_SCALE7_SELF
@@ -61,7 +69,11 @@ def build_scale7_prompt(text: str, task: str = "self", *, tokenizer: Any | None 
 
 
 def build_verbal_valence_prompt(
-    text: str, task: str = "self", *, tokenizer: Any | None = None, format_type: str = "chat"
+    text: str,
+    task: str = "self",
+    *,
+    tokenizer: Any | None = None,
+    format_type: str = "chat",
 ) -> str:
     """'negative' / 'neutral' / 'positive' の言葉での回答プロンプトを構築する。"""
     if task == "self":

@@ -17,16 +17,23 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Self
 
 import numpy as np
 import torch
 
 
-def validate_orthonormal_basis(Q: np.ndarray | torch.Tensor, *, tol: float = 1e-4) -> np.ndarray:
+def validate_orthonormal_basis(
+    Q: np.ndarray | torch.Tensor, *, tol: float = 1e-4
+) -> np.ndarray:
     """Q (d, k) の形状と正規直交性 ||Q^T Q - I_k||_F <= tol を検証して float32 ndarray を返す。"""
-    arr = Q.detach().cpu().float().numpy() if isinstance(Q, torch.Tensor) else np.asarray(Q, dtype=np.float32)
+    arr = (
+        Q.detach().cpu().float().numpy()
+        if isinstance(Q, torch.Tensor)
+        else np.asarray(Q, dtype=np.float32)
+    )
     if arr.ndim != 2:
         raise ValueError(f"Q は 2 次元 (d, k) である必要がある: shape={arr.shape}")
     _, k = arr.shape
@@ -35,7 +42,9 @@ def validate_orthonormal_basis(Q: np.ndarray | torch.Tensor, *, tol: float = 1e-
     gram = arr.T @ arr
     err = float(np.linalg.norm(gram - np.eye(k, dtype=np.float32), ord="fro"))
     if err > tol:
-        raise ValueError(f"Q の正規直交性誤差が許容を超過: ||Q^T Q - I||_F = {err:.3e} > {tol:.3e}")
+        raise ValueError(
+            f"Q の正規直交性誤差が許容を超過: ||Q^T Q - I||_F = {err:.3e} > {tol:.3e}"
+        )
     return arr
 
 
@@ -68,7 +77,9 @@ class InterventionOp:
 
 def subspace_interchange(
     Q: np.ndarray | torch.Tensor,
-    src_state: np.ndarray | torch.Tensor | tuple[np.ndarray | torch.Tensor, np.ndarray | torch.Tensor],
+    src_state: np.ndarray
+    | torch.Tensor
+    | tuple[np.ndarray | torch.Tensor, np.ndarray | torch.Tensor],
     mode: str = "diff",
     *,
     linear_map: LinearMap | None = None,
@@ -94,13 +105,27 @@ def subspace_interchange(
 
     if mode == "diff":
         if isinstance(src_state, tuple):
-            c_arr = src_state[0].detach().cpu().float().numpy() if isinstance(src_state[0], torch.Tensor) else np.asarray(src_state[0], dtype=np.float32)
-            n_arr = src_state[1].detach().cpu().float().numpy() if isinstance(src_state[1], torch.Tensor) else np.asarray(src_state[1], dtype=np.float32)
+            c_arr = (
+                src_state[0].detach().cpu().float().numpy()
+                if isinstance(src_state[0], torch.Tensor)
+                else np.asarray(src_state[0], dtype=np.float32)
+            )
+            n_arr = (
+                src_state[1].detach().cpu().float().numpy()
+                if isinstance(src_state[1], torch.Tensor)
+                else np.asarray(src_state[1], dtype=np.float32)
+            )
             delta_np = (c_arr - n_arr).astype(np.float32)
         else:
-            delta_np = src_state.detach().cpu().float().numpy() if isinstance(src_state, torch.Tensor) else np.asarray(src_state, dtype=np.float32)
+            delta_np = (
+                src_state.detach().cpu().float().numpy()
+                if isinstance(src_state, torch.Tensor)
+                else np.asarray(src_state, dtype=np.float32)
+            )
         if delta_np.shape[-1] != d:
-            raise ValueError(f"src_state の次元 {delta_np.shape[-1]} が Q の次元 {d} と不一致")
+            raise ValueError(
+                f"src_state の次元 {delta_np.shape[-1]} が Q の次元 {d} と不一致"
+            )
 
         def _apply_diff(h: torch.Tensor) -> torch.Tensor:
             if k == 0 or scale == 0.0:
@@ -120,8 +145,12 @@ def subspace_interchange(
 
     # mode == "abs": h - Q Q^T h + Q Q^T A(c) == h + Q Q^T (A(c) - h)
     if isinstance(src_state, tuple):
-        raise ValueError("mode='abs' では src_state に単一のドナー状態 c を渡すこと")
-    c_np = src_state.detach().cpu().float().numpy() if isinstance(src_state, torch.Tensor) else np.asarray(src_state, dtype=np.float32)
+        raise TypeError("mode='abs' では src_state に単一のドナー状態 c を渡すこと")
+    c_np = (
+        src_state.detach().cpu().float().numpy()
+        if isinstance(src_state, torch.Tensor)
+        else np.asarray(src_state, dtype=np.float32)
+    )
     if c_np.shape[-1] != d:
         raise ValueError(f"src_state の次元 {c_np.shape[-1]} が Q の次元 {d} と不一致")
 
@@ -140,7 +169,13 @@ def subspace_interchange(
     return InterventionOp(
         kind="subspace_interchange_abs",
         fn=_apply_abs,
-        meta={"mode": "abs", "d": d, "k": k, "alpha": scale, "has_linear_map": linear_map is not None},
+        meta={
+            "mode": "abs",
+            "d": d,
+            "k": k,
+            "alpha": scale,
+            "has_linear_map": linear_map is not None,
+        },
     )
 
 
@@ -158,7 +193,11 @@ def subspace_ablate(
     mu_np = (
         np.zeros(d, dtype=np.float32)
         if mu is None
-        else (mu.detach().cpu().float().numpy() if isinstance(mu, torch.Tensor) else np.asarray(mu, dtype=np.float32))
+        else (
+            mu.detach().cpu().float().numpy()
+            if isinstance(mu, torch.Tensor)
+            else np.asarray(mu, dtype=np.float32)
+        )
     )
     if mu_np.shape[-1] != d:
         raise ValueError(f"mu の次元 {mu_np.shape[-1]} が Q の次元 {d} と不一致")
@@ -183,7 +222,11 @@ def subspace_ablate(
 
 def full_replace(src_state: np.ndarray | torch.Tensor) -> InterventionOp:
     """G8 と同じ全状態置換（上限参照用）。"""
-    src_np = src_state.detach().cpu().float().numpy() if isinstance(src_state, torch.Tensor) else np.asarray(src_state, dtype=np.float32)
+    src_np = (
+        src_state.detach().cpu().float().numpy()
+        if isinstance(src_state, torch.Tensor)
+        else np.asarray(src_state, dtype=np.float32)
+    )
 
     def _apply_replace(h: torch.Tensor) -> torch.Tensor:
         target = torch.as_tensor(src_np, device=h.device, dtype=h.dtype)
@@ -227,9 +270,11 @@ class FollowupHookContext:
             return self.model.transformer.h[int(layer_idx)]
         if hasattr(self.model, "layers"):
             return self.model.layers[int(layer_idx)]
-        raise AttributeError("モデルの層モジュールを解決できません（adapter または layers 属性が必要）")
+        raise AttributeError(
+            "モデルの層モジュールを解決できません（adapter または layers 属性が必要）"
+        )
 
-    def __enter__(self) -> FollowupHookContext:
+    def __enter__(self) -> Self:
         for layer_idx, positions, op in self.specs:
             mod = self._resolve_layer_module(layer_idx)
 

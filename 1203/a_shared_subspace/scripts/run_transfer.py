@@ -14,7 +14,6 @@ from typing import Any
 
 import numpy as np
 import yaml
-
 from followup_core.hooks import validate_orthonormal_basis
 from followup_core.runner import verify_prereg_hash
 from followup_core.stats import classify_transfer_hypothesis, ratio_ci, slope_beta
@@ -27,7 +26,12 @@ def principal_angles_deg(q_a: np.ndarray, q_b: np.ndarray) -> dict[str, Any]:
     if a.ndim != 2 or b.ndim != 2 or a.shape[0] != b.shape[0]:
         raise ValueError(f"形状不一致: {a.shape} vs {b.shape}")
     if a.shape[1] == 0 or b.shape[1] == 0:
-        return {"angles_deg": [], "min_angle_deg": None, "mean_angle_deg": None, "max_cos": None}
+        return {
+            "angles_deg": [],
+            "min_angle_deg": None,
+            "mean_angle_deg": None,
+            "max_cos": None,
+        }
     qa, _ = np.linalg.qr(a, mode="reduced")
     qb, _ = np.linalg.qr(b, mode="reduced")
     svals = np.linalg.svd(qa.T @ qb, compute_uv=False)
@@ -41,7 +45,9 @@ def principal_angles_deg(q_a: np.ndarray, q_b: np.ndarray) -> dict[str, Any]:
     }
 
 
-def load_verified_prereg(prereg_path: str | Path, expected_sha256: str) -> dict[str, Any]:
+def load_verified_prereg(
+    prereg_path: str | Path, expected_sha256: str
+) -> dict[str, Any]:
     """a_prereg.yaml の SHA-256 を検証して読み込む（不一致時は ValueError で停止）。"""
     verify_prereg_hash(prereg_path, expected_sha256)
     return yaml.safe_load(Path(prereg_path).read_text(encoding="utf-8"))
@@ -68,19 +74,29 @@ def evaluate_transfer_summary(
 ) -> dict[str, Any]:
     """ペアごとの介入変位配列から summary.json 用の全統計と事前登録仮説判定を生成する。"""
     nat = np.asarray(natural_diff, dtype=np.float64)
-    rand_mean = np.mean(np.stack([np.asarray(x, dtype=np.float64) for x in shifts_random_list], axis=0), axis=0)
+    rand_mean = np.mean(
+        np.stack([np.asarray(x, dtype=np.float64) for x in shifts_random_list], axis=0),
+        axis=0,
+    )
 
     b_full = slope_beta(shifts_full, nat, n_boot=n_boot, seed=seed)
     b_self = slope_beta(shifts_self, nat, n_boot=n_boot, seed=seed)
     b_reader = slope_beta(shifts_reader, nat, n_boot=n_boot, seed=seed)
     b_rand = slope_beta(rand_mean, nat, n_boot=n_boot, seed=seed)
-    b_writer = slope_beta(shifts_writer, nat, n_boot=n_boot, seed=seed) if shifts_writer is not None else None
+    b_writer = (
+        slope_beta(shifts_writer, nat, n_boot=n_boot, seed=seed)
+        if shifts_writer is not None
+        else None
+    )
 
     a1_passed = bool(
         b_self.get("evaluable")
         and b_self["ci_lower"] is not None
         and float(b_self["ci_lower"]) > float(a1_min_beta_ci_lower)
-        and (b_rand["ci_upper"] is None or float(b_self["ci_lower"]) > float(b_rand["ci_upper"]))
+        and (
+            b_rand["ci_upper"] is None
+            or float(b_self["ci_lower"]) > float(b_rand["ci_upper"])
+        )
     )
 
     rho_reader = ratio_ci(shifts_reader, shifts_self, nat, n_boot=n_boot, seed=seed)
@@ -102,15 +118,19 @@ def evaluate_transfer_summary(
 
     a3_ablation: dict[str, Any] = {}
     if ablate_reader is not None:
-        a3_ablation["reader_subspace_ablation"] = slope_beta(ablate_reader, nat, n_boot=n_boot, seed=seed)
+        a3_ablation["reader_subspace_ablation"] = slope_beta(
+            ablate_reader, nat, n_boot=n_boot, seed=seed
+        )
     if ablate_self is not None:
-        a3_ablation["self_subspace_ablation"] = slope_beta(ablate_self, nat, n_boot=n_boot, seed=seed)
+        a3_ablation["self_subspace_ablation"] = slope_beta(
+            ablate_self, nat, n_boot=n_boot, seed=seed
+        )
 
     return {
         "model": model,
         "dataset": dataset,
         "axis": axis,
-        "n_pairs": int(len(nat)),
+        "n_pairs": len(nat),
         "a1_passed": a1_passed,
         "betas": {
             "full_replace": b_full,

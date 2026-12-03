@@ -16,7 +16,7 @@ import numpy as np
 from followup_core.paths import ensure_post_iclr_imports
 
 ensure_post_iclr_imports()
-import u0_stats  # noqa: E402
+import u0_stats
 
 
 def slope_beta(
@@ -32,14 +32,16 @@ def slope_beta(
     s = np.asarray(shifts, dtype=np.float64)
     n = np.asarray(natural_diff, dtype=np.float64)
     if s.shape != n.shape or s.ndim != 1:
-        raise ValueError(f"shifts と natural_diff は同長の 1 次元配列である必要がある: {s.shape} vs {n.shape}")
+        raise ValueError(
+            f"shifts と natural_diff は同長の 1 次元配列である必要がある: {s.shape} vs {n.shape}"
+        )
     if float(np.dot(n, n)) <= 0.0:
         return {
             "point": None,
             "ci_lower": None,
             "ci_upper": None,
             "ci_level": float(level),
-            "n_pairs": int(len(n)),
+            "n_pairs": len(n),
             "n_boot": int(n_boot),
             "evaluable": False,
             "reason": "degenerate_natural_diff",
@@ -57,7 +59,7 @@ def slope_beta(
         "ci_lower": float(res["ci_lower"]),
         "ci_upper": float(res["ci_upper"]),
         "ci_level": float(level),
-        "n_pairs": int(len(n)),
+        "n_pairs": len(n),
         "n_boot": int(n_boot),
         "evaluable": True,
         "reason": None,
@@ -80,7 +82,9 @@ def ratio_ci(
     ss = np.asarray(shifts_self, dtype=np.float64)
     n = np.asarray(natural_diff, dtype=np.float64)
     if not (sx.shape == ss.shape == n.shape and n.ndim == 1):
-        raise ValueError("shifts_x, shifts_self, natural_diff は同長の 1 次元配列である必要がある")
+        raise ValueError(
+            "shifts_x, shifts_self, natural_diff は同長の 1 次元配列である必要がある"
+        )
     if float(np.dot(n, n)) <= 0.0:
         return {
             "point": None,
@@ -89,7 +93,7 @@ def ratio_ci(
             "beta_x": None,
             "beta_self": None,
             "ci_level": float(level),
-            "n_pairs": int(len(n)),
+            "n_pairs": len(n),
             "evaluable": False,
             "reason": "degenerate_natural_diff",
         }
@@ -119,7 +123,9 @@ def ratio_ci(
     )
     rho = out["rho"]
     est = rho.get("estimate")
-    evaluable = est is not None and rho["ci_lower"] is not None and rho["ci_upper"] is not None
+    evaluable = (
+        est is not None and rho["ci_lower"] is not None and rho["ci_upper"] is not None
+    )
     return {
         "point": None if est is None else float(est),
         "ci_lower": None if rho["ci_lower"] is None else float(rho["ci_lower"]),
@@ -127,7 +133,7 @@ def ratio_ci(
         "beta_x": out["beta_x"],
         "beta_self": out["beta_self"],
         "ci_level": float(level),
-        "n_pairs": int(len(n)),
+        "n_pairs": len(n),
         "evaluable": bool(evaluable),
         "reason": None if evaluable else "near_zero_beta_self",
     }
@@ -197,7 +203,9 @@ def classify_transfer_hypothesis(
         reason = f"rho_reader CI [{r_lo:.3f}, {r_hi:.3f}] > rho_random upper ({rand_hi:.3f}) and < {margin_low}"
     elif r_lo <= rand_hi:
         hyp = "H-distinct"
-        reason = f"rho_reader CI lower ({r_lo:.3f}) <= rho_random CI upper ({rand_hi:.3f})"
+        reason = (
+            f"rho_reader CI lower ({r_lo:.3f}) <= rho_random CI upper ({rand_hi:.3f})"
+        )
     else:
         hyp = "H-partial"
         reason = f"rho_reader CI [{r_lo:.3f}, {r_hi:.3f}] exceeds random upper ({rand_hi:.3f}) but crosses equivalence boundary"

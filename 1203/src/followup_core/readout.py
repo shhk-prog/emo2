@@ -84,7 +84,11 @@ def verify_pre_axis_position(
         raise ValueError(f"位置 pos={pos} が結合列長 {len(full_ids)} の範囲外")
     actual_next = int(full_ids[pos + 1])
     if actual_next != expected_id:
-        decoded_next = tokenizer.decode([actual_next]) if hasattr(tokenizer, "decode") else str(actual_next)
+        decoded_next = (
+            tokenizer.decode([actual_next])
+            if hasattr(tokenizer, "decode")
+            else str(actual_next)
+        )
         raise ValueError(
             f"pos={pos} の直後トークンが数字 {expected_digit!r} (id={expected_id}) でない: "
             f"actual_id={actual_next} ({decoded_next!r})"
@@ -104,7 +108,9 @@ def compute_digit_readout_from_logits(
     else:
         t = torch.as_tensor(logits_1d, dtype=torch.float32)
     if t.ndim != 1:
-        raise ValueError(f"logits_1d は 1 次元 (vocab,) である必要がある: shape={tuple(t.shape)}")
+        raise ValueError(
+            f"logits_1d は 1 次元 (vocab,) である必要がある: shape={tuple(t.shape)}"
+        )
 
     # 全語彙での数字外確率質量（分布外介入の監視指標）
     log_probs_vocab = F.log_softmax(t, dim=-1)
@@ -186,7 +192,10 @@ def digit_distribution(
         and hasattr(prep, "enc")
         and prep.enc is not None
         and hasattr(prep, "stage")
-        and ((axis == "V" and prep.stage == "pre_V") or (axis == "A" and prep.stage == "pre_A"))
+        and (
+            (axis == "V" and prep.stage == "pre_V")
+            or (axis == "A" and prep.stage == "pre_A")
+        )
     )
     if use_prep_enc:
         full_ids = [int(x) for x in prep.enc["input_ids"][0].tolist()]
@@ -197,7 +206,9 @@ def digit_distribution(
     else:
         prompt_str = prep.prompt if hasattr(prep, "prompt") else str(prep)
         prefix_str = build_va_prefix(prompt_str, axis, generated_v=generated_v)
-        prefix_ids = [int(x) for x in tokenizer.encode(prefix_str, add_special_tokens=False)]
+        prefix_ids = [
+            int(x) for x in tokenizer.encode(prefix_str, add_special_tokens=False)
+        ]
         if not prefix_ids:
             raise ValueError("プレフィックスが 0 トークンに符号化された")
         pos = len(prefix_ids) - 1
@@ -228,7 +239,9 @@ def digit_distribution(
             outputs = model(input_ids=inp, attention_mask=att)
         logits_pos = outputs.logits[0, pos, :]
 
-    return compute_digit_readout_from_logits(logits_pos, digit_ids, axis=axis, position=pos)
+    return compute_digit_readout_from_logits(
+        logits_pos, digit_ids, axis=axis, position=pos
+    )
 
 
 def arousal_after_generated_v(

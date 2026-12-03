@@ -17,8 +17,8 @@ from __future__ import annotations
 
 import argparse
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Any
 
 import matplotlib
@@ -29,8 +29,8 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
-from followup_core.paths import FOLLOWUP_ROOT, POST_ICLR_ROOT  # noqa: E402
-from followup_core.runner import FollowupRun, make_run_id  # noqa: E402
+from followup_core.paths import FOLLOWUP_ROOT, POST_ICLR_ROOT
+from followup_core.runner import FollowupRun, make_run_id
 
 
 def _extract_position(cond: str) -> str:
@@ -94,7 +94,11 @@ def collect_sensitivity_rows() -> pd.DataFrame:
             continue
         if json.loads(mf.read_text(encoding="utf-8")).get("status") != "completed":
             continue
-        ds = "emobank" if "emobank" in d.name else ("goemotions" if "goemotions" in d.name else "aipsy_moderate")
+        ds = (
+            "emobank"
+            if "emobank" in d.name
+            else ("goemotions" if "goemotions" in d.name else "aipsy_moderate")
+        )
         df = pd.read_csv(rt)
         sub = df[df["statistic"].isin(["beta_matched", "delta_beta"])]
         for _, r in sub.iterrows():
@@ -126,16 +130,19 @@ def plot_fig2(df: pd.DataFrame, out_png: Path, out_pdf: Path) -> None:
         & (df["phase"] == "discovery")
         & (df["axis"] == "V")
         & (df["statistic"] == "beta_matched")
-        & (df["condition"].isin(["single-token-prompt_end", "single-token-pre_V", "single-token-pre_A"]))
+        & (
+            df["condition"].isin(
+                ["single-token-prompt_end", "single-token-pre_V", "single-token-pre_A"]
+            )
+        )
     ].copy()
 
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.6), sharey=True)
     for ax, ds in zip(axes, ("emobank", "goemotions")):
         dsub = sub[sub["dataset"] == ds]
-        piv = (
-            dsub.pivot_table(index="run_id", columns="position", values="effect_size", aggfunc="mean")
-            .reindex(columns=["prompt_end", "pre_V", "pre_A"])
-        )
+        piv = dsub.pivot_table(
+            index="run_id", columns="position", values="effect_size", aggfunc="mean"
+        ).reindex(columns=["prompt_end", "pre_V", "pre_A"])
         if piv.empty:
             ax.text(0.5, 0.5, f"No data for {ds}", ha="center", va="center")
             continue
@@ -149,7 +156,15 @@ def plot_fig2(df: pd.DataFrame, out_png: Path, out_pdf: Path) -> None:
             for j in range(piv.shape[1]):
                 val = piv.values[i, j]
                 if not np.isnan(val):
-                    ax.text(j, i, f"{val:.2f}", ha="center", va="center", color="white" if val < 0.7 else "black", fontsize=8)
+                    ax.text(
+                        j,
+                        i,
+                        f"{val:.2f}",
+                        ha="center",
+                        va="center",
+                        color="white" if val < 0.7 else "black",
+                        fontsize=8,
+                    )
         fig.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
 
     fig.tight_layout()
@@ -159,8 +174,12 @@ def plot_fig2(df: pd.DataFrame, out_png: Path, out_pdf: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="B4: Position x Layer sensitivity map from G3/G6/G8 (CPU only)")
-    parser.add_argument("--out-root", type=str, default=str(FOLLOWUP_ROOT / "b_measurement" / "results"))
+    parser = argparse.ArgumentParser(
+        description="B4: Position x Layer sensitivity map from G3/G6/G8 (CPU only)"
+    )
+    parser.add_argument(
+        "--out-root", type=str, default=str(FOLLOWUP_ROOT / "b_measurement" / "results")
+    )
     parser.add_argument("--run-id", type=str, default=None)
     parser.add_argument("--seq", type=int, default=1)
     args = parser.parse_args()
@@ -169,7 +188,11 @@ def main() -> None:
     with FollowupRun(args.out_root, run_id, "B4", extra_meta={"phase": "B"}) as run:
         df = collect_sensitivity_rows()
         df.to_csv(run.path("b4_sensitivity_map.csv"), index=False)
-        plot_fig2(df, run.path("fig2_sensitivity_map.png"), run.path("fig2_sensitivity_map.pdf"))
+        plot_fig2(
+            df,
+            run.path("fig2_sensitivity_map.png"),
+            run.path("fig2_sensitivity_map.pdf"),
+        )
 
         # 位置ごとのサマリー（G8 Discovery single-token V）
         pos_summary = (
@@ -186,7 +209,7 @@ def main() -> None:
             .to_dict("records")
         )
         coverage = {
-            "total_rows": int(len(df)),
+            "total_rows": len(df),
             "positions_covered": sorted(df["position"].unique().tolist()),
             "sources_covered": sorted(df["source"].unique().tolist()),
             "g8_single_token_v_summary": pos_summary,

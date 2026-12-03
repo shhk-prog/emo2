@@ -9,14 +9,14 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
 import hashlib
 import json
-from pathlib import Path
 import platform
 import subprocess
 import sys
-from typing import Any
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Self
 
 from followup_core.paths import (
     DEFAULT_PROTECT_ROOTS,
@@ -25,7 +25,7 @@ from followup_core.paths import (
 )
 
 ensure_post_iclr_imports()
-import u0_protection  # noqa: E402
+import u0_protection
 
 
 def now_utc() -> str:
@@ -40,7 +40,7 @@ def make_run_id(
     seq: int = 1,
 ) -> str:
     """<実験ID>_<モデル>_<データ>_<disc|conf|all>_<連番> 形式の run_id を生成する。"""
-    clean = lambda s: str(s).strip().replace("/", "-").replace(" ", "_")  # noqa: E731
+    clean = lambda s: str(s).strip().replace("/", "-").replace(" ", "_")
     return f"{clean(experiment_id)}_{clean(model)}_{clean(dataset)}_{clean(phase)}_{int(seq):03d}"
 
 
@@ -68,7 +68,7 @@ def _git_sha() -> str:
             check=True,
         )
         return res.stdout.strip()
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return "unknown"
 
 
@@ -107,7 +107,9 @@ class FollowupRun:
     ):
         self.out_dir = Path(out_root) / run_id
         if self.out_dir.exists() and not allow_existing:
-            raise FileExistsError(f"既存 run_id ディレクトリは上書き禁止: {self.out_dir}")
+            raise FileExistsError(
+                f"既存 run_id ディレクトリは上書き禁止: {self.out_dir}"
+            )
         self.run_id = run_id
         self.experiment_id = experiment_id
         self.protect_roots = protect_roots
@@ -116,7 +118,7 @@ class FollowupRun:
         self._digest_before: dict[str, Any] | None = None
         self.outputs: list[str] = []
 
-    def __enter__(self) -> FollowupRun:
+    def __enter__(self) -> Self:
         self.out_dir.mkdir(parents=True, exist_ok=True)
         self.started_at = now_utc()
         self._digest_before = take_followup_protection_digest(self.protect_roots)
@@ -146,13 +148,19 @@ class FollowupRun:
 
     def write_json(self, rel_name: str, obj: Any) -> Path:
         p = self.path(rel_name)
-        p.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        p.write_text(
+            json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
         return p
 
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
         digest_after = take_followup_protection_digest(self.protect_roots)
         prot_check = u0_protection.compare_digests(self._digest_before, digest_after)
-        status = "completed" if exc_type is None and prot_check.get("unchanged", False) else "failed"
+        status = (
+            "completed"
+            if exc_type is None and prot_check.get("unchanged", False)
+            else "failed"
+        )
         err_msg = None if exc_type is None else f"{exc_type.__name__}: {exc_val}"
         if exc_type is None and not prot_check.get("unchanged", False):
             err_msg = "protection_violation: protected ICLR/post_iclr roots changed during run"

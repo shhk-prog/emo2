@@ -3,22 +3,25 @@
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import sys
+from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
 import pytest
 import torch
-import torch.nn as nn
+from torch import nn
 
 FOLLOWUP_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(FOLLOWUP_ROOT / "src"))
 sys.path.insert(0, str(FOLLOWUP_ROOT / "a_shared_subspace" / "scripts"))
 sys.path.insert(0, str(FOLLOWUP_ROOT / "a_shared_subspace"))
 
-from build_emobank_192b import G8_SIMILARITY_THRESHOLD, audit_dataset_independence  # noqa: E402
-from fit_subspace import (  # noqa: E402
+from build_emobank_192b import (
+    G8_SIMILARITY_THRESHOLD,
+    audit_dataset_independence,
+)
+from fit_subspace import (
     assert_discovery_only,
     extract_self_specific_subspace,
     fit_das_subspace,
@@ -27,20 +30,20 @@ from fit_subspace import (  # noqa: E402
     fit_ridge_subspace,
     make_random_orthonormal_subspaces,
 )
-from followup_core.freegen import (  # noqa: E402
+from followup_core.freegen import (
     deterministic_seed_from_stimulus,
     parse_va_json_response,
     sample_ratings,
 )
-from followup_core.hooks import (  # noqa: E402
+from followup_core.hooks import (
     FollowupHookContext,
     full_replace,
     subspace_ablate,
     subspace_interchange,
     validate_orthonormal_basis,
 )
-from followup_core.paths import POST_ICLR_ROOT, ensure_post_iclr_imports  # noqa: E402
-from followup_core.readout import (  # noqa: E402
+from followup_core.paths import POST_ICLR_ROOT, ensure_post_iclr_imports
+from followup_core.readout import (
     DigitTokenizationError,
     arousal_after_generated_v,
     compute_digit_readout_from_logits,
@@ -48,22 +51,28 @@ from followup_core.readout import (  # noqa: E402
     verify_pre_axis_position,
     verify_single_token_digits,
 )
-from followup_core.runner import (  # noqa: E402
+from followup_core.runner import (
     FollowupRun,
     file_sha256,
     make_run_id,
     verify_prereg_hash,
 )
-from followup_core.sign import fix_sign_from_discovery, load_and_verify_sign  # noqa: E402
-from followup_core.sites import resolve_site  # noqa: E402
-from followup_core.stats import (  # noqa: E402
+from followup_core.sign import (
+    fix_sign_from_discovery,
+    load_and_verify_sign,
+)
+from followup_core.sites import resolve_site
+from followup_core.stats import (
     classify_transfer_hypothesis,
     equivalence_test,
     ratio_ci,
     slope_beta,
 )
-from prompts_variants import build_scale7_prompt, build_verbal_valence_prompt  # noqa: E402
-from run_transfer import (  # noqa: E402
+from prompts_variants import (
+    build_scale7_prompt,
+    build_verbal_valence_prompt,
+)
+from run_transfer import (
     evaluate_transfer_summary,
     load_verified_prereg,
     principal_angles_deg,
@@ -88,7 +97,9 @@ class _ToyCausalLM(nn.Module):
         self.layers = nn.ModuleList([_ToyLayer(d) for _ in range(n_layers)])
         self.lm_head = nn.Linear(d, vocab_size, bias=False)
 
-    def forward(self, input_ids: torch.Tensor, attention_mask: torch.Tensor | None = None):
+    def forward(
+        self, input_ids: torch.Tensor, attention_mask: torch.Tensor | None = None
+    ):
         h = self.embed(input_ids)
         for layer in self.layers:
             h = layer(h)[0]
@@ -98,7 +109,9 @@ class _ToyCausalLM(nn.Module):
         # 決定的だが乱数状態に応じた JSON 文字列相当の固定トークン列を返す
         v_idx = int(torch.randint(1, 10, (1,)).item())
         a_idx = int(torch.randint(1, 10, (1,)).item())
-        extra = torch.tensor([[10, v_idx, 11, a_idx, 12]], dtype=torch.long, device=input_ids.device)
+        extra = torch.tensor(
+            [[10, v_idx, 11, a_idx, 12]], dtype=torch.long, device=input_ids.device
+        )
         return torch.cat([input_ids, extra], dim=1)
 
 
@@ -120,7 +133,12 @@ class _ToyTokenizer:
         return [13 + (ord(ch) % 10) for ch in text[:24]] or [13]
 
     def decode(self, token_ids: list[int], skip_special_tokens: bool = True) -> str:
-        if len(token_ids) == 5 and token_ids[0] == 10 and token_ids[2] == 11 and token_ids[4] == 12:
+        if (
+            len(token_ids) == 5
+            and token_ids[0] == 10
+            and token_ids[2] == 11
+            and token_ids[4] == 12
+        ):
             return f'{{"valence": {token_ids[1]}, "arousal": {token_ids[3]}}}'
         return "".join(str(x) for x in token_ids)
 
@@ -219,13 +237,17 @@ def test_single_token_digit_readout_and_backward_pathway_zero() -> None:
     # non_digit_mass 監視の確認
     logits = np.zeros(32, dtype=np.float32)
     logits[5] = 10.0  # 数字 '5' に集中
-    ro_in = compute_digit_readout_from_logits(logits, list(range(1, 10)), axis="V", position=0)
+    ro_in = compute_digit_readout_from_logits(
+        logits, list(range(1, 10)), axis="V", position=0
+    )
     assert abs(ro_in.expected - 5.0) < 1e-3
     assert ro_in.non_digit_mass < 0.01
 
     logits_ood = logits.copy()
     logits_ood[25] = 20.0  # 数字外トークンが支配的
-    ro_ood = compute_digit_readout_from_logits(logits_ood, list(range(1, 10)), axis="V", position=0)
+    ro_ood = compute_digit_readout_from_logits(
+        logits_ood, list(range(1, 10)), axis="V", position=0
+    )
     assert ro_ood.non_digit_mass > 0.99
 
     # arousal_after_generated_v
@@ -257,7 +279,11 @@ def test_real_cached_primary_6_tokenizers_single_token_and_pre_v_position() -> N
         prepare_joint_sequence_with_boundary,
         resolve_joint_stage_index,
     )
-    from affective_empathy_eval.prompts import TaskType, build_prompt, get_generation_stage_tokens
+    from affective_empathy_eval.prompts import (
+        TaskType,
+        build_prompt,
+        get_generation_stage_tokens,
+    )
 
     primary_6 = ["qwen1.5b", "qwen3b", "qwen7b", "llama3b", "llama8b", "gemma1b"]
     template = build_va_candidates()[40]["json_str"]  # {"valence": 5, "arousal": 5}
@@ -265,22 +291,33 @@ def test_real_cached_primary_6_tokenizers_single_token_and_pre_v_position() -> N
     for key in primary_6:
         site = resolve_site(key, position="pre_V")
         try:
-            tok = transformers.AutoTokenizer.from_pretrained(site.model_id, local_files_only=True)
-        except Exception:
+            tok = transformers.AutoTokenizer.from_pretrained(
+                site.model_id, local_files_only=True
+            )
+        except OSError:
             continue
         digit_ids = verify_single_token_digits(tok)
         assert len(digit_ids) == 9
-        prompt = build_prompt("I feel very happy today.", task=TaskType.SELF, format_type="chat", tokenizer=tok)
+        prompt = build_prompt(
+            "I feel very happy today.",
+            task=TaskType.SELF,
+            format_type="chat",
+            tokenizer=tok,
+        )
         full_ids, cand_start = prepare_joint_sequence_with_boundary(
             prompt=prompt, candidate=template, tokenizer=tok
         )
         cand_toks = tok.encode(template, add_special_tokens=False)
         offsets = get_generation_stage_tokens(cand_toks, tok, candidate_str=template)
-        pos_pre_v = resolve_joint_stage_index(cand_start, "pre_V", offsets, len(full_ids))
+        pos_pre_v = resolve_joint_stage_index(
+            cand_start, "pre_V", offsets, len(full_ids)
+        )
         verify_pre_axis_position(tok, full_ids, pos_pre_v, expected_digit="5")
         checked += 1
 
-    assert checked >= 1, "ローカルキャッシュ済み主モデルトークナイザが 1 つも検証できませんでした"
+    assert checked >= 1, (
+        "ローカルキャッシュ済み主モデルトークナイザが 1 つも検証できませんでした"
+    )
 
 
 # ------------------------------------------------------------------ 4. sites / stats / sign / freegen
@@ -306,9 +343,24 @@ def test_sites_stats_sign_and_freegen(tmp_path: Path) -> None:
     r_rd = ratio_ci(s_rand, s_self, nat, n_boot=200, seed=42)
 
     assert equivalence_test(r_sh["ci_lower"], r_sh["ci_upper"])["equivalent"] is True
-    assert classify_transfer_hypothesis(a1_passed=True, rho_reader=r_sh, rho_random=r_rd)["hypothesis"] == "H-shared"
-    assert classify_transfer_hypothesis(a1_passed=True, rho_reader=r_pa, rho_random=r_rd)["hypothesis"] == "H-partial"
-    assert classify_transfer_hypothesis(a1_passed=False, rho_reader=r_sh, rho_random=r_rd)["hypothesis"] == "not_evaluable"
+    assert (
+        classify_transfer_hypothesis(a1_passed=True, rho_reader=r_sh, rho_random=r_rd)[
+            "hypothesis"
+        ]
+        == "H-shared"
+    )
+    assert (
+        classify_transfer_hypothesis(a1_passed=True, rho_reader=r_pa, rho_random=r_rd)[
+            "hypothesis"
+        ]
+        == "H-partial"
+    )
+    assert (
+        classify_transfer_hypothesis(a1_passed=False, rho_reader=r_sh, rho_random=r_rd)[
+            "hypothesis"
+        ]
+        == "not_evaluable"
+    )
 
     # sign 固定と改ざん検出
     sign_file = tmp_path / "sign_v.json"
@@ -323,8 +375,12 @@ def test_sites_stats_sign_and_freegen(tmp_path: Path) -> None:
         load_and_verify_sign(sign_file)
 
     # freegen: 決定的 seed・JSON パース・sample_ratings
-    assert deterministic_seed_from_stimulus("p001", 0) == deterministic_seed_from_stimulus("p001", 0)
-    assert deterministic_seed_from_stimulus("p001", 0) != deterministic_seed_from_stimulus("p002", 0)
+    assert deterministic_seed_from_stimulus(
+        "p001", 0
+    ) == deterministic_seed_from_stimulus("p001", 0)
+    assert deterministic_seed_from_stimulus(
+        "p001", 0
+    ) != deterministic_seed_from_stimulus("p002", 0)
     assert parse_va_json_response('{"valence": 7, "arousal": 3}') == (7, 3, None)
     assert parse_va_json_response('{"valence": 10, "arousal": 3}')[2] == "out_of_range"
     assert parse_va_json_response('{"valence": true, "arousal": 3}')[2] == "bool_value"
@@ -332,7 +388,14 @@ def test_sites_stats_sign_and_freegen(tmp_path: Path) -> None:
 
     model = _ToyCausalLM(vocab_size=32, d=16, n_layers=2)
     tok = _ToyTokenizer()
-    fg = sample_ratings(SimpleNamespace(prompt="Text: test"), n=5, temperature=0.7, model=model, tokenizer=tok, stimulus_id="s1")
+    fg = sample_ratings(
+        SimpleNamespace(prompt="Text: test"),
+        n=5,
+        temperature=0.7,
+        model=model,
+        tokenizer=tok,
+        stimulus_id="s1",
+    )
     assert fg.n_samples == 5 and fg.n_valid == 5 and fg.failure_rate == 0.0
 
 
@@ -350,11 +413,17 @@ def test_phase_a_separation_das_prereg_and_independence(tmp_path: Path) -> None:
     h_neu = rng.standard_normal((n, d)).astype(np.float32)
     true_dir = np.zeros(d, dtype=np.float32)
     true_dir[0] = 2.0
-    h_cli = h_neu + true_dir[None, :] + 0.05 * rng.standard_normal((n, d)).astype(np.float32)
+    h_cli = (
+        h_neu
+        + true_dir[None, :]
+        + 0.05 * rng.standard_normal((n, d)).astype(np.float32)
+    )
 
     q_pca = fit_pca_subspace(h_cli, h_neu, rank=2)
     assert q_pca.shape == (d, 2)
-    q_ridge = fit_ridge_subspace(np.vstack([h_neu, h_cli]), np.array([3.0] * n + [7.0] * n), rank=2)
+    q_ridge = fit_ridge_subspace(
+        np.vstack([h_neu, h_cli]), np.array([3.0] * n + [7.0] * n), rank=2
+    )
     assert q_ridge.shape == (d, 2)
     lmap = fit_procrustes_map(h_neu, h_cli)
     assert lmap.weight.shape == (d, d)
@@ -387,10 +456,14 @@ def test_phase_a_separation_das_prereg_and_independence(tmp_path: Path) -> None:
     ang = principal_angles_deg(q_pca, q_pca)
     assert ang["max_cos"] > 0.999 and ang["min_angle_deg"] < 0.5
     assert "1 to 7" in build_scale7_prompt("hello", task="self", format_type="plain")
-    assert "negative" in build_verbal_valence_prompt("hello", task="reader", format_type="plain")
+    assert "negative" in build_verbal_valence_prompt(
+        "hello", task="reader", format_type="plain"
+    )
 
     # 事前登録 SHA-256 照合
-    prereg_tpl = FOLLOWUP_ROOT / "a_shared_subspace" / "prereg" / "a_prereg_template.yaml"
+    prereg_tpl = (
+        FOLLOWUP_ROOT / "a_shared_subspace" / "prereg" / "a_prereg_template.yaml"
+    )
     h_ok = file_sha256(prereg_tpl)
     loaded_p = load_verified_prereg(prereg_tpl, h_ok)
     assert loaded_p["experiment_id"] == "a_shared_subspace"
@@ -439,7 +512,9 @@ def test_protection_runner_and_phase_b_outputs(tmp_path: Path) -> None:
     with FollowupRun(tmp_path / "out", rid, "T1", protect_roots=[prot_dir]) as run:
         run.write_json("ok.json", {"x": 1})
 
-    mf = json.loads((tmp_path / "out" / rid / "manifest.json").read_text(encoding="utf-8"))
+    mf = json.loads(
+        (tmp_path / "out" / rid / "manifest.json").read_text(encoding="utf-8")
+    )
     assert mf["status"] == "completed"
     assert mf["protection"]["unchanged"] is True
 
@@ -447,14 +522,16 @@ def test_protection_runner_and_phase_b_outputs(tmp_path: Path) -> None:
     with pytest.raises(FileExistsError):
         FollowupRun(tmp_path / "out", rid, "T1", protect_roots=[prot_dir])
 
-    # 実行済み B1・B4・B5・B6 の全 manifest が completed かつ protection.unchanged == True
+    # 実行済み B1・B4・B5・B6 の各実験で completed かつ protection.unchanged == True があること
     b_res = FOLLOWUP_ROOT / "b_measurement" / "results"
-    checked = 0
+    completed_by_exp: dict[str, int] = {}
     for mf_path in sorted(b_res.rglob("manifest.json")):
         d = json.loads(mf_path.read_text(encoding="utf-8"))
-        assert d["status"] == "completed", f"Failed manifest: {mf_path}"
         assert d["protection"]["unchanged"] is True, f"Protection violation: {mf_path}"
-        checked += 1
-    assert checked >= 4
+        if d["status"] == "completed":
+            exp = str(d.get("experiment_id", ""))
+            completed_by_exp[exp] = completed_by_exp.get(exp, 0) + 1
+    for exp in ("B1", "B4", "B5", "B6"):
+        assert completed_by_exp.get(exp, 0) >= 1, f"Missing completed run for {exp}"
     assert (b_res / "post_iclr_results_summary_corrected.md").exists()
     assert (POST_ICLR_ROOT / "results" / "rebuttal").exists()

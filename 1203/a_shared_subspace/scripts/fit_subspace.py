@@ -9,15 +9,15 @@
 
 from __future__ import annotations
 
-from typing import Any, Callable
+from collections.abc import Callable
+from typing import Any
 
 import numpy as np
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
-from torch.nn.utils.parametrizations import orthogonal
-
 from followup_core.hooks import LinearMap, validate_orthonormal_basis
+from torch import nn
+from torch.nn.utils.parametrizations import orthogonal
 
 
 def assert_discovery_only(
@@ -66,7 +66,9 @@ def fit_pca_subspace(
     """学習なし基準 (1): Clinical - Neutral 差分の主成分（上位 rank 本）を正規直交基底 Q (d, k) で返す。"""
     diff = np.asarray(h_cli, dtype=np.float64) - np.asarray(h_neu, dtype=np.float64)
     if diff.ndim != 2:
-        raise ValueError(f"h_cli / h_neu は 2 次元 (N, d) である必要がある: {diff.shape}")
+        raise ValueError(
+            f"h_cli / h_neu は 2 次元 (N, d) である必要がある: {diff.shape}"
+        )
     _, d = diff.shape
     if rank == 0:
         return np.zeros((d, 0), dtype=np.float32)
@@ -118,7 +120,9 @@ def fit_procrustes_map(h_src: np.ndarray, h_dst: np.ndarray) -> LinearMap:
     s = np.asarray(h_src, dtype=np.float64)
     t = np.asarray(h_dst, dtype=np.float64)
     if s.shape != t.shape or s.ndim != 2:
-        raise ValueError(f"h_src と h_dst は同形の 2 次元 (N, d): {s.shape} vs {t.shape}")
+        raise ValueError(
+            f"h_src と h_dst は同形の 2 次元 (N, d): {s.shape} vs {t.shape}"
+        )
     s_mean = s.mean(axis=0)
     t_mean = t.mean(axis=0)
     s_c = s - s_mean
@@ -190,7 +194,7 @@ def fit_das_subspace(
     # Discovery を fit 70% / val 30% へ決定的に分割
     rng = np.random.default_rng(int(seed))
     perm = rng.permutation(n)
-    n_val = max(1, int(round(n * float(val_ratio))))
+    n_val = max(1, round(n * float(val_ratio)))
     n_fit = max(1, n - n_val)
     fit_idx = perm[:n_fit]
     val_idx = perm[n_fit:] if n_fit < n else perm[:1]
@@ -246,8 +250,8 @@ def fit_das_subspace(
         "Q": q_final,
         "best_val_kl": float(best_val),
         "epochs_run": int(epochs_run),
-        "n_fit": int(len(fit_idx)),
-        "n_val": int(len(val_idx)),
+        "n_fit": len(fit_idx),
+        "n_val": len(val_idx),
         "separation": sep_log,
     }
 
@@ -266,7 +270,11 @@ def extract_self_specific_subspace(
     qr = validate_orthonormal_basis(q_reader)
     d = qs.shape[0]
     if qs.shape[1] == 0:
-        return {"Q_self_specific": np.zeros((d, 0), dtype=np.float32), "rank": 0, "established": False}
+        return {
+            "Q_self_specific": np.zeros((d, 0), dtype=np.float32),
+            "rank": 0,
+            "established": False,
+        }
     residual = qs - qr @ (qr.T @ qs) if qr.shape[1] > 0 else qs
     u, s, _ = np.linalg.svd(residual.astype(np.float64), full_matrices=False)
     keep = int(np.sum(s > sv_tol))

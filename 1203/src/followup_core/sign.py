@@ -12,11 +12,13 @@ import numpy as np
 from followup_core.paths import ensure_post_iclr_imports
 
 ensure_post_iclr_imports()
-import u0_stats  # noqa: E402
+import u0_stats
 
 
 def _canonical_sha256(payload: dict[str, Any]) -> str:
-    raw = json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    raw = json.dumps(
+        payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
 
 
@@ -40,7 +42,9 @@ def fix_sign_from_discovery(
         raise ValueError(f"axis が不正: {axis!r}")
     diffs = np.asarray(natural_diffs_discovery, dtype=np.float64)
     if diffs.ndim != 1 or len(diffs) == 0:
-        raise ValueError("natural_diffs_discovery は空でない 1 次元配列である必要がある")
+        raise ValueError(
+            "natural_diffs_discovery は空でない 1 次元配列である必要がある"
+        )
 
     boot = u0_stats.bootstrap_many(
         {"mean_diff": lambda x: float(np.mean(x))},
@@ -59,7 +63,7 @@ def fix_sign_from_discovery(
         "dataset": str(dataset),
         "axis": str(axis),
         "sign": int(sign),
-        "discovery_n": int(len(diffs)),
+        "discovery_n": len(diffs),
         "discovery_mean_raw": mean_val,
         "discovery_ci_lower": ci_lo,
         "discovery_ci_upper": ci_hi,
@@ -72,18 +76,26 @@ def fix_sign_from_discovery(
     if out_path is not None:
         p = Path(out_path)
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        p.write_text(
+            json.dumps(record, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
     return record
 
 
-def load_and_verify_sign(path: str | Path, *, expected_sha256: str | None = None) -> dict[str, Any]:
+def load_and_verify_sign(
+    path: str | Path, *, expected_sha256: str | None = None
+) -> dict[str, Any]:
     """固定済み符号 JSON を読み込み、内部ハッシュおよび expected_sha256 を検証する。"""
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     recorded = data.get("sha256")
     core = {k: v for k, v in data.items() if k != "sha256"}
     actual = _canonical_sha256(core)
     if recorded != actual:
-        raise ValueError(f"符号ファイルの整合性ハッシュ不一致: recorded={recorded}, actual={actual}")
+        raise ValueError(
+            f"符号ファイルの整合性ハッシュ不一致: recorded={recorded}, actual={actual}"
+        )
     if expected_sha256 is not None and actual != expected_sha256:
-        raise ValueError(f"符号ファイルの事前登録ハッシュ不一致: expected={expected_sha256}, actual={actual}")
+        raise ValueError(
+            f"符号ファイルの事前登録ハッシュ不一致: expected={expected_sha256}, actual={actual}"
+        )
     return data

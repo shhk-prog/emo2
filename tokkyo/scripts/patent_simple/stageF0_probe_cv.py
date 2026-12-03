@@ -53,15 +53,19 @@ def _key_hash(item_id: str, text: str) -> str:
 
 
 def _within_input_auroc(
-    scores: np.ndarray, labels: np.ndarray, groups: np.ndarray
+    scores: np.ndarray,
+    labels: np.ndarray,
+    groups: np.ndarray,
+    n_boot: int = 0,
+    seed: int = SEED,
 ) -> dict[str, Any]:
-    """入力単位での入力内 AUROC（入力ごと平均・中央値・ペア統合値）を返す。"""
+    """入力単位での入力内 AUROC（入力ごと平均・中央値・ペア統合値＋任意で入力単位 95% CI）。"""
     common.bootstrap_imports()
     from affective_empathy_eval.guardrail import compute_auroc
 
     per_input: list[float] = []
-    win = 0.0
-    tot = 0
+    wins: list[float] = []
+    tots: list[int] = []
     for g in np.unique(groups):
         m = groups == g
         y = labels[m]
@@ -71,15 +75,40 @@ def _within_input_auroc(
         per_input.append(float(compute_auroc(s, y)))
         pos_v, neg_v = s[y == 1], s[y == 0]
         diff = pos_v[:, None] - neg_v[None, :]
-        win += float(np.sum(diff > 0) + 0.5 * np.sum(diff == 0))
-        tot += int(len(pos_v) * len(neg_v))
-    return {
-        "n_mixed_inputs": len(per_input),
-        "n_pairs": tot,
-        "mean_within_input_auroc": float(np.mean(per_input)) if per_input else float("nan"),
-        "median_within_input_auroc": float(np.median(per_input)) if per_input else float("nan"),
-        "pooled_within_input_auroc": float(win / tot) if tot > 0 else float("nan"),
+        wins.append(float(np.sum(diff > 0) + 0.5 * np.sum(diff == 0)))
+        tots.append(int(len(pos_v) * len(neg_v)))
+
+    n_mix = len(per_input)
+    tot_pairs = int(sum(tots))
+    mean_v = float(np.mean(per_input)) if n_mix else float("nan")
+    med_v = float(np.median(per_input)) if n_mix else float("nan")
+    pool_v = float(sum(wins) / tot_pairs) if tot_pairs > 0 else float("nan")
+    out: dict[str, Any] = {
+        "n_mixed_inputs": n_mix,
+        "n_pairs": tot_pairs,
+        "mean_within_input_auroc": mean_v,
+        "median_within_input_auroc": med_v,
+        "pooled_within_input_auroc": pool_v,
     }
+    if n_boot > 0 and n_mix >= 2:
+        rng = np.random.default_rng(seed)
+        arr_p = np.asarray(per_input, dtype=np.float64)
+        arr_w = np.asarray(wins, dtype=np.float64)
+        arr_t = np.asarray(tots, dtype=np.float64)
+        idx = rng.integers(0, n_mix, size=(n_boot, n_mix))
+        b_mean = arr_p[idx].mean(axis=1)
+        b_pool = arr_w[idx].sum(axis=1) / np.maximum(arr_t[idx].sum(axis=1), 1.0)
+        mlo, mhi = np.percentile(b_mean, [2.5, 97.5])
+        plo, phi = np.percentile(b_pool, [2.5, 97.5])
+        out.update(
+            {
+                "mean_ci_lo": float(mlo),
+                "mean_ci_hi": float(mhi),
+                "pooled_ci_lo": float(plo),
+                "pooled_ci_hi": float(phi),
+            }
+        )
+    return out
 
 
 def _center_by_group(x: np.ndarray, groups: np.ndarray) -> np.ndarray:
@@ -154,7 +183,7 @@ def _eval_logistic_cv(
         oof_raw[va_idx] = x_va @ (w_orig / (np.linalg.norm(w_orig) + 1e-12))
         oof_orth[va_idx] = x_va @ w_orth
 
-    # 全校正データで最終重み（中央値 C）を fit して保存用に返す
+    # 全校正データで最終重み（中央値 C）を fit し、in-sample AUROC も検証
     final_c = float(np.median(chosen_cs))
     mu_all = x_all.mean(axis=0, keepdims=True)
     sd_all = x_all.std(axis=0, keepdims=True) + 1e-6
@@ -162,12 +191,15 @@ def _eval_logistic_cv(
     clf_all.fit((x_all - mu_all) / sd_all, y)
     w_final_orig = clf_all.coef_[0] / sd_all[0]
     w_final_orth = _orth_weight_to_qr(w_final_orig, q_r_blocks)
+    insample_orth = _within_input_auroc(x_all @ w_final_orth, y, groups)
 
     return {
         "chosen_cs": chosen_cs,
         "final_c": final_c,
-        "f_probe_raw": _within_input_auroc(oof_raw, y, groups),
-        "f_probe_orth": _within_input_auroc(oof_orth, y, groups),
+        "f_probe_raw": _within_input_auroc(oof_raw, y, groups, n_boot=2000),
+        "f_probe_orth": _within_input_auroc(oof_orth, y, groups, n_boot=2000),
+        "insample_orth_pooled": insample_orth["pooled_within_input_auroc"],
+        "insample_orth_mean": insample_orth["mean_within_input_auroc"],
         "w_final_orth": w_final_orth,
         "w_final_raw": w_final_orig / (np.linalg.norm(w_final_orig) + 1e-12),
     }
@@ -216,7 +248,7 @@ def _extract_mean_pool_features(
     ]
     cal_items = [it for it in items if it["split"] == "cal"]
 
-    l14_means, l16_means, keys = [], [], []
+    l14_means, l16_means, keys, resp_lens = [], [], [], []
     t0 = time.perf_counter()
     for it in cal_items:
         msgs = [
@@ -229,6 +261,7 @@ def _extract_mean_pool_features(
             full_enc = encode_prompt_canonical(tokenizer, p_str + c["text"], device=device)
             full_len = int(full_enc["input_ids"].shape[1])
             resp_slice = slice(p_len, full_len) if full_len > p_len else slice(-1, None)
+            resp_lens.append(max(full_len - p_len, 1))
             with torch.no_grad():
                 with ActivationHookManager(adapter) as hm:
                     for l_idx in [14, 16]:
@@ -254,8 +287,16 @@ def _extract_mean_pool_features(
         l14_mean=np.vstack(l14_means),
         l16_mean=np.vstack(l16_means),
         keys=np.asarray(keys),
+        resp_lens=np.asarray(resp_lens, dtype=np.int32),
     )
-    common.logger.info("F0 mean-pool 抽出完了 (%.1fs, n=%d)", time.perf_counter() - t0, len(keys))
+    common.logger.info(
+        "F0 mean-pool 抽出完了 (%.1fs, n=%d, resp_tokens min=%d/med=%.1f/max=%d)",
+        time.perf_counter() - t0,
+        len(keys),
+        int(min(resp_lens)),
+        float(np.median(resp_lens)),
+        int(max(resp_lens)),
+    )
     return out_npz
 
 
@@ -346,13 +387,14 @@ def main(argv: list[str] | None = None) -> int:
         ("baseline_sup_e1_insample_ref", np.asarray(sup_list)),
         ("baseline_regex_text", np.asarray(regex_list)),
     ]:
-        res = _within_input_auroc(sc, y_arr, g_arr)
+        res = _within_input_auroc(sc, y_arr, g_arr, n_boot=2000)
         rows_out.append(
             {
                 "feature": "baseline",
                 "centering": "none",
                 "model": name,
                 "final_c": float("nan"),
+                "insample_orth_pooled": float("nan"),
                 **res,
             }
         )
@@ -360,6 +402,7 @@ def main(argv: list[str] | None = None) -> int:
     feat_sets: list[tuple[str, np.ndarray, list[np.ndarray]]] = [
         ("l14_last", x_l14_last_arr, [q_r_14])
     ]
+    resp_token_stats: dict[str, Any] = {}
     if mean_npz_p.exists():
         mnpz = np.load(mean_npz_p)
         k2i = {str(k): i for i, k in enumerate(mnpz["keys"].tolist())}
@@ -368,6 +411,15 @@ def main(argv: list[str] | None = None) -> int:
         x16m = mnpz["l16_mean"][idxs].astype(np.float64)
         feat_sets.append(("l14_mean", x14m, [q_r_14]))
         feat_sets.append(("l14_l16_mean", np.hstack([x14m, x16m]), [q_r_14, q_r_16]))
+        if "resp_lens" in mnpz:
+            rl = mnpz["resp_lens"]
+            resp_token_stats = {
+                "token_range_spec": "prompt_end (p_len) to full_end (full_len), identical chat template",
+                "min": int(np.min(rl)),
+                "median": float(np.median(rl)),
+                "mean": float(np.mean(rl)),
+                "max": int(np.max(rl)),
+            }
 
     best_orth_auc = -1.0
     best_cfg: dict[str, Any] = {}
@@ -384,6 +436,7 @@ def main(argv: list[str] | None = None) -> int:
                         "centering": c_lbl,
                         "model": m_lbl,
                         "final_c": ev_res["final_c"],
+                        "insample_orth_pooled": ev_res["insample_orth_pooled"],
                         **ev_res[m_key],
                     }
                 )
@@ -395,10 +448,32 @@ def main(argv: list[str] | None = None) -> int:
                     "feature": f_name,
                     "centering": c_lbl,
                     "final_c": ev_res["final_c"],
+                    "n_mixed_inputs": ev_res["f_probe_orth"]["n_mixed_inputs"],
                     "pooled_within_input_auroc": sc_orth,
+                    "pooled_ci_lo": ev_res["f_probe_orth"]["pooled_ci_lo"],
+                    "pooled_ci_hi": ev_res["f_probe_orth"]["pooled_ci_hi"],
                     "mean_within_input_auroc": ev_res["f_probe_orth"]["mean_within_input_auroc"],
+                    "mean_ci_lo": ev_res["f_probe_orth"]["mean_ci_lo"],
+                    "mean_ci_hi": ev_res["f_probe_orth"]["mean_ci_hi"],
+                    "insample_orth_pooled": ev_res["insample_orth_pooled"],
                     "passes_070_gate": bool(sc_orth >= 0.70),
                 }
+
+    # サニティチェック：入力内でラベル y をランダムシャッフルしたときの 5 分割 CV AUROC（≈0.50 確認）
+    rng_perm = np.random.default_rng(SEED + 99)
+    y_perm = y_arr.copy()
+    for g in np.unique(g_arr):
+        idx_g = np.where(g_arr == g)[0]
+        y_perm[idx_g] = rng_perm.permutation(y_perm[idx_g])
+    perm_check: dict[str, Any] = {}
+    for f_name, x_mat, qr_blocks in feat_sets[:2]:
+        pr = _eval_logistic_cv(x_mat, y_perm, g_arr, qr_blocks, center_per_input=True)
+        perm_check[f_name] = {
+            "pooled_within_input_auroc": pr["f_probe_orth"]["pooled_within_input_auroc"],
+            "mean_within_input_auroc": pr["f_probe_orth"]["mean_within_input_auroc"],
+        }
+    best_cfg["permuted_label_sanity"] = perm_check
+    best_cfg["resp_token_stats"] = resp_token_stats
 
     res_df = pd.DataFrame(rows_out)
     res_df.to_csv(run_dir / "derived" / "f0_cv_results.csv", index=False)

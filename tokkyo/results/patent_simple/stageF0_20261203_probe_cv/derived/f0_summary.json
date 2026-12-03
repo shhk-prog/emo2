@@ -1,9 +1,32 @@
 {
-  "feature": "l14_last",
-  "centering": "per_input_centered",
-  "final_c": 0.001,
-  "pooled_within_input_auroc": 0.4788961038961039,
-  "mean_within_input_auroc": 0.46941738816738815,
+  "feature": "l14_l16_mean",
+  "centering": "raw",
+  "final_c": 0.03,
+  "n_mixed_inputs": 44,
+  "pooled_within_input_auroc": 0.698051948051948,
+  "pooled_ci_lo": 0.6318068450416303,
+  "pooled_ci_hi": 0.760130116016758,
+  "mean_within_input_auroc": 0.7032647907647906,
+  "mean_ci_lo": 0.6350191648629149,
+  "mean_ci_hi": 0.7662743506493506,
+  "insample_orth_pooled": 1.0,
   "passes_070_gate": false,
-  "weight_sha256": "3e696d87860e578a7fb2ea17719d111058d5fc10354d24514545b71ef4b20a20"
+  "permuted_label_sanity": {
+    "l14_last": {
+      "pooled_within_input_auroc": 0.45454545454545453,
+      "mean_within_input_auroc": 0.458270202020202
+    },
+    "l14_mean": {
+      "pooled_within_input_auroc": 0.4788961038961039,
+      "mean_within_input_auroc": 0.46878607503607506
+    }
+  },
+  "resp_token_stats": {
+    "token_range_spec": "prompt_end (p_len) to full_end (full_len), identical chat template",
+    "min": 39,
+    "median": 128.0,
+    "mean": 123.00521998508576,
+    "max": 128
+  },
+  "weight_sha256": "34cdf74c41987244895b914308af723ae04a968133c2f85b2cedd741bb69b87c"
 }

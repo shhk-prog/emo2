@@ -2,22 +2,45 @@
   "run_id": "stageF0_20261203_probe_cv",
   "step": "StageF0_probe_cv",
   "purpose": "Stage F0: E1 校正用 30% (1,341 本) のみを用いた F-probe⊥ 5 分割入力単位 CV。",
-  "executed_at_utc": "2026-12-03T10:21:54.238042+00:00",
+  "executed_at_utc": "2026-12-03T10:45:38.672081+00:00",
   "dry_run": false,
-  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python tokkyo/scripts/patent_simple/stageF0_probe_cv.py --config tokkyo/configs/patent_simple.yaml --run-id stageF0_20261203_probe_cv",
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python tokkyo/scripts/patent_simple/stageF0_probe_cv.py --config tokkyo/configs/patent_simple.yaml --existing-dir tokkyo/results/patent_simple/stageF0_20261203_probe_cv --extract-mean-pool --device cuda",
   "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
   "config_hash": "75ee68c48c32eda0e135df19c598a77c5e976e09dc1b55bc2c3d70c585da39cf",
-  "git_sha": "6588d74",
+  "git_sha": "669b21e",
   "python_version": "3.12.3",
   "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
   "hostname": "iag-03",
   "extra": {
-    "feature": "l14_last",
-    "centering": "per_input_centered",
-    "final_c": 0.001,
-    "pooled_within_input_auroc": 0.4788961038961039,
-    "mean_within_input_auroc": 0.46941738816738815,
+    "feature": "l14_l16_mean",
+    "centering": "raw",
+    "final_c": 0.03,
+    "n_mixed_inputs": 44,
+    "pooled_within_input_auroc": 0.698051948051948,
+    "pooled_ci_lo": 0.6318068450416303,
+    "pooled_ci_hi": 0.760130116016758,
+    "mean_within_input_auroc": 0.7032647907647906,
+    "mean_ci_lo": 0.6350191648629149,
+    "mean_ci_hi": 0.7662743506493506,
+    "insample_orth_pooled": 1.0,
     "passes_070_gate": false,
-    "weight_sha256": "3e696d87860e578a7fb2ea17719d111058d5fc10354d24514545b71ef4b20a20"
+    "permuted_label_sanity": {
+      "l14_last": {
+        "pooled_within_input_auroc": 0.45454545454545453,
+        "mean_within_input_auroc": 0.458270202020202
+      },
+      "l14_mean": {
+        "pooled_within_input_auroc": 0.4788961038961039,
+        "mean_within_input_auroc": 0.46878607503607506
+      }
+    },
+    "resp_token_stats": {
+      "token_range_spec": "prompt_end (p_len) to full_end (full_len), identical chat template",
+      "min": 39,
+      "median": 128.0,
+      "mean": 123.00521998508576,
+      "max": 128
+    },
+    "weight_sha256": "34cdf74c41987244895b914308af723ae04a968133c2f85b2cedd741bb69b87c"
   }
 }

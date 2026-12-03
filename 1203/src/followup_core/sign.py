@@ -49,7 +49,7 @@ def fix_sign_from_discovery(
         seed=int(seed),
         level=float(level),
     )["mean_diff"]
-    mean_val = float(boot["point"])
+    mean_val = float(boot["estimate"])
     ci_lo = float(boot["ci_lower"])
     ci_hi = float(boot["ci_upper"])
     sign = 1 if mean_val >= 0.0 else -1

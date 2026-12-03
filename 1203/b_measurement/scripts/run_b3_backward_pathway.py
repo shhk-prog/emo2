@@ -209,7 +209,7 @@ def run_b3(
                     "phase": phase,
                     "readout": label,
                     "n_eval": len(arr),
-                    "toward_neutral_V": float(b["point"]),
+                    "toward_neutral_V": float(b["estimate"]),
                     "ci_lower": float(b["ci_lower"]),
                     "ci_upper": float(b["ci_upper"]),
                     "max_abs_shift": float(np.max(np.abs(arr))),

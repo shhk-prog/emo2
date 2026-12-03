@@ -229,7 +229,7 @@ def run_b2_for_model_dataset(
                         "beta_matched": b_res["point"],
                         "beta_ci_low": b_res["ci_lower"],
                         "beta_ci_high": b_res["ci_upper"],
-                        "delta_beta": float(db_boot["point"]),
+                        "delta_beta": float(db_boot["estimate"]),
                         "delta_beta_ci_low": float(db_boot["ci_lower"]),
                         "delta_beta_ci_high": float(db_boot["ci_upper"]),
                         "mean_non_digit_mass_clean": float(np.mean(nd_clean_list)) if readout_name == "single_token_digit" else np.nan,

@@ -76,17 +76,20 @@ def take_followup_protection_digest(
     protect_roots: list[Path] | tuple[Path, ...] | None = None,
 ) -> dict[str, Any]:
     """u0_protection.take_digest を再利用して ICLR 原本・post_iclr 結果の保護ダイジェストを取得する。"""
+    import os
+
     roots = list(protect_roots if protect_roots is not None else DEFAULT_PROTECT_ROOTS)
-    rel_roots: list[str] = []
-    for r in roots:
-        rp = Path(r).resolve()
-        if not rp.exists():
-            continue
-        try:
-            rel_roots.append(str(rp.relative_to(EMO2_ROOT.resolve())))
-        except ValueError:
-            rel_roots.append(str(rp))
-    return u0_protection.take_digest(rel_roots, base=EMO2_ROOT)
+    existing = [Path(r).resolve() for r in roots if Path(r).exists()]
+    if not existing:
+        return u0_protection.take_digest([], base=EMO2_ROOT)
+    emo2_res = EMO2_ROOT.resolve()
+    if all(p.is_relative_to(emo2_res) for p in existing):
+        base = emo2_res
+    else:
+        common = Path(os.path.commonpath([str(p) for p in existing]))
+        base = common.parent if common in existing else common
+    rel_roots = [str(p.relative_to(base)) for p in existing]
+    return u0_protection.take_digest(rel_roots, base=base)
 
 
 class FollowupRun:

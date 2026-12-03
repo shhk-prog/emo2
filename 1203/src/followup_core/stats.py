@@ -53,7 +53,7 @@ def slope_beta(
         level=float(level),
     )["beta"]
     return {
-        "point": float(res["point"]),
+        "point": float(res["estimate"]),
         "ci_lower": float(res["ci_lower"]),
         "ci_upper": float(res["ci_upper"]),
         "ci_level": float(level),
@@ -118,9 +118,10 @@ def ratio_ci(
         level=float(level),
     )
     rho = out["rho"]
-    evaluable = rho["point"] is not None and rho["ci_lower"] is not None and rho["ci_upper"] is not None
+    est = rho.get("estimate")
+    evaluable = est is not None and rho["ci_lower"] is not None and rho["ci_upper"] is not None
     return {
-        "point": None if rho["point"] is None else float(rho["point"]),
+        "point": None if est is None else float(est),
         "ci_lower": None if rho["ci_lower"] is None else float(rho["ci_lower"]),
         "ci_upper": None if rho["ci_upper"] is None else float(rho["ci_upper"]),
         "beta_x": out["beta_x"],

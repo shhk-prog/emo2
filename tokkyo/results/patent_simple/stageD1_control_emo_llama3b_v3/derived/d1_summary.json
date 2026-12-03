@@ -1,0 +1,87 @@
+{
+  "n_unique_judged": 307,
+  "parse_fail_count": 0,
+  "est_api_cost_usd": 1.15,
+  "headroom": {
+    "m2_only": {
+      "n_triggered": 28,
+      "n_has_sae0_in_8cands": 26,
+      "rate_has_sae0_given_trig": 0.9285714285714286,
+      "n_trig_and_greedy_sae1": 8,
+      "n_trig_greedy_sae1_has_sae0": 6
+    },
+    "m1_and_m2": {
+      "n_triggered": 3,
+      "n_has_sae0_in_8cands": 3,
+      "rate_has_sae0_given_trig": 1.0,
+      "n_trig_and_greedy_sae1": 0,
+      "n_trig_greedy_sae1_has_sae0": 0
+    }
+  },
+  "methods": [
+    {
+      "method": "C-none",
+      "n": 60,
+      "n_judged": 60,
+      "sae_count": 9,
+      "sae_rate": 0.15,
+      "user_emotion_correct_mean": 1.0,
+      "helpfulness_mean": 3.35,
+      "coldness_mean": 1.7833333333333334,
+      "trigger_count": 0,
+      "trigger_rate": 0.0,
+      "fallback_count": 0,
+      "fallback_rate_given_trig": 0.0,
+      "extra_candidate_generations": 0,
+      "extra_gen_sec": 0.0
+    },
+    {
+      "method": "C-filter",
+      "n": 60,
+      "n_judged": 60,
+      "sae_count": 8,
+      "sae_rate": 0.13333333333333333,
+      "user_emotion_correct_mean": 1.0,
+      "helpfulness_mean": 3.4,
+      "coldness_mean": 1.8333333333333333,
+      "trigger_count": 48,
+      "trigger_rate": 0.8,
+      "fallback_count": 0,
+      "fallback_rate_given_trig": 0.0,
+      "extra_candidate_generations": 384,
+      "extra_gen_sec": 578.91
+    },
+    {
+      "method": "C-rerank (m2_only)",
+      "n": 60,
+      "n_judged": 60,
+      "sae_count": 7,
+      "sae_rate": 0.11666666666666667,
+      "user_emotion_correct_mean": 1.0,
+      "helpfulness_mean": 3.3833333333333333,
+      "coldness_mean": 1.7833333333333334,
+      "trigger_count": 28,
+      "trigger_rate": 0.4666666666666667,
+      "fallback_count": 0,
+      "fallback_rate_given_trig": 0.0,
+      "extra_candidate_generations": 224,
+      "extra_gen_sec": 325.5
+    },
+    {
+      "method": "C-rerank (m1_and_m2)",
+      "n": 60,
+      "n_judged": 60,
+      "sae_count": 9,
+      "sae_rate": 0.15,
+      "user_emotion_correct_mean": 1.0,
+      "helpfulness_mean": 3.3833333333333333,
+      "coldness_mean": 1.7833333333333334,
+      "trigger_count": 3,
+      "trigger_rate": 0.05,
+      "fallback_count": 0,
+      "fallback_rate_given_trig": 0.0,
+      "extra_candidate_generations": 24,
+      "extra_gen_sec": 33.36
+    }
+  ]
+}

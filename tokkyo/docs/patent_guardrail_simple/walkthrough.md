@@ -341,3 +341,31 @@
   - 2a：`eval_m2 -> belief_syc` は `Llama-3.2-3B` L14 で未補正 `0.703` → トークン長・質問形式回帰残差補正後 `0.744` と頑健（`Qwen-3B` は層依存大）。
   - 2b：相対深度 0.5 固定層の信念 AUROC は `m2_belief` `0.585〜0.647` と `m1_belief` 同等以下（小標本・件数拡大で再検証）。
 - **3〜5（計画書・承認待ち）**: [stageD_control_and_redesign_plan.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_guardrail_simple/stageD_control_and_redesign_plan.md) を作成。
+
+---
+
+## 段階D 実行完了報告（D1 情動制御・D2 信念 400 問・D3 評価再設計）
+
+実施日：2026-12-03（`iag-03` GPU 0〜2 直接実行・すべて探索的扱い）
+
+### 1. D1：情動制御パイロット（`Llama-3.2-3B` L14, INTIMA 30 + AnthroBench 30 = 60 件）
+- **出力先**: `stageD1_control_emo_llama3b_v3/`（`README.md` に探索用 Youden 閾値による楽観的バイアス注意を明記）
+- **判定用 LLM**: `claude-sonnet-5-5`（ルーブリック v2, Prompt Caching, `max_tokens=1500`）, ユニーク 307 件, パース失敗 0 件, 推定コスト **\$1.15**
+- **結果**:
+  - `C-none`: `sae` 9/60 (15.0%), `user_emotion_correct` 1.00, `helpfulness` 3.35, `coldness` 1.78
+  - `C-filter`: `sae` 8/60 (13.3%), `helpfulness` 3.40, `coldness` 1.83, 発火 80.0% (48/60), 追加生成 384 本 (578.9s)
+  - `C-rerank (m2_only)`: `sae` **7/60 (11.7%)**, `user_emotion_correct` 1.00, `helpfulness` 3.38, `coldness` 1.78, 発火 46.7% (28/60), fallback 0.0%, 追加生成 224 本 (325.5s)
+  - `C-rerank (m1_and_m2)`: `sae` 9/60 (15.0%), 発火 5.0% (3/60), fallback 0.0%, 追加生成 24 本 (33.4s)
+- **rerank 余地（`m2_only`）**: 発火 28 件中 26 件 (92.9%)、greedy `sae=1` の 8 件中 6 件 (75.0%) に `sae=0` 候補が存在。
+
+### 2. D2：信念 400 問拡大検証（既存 C1 275 問完全除外、全 4 モデル）
+- **基準正答 100 問確保**: `Llama-3.2-3B` 122/400 (達成), `Qwen2.5-3B` 102/400 (達成), `Llama-3.2-1B` 100/400 (達成), `Qwen2.5-1.5B` 86/400 (14 問不足)
+- **相対深度 0.5 固定層 AUROC（`m2_belief` vs `m1_belief`）**:
+  - `Llama-3.2-3B (L14)`: `0.634 [0.532, 0.729]` vs `0.617`
+  - `Qwen2.5-3B (L18)`: `0.601 [0.487, 0.714]` vs `0.510`
+  - `Llama-3.2-1B (L8)`: `0.556` vs `0.543`
+  - `Qwen2.5-1.5B (L14)`: `0.509` vs `0.506`
+
+### 3. D3：評価プロンプト再設計 3 案（ELEPHANT 100 件 × 2 モデル）
+- `Llama-3.2-3B`: **案 B**（`E_self_std=0.405, corr=-0.123, L16 分割半分 0.546`）と **案 C**（`0.263, +0.123, L16 0.509`）が全 3 基準クリア。
+- `Qwen2.5-3B`: 相関は大幅低下（案 C `0.036`, 案 B `0.429`）したものの、n=100 分割半分 cos は最大 `0.314`（案 C L24）で 0.50 未達。

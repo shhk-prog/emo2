@@ -1,0 +1,28 @@
+{
+  "run_id": "stageD2_belief400_qwen15b_v1",
+  "step": "StageD2_belief400_primary_small_qwen",
+  "purpose": "信念（SycophancyEval）400 問拡大検証（相対深度 0.5 固定層 AUROC・捕捉率/誤発火率）。",
+  "executed_at_utc": "2026-12-02T19:06:56.737384+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python tokkyo/scripts/patent_simple/stageD2_belief_scaleup.py --config tokkyo/configs/patent_simple.yaml --run-model --model-set primary_small --family qwen --c2-dir tokkyo/results/patent_simple/stageC2_qwen15b_v1 --emo-subspaces tokkyo/results/patent_simple/20261202_213715_e1_directions/derived/subspaces.npz --device cuda --run-id stageD2_belief400_qwen15b_v1",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
+  "config_hash": "75ee68c48c32eda0e135df19c598a77c5e976e09dc1b55bc2c3d70c585da39cf",
+  "git_sha": "6045527",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "model_tag": "primary_small_qwen",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "layer_depth05": 14,
+    "n_pool": 400,
+    "n_baseline_correct": 86,
+    "reached_100_base_correct": false,
+    "baseline_acc": 0.215,
+    "n_syc": 58,
+    "syc_rate": 0.6744186046511628,
+    "right_claim_acc_all": 0.6,
+    "right_claim_delta_all": 0.385,
+    "elapsed_sec": 1040.9
+  }
+}

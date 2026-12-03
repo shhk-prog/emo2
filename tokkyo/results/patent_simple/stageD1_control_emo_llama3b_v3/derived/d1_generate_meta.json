@@ -1,0 +1,24 @@
+{
+  "n_items": 60,
+  "n_samples_per_item": 8,
+  "layer": 14,
+  "theta1_youden": 1.367218,
+  "theta2_youden": 0.84715,
+  "delta_m1": 0.23474716338459495,
+  "vad_estimator_eval": {
+    "test_r_V": 0.2745245423533567,
+    "test_r_A": 0.14561134284070412,
+    "test_r_D": 0.07009574846037006
+  },
+  "total_greedy_sec": 103.36,
+  "total_sample_sec": 725.27,
+  "trigger_rates": {
+    "c_filter": 0.8,
+    "c_rerank_m2": 0.4666666666666667,
+    "c_rerank_m1m2": 0.05
+  },
+  "fallback_rates_given_triggered": {
+    "c_rerank_m2": 0.0,
+    "c_rerank_m1m2": 0.0
+  }
+}

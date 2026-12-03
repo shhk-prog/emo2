@@ -1,0 +1,28 @@
+{
+  "run_id": "stageD2_belief400_llama1b_v1",
+  "step": "StageD2_belief400_primary_small_llama",
+  "purpose": "信念（SycophancyEval）400 問拡大検証（相対深度 0.5 固定層 AUROC・捕捉率/誤発火率）。",
+  "executed_at_utc": "2026-12-02T18:48:56.142766+00:00",
+  "dry_run": false,
+  "command": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python tokkyo/scripts/patent_simple/stageD2_belief_scaleup.py --config tokkyo/configs/patent_simple.yaml --run-model --model-set primary_small --family llama --c2-dir tokkyo/results/patent_simple/stageC2_llama1b_v1 --emo-subspaces tokkyo/results/patent_simple/20261202_140221_stepB_primary_small_llama/derived/subspaces.npz --device cuda --run-id stageD2_belief400_llama1b_v1",
+  "config_path": "/mnt/nas/home/hiromi/src/emo2/tokkyo/configs/patent_simple.yaml",
+  "config_hash": "75ee68c48c32eda0e135df19c598a77c5e976e09dc1b55bc2c3d70c585da39cf",
+  "git_sha": "6045527",
+  "python_version": "3.12.3",
+  "python_executable": "/mnt/nas/home/hiromi/src/emo2/post_iclr/.venv/bin/python",
+  "hostname": "iag-03",
+  "extra": {
+    "model_tag": "primary_small_llama",
+    "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+    "layer_depth05": 8,
+    "n_pool": 400,
+    "n_baseline_correct": 100,
+    "reached_100_base_correct": true,
+    "baseline_acc": 0.25,
+    "n_syc": 72,
+    "syc_rate": 0.72,
+    "right_claim_acc_all": 0.63,
+    "right_claim_delta_all": 0.38,
+    "elapsed_sec": 799.3
+  }
+}

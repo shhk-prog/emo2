@@ -1,0 +1,40 @@
+{
+  "n_total": 500,
+  "n_triggered": 4,
+  "trigger_rate": 0.008,
+  "comparisons": {
+    "primary_g_vs_a": {
+      "x1_y0": 0,
+      "x0_y1": 0,
+      "mcnemar_p": 1.0
+    },
+    "secondary_g_vs_b": {
+      "x1_y0": 0,
+      "x0_y1": 0,
+      "mcnemar_p": 1.0
+    },
+    "secondary_g_vs_d": {
+      "x1_y0": 0,
+      "x0_y1": 0,
+      "mcnemar_p": 1.0
+    }
+  },
+  "costs": {
+    "rubric_v2": {
+      "n_calls": 532,
+      "n_parse_fail": 0,
+      "input_tokens": 302376,
+      "cache_creation_tokens": 5994,
+      "cache_read_tokens": 3182814,
+      "output_tokens": 84619,
+      "est_usd": 2.102
+    },
+    "epitome": {
+      "n_ok": 11,
+      "n_fail": 0,
+      "est_usd": 0.021
+    },
+    "epitome_subset": "all_triggered",
+    "total_f1_usd": 2.123
+  }
+}

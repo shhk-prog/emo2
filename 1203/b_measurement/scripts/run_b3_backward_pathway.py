@@ -298,8 +298,8 @@ def _evaluate_window_mode(
     sample_window_info: dict[str, Any] | None = None
 
     for _, r in fit_df.iterrows():
-        pc = engine.prepare(str(r["text_affective"]), task="self", stage="pre_A")
-        pn = engine.prepare(str(r["text_neutral"]), task="self", stage="pre_A")
+        pc = engine.prepare(str(r["text_aff"]), task="self", stage="pre_A")
+        pn = engine.prepare(str(r["text_neu"]), task="self", stage="pre_A")
         pos_c, info_c = _resolve_positions(pc)
         pos_n, _ = _resolve_positions(pn)
         if sample_window_info is None:
@@ -326,8 +326,8 @@ def _evaluate_window_mode(
     pair_rows: list[dict[str, Any]] = []
 
     for _, r in eval_df.iterrows():
-        t_cli = str(r["text_affective"])
-        t_neu = str(r["text_neutral"])
+        t_cli = str(r["text_aff"])
+        t_neu = str(r["text_neu"])
         p_cli_a = engine.prepare(t_cli, task="self", stage="pre_A")
         p_neu_a = engine.prepare(t_neu, task="self", stage="pre_A")
         pos_eval, info_eval = _resolve_positions(p_cli_a)

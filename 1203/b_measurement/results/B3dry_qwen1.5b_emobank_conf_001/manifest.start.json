@@ -1,0 +1,30 @@
+{
+  "run_id": "B3dry_qwen1.5b_emobank_conf_001",
+  "experiment_id": "B3",
+  "started_at": "2026-12-03T18:48:10Z",
+  "status": "running",
+  "command": [
+    "1203/b_measurement/scripts/run_b3_backward_pathway.py",
+    "--model",
+    "qwen1.5b",
+    "--dataset",
+    "emobank",
+    "--phase",
+    "conf",
+    "--device",
+    "cuda:0",
+    "--dry-run"
+  ],
+  "git_sha": "5db1d7c",
+  "python_version": "3.12.3",
+  "host": "iag-03",
+  "protection_before_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+  "extra": {
+    "model_key": "qwen1.5b",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset": "emobank",
+    "phase": "conf",
+    "dry_run": true,
+    "design": "joint81_per_token_ll_decomposition_with_post_v_only_aux"
+  }
+}

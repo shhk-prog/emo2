@@ -761,3 +761,19 @@ def test_protection_runner_and_phase_b_outputs(tmp_path: Path) -> None:
         assert completed_by_exp.get(exp, 0) >= 1, f"Missing completed run for {exp}"
     assert (b_res / "post_iclr_results_summary_corrected.md").exists()
     assert (POST_ICLR_ROOT / "results" / "rebuttal").exists()
+
+    # 実 g8_pairs.csv の列名（pair_id, text_aff, text_neu）と B2/B3 スクリプト整合を確認
+    import pandas as pd
+
+    for ds in ("emobank_192", "goemotions_192"):
+        df = pd.read_csv(POST_ICLR_ROOT / "g8" / "data" / ds / "g8_pairs.csv")
+        assert {"pair_id", "text_aff", "text_neu"}.issubset(df.columns)
+    for script_name in (
+        "run_b2_single_token_g8.py",
+        "run_b3_backward_pathway.py",
+    ):
+        src_txt = (FOLLOWUP_ROOT / "b_measurement" / "scripts" / script_name).read_text(
+            encoding="utf-8"
+        )
+        assert '"text_neutral"' not in src_txt
+        assert '"text_affective"' not in src_txt

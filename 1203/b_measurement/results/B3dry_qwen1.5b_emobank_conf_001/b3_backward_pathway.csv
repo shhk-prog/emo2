@@ -1,0 +1,7 @@
+model,dataset,phase,window_mode,window_len,window_includes_pre_v,window_includes_v_value,component,n_eval,toward_neutral_V,ci_lower,ci_upper,max_abs_shift
+qwen1.5b,emobank,conf,pre_A_window_g8,8,True,True,total_joint81,4,0.04840598284018416,0.013726037712733064,0.07967069766791735,0.08081470404903968
+qwen1.5b,emobank,conf,pre_A_window_g8,8,True,True,v_token_only_forward,4,0.07574887023509058,0.009291143453788786,0.1290786274159772,0.12916352695259192
+qwen1.5b,emobank,conf,pre_A_window_g8,8,True,True,post_v_tokens_only_backward,4,-0.029097623834280162,-0.06356717091844422,0.028151038755926505,0.06785913479239092
+qwen1.5b,emobank,conf,post_v_only_window,5,False,False,total_joint81,4,-0.02166170232286202,-0.05569205971672031,0.024432418709012582,0.06317724064295938
+qwen1.5b,emobank,conf,post_v_only_window,5,False,False,v_token_only_forward,4,0.0,0.0,0.0,0.0
+qwen1.5b,emobank,conf,post_v_only_window,5,False,False,post_v_tokens_only_backward,4,-0.02166170232286202,-0.05569205971672031,0.024432418709012582,0.06317724064295938

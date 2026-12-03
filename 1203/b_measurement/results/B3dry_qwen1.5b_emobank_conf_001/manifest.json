@@ -1,0 +1,81 @@
+{
+  "run_id": "B3dry_qwen1.5b_emobank_conf_001",
+  "experiment_id": "B3",
+  "status": "completed",
+  "error": null,
+  "started_at": "2026-12-03T18:48:10Z",
+  "finished_at": "2026-12-03T18:49:00Z",
+  "command": [
+    "1203/b_measurement/scripts/run_b3_backward_pathway.py",
+    "--model",
+    "qwen1.5b",
+    "--dataset",
+    "emobank",
+    "--phase",
+    "conf",
+    "--device",
+    "cuda:0",
+    "--dry-run"
+  ],
+  "git_sha": "5db1d7c",
+  "python_version": "3.12.3",
+  "host": "iag-03",
+  "outputs": [
+    "b3_backward_pathway.csv",
+    "b3_pair_level.csv",
+    "b3_summary.json",
+    "fig3_backward_pathway.pdf",
+    "fig3_backward_pathway.png"
+  ],
+  "protection": {
+    "before": {
+      "listing_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+      "content_hashes": {},
+      "roots": [
+        "iclr2027_submitted/behavioral/results",
+        "iclr2027_submitted/v1/results",
+        "iclr2027_submitted/v3/results",
+        "iclr2027_submitted/results/derived",
+        "post_iclr/results/rebuttal",
+        "post_iclr/results/future",
+        "post_iclr/results/ablation"
+      ],
+      "symlinks_followed": false,
+      "n_files": 2623,
+      "n_links": 0,
+      "excluded": [],
+      "missing_roots": []
+    },
+    "after": {
+      "listing_digest": "63ccae354acf56bfd68818cdab229363fce9f6d293b972dae762075c6f3c7b56",
+      "content_hashes": {},
+      "roots": [
+        "iclr2027_submitted/behavioral/results",
+        "iclr2027_submitted/v1/results",
+        "iclr2027_submitted/v3/results",
+        "iclr2027_submitted/results/derived",
+        "post_iclr/results/rebuttal",
+        "post_iclr/results/future",
+        "post_iclr/results/ablation"
+      ],
+      "symlinks_followed": false,
+      "n_files": 2623,
+      "n_links": 0,
+      "excluded": [],
+      "missing_roots": []
+    },
+    "unchanged": true,
+    "metadata_only_changes": [],
+    "content_mismatches": [],
+    "unverified_changes": [],
+    "excluded": []
+  },
+  "extra": {
+    "model_key": "qwen1.5b",
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dataset": "emobank",
+    "phase": "conf",
+    "dry_run": true,
+    "design": "joint81_per_token_ll_decomposition_with_post_v_only_aux"
+  }
+}

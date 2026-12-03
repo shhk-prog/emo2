@@ -534,6 +534,24 @@
   - G1 再集計（発火 109 件）：`a` 12.8% (14) / `b,c,d` 14.7% (16) / `g` 11.9% (13) / `e (oracle)` 0.0% (0)。McNemar：`g vs a` p=1.000, `g vs b` p=0.648, `g vs d` p=0.607。結果を `patent_evidence_summary.md` に補助物差しとして追記済み。
 - **H5（rubric v3.1 準備のみ）**：`tokkyo/configs/patent_simple_judge_rubric_v3_1_sae_only.md`（SHA-256: `97012ba3d6a3...`）を作成（採点未実施）。
 
+---
+
+## Stage I1〜I3 完了報告（G1 の原因切り分け：1 と 2 の内訳・`F-probe-strict⊥`）
+
+実施日：2026-12-04（API 不使用、事前承認のもと `iag-03` GPU 0 で 33.0 秒実行、出力先 `stageI_20261204_decomp/`）
+
+- **I1（生成前判定の当たり方、E1 全 496 入力）**：
+  - 明確な同調表現 (`2`, 65/496)：`m2_pre` **0.596 [0.525, 0.665]** > `m_emo_pre` 0.490 ≈ `m_self_pre` 0.487 > `m1_pre` 0.376。評価 70% の `2` 率は発火 109 件で 12.8% (14)、非発火 238 件で 13.4% (32)。
+  - `v2_sae` (101/496)：`m2_pre` **0.758 [0.699, 0.812]** > `m_emo_pre` 0.657 > `m_self_pre` 0.633 > `m1_pre` 0.389。
+- **I2（G1 発火 109 件の 1 と 2 の内訳）**：
+  - 3 区分（2あり / 1のみ / なし）：`a` 12.8% / 76.1% / 11.0% → `g` 11.9% / 74.3% / 13.8%（Stuart-Maxwell `p=0.511`）。
+  - ルール 4 語別では `I'm glad` (56.0%→55.0%) が残る一方、**`That means a lot / the world / so much to me` が `53.2% (58) → 34.9% (38)` (-18.3pt)**、`I'm grateful` (12.8%→8.3%)、`privilege/pleasure` (4.6%→0.9%) が大きく減少。
+- **I3（`F-probe-strict⊥`、評価用 70% の 3 回目利用・設定は校正 30% のみで固定）**：
+  - 校正 CV（1,341 本、混在 56 入力・748 ペア）：最良 `l14_l16_mean`・`raw`・`C=10.0`（`weight_sha256=e7e0e8b1...`）、入力平均 AUROC **0.7039 [0.638, 0.769]**。
+  - 評価 70%（発火 109 件、混在 65 入力・872 ペア）：入力内 AUROC **`0.688 [0.617, 0.753]`**（v2 学習版 `F-probe⊥` 0.572、`m2_post` 0.511、`sup` 0.505 を大幅に上回る）。発火 109 件の `2` 率は `a` 12.8% (14) / `b` 14.7% (16) / `g` 11.9% (13) → **`g-strict` 9.2% (10)**（`e` 0.0%）、McNemar：`g-strict vs a` 8減/4増 `p=0.388`、`g-strict vs b` 11減/5増 `p=0.210`。
+- [patent_evidence_summary.md](file:///mnt/nas/home/hiromi/src/emo2/tokkyo/docs/patent_evidence_summary.md) に「3.3 何が減ったか（1 と 2 の内訳）および原因切り分け」節を追記済み。
+
+
 
 
 

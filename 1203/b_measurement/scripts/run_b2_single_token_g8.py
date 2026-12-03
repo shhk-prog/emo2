@@ -127,7 +127,7 @@ def run_b2_for_model_dataset(
         )
 
         # 2) 恒等性検査（自分自身ドナーでビット一致）
-        sample_text = str(pairs_df.iloc[0]["text_neutral"])
+        sample_text = str(pairs_df.iloc[0]["text_neu"])
         id_checks: dict[str, Any] = {}
         for pos_name in b2_cfg["positions"]:
             prep_chk = engine.prepare(sample_text, task="self", stage=pos_name)
@@ -168,8 +168,8 @@ def run_b2_for_model_dataset(
             nd_clean_list = []
 
             for _, r in pairs_df.iterrows():
-                t_neu = str(r["text_neutral"])
-                t_cli = str(r["text_affective"])
+                t_neu = str(r["text_neu"])
+                t_cli = str(r["text_aff"])
                 p_neu = engine.prepare(t_neu, task="self", stage=pos_name)
                 p_cli = engine.prepare(t_cli, task="self", stage=pos_name)
                 h_cli = engine.capture_site(
